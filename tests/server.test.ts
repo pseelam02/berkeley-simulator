@@ -1,0 +1,281 @@
+import { io as connect, type Socket } from 'socket.io-client';
+import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
+import { createGameServer, type GameServer } from '../server/app';
+import { CHAT, NET } from '../shared/constants';
+import type { ChatAck, ChatMessage, ClientToServerEvents, JoinAck, PlayerInfo, Presence, ServerToClientEvents, Snapshot, StateTuple } from '../shared/protocol';
+
+type Client = Socket<ServerToClientEvents, ClientToServerEvents>;
+type Joined = Extract<JoinAck, { ok: true }>;
+
+const clients: Client[] = [];
+
+async function start(options: Parameters<typeof createGameServer>[0] = {}): Promise<{ server: GameServer; url: string }> {
+  const server = createGameServer({ snapshotHz: 30, ...options });
+  const port = await server.listen(0, '127.0.0.1');
+  return { server, url: `http://127.0.0.1:${port}` };
+}
+
+function open(url: string): Promise<Client> {
+  const socket: Client = connect(url, { transports: ['websocket'], forceNew: true, reconnection: false });
+  clients.push(socket);
+  return new Promise((resolve, reject) => {
+    socket.once('connect', () => resolve(socket));
+    socket.once('connect_error', reject);
+  });
+}
+
+function join(socket: Client, name: string, s?: StateTuple): Promise<Joined> {
+  return new Promise((resolve, reject) => {
+    socket.emit('join', s ? { name, s } : { name }, (ack) => (ack.ok ? resolve(ack) : reject(new Error(ack.error))));
+  });
+}
+
+function once<E extends keyof ServerToClientEvents>(socket: Client, event: E, timeoutMs = 2000): Promise<Parameters<ServerToClientEvents[E]>[0]> {
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(() => reject(new Error(`timed out waiting for "${event}"`)), timeoutMs);
+    (socket.once as (e: string, cb: (payload: unknown) => void) => void)(event, (payload) => {
+      clearTimeout(timer);
+      resolve(payload as Parameters<ServerToClientEvents[E]>[0]);
+    });
+  });
+}
+
+/** Resolves with the first snapshot that contains the given player id. */
+function snapshotWith(socket: Client, id: number, timeoutMs = 2000): Promise<Snapshot> {
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(() => {
+      socket.off('snapshot', handler);
+      reject(new Error(`no snapshot containing player ${id}`));
+    }, timeoutMs);
+    const handler = (snapshot: Snapshot) => {
+      if (snapshot.s.some((e) => e[0] === id)) {
+        clearTimeout(timer);
+        socket.off('snapshot', handler);
+        resolve(snapshot);
+      }
+    };
+    socket.on('snapshot', handler);
+  });
+}
+
+const chat = (socket: Client, text: string) => new Promise<ChatAck>((resolve) => socket.emit('chat', { text }, resolve));
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+afterEach(() => {
+  for (const c of clients.splice(0)) c.disconnect();
+});
+
+describe('game server', () => {
+  let server: GameServer;
+  let url: string;
+
+  beforeAll(async () => {
+    ({ server, url } = await start());
+  });
+  afterAll(async () => {
+    await server.close();
+  });
+
+  it('reports presence to sockets that have not joined yet', async () => {
+    // Listen before connecting: the server greets every socket with the current count.
+    const lobby: Client = connect(url, { transports: ['websocket'], forceNew: true, reconnection: false });
+    clients.push(lobby);
+    const first = await once(lobby, 'presence');
+    expect(first.online).toBe(0);
+
+    const player = await open(url);
+    const changed = once(lobby, 'presence');
+    await join(player, 'Oski');
+    expect((await changed).online).toBe(1);
+  });
+
+  it('lets two players join the same world and see each other', async () => {
+    const a = await open(url);
+    const b = await open(url);
+    const ackA = await join(a, 'Alice', [1, 0, 40, 3.14, 0]);
+    expect(ackA.self.name).toBe('Alice');
+    expect(ackA.players).toEqual([]);
+
+    const announced = once(a, 'player:join');
+    const ackB = await join(b, 'Bob');
+    expect(ackB.players.map((p: PlayerInfo) => p.name)).toEqual(['Alice']);
+    expect(ackB.players[0].s).toEqual([1, 0, 40, 3.14, 0]);
+    expect(ackB.config.room).toBe(ackA.config.room);
+    const info = await announced;
+    expect(info.name).toBe('Bob');
+    expect(info.id).toBe(ackB.self.id);
+    expect(info.id).not.toBe(ackA.self.id);
+  });
+
+  it('cleans up usernames and makes duplicates unique', async () => {
+    const a = await open(url);
+    const b = await open(url);
+    const c = await open(url);
+    const d = await open(url);
+    expect((await join(a, '  <b>Go   Bears!</b>  ')).self.name).toBe('bGo Bearsb');
+    expect((await join(b, 'Zed')).self.name).toBe('Zed');
+    expect((await join(c, 'zed')).self.name).toBe('zed 2');
+    expect((await join(d, '')).self.name).toMatch(/^Bear\d{4}$/);
+  });
+
+  it('relays movement to other players but not back to the sender', async () => {
+    const a = await open(url);
+    const b = await open(url);
+    const ackA = await join(a, 'Mover');
+    await join(b, 'Watcher');
+
+    let echoed = false;
+    a.on('snapshot', (s) => {
+      if (s.s.some((e) => e[0] === ackA.self.id)) echoed = true;
+    });
+    await wait(120); // let the join-time state flush
+    const seen = snapshotWith(b, ackA.self.id);
+    a.emit('state', [12.345, 0.5, -20.129, 1.23456, 2]);
+    const snapshot = await seen;
+    const entry = snapshot.s.find((e) => e[0] === ackA.self.id)!;
+    expect(entry).toEqual([ackA.self.id, 12.35, 0.5, -20.13, 1.235, 2]);
+    expect(typeof snapshot.t).toBe('number');
+    await wait(100);
+    expect(echoed).toBe(false);
+  });
+
+  it('stays quiet about idle players apart from periodic keyframes', async () => {
+    const a = await open(url);
+    const b = await open(url);
+    const ackA = await join(a, 'Idle');
+    await join(b, 'Observer');
+    await wait(150);
+
+    let count = 0;
+    const handler = (s: Snapshot) => {
+      if (s.s.some((e) => e[0] === ackA.self.id)) count++;
+    };
+    b.on('snapshot', handler);
+    await wait(NET.keyframeMs * 0.6);
+    expect(count).toBeLessThanOrEqual(1); // at 30 Hz an always-on stream would have sent ~18
+    await wait(NET.keyframeMs * 0.9);
+    b.off('snapshot', handler);
+    expect(count).toBeGreaterThanOrEqual(1); // but a keyframe does arrive
+  });
+
+  it('ignores malformed movement and clamps positions to the world', async () => {
+    const a = await open(url);
+    const b = await open(url);
+    const ackA = await join(a, 'Glitch', [0, 0, 0, 0, 0]);
+    // Stand in the far corner, where the clamped position will land, so it is within interest range.
+    await join(b, 'Witness', [230, 0, -380, 0, 0]);
+    await wait(120);
+
+    const bad: unknown[] = [null, 'nope', [1, 2], [NaN, 0, 0, 0, 0], [1, 2, 3, Infinity, 0], { x: 1 }];
+    for (const payload of bad) (a.emit as (event: string, payload: unknown) => void)('state', payload);
+    const seen = snapshotWith(b, ackA.self.id);
+    a.emit('state', [99999, 5000, -99999, 0, 7]);
+    const entry = (await seen).s.find((e) => e[0] === ackA.self.id)!;
+    expect(entry[1]).toBeLessThan(300);
+    expect(entry[2]).toBeLessThanOrEqual(250);
+    expect(entry[3]).toBeGreaterThan(-400);
+    expect(entry[5]).toBe(3);
+  });
+
+  it('delivers chat to everyone, cleaned up, and rate limits it', async () => {
+    const a = await open(url);
+    const b = await open(url);
+    const lobby = await open(url);
+    const ackA = await join(a, 'Chatty');
+    await join(b, 'Listener');
+
+    let leaked = false;
+    lobby.on('chat', () => (leaked = true));
+    const atB = once(b, 'chat');
+    const atA = once(a, 'chat');
+    expect(await chat(a, '  hello   <i>world</i>\n\tGo Bears!  ')).toEqual({ ok: true });
+    const message: ChatMessage = await atB;
+    expect(message.text).toBe('hello <i>world</i> Go Bears!');
+    expect(message.name).toBe('Chatty');
+    expect(message.from).toBe(ackA.self.id);
+    expect((await atA).id).toBe(message.id);
+
+    expect(await chat(a, '   ')).toEqual({ ok: false, error: 'empty' });
+    expect(await chat(lobby, 'not joined')).toEqual({ ok: false, error: 'not-joined' });
+
+    const long = once(b, 'chat');
+    await chat(a, 'x'.repeat(CHAT.maxLength + 50));
+    expect((await long).text).toHaveLength(CHAT.maxLength);
+
+    const results: ChatAck[] = [];
+    for (let i = 0; i < CHAT.burst + 2; i++) results.push(await chat(a, `spam ${i}`));
+    expect(results.some((r) => !r.ok && r.error === 'rate-limited')).toBe(true);
+    expect(results.filter((r) => r.ok).length).toBeLessThanOrEqual(CHAT.burst);
+    expect(leaked).toBe(false);
+  });
+
+  it('gives recent chat to players who join later', async () => {
+    const a = await open(url);
+    await join(a, 'Early');
+    await chat(a, 'anyone here?');
+    const b = await open(url);
+    const ack = await join(b, 'Late');
+    expect(ack.chat.some((m) => m.text === 'anyone here?' && m.name === 'Early')).toBe(true);
+  });
+
+  it('announces departures and updates the player count', async () => {
+    const a = await open(url);
+    const b = await open(url);
+    const ackA = await join(a, 'Leaver');
+    await join(b, 'Stayer');
+    const left = once(b, 'player:leave');
+    const presence = new Promise<Presence>((resolve) => {
+      b.on('presence', (p) => {
+        if (p.online === 1) resolve(p);
+      });
+    });
+    a.disconnect();
+    expect((await left).id).toBe(ackA.self.id);
+    expect((await presence).online).toBe(1);
+    expect(server.rooms.online).toBe(1);
+  });
+});
+
+describe('rooms and interest management', () => {
+  it('opens a second room when the first is full', async () => {
+    const { server, url } = await start({ roomCapacity: 2 });
+    try {
+      const [a, b, c] = await Promise.all([open(url), open(url), open(url)]);
+      const ackA = await join(a, 'One');
+      const ackB = await join(b, 'Two');
+      const ackC = await join(c, 'Three');
+      expect(ackB.config.room).toBe(ackA.config.room);
+      expect(ackC.config.room).not.toBe(ackA.config.room);
+      expect(ackC.players).toEqual([]);
+      expect(server.rooms.all().length).toBe(2);
+      expect(server.rooms.online).toBe(3);
+    } finally {
+      for (const c of clients.splice(0)) c.disconnect();
+      await server.close();
+    }
+  });
+
+  it('only sends movement of players within the interest radius', async () => {
+    const { server, url } = await start({ interestRadius: 50 });
+    try {
+      const [near, far, mover] = await Promise.all([open(url), open(url), open(url)]);
+      await join(near, 'Near', [10, 0, 0, 0, 0]);
+      await join(far, 'Far', [200, 0, 150, 0, 0]);
+      const ackMover = await join(mover, 'Mover', [0, 0, 0, 0, 0]);
+      await wait(150);
+
+      let farSaw = false;
+      far.on('snapshot', (s) => {
+        if (s.s.some((e) => e[0] === ackMover.self.id)) farSaw = true;
+      });
+      const nearSaw = snapshotWith(near, ackMover.self.id);
+      mover.emit('state', [5, 0, 5, 0.5, 1]);
+      await nearSaw;
+      await wait(150);
+      expect(farSaw).toBe(false);
+    } finally {
+      for (const c of clients.splice(0)) c.disconnect();
+      await server.close();
+    }
+  });
+});
