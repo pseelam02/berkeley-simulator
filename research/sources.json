@@ -20,7 +20,7 @@
    "licence": "Public domain (U.S. Geological Survey)",
    "used": true,
    "role": "terrain, building heights and roof shapes, trees, surface intensity, landmark sections",
-   "stored": "not committed (scripts/.cache/lidar, about 1.5 GB); derived rasters not committed; derived JSON in research/geographic",
+   "stored": "not committed (scripts/.cache/lidar, about 1.7 GB); derived rasters not committed; derived JSON in research/geographic",
    "script": "scripts/process-elevation/fetch_lidar_ept.py",
    "accessed": "2026-12-06"
   },

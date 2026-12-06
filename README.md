@@ -6,11 +6,12 @@ An unofficial, browser-based multiplayer recreation of the heart of the UC Berke
 
 ## What is in it
 
-- **A real slice of campus.** About 385 × 577 m, from Bancroft Way and Telegraph Avenue to just north of Memorial Glade. Building footprints, paths, stairs, lawns, trees, benches and Strawberry Creek come from OpenStreetMap; the ground follows real USGS elevation (about 22 m of relief).
-- **Hand-built landmarks:** Sather Gate and its bridge, Upper Sproul Plaza (Ludwig's Fountain, tabling tents, banners), Sproul Hall and the Savio Steps, the Campanile and its esplanade, and Doe Library's north colonnade. Around 95 other buildings are generated from their footprints in a matching style.
+- **The real campus, from survey data.** 1.6 × 1.0 km: the whole campus and a block around it. The ground is the 2021 USGS LiDAR survey; 610 building footprints, the paths, lawns and Strawberry Creek come from OpenStreetMap; 590 buildings have their measured height and roof shape; 6,358 trees stand where the LiDAR found them, at their measured height.
+- **Landmarks built from measurements:** Sather Gate and its bridge, Upper Sproul Plaza (banded paving, Ludwig's Fountain, the plane-tree rows, the Free Speech Monument), Sproul Hall and the Mario Savio Steps, the Campanile with its podium and esplanade, Doe Library's north front and terrace, Wheeler Hall's south front, South Hall's entrance front. Twelve more buildings have their own facades.
 - **Third-person character controller:** walk, sprint, jump, slopes, stairs and collision with buildings, trees and furniture.
 - **Real multiplayer:** a Node + Socket.IO server, live avatars with usernames, interpolated movement, join/leave notices, global text chat and a live player count.
 - **Interface:** title screen over the live campus, minimap and full campus map, location name, chat, controls guide, graphics settings and fullscreen.
+- **A research record:** sources, measurements, reference photographs and an accuracy audit for everything above, in [`docs/`](docs) and [`research/`](research).
 
 ## Quick start
 
@@ -62,13 +63,16 @@ If the browser refuses to capture the mouse, dragging on the world rotates the c
 | `npm run typecheck` | Type-checks client, server and tests |
 | `npm test` | Unit and server integration tests (Vitest) |
 | `npm run test:e2e` | Builds the app, then drives two real browser sessions through it (Playwright) |
-| `npm run campus:data` | Regenerates `campus.json` from OpenStreetMap and elevation data |
+| `npm run shots -- --set NAME` | Captures every camera preset into `research/comparisons/NAME` (needs `npm run dev` running) |
+| `npm run walk -- "x,z,heading,seconds"` | Walks the player along a line and reports how far they got: the test for stairs and openings |
+| `npm run perf -- --url URL` | Measures load and frame figures into `research/performance/latest.json` |
+| `npm run data:*` | Rebuilds the world data from its sources; see [Refreshing the data](#refreshing-the-data) |
 
 ### Tests
 
 `npm test` runs 37 tests. The server tests start a real server on a spare port and connect real Socket.IO clients to cover joining, name clean-up, movement relay, idle-player silence and keyframes, malformed input, chat delivery and rate limiting, chat history, leaving, room overflow and interest filtering. The rest cover the sanitizers, the spatial grid and the client's interpolation buffer.
 
-`npm run test:e2e` launches two separate Chrome instances and checks 43 things against the production bundle: the title screen, spawning near Sather Gate, walking, sprinting, strafing, jumping, mouse look, being blocked by a gate pylon and a Sproul Hall wall, walking through the gate and across the bridge, climbing the Savio Steps, the second player appearing, smooth remote movement, chat in both directions, the minimap, and leaving. Screenshots are written to `tests/e2e/output/`. It uses your installed Google Chrome; if that is missing, run `npx playwright install chromium` first. Add `--headed` to watch, or `--url http://localhost:5173` to test a server that is already running.
+`npm run test:e2e` launches two separate Chrome instances and checks 44 things against the production bundle: the title screen, spawning near Sather Gate, walking, sprinting, strafing, jumping, mouse look, being blocked by a gate pier and a Sproul Hall wall, walking through the gate and across the bridge, climbing the Savio Steps to the portico and the Campanile's stair to its podium, the second player appearing, smooth remote movement, chat in both directions, the minimap, and leaving. Screenshots are written to `tests/e2e/output/`. It uses your installed Google Chrome; if that is missing, run `npx playwright install chromium` first. Add `--headed` to watch, or `--url http://localhost:5173` to test a server that is already running.
 
 The test inspects the game through `window.__berkeleySim`, a small debug hook that exists in development and whenever the page is opened with `?debug`.
 
@@ -91,28 +95,37 @@ src/         Browser client
     player/        Character controller, avatar rig and animation, name tags, spawn
     camera/        Third-person camera and the title-screen camera
     remote/        Other players
-    environment/   Sky, sun and shadows, backdrop and clouds
+    environment/   Sky (with cloud and the environment light), sun and shadows, distant backdrop
     world/
-      data/          campus.json (generated) and its types
-      terrain/       Height field, terrain mesh, ground texture
+      data/          campus.json, terrain.bin, cover.png (all generated) and their types
+      terrain/       Height field, terrain mesh with levels of detail, ground shader
       campus/        Buildings, paths, stairs, bridges, plazas, water
-      props/         Instanced trees, shrubs, benches, lamps
+      props/         Instanced trees, shrubs, stones, benches, lamps
       landmarks/     Hand-built landmarks and the modelling toolkit
       sites.ts       Hand-authored layout: landmark ids, ground pads, keep-clear zones
       zones.ts       Location names
-scripts/     build-campus-data.mjs
+scripts/     The data pipeline and the checking tools
+  import-geographic-data/   OpenStreetMap layers and aerial imagery
+  process-elevation/        LiDAR download, rasters, trees, the measuring tool
+  generate-buildings/       Building heights and roof parts, campus.json, building metadata
+  generate-terrain/         Terrain grid, ground cover, creek profile
+  optimize-assets/          CC0 textures
+  capture-screenshots/      Camera presets, captures, comparisons, walk and probe tools, performance
+research/    Data layers, per-building research, comparisons, licences
+docs/        Research, data, accuracy and performance documents
 tests/       Unit, integration and end-to-end tests
 ```
 
 ### How the world is built
 
-1. `scripts/build-campus-data.mjs` queries OpenStreetMap (Overpass) and a public elevation service once, at build time. It projects everything into a local frame in metres (origin at Sather Gate, +x campus east, -z campus north, rotated 9.25° from true north so Sproul Plaza runs straight up the map) and writes `src/game/world/data/campus.json`. That file is committed, so the game itself never needs the network for map data.
-2. At start-up `terrain/heightfield.ts` turns the elevation samples into a 3 m grid, flattens the ground under each building and plaza, and carves the creek. Everything else asks it for ground heights.
-3. Buildings are generated from footprints (`campus/Buildings.tsx`) using style presets in `campus/buildingStyles.ts`. Paths become ribbons draped on the terrain; mapped stairs become treads with a ramp collider; mapped bridges become decks.
-4. Landmarks are modelled in code with `landmarks/ModelBuilder.ts` and placed using their real footprints.
-5. Trees and furniture use positions from the map where they exist, then rule-based scatter. Everything repeated is instanced and grouped into chunks that switch to a simpler mesh, or disappear, with distance.
+1. **Offline, once.** The pipeline in `scripts/` downloads OpenStreetMap, the USGS LiDAR point cloud and NAIP aerial imagery, brings them into one frame in metres (origin at Sather Gate, +x campus east, −z campus north, rotated 9.25° so Sproul Plaza runs straight up the map) and writes three committed files: `campus.json` (buildings with measured roofs, paths, areas, trees, furniture), `terrain.bin` (the ground at 2 m) and `cover.png` (what covers the ground at 0.5 m). The game never needs the network for map data. See [`docs/GEOGRAPHIC_DATA.md`](docs/GEOGRAPHIC_DATA.md) and [`docs/TERRAIN_PIPELINE.md`](docs/TERRAIN_PIPELINE.md).
+2. **At start-up** `terrain/heightfield.ts` loads the ground, levels the few places where a hand-built surface must meet it exactly (`GROUND_PADS` and `GROUND_EDGES` in `world/sites.ts`) and cuts the creek to its surveyed bed. Everything else asks it for ground heights.
+3. **Buildings** are generated from footprints and LiDAR roof parts (`campus/Buildings.tsx`): walls as tall as the roof behind them, flat roofs with parapets, pitched roofs with real eave, ridge and pitch. Facades come from a family style or from the building's own description (`AUTHORED` in `campus/buildingStyles.ts`), drawn by `campus/bayTextures.ts`.
+4. **Landmarks** are modelled in code with `landmarks/ModelBuilder.ts` from the measurements in `research/buildings`, either whole (Campanile, Sproul Hall) or as the principal front of a generated building (Doe, Wheeler, South Hall).
+5. **Paving** is draped on the ground: each polygon is cut along the terrain's own triangles. Paths become ribbons; mapped stairs become treads with a ramp collider.
+6. **Trees** are instanced at their LiDAR positions and sizes in five forms, with a cheaper far model. Shrubs fill the cells the cover map calls planting; stones line the creek.
 
-All geometry and textures are generated in code. There are no downloaded models, images or sounds.
+Photographic textures (ground, paving, roof tile) are CC0 files in `src/assets/textures`. Everything else is drawn in code. There are no downloaded models or sounds.
 
 ### Each frame
 
@@ -144,22 +157,27 @@ Built for growth, but not yet used at scale:
 
 ### Extending it
 
-- **Restyle or resize a building:** add its name to `BY_NAME` in `campus/buildingStyles.ts`.
-- **Add a building style:** add a preset to `STYLES` in the same file.
-- **Add a landmark:** write a component that builds a `ModelBuilder` (see `landmarks/SproulHall.tsx` for one that decorates a generated building and `landmarks/Campanile.tsx` for one built from scratch), add it to `world/World.tsx`, and, if it needs level ground, add a pad to `GROUND_PADS` in `world/sites.ts`.
+- **Give a building its own facade:** add it to `AUTHORED` in `campus/buildingStyles.ts`: one storey of one bay, in metres and real colours, and the ground storey if it differs.
+- **Change a building's family style:** add its name to `BY_NAME` in the same file, or add a preset to `STYLES`.
+- **Add a landmark:** research it first (`research/buildings/<name>/`), measure its levels with `scripts/process-elevation/measure.py`, then write a component that builds a `ModelBuilder` (see `landmarks/Campanile.tsx` for one built whole and `landmarks/WheelerHall.tsx` for a front added to a generated building), add it to `world/World.tsx`, add a camera preset that answers a reference photograph, and walk its stairs with `npm run walk`.
 - **Name a place:** add a zone to `AUTHORED` in `world/zones.ts`. Named lawns, plazas, paths and buildings in the map data are picked up automatically.
-- **Enlarge the map:** change `PLAYABLE` in `scripts/build-campus-data.mjs` and `WORLD.playable` in `shared/constants.ts` to the same values, then run `npm run campus:data`.
+- **Enlarge the map:** change `extent` in `shared/frame.json` and the boundary polygon in `shared/constants.ts`, then rebuild the data.
 - **Add a game mechanic:** add a component inside `<Physics>` in `game/Game.tsx`. It can read the local player from `state/runtime.ts` and other players from `net.remotes`. New network messages go in `shared/protocol.ts`, which types both the client and the server.
 
-### Refreshing map data
+### Refreshing the data
 
 ```bash
-npm run campus:data                        # reuse cached downloads if present
-npm run campus:data -- --refresh           # download OpenStreetMap again
-npm run campus:data -- --refresh-elevation
+npm run data:osm              # OpenStreetMap layers -> research/geographic (add -- --refresh to download again)
+npm run data:aerial           # NAIP aerial tiles
+npm run data:lidar            # LiDAR tiles and 0.5 m rasters: about 1.7 GB of downloads
+npm run data:massing          # building heights and roof parts, trees
+npm run data:terrain          # terrain grid, ground cover, creek profile
+npm run data:textures         # CC0 textures
+npm run data:campus           # campus.json, building metadata, source manifest
+npm run data:all              # everything, in order
 ```
 
-The public Overpass servers are often busy; the script retries across several mirrors. If none respond it leaves the existing `campus.json` untouched. Hand-authored layout in `world/sites.ts` refers to buildings by OpenStreetMap id, so it survives renames.
+Only `data:osm` and `data:campus` are plain Node. The others are Python and expect a virtual environment at `scripts/.cache/venv` with numpy, scipy, pyproj, rasterio, laspy[lazrs], pillow and shapely. Downloads are cached in `scripts/.cache`, which is not committed. The public Overpass servers are often busy; the import retries across mirrors and records which one answered. Hand-authored layout in `world/sites.ts` refers to buildings by OpenStreetMap id, so it survives renames.
 
 ## Deployment
 
@@ -193,11 +211,33 @@ This project has not been deployed anywhere as part of this work. The single-pro
 
 ## Attribution and licences
 
-- **Map data** © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, available under the Open Database License (ODbL). `src/game/world/data/campus.json` is an extract of that data and remains under the ODbL.
-- **Elevation** from the U.S. Geological Survey 3D Elevation Program (public domain), retrieved through [OpenTopoData](https://www.opentopodata.org/).
+Full details are in [`docs/ASSET_ATTRIBUTION.md`](docs/ASSET_ATTRIBUTION.md).
+
+- **Map data** © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, available under the Open Database License (ODbL). `src/game/world/data/campus.json` is derived from that data and remains under the ODbL.
+- **Terrain, building heights, roof shapes and trees** from the U.S. Geological Survey 3D Elevation Program: LiDAR `CA_AlamedaCounty_2021_B21` and the 1 m DEM (public domain).
+- **Ground cover and roof colours** from USDA NAIP aerial imagery through the USGS NAIP Plus service (public domain).
+- **Photographic textures** from [ambientCG](https://ambientcg.com/) (CC0).
 - **Fonts:** Inter and Barlow Condensed, SIL Open Font License 1.1, bundled through Fontsource.
 - **Libraries:** React, three.js, React Three Fiber, Drei, Zustand, Socket.IO, Express and Vite (MIT); Rapier (Apache 2.0).
-- No third-party 3D models, textures, logos or audio are used. Building and place names are used only to describe real locations. The word "Cal" on avatar hoodies is plain serif text, not the university's script logo, and the university seal is not reproduced.
+- No third-party 3D models, logos or audio are used. Building and place names are used only to describe real locations. The word "Cal" on avatar hoodies is plain serif text, not the university's script logo, and the university seal is not reproduced.
+- Reference photographs in `research/buildings/*/references` are for comparison only, are not part of the game, and keep their own licences (recorded beside them).
+
+## Accuracy
+
+The campus is built from survey data, not drawn by eye. The documents in [`docs/`](docs) say what was measured, what was estimated and what is still wrong:
+
+| | |
+|---|---|
+| [`CAMPUS_RESEARCH.md`](docs/CAMPUS_RESEARCH.md) | How the campus was researched and what was found |
+| [`RESEARCH_SOURCES.md`](docs/RESEARCH_SOURCES.md) | Every source used or assessed, and what happened when it was opened |
+| [`GEOGRAPHIC_DATA.md`](docs/GEOGRAPHIC_DATA.md) | The coordinate frame, the datasets and how well they agree |
+| [`TERRAIN_PIPELINE.md`](docs/TERRAIN_PIPELINE.md) | From LiDAR to the ground in the game |
+| [`BUILDING_REFERENCES.md`](docs/BUILDING_REFERENCES.md) | Each researched building: measured, estimated, missing |
+| [`ACCURACY_AUDIT.md`](docs/ACCURACY_AUDIT.md) | Where the game stands against the real campus |
+| [`VISUAL_COMPARISONS.md`](docs/VISUAL_COMPARISONS.md) | Captures against reference photographs |
+| [`PERFORMANCE_REPORT.md`](docs/PERFORMANCE_REPORT.md) | Measured load and frame figures |
+| [`ASSET_ATTRIBUTION.md`](docs/ASSET_ATTRIBUTION.md) | Licences |
+| [`DEVELOPMENT_ROADMAP.md`](docs/DEVELOPMENT_ROADMAP.md) | What to do next |
 
 ## Known limitations
 
@@ -209,9 +249,9 @@ This project has not been deployed anywhere as part of this work. The single-pro
 - **Desktop only.** Keyboard and mouse; no touch or gamepad controls.
 - **No audio.**
 - **No interiors.** Doors do not open.
-- **Approximate architecture.** Landmarks are stylised models that aim to be recognisable, not surveyed reproductions. Other buildings are extrusions of their footprints with estimated heights and a generic facade for their style.
-- **Simplified ground.** Terrain is a smoothed 10 m elevation model with level pads under buildings. Real retaining walls and terraces are mostly absent, and the creek is a stylised channel.
-- **Map data can be out of date.** The committed extract reflects OpenStreetMap as of July 2026 on the mirror that answered.
-- **No post-processing.** Ambient occlusion was considered and left out.
-- **Large first load.** The client is about 3.8 MB of JavaScript (1.3 MB gzipped), mostly the physics engine and three.js.
-- **Tested in one environment.** Development and automated tests used Google Chrome on an Apple-silicon Mac, where every graphics preset holds 60 frames per second. Other browsers, operating systems and slower hardware have not been checked.
+- **Uneven detail.** Sather Gate, Sproul Plaza, Sproul Hall, the Campanile and Doe's north front are built from measurements. Wheeler, South Hall and Bancroft have their principal fronts. Every other building has its surveyed plan, height and roof shape with a facade for its type or its own window rhythm, and no real entrance. See the accuracy audit.
+- **Ground at 2 m.** Kerbs, steps and retaining walls exist only where they were modelled by hand; elsewhere they are slopes.
+- **Data dates.** LiDAR is from July 2021; OpenStreetMap buildings and paths from December 2026, point features from May 2026. Buildings finished after 2021 have estimated heights.
+- **One time of day**, a clear summer afternoon. No ambient occlusion.
+- **Large first load.** About 8 MB uncompressed: 3.6 MB of JavaScript (1.2 MB gzipped, mostly the physics engine and three.js), 1.9 MB of textures, 2.4 MB of campus data.
+- **Tested in one environment.** Google Chrome on an Apple-silicon Mac, where every graphics preset holds 60 frames per second. Other browsers, operating systems and slower hardware have not been checked.
