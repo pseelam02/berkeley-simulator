@@ -2,7 +2,7 @@
 /**
  * End-to-end check of the acceptance criteria, in two real browser sessions.
  *
- *   npm run test:e2e                 starts its own servers on spare ports
+ *   npm run test:e2e                 builds the app and serves it on a spare port
  *   npm run test:e2e -- --url URL    tests an already running instance
  *   npm run test:e2e -- --headed     shows the browser windows
  *
@@ -10,7 +10,7 @@
  * the `window.__berkeleySim` debug hook (enabled by `?debug`). Screenshots are
  * written to tests/e2e/output/.
  */
-import { spawn } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { mkdir } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -63,14 +63,15 @@ async function waitFor(url, timeoutMs = 40000) {
   throw new Error(`Timed out waiting for ${url}`);
 }
 async function startServers() {
-  const serverPort = 3900 + Math.floor(Math.random() * 90);
-  const clientPort = 5900 + Math.floor(Math.random() * 90);
-  const bin = (name) => path.join(ROOT, 'node_modules/.bin', name);
-  run(bin('tsx'), ['server/index.ts'], { PORT: String(serverPort), STATIC_DIR: path.join(ROOT, 'no-static') });
-  run(bin('vite'), ['--port', String(clientPort), '--strictPort'], { SERVER_PORT: String(serverPort) });
-  await waitFor(`http://localhost:${serverPort}/api/health`);
-  await waitFor(`http://localhost:${clientPort}/`);
-  return `http://localhost:${clientPort}`;
+  // Build and serve the production bundle: it is what ships, and it does not
+  // clash with a dev server that may already be running.
+  console.log('Building the production bundle...');
+  const build = spawnSync('npm', ['run', 'build'], { cwd: ROOT, encoding: 'utf8' });
+  if (build.status !== 0) throw new Error(`Build failed:\n${build.stdout}\n${build.stderr}`);
+  const port = 3900 + Math.floor(Math.random() * 90);
+  run(process.execPath, ['dist/server/index.js'], { PORT: String(port) });
+  await waitFor(`http://localhost:${port}/api/health`);
+  return `http://localhost:${port}`;
 }
 function stopServers() {
   for (const child of children) child.kill('SIGTERM');
@@ -243,9 +244,9 @@ async function main() {
   check('Sproul Hall wall blocks the player', wall.x > 35.5 && wall.x < 38.9, `stopped at x=${fmt(wall.x)}`);
   check('terrace is above plaza level', terraceY > 1.5, `y=${fmt(terraceY)}`);
   await a.teleport(15, 80, -Math.PI / 2); // foot of the Savio Steps
-  await a.hold(['KeyW'], 2600);
+  await a.hold(['KeyW'], 3400); // long enough to reach the terrace even at a low frame rate
   const climbed = (await a.state()).player;
-  check('stairs can be climbed', climbed.y > 1.7 && climbed.x > 25, `x=${fmt(climbed.x)} y=${fmt(climbed.y)}`);
+  check('stairs can be climbed', climbed.y > 1.9 && climbed.x > 25.5, `x=${fmt(climbed.x)} y=${fmt(climbed.y)}`);
   await a.setCamera(-Math.PI / 2, 0.12, 12);
   await sleep(500);
   await a.shot('04-sproul-hall');
