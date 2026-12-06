@@ -1,0 +1,16 @@
+{
+ "capturedAt": "2026-12-06T22:48:16.181Z",
+ "quality": "high",
+ "size": "1280x720",
+ "url": "http://localhost:5173/?debug=1",
+ "shots": [
+  {
+   "id": "sproul-hall",
+   "title": "Sproul Hall and the Mario Savio Steps from the plaza",
+   "file": "research/comparisons/after/sproul-hall.jpg",
+   "fps": 60,
+   "drawCalls": 481,
+   "triangles": 1002588
+  }
+ ]
+}

@@ -12,7 +12,7 @@ For each OpenStreetMap footprint inside the campus extent this script
 Output: research/geographic/building-massing.json (committed), plus a QA image
 research/terrain/processed/building-parts.jpg.
 
-    python scripts/process-elevation/buildings.py [--only w24025028,r21101411] [--debug]
+    python scripts/generate-buildings/massing.py [--only w24025028,r21101411] [--debug]
 
 Heights are metres NAVD88. LiDAR: USGS 3DEP CA_AlamedaCounty_2021_B21 (flown 2021).
 Buildings newer than the survey have no roof surface in it and are flagged.
@@ -395,7 +395,7 @@ def main():
     print(f"{len(out)} buildings measured; {len(measured)} with roof parts ({n_parts} parts); {len(out) - len(measured)} without a LiDAR roof")
     if not only:
         OUT_JSON.write_text(json.dumps({
-            "source": "USGS 3DEP LiDAR CA_AlamedaCounty_2021_B21 (2021) over OpenStreetMap footprints; see scripts/process-elevation/buildings.py",
+            "source": "USGS 3DEP LiDAR CA_AlamedaCounty_2021_B21 (2021) over OpenStreetMap footprints; see scripts/generate-buildings/massing.py",
             "units": "metres, NAVD88; rings in the campus frame",
             "registration": {"iouNoShift": round(float(scores[(0.0, 0.0)]), 3), "bestIou": round(float(best[0]), 3), "bestShiftX": best[1], "bestShiftZ": best[2]},
             "buildings": out,

@@ -1,0 +1,62 @@
+{
+ "name": "South Hall",
+ "slug": "south-hall",
+ "osmId": "w24024509",
+ "centre": {
+  "campusFrame": {
+   "x": 104.4,
+   "z": -106.8
+  },
+  "wgs84": {
+   "lat": 37.871341,
+   "lon": -122.258533
+  }
+ },
+ "footprint": {
+  "source": "OpenStreetMap way 24024509 (ODbL)",
+  "vertices": 9,
+  "areaM2": 767,
+  "extentM": [
+   21.6,
+   47.1
+  ]
+ },
+ "lidar": {
+  "source": "USGS 3DEP LiDAR CA_AlamedaCounty_2021_B21 (public domain)",
+  "groundNAVD88": [
+   92.1,
+   92.8
+  ],
+  "eaveNAVD88": 107.6,
+  "topNAVD88": 113.3,
+  "eaveAboveLowGround": 15.5,
+  "topAboveLowGround": 21.2,
+  "roofParts": 1,
+  "tileShare": 0
+ },
+ "model": {
+  "level": "front",
+  "component": "src/game/world/landmarks/SouthHall.tsx",
+  "measured": [
+   "footprint 45.7 x 17.7 m and roof heights (map, LiDAR)",
+   "lawn level at the entrance (LiDAR)"
+  ],
+  "estimated": [
+   "door 3 m above the lawn, stair flights, porch",
+   "chimney and dormer sizes and positions (from the east-front photograph)"
+  ],
+  "notYetModelled": [
+   "true mansard profile (the roof is drawn at the LiDAR pitch)",
+   "west side and south end (no usable photograph)",
+   "cast-iron relief panels",
+   "most of the 19 chimney stacks"
+  ]
+ },
+ "research": {
+  "notes": "notes.md",
+  "measurements": "measurements.json",
+  "referenceImages": 8,
+  "imageSources": "references/sources.json"
+ },
+ "updated": "2026-12-06"
+}

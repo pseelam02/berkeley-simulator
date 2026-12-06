@@ -1,0 +1,70 @@
+{
+ "name": "The Campanile (Sather Tower)",
+ "slug": "campanile",
+ "osmId": "w24024507",
+ "centre": {
+  "campusFrame": {
+   "x": 178.1,
+   "z": -175.6
+  },
+  "wgs84": {
+   "lat": 37.87206,
+   "lon": -122.257832
+  }
+ },
+ "footprint": {
+  "source": "OpenStreetMap way 24024507 (ODbL)",
+  "vertices": 4,
+  "areaM2": 108,
+  "extentM": [
+   11.6,
+   11.3
+  ]
+ },
+ "lidar": {
+  "source": "USGS 3DEP LiDAR CA_AlamedaCounty_2021_B21 (public domain)",
+  "groundNAVD88": [
+   98.5,
+   98.7
+  ],
+  "eaveNAVD88": 171.1,
+  "topNAVD88": 186.9,
+  "eaveAboveLowGround": 72.6,
+  "topAboveLowGround": 88.4,
+  "roofParts": 2,
+  "tileShare": 0
+ },
+ "model": {
+  "level": "landmark",
+  "component": "src/game/world/landmarks/Campanile.tsx",
+  "measured": [
+   "position and 6 degree rotation (map footprint, LiDAR)",
+   "shaft 33 ft square tapering to 30 ft 6 in at 189 ft 6 in; pyramid from 224 ft 2 in (1914 engineering description)",
+   "cornice 70.2 m, parapet 72.7 m, drum 76 m, obelisk tips 77.4 m, top 92.4 m above the podium (LiDAR)",
+   "podium level, stairs and esplanade levels (LiDAR profiles on both axes)",
+   "balustrade walls, stairs, walks, canopy plan, plane-tree grid (map)",
+   "clock numerals and hands (photograph)"
+  ],
+  "estimated": [
+   "belfry levels between the 1914 figures (scaled from a telephoto photograph, about 0.5 m)",
+   "slit window levels",
+   "depth of the recessed centre panel",
+   "south stair width, north step width",
+   "lamp standard positions",
+   "size of the 4.0 Ball"
+  ],
+  "notYetModelled": [
+   "appearance of the entrance canopy (no photograph found)",
+   "the carillon",
+   "lightning rods",
+   "the interior and the observation deck (not public data)"
+  ]
+ },
+ "research": {
+  "notes": "notes.md",
+  "measurements": "measurements.json",
+  "referenceImages": 8,
+  "imageSources": "references/sources.json"
+ },
+ "updated": "2026-12-06"
+}

@@ -1,0 +1,59 @@
+{
+ "name": "Bancroft Library",
+ "slug": "bancroft-library",
+ "osmId": "w24024508",
+ "centre": {
+  "campusFrame": {
+   "x": 90.1,
+   "z": -210.8
+  },
+  "wgs84": {
+   "lat": 37.872245,
+   "lon": -122.258883
+  }
+ },
+ "footprint": {
+  "source": "OpenStreetMap way 24024508 (ODbL)",
+  "vertices": 20,
+  "areaM2": 2366,
+  "extentM": [
+   50.9,
+   62.3
+  ]
+ },
+ "lidar": {
+  "source": "USGS 3DEP LiDAR CA_AlamedaCounty_2021_B21 (public domain)",
+  "groundNAVD88": [
+   89.7,
+   94.6
+  ],
+  "eaveNAVD88": 108.8,
+  "topNAVD88": 116,
+  "eaveAboveLowGround": 19.1,
+  "topAboveLowGround": 26.3,
+  "roofParts": 9,
+  "tileShare": 0.43
+ },
+ "model": {
+  "level": "facade",
+  "component": "src/game/world/campus/buildingStyles.ts",
+  "measured": [
+   "footprint, roof parts and heights (map, LiDAR)"
+  ],
+  "estimated": [
+   "bay width 3.45 m (18 bays on the east front)",
+   "window sizes"
+  ],
+  "notYetModelled": [
+   "entrance steps and door surround",
+   "attic window rhythm (3 per 2 bays)"
+  ]
+ },
+ "research": {
+  "notes": "notes.md",
+  "measurements": "measurements.json",
+  "referenceImages": 8,
+  "imageSources": "references/sources.json"
+ },
+ "updated": "2026-12-06"
+}

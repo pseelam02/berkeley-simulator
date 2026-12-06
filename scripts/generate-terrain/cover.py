@@ -16,7 +16,7 @@ Roof colour: for each footprint, the share of red-clay-tile coloured pixels (til
 median colour of the rest of the roof (roofRgb, roofKind), written into
 research/geographic/building-massing.json.
 
-    python scripts/process-elevation/cover.py
+    python scripts/generate-terrain/cover.py
 """
 import json
 import sys

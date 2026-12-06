@@ -30,6 +30,8 @@ function FrameClock() {
     perf.fps = 1000 / Math.max(0.001, perf.frameMs);
     perf.drawCalls = gl.info.render.calls;
     perf.triangles = gl.info.render.triangles;
+    perf.geometries = gl.info.memory.geometries;
+    perf.textures = gl.info.memory.textures;
   }, -100);
   return null;
 }

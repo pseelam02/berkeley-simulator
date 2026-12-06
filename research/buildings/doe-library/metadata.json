@@ -1,0 +1,68 @@
+{
+ "name": "Doe Memorial Library",
+ "slug": "doe-library",
+ "osmId": "r21101411",
+ "centre": {
+  "campusFrame": {
+   "x": 34.2,
+   "z": -212.8
+  },
+  "wgs84": {
+   "lat": 37.872182,
+   "lon": -122.259514
+  }
+ },
+ "footprint": {
+  "source": "OpenStreetMap relation 21101411 (ODbL)",
+  "vertices": 9,
+  "areaM2": 5141,
+  "extentM": [
+   75.3,
+   88
+  ]
+ },
+ "lidar": {
+  "source": "USGS 3DEP LiDAR CA_AlamedaCounty_2021_B21 (public domain)",
+  "groundNAVD88": [
+   87.4,
+   90.5
+  ],
+  "eaveNAVD88": 105.7,
+  "topNAVD88": 116.8,
+  "eaveAboveLowGround": 18.3,
+  "topAboveLowGround": 29.4,
+  "roofParts": 4,
+  "tileShare": 0.46
+ },
+ "model": {
+  "level": "front",
+  "component": "src/game/world/landmarks/DoeLibrary.tsx",
+  "measured": [
+   "footprint and roofs (map, LiDAR)",
+   "north front length 69.2 m (map; Howard gives 224 ft 6 in)",
+   "terrace level and depth; two curved flights dropping 1.74 m (LiDAR profile)",
+   "eave 16.6 m and ridge 22.25 m above the terrace (LiDAR)",
+   "16 columns in the rhythm 2 | 4 | 2 | centre | 2 | 4 | 2; lettering on the frieze (photographs)"
+  ],
+  "estimated": [
+   "basement 5.1 m and column top 14.3 m (scaled from a square-on photograph)",
+   "column diameter",
+   "recess that holds the steps",
+   "pavilion positions (aerial photograph, about 2 m)"
+  ],
+  "notYetModelled": [
+   "south block detail and its glass pyramid",
+   "bronze lamp standards",
+   "terrace balustrade balusters",
+   "link to the Bancroft Library",
+   "interiors"
+  ]
+ },
+ "research": {
+  "notes": "notes.md",
+  "measurements": "measurements.json",
+  "referenceImages": 8,
+  "imageSources": "references/sources.json"
+ },
+ "updated": "2026-12-06"
+}

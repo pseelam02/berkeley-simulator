@@ -8,7 +8,7 @@
 Sources: USGS 3DEP 1 m DEM (CA_AlamedaCounty_2021_B21) for the campus; USGS 3DEP
 elevation image service (seamless, resampled to ~60 m) for the region. Public domain.
 
-    python scripts/process-elevation/terrain.py
+    python scripts/generate-terrain/terrain.py
 """
 import json
 import sys

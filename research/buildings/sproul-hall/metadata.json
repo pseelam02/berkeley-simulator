@@ -1,0 +1,65 @@
+{
+ "name": "Sproul Hall",
+ "slug": "sproul-hall",
+ "osmId": "w24025028",
+ "centre": {
+  "campusFrame": {
+   "x": 48.7,
+   "z": 80.6
+  },
+  "wgs84": {
+   "lat": 37.869594,
+   "lon": -122.258815
+  }
+ },
+ "footprint": {
+  "source": "OpenStreetMap way 24025028 (ODbL)",
+  "vertices": 22,
+  "areaM2": 2785,
+  "extentM": [
+   40.3,
+   83.7
+  ]
+ },
+ "lidar": {
+  "source": "USGS 3DEP LiDAR CA_AlamedaCounty_2021_B21 (public domain)",
+  "groundNAVD88": [
+   84.1,
+   86.6
+  ],
+  "eaveNAVD88": 100.8,
+  "topNAVD88": 109.1,
+  "eaveAboveLowGround": 16.7,
+  "topAboveLowGround": 25,
+  "roofParts": 6,
+  "tileShare": 0.62
+ },
+ "model": {
+  "level": "landmark",
+  "component": "src/game/world/landmarks/SproulHall.tsx",
+  "measured": [
+   "H plan: main block, two cross wings, rear addition (map footprint, LiDAR roof outlines)",
+   "portico floor 3.35 m above the plaza; wing eaves, main cornice, attic and ridge levels (LiDAR)",
+   "profile of the Mario Savio Steps: three flights and two terraces (LiDAR section)",
+   "bay counts 4 + 3 + 4 and the lettering over the door (photographs)"
+  ],
+  "estimated": [
+   "column diameter and spacing",
+   "window sizes",
+   "entablature depth",
+   "east (rear) window count"
+  ],
+  "notYetModelled": [
+   "the Savio Steps marker",
+   "aerials on the roof",
+   "north and south ends in detail (not seen in any photograph)"
+  ]
+ },
+ "research": {
+  "notes": "notes.md",
+  "measurements": "measurements.json",
+  "referenceImages": 8,
+  "imageSources": "references/sources.json"
+ },
+ "updated": "2026-12-06"
+}

@@ -1,0 +1,39 @@
+{
+ "name": "Lower Sproul Plaza",
+ "slug": "lower-sproul-plaza",
+ "osmId": null,
+ "centre": {
+  "campusFrame": {
+   "x": -70,
+   "z": 108
+  },
+  "wgs84": {
+   "lat": 37.869179,
+   "lon": -122.260097
+  }
+ },
+ "footprint": null,
+ "lidar": null,
+ "model": {
+  "level": "generic",
+  "component": null,
+  "measured": [
+   "ground levels (LiDAR)",
+   "paths and steps (map)"
+  ],
+  "estimated": [],
+  "notYetModelled": [
+   "striped paving",
+   "planters and benches",
+   "the Golden Bear column",
+   "main stair and ramp"
+  ]
+ },
+ "research": {
+  "notes": "notes.md",
+  "measurements": "measurements.json",
+  "referenceImages": 8,
+  "imageSources": "references/sources.json"
+ },
+ "updated": "2026-12-06"
+}

@@ -1,0 +1,59 @@
+{
+ "name": "Martin Luther King Jr. Student Union",
+ "slug": "mlk-student-union",
+ "osmId": "w24025428",
+ "centre": {
+  "campusFrame": {
+   "x": -36.3,
+   "z": 122.8
+  },
+  "wgs84": {
+   "lat": 37.869096,
+   "lon": -122.259692
+  }
+ },
+ "footprint": {
+  "source": "OpenStreetMap way 24025428 (ODbL)",
+  "vertices": 17,
+  "areaM2": 3340,
+  "extentM": [
+   55.1,
+   71.7
+  ]
+ },
+ "lidar": {
+  "source": "USGS 3DEP LiDAR CA_AlamedaCounty_2021_B21 (public domain)",
+  "groundNAVD88": [
+   79.7,
+   83.3
+  ],
+  "eaveNAVD88": 101,
+  "topNAVD88": 107,
+  "eaveAboveLowGround": 21.3,
+  "topAboveLowGround": 27.3,
+  "roofParts": 11,
+  "tileShare": 0.03
+ },
+ "model": {
+  "level": "facade",
+  "component": "src/game/world/campus/buildingStyles.ts",
+  "measured": [
+   "footprint, roof parts and heights (map, LiDAR)"
+  ],
+  "estimated": [
+   "pier spacing, panel and glass proportions"
+  ],
+  "notYetModelled": [
+   "wrap-around balcony and roof trellis",
+   "glass pavilion on Bancroft Way",
+   "west addition, outdoor stair and bridge to Eshleman"
+  ]
+ },
+ "research": {
+  "notes": "notes.md",
+  "measurements": "measurements.json",
+  "referenceImages": 8,
+  "imageSources": "references/sources.json"
+ },
+ "updated": "2026-12-06"
+}

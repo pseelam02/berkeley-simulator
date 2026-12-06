@@ -5,9 +5,9 @@
  *
  * Inputs (all produced by earlier steps and committed under research/geographic/):
  *   *.geojson               OpenStreetMap extract   (scripts/import-geographic-data/fetch-osm.mjs)
- *   building-massing.json   LiDAR roof and ground measurements per footprint (scripts/process-elevation/buildings.py)
+ *   building-massing.json   LiDAR roof and ground measurements per footprint (scripts/generate-buildings/massing.py)
  *   trees-lidar.json        individual trees from the LiDAR canopy model      (scripts/process-elevation/trees.py)
- *   creek-profile.json      streams snapped to the real channel               (scripts/process-elevation/creek.py)
+ *   creek-profile.json      streams snapped to the real channel               (scripts/generate-terrain/creek.py)
  *
  * The frame (origin, rotation, extent) comes from shared/frame.json. Heights
  * in the output are metres relative to the datum in terrain.json (the ground at
@@ -18,7 +18,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
-import { EXTENT as EXT, FRAME, ORIGIN, ROOT, toLocal } from './lib/frame.mjs';
+import { EXTENT as EXT, FRAME, ORIGIN, ROOT, toLocal } from '../lib/frame.mjs';
 
 const GEO = path.join(ROOT, 'research/geographic');
 const OUT_FILE = path.join(ROOT, 'src/game/world/data/campus.json');

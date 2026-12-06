@@ -1,0 +1,48 @@
+{
+ "name": "Upper Sproul Plaza",
+ "slug": "sproul-plaza",
+ "osmId": null,
+ "centre": {
+  "campusFrame": {
+   "x": 2,
+   "z": 85
+  },
+  "wgs84": {
+   "lat": 37.869487,
+   "lon": -122.259331
+  }
+ },
+ "footprint": null,
+ "lidar": null,
+ "model": {
+  "level": "site",
+  "component": "src/game/world/landmarks/SproulPlaza.tsx",
+  "measured": [
+   "paving bands and their boundaries (LiDAR intensity, aerial photograph)",
+   "band grid of the brick square, 7.25 m (LiDAR intensity)",
+   "Ludwig's Fountain position and diameter (LiDAR, aerial)",
+   "levels along the plaza: -0.8 m at Bancroft, +0.58 m at Sproul Hall, 0 at the gate (LiDAR)",
+   "kerb line and height of the east lawns (LiDAR cross-sections)",
+   "38 plane trees at their mapped positions with LiDAR heights",
+   "Free Speech Monument position (aerial photograph, LiDAR intensity)"
+  ],
+  "estimated": [
+   "Free Speech Monument diameter",
+   "bollard spacing",
+   "lamp positions along the east kerb",
+   "student tables (typical term-day scene)"
+  ],
+  "notYetModelled": [
+   "Golden Bear Cafe canopy",
+   "stairs and ramp down to Lower Sproul as built in 2015",
+   "bins and newspaper racks"
+  ]
+ },
+ "research": {
+  "notes": "notes.md",
+  "measurements": "measurements.json",
+  "referenceImages": 8,
+  "imageSources": "references/sources.json"
+ },
+ "updated": "2026-12-06"
+}

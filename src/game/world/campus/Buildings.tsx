@@ -432,7 +432,7 @@ const TILE = 220;
 /**
  * Every building that is not a hand-built landmark. Footprints come from
  * OpenStreetMap; wall heights, roof levels, roof pitches and the ground each
- * building stands on come from LiDAR (see scripts/process-elevation/buildings.py).
+ * building stands on come from LiDAR (see scripts/generate-buildings/massing.py).
  */
 export function Buildings() {
   const { meshes, colliders } = useMemo(() => {

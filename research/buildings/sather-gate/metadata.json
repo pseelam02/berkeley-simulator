@@ -1,0 +1,42 @@
+{
+ "name": "Sather Gate",
+ "slug": "sather-gate",
+ "osmId": null,
+ "centre": {
+  "campusFrame": {
+   "x": 0.25,
+   "z": -0.75
+  },
+  "wgs84": {
+   "lat": 37.870247,
+   "lon": -122.259508
+  }
+ },
+ "footprint": null,
+ "lidar": null,
+ "model": {
+  "level": "landmark",
+  "component": "src/game/world/landmarks/SatherGate.tsx",
+  "measured": [
+   "position of the gate line and bridge (LiDAR section; map node)",
+   "pier positions, pier and arch heights (LiDAR section through the gate)",
+   "bridge length, width and 1.5 m rise; creek bed 3.6 m below the deck (LiDAR profile)"
+  ],
+  "estimated": [
+   "bronze ornament (drawn after photographs, not surveyed)",
+   "pier mouldings and lamp globes",
+   "balustrade baluster spacing"
+  ],
+  "notYetModelled": [
+   "the four bronze relief panels on the piers",
+   "night lighting"
+  ]
+ },
+ "research": {
+  "notes": "notes.md",
+  "measurements": "measurements.json",
+  "referenceImages": 8,
+  "imageSources": "references/sources.json"
+ },
+ "updated": "2026-12-06"
+}

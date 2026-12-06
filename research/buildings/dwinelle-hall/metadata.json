@@ -1,0 +1,59 @@
+{
+ "name": "Dwinelle Hall",
+ "slug": "dwinelle-hall",
+ "osmId": "r18934",
+ "centre": {
+  "campusFrame": {
+   "x": -89.6,
+   "z": -68.2
+  },
+  "wgs84": {
+   "lat": 37.870717,
+   "lon": -122.260639
+  }
+ },
+ "footprint": {
+  "source": "OpenStreetMap relation 18934 (ODbL)",
+  "vertices": 27,
+  "areaM2": 6669,
+  "extentM": [
+   93.5,
+   120.9
+  ]
+ },
+ "lidar": {
+  "source": "USGS 3DEP LiDAR CA_AlamedaCounty_2021_B21 (public domain)",
+  "groundNAVD88": [
+   76,
+   83.7
+  ],
+  "eaveNAVD88": 95.2,
+  "topNAVD88": 103.3,
+  "eaveAboveLowGround": 19.2,
+  "topAboveLowGround": 27.4,
+  "roofParts": 4,
+  "tileShare": 0.72
+ },
+ "model": {
+  "level": "facade",
+  "component": "src/game/world/campus/buildingStyles.ts",
+  "measured": [
+   "footprint, roof parts and heights (map, LiDAR)"
+  ],
+  "estimated": [
+   "window rhythm"
+  ],
+  "notYetModelled": [
+   "east entrance front with its balcony",
+   "Ishi Court colours",
+   "glazed 1998 addition"
+  ]
+ },
+ "research": {
+  "notes": "notes.md",
+  "measurements": "measurements.json",
+  "referenceImages": 8,
+  "imageSources": "references/sources.json"
+ },
+ "updated": "2026-12-06"
+}

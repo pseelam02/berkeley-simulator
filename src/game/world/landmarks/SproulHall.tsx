@@ -153,7 +153,9 @@ function build(): ModelBuilder {
   b.box('stone', 0.2, H.attic - H.cornice, P.mainDepth - 2 * set, P.mainNorth + set + 0.1, H.cornice, -P.mainDepth / 2, WALL);
   b.box('stone', 0.2, H.attic - H.cornice, P.mainDepth - 2 * set, P.mainSouth - set - 0.1, H.cornice, -P.mainDepth / 2, WALL);
   b.box('stone', mainLen - 2 * set + 0.7, 0.3, P.mainDepth - 2 * set + 0.7, mainMid, H.attic - 0.3, -P.mainDepth / 2, shade(WALL, 1.04));
-  b.hipRoof(mainLen - 2 * set + 1.5, P.mainDepth - 2 * set + 1.5, H.ridge - H.attic, mainMid, H.attic, -P.mainDepth / 2, '#ffffff');
+  // The tile roof stands back from the attic's edge and rises at about 28 degrees to the surveyed ridge.
+  const roofDepth = (2 * (H.ridge - H.attic)) / Math.tan((28 * Math.PI) / 180);
+  b.hipRoof(mainLen - 2 * set - (P.mainDepth - 2 * set - roofDepth), roofDepth, H.ridge - H.attic, mainMid, H.attic, -P.mainDepth / 2, '#ffffff');
   b.collideBox(mainMid, H.footing, -P.mainDepth / 2, mainLen, H.attic - H.footing, P.mainDepth);
 
   // ---- wings -----------------------------------------------------------------------

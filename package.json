@@ -19,7 +19,17 @@
     "typecheck": "tsc -p tsconfig.app.json --noEmit && tsc -p tsconfig.node.json --noEmit",
     "test": "vitest run",
     "test:e2e": "node tests/e2e/multiplayer.e2e.mjs",
-    "campus:data": "node scripts/build-campus-data.mjs"
+    "walk": "node scripts/capture-screenshots/walk.mjs",
+    "shots": "node scripts/capture-screenshots/capture.mjs",
+    "perf": "node scripts/capture-screenshots/measure-performance.mjs",
+    "data:osm": "node scripts/import-geographic-data/fetch-osm.mjs",
+    "data:aerial": "scripts/.cache/venv/bin/python scripts/import-geographic-data/fetch_aerial.py",
+    "data:lidar": "scripts/.cache/venv/bin/python scripts/process-elevation/fetch_lidar_ept.py && scripts/.cache/venv/bin/python scripts/process-elevation/rasterize_lidar.py",
+    "data:massing": "scripts/.cache/venv/bin/python scripts/generate-buildings/massing.py && scripts/.cache/venv/bin/python scripts/process-elevation/trees.py",
+    "data:terrain": "scripts/.cache/venv/bin/python scripts/generate-terrain/terrain.py && scripts/.cache/venv/bin/python scripts/generate-terrain/cover.py && scripts/.cache/venv/bin/python scripts/generate-terrain/creek.py",
+    "data:textures": "scripts/.cache/venv/bin/python scripts/optimize-assets/fetch_textures.py",
+    "data:campus": "node scripts/generate-buildings/build-campus-data.mjs && node scripts/generate-buildings/building-metadata.mjs",
+    "data:all": "npm run data:osm && npm run data:aerial && npm run data:lidar && npm run data:massing && npm run data:terrain && npm run data:campus"
   },
   "dependencies": {
     "@fontsource/barlow-condensed": "^5.3.1",

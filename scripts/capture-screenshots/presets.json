@@ -14,7 +14,8 @@
     "z": -0.75,
     "h": 4.4
    },
-   "fov": 50
+   "fov": 50,
+   "reference": "research/buildings/sather-gate/references/01-south-face-full-four-pillars.jpg"
   },
   {
    "id": "sather-gate-facing-sproul",
@@ -45,7 +46,8 @@
     "z": 40,
     "h": 3
    },
-   "fov": 55
+   "fov": 55,
+   "reference": "research/buildings/sproul-plaza/references/01-looking-north-south-grove-empty.jpg"
   },
   {
    "id": "sproul-hall",
@@ -60,7 +62,8 @@
     "z": 80,
     "h": 9
    },
-   "fov": 60
+   "fov": 60,
+   "reference": "research/buildings/sproul-hall/references/01-west-front-full-width.jpg"
   },
   {
    "id": "lower-sproul",
@@ -90,7 +93,8 @@
     "z": -175.6,
     "h": 30
    },
-   "fov": 80
+   "fov": 80,
+   "reference": "research/buildings/campanile/references/01-west-face-full-height.jpg"
   },
   {
    "id": "campanile-from-esplanade",
@@ -120,37 +124,40 @@
     "z": -178,
     "h": 45
    },
-   "fov": 50
+   "fov": 50,
+   "reference": "research/buildings/campanile/references/08-far-view-from-memorial-glade.jpg"
   },
   {
    "id": "doe-from-memorial-glade",
    "title": "Doe Library north front from Memorial Glade",
    "camera": {
-    "x": 62,
-    "z": -340,
-    "eye": 1.65
+    "x": 23.3,
+    "z": -314,
+    "eye": 2.2
    },
    "lookAt": {
-    "x": 38,
-    "z": -262,
+    "x": 30.95,
+    "z": -252.5,
     "h": 9
    },
-   "fov": 55
+   "fov": 52,
+   "reference": "research/buildings/doe-library/references/01-north-front-full-from-memorial-glade.jpg"
   },
   {
    "id": "wheeler-hall",
-   "title": "Wheeler Hall south front",
+   "title": "Wheeler Hall, south (main) front",
    "camera": {
-    "x": 52,
-    "z": -52,
-    "eye": 1.65
+    "x": 56,
+    "z": -48,
+    "eye": 1.7
    },
    "lookAt": {
-    "x": 52,
-    "z": -85,
-    "h": 9
+    "x": 53,
+    "z": -84,
+    "h": 8
    },
-   "fov": 60
+   "fov": 62,
+   "reference": "research/buildings/wheeler-hall/references/01-south-front-frontal.jpg"
   },
   {
    "id": "dwinelle-hall",
@@ -212,6 +219,54 @@
     "h": 4
    },
    "fov": 55
+  },
+  {
+   "id": "south-hall",
+   "title": "South Hall, east (entrance) front",
+   "camera": {
+    "x": 150,
+    "z": -104,
+    "eye": 1.7
+   },
+   "lookAt": {
+    "x": 112.5,
+    "z": -107.7,
+    "h": 8
+   },
+   "fov": 58,
+   "reference": "research/buildings/south-hall/references/01-east-front-full.jpg"
+  },
+  {
+   "id": "sproul-plaza-fountain",
+   "title": "Sproul Plaza's brick square and Ludwig's Fountain from the Student Union side",
+   "camera": {
+    "x": -30,
+    "z": 60,
+    "eye": 20
+   },
+   "lookAt": {
+    "x": -6,
+    "z": 78,
+    "h": 0
+   },
+   "fov": 55,
+   "reference": "research/buildings/sproul-plaza/references/05-overview-fountain-trees-paving-from-student-union.jpg"
+  },
+  {
+   "id": "bancroft-library",
+   "title": "Bancroft Library, east front",
+   "camera": {
+    "x": 150,
+    "z": -215,
+    "eye": 3
+   },
+   "lookAt": {
+    "x": 92,
+    "z": -213,
+    "h": 8
+   },
+   "fov": 60,
+   "reference": "research/buildings/bancroft-library/references/01-east-front-full.jpg"
   },
   {
    "id": "campus-aerial",

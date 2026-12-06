@@ -1,0 +1,64 @@
+{
+ "name": "Wheeler Hall",
+ "slug": "wheeler-hall",
+ "osmId": "w1410826203",
+ "centre": {
+  "campusFrame": {
+   "x": 48.7,
+   "z": -112.1
+  },
+  "wgs84": {
+   "lat": 37.871308,
+   "lon": -122.259168
+  }
+ },
+ "footprint": {
+  "source": "OpenStreetMap way 1410826203 (ODbL)",
+  "vertices": 12,
+  "areaM2": 3373,
+  "extentM": [
+   71.6,
+   63.4
+  ]
+ },
+ "lidar": {
+  "source": "USGS 3DEP LiDAR CA_AlamedaCounty_2021_B21 (public domain)",
+  "groundNAVD88": [
+   88.4,
+   90.3
+  ],
+  "eaveNAVD88": 108.2,
+  "topNAVD88": 111.4,
+  "eaveAboveLowGround": 19.8,
+  "topAboveLowGround": 23.1,
+  "roofParts": 4,
+  "tileShare": 0.19
+ },
+ "model": {
+  "level": "front",
+  "component": "src/game/world/landmarks/WheelerHall.tsx",
+  "measured": [
+   "footprint and roofs (map, LiDAR)",
+   "door level 7.10 m and the fall of the ground along the front (LiDAR)",
+   "6 columns, 7 bays, 9 doorways, 6 urns, no pediment (verified counts)"
+  ],
+  "estimated": [
+   "all heights of the front (from photographs)",
+   "column spacing 3.5 m, pavilion width 5.8 m",
+   "door and window sizes"
+  ],
+  "notYetModelled": [
+   "recessed centres of the east and west sides",
+   "dormers",
+   "north doors",
+   "capitals with garlands"
+  ]
+ },
+ "research": {
+  "notes": "notes.md",
+  "measurements": "measurements.json",
+  "referenceImages": 8,
+  "imageSources": "references/sources.json"
+ },
+ "updated": "2026-12-06"
+}

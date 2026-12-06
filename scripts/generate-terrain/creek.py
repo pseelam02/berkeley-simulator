@@ -6,7 +6,7 @@ and record the bed elevation, forced to fall monotonically downstream.
 
 Output: research/geographic/creek-profile.json  {wayId: {name, pts: [[x, z, bedElevation], ...]}}
 
-    python scripts/process-elevation/creek.py
+    python scripts/generate-terrain/creek.py
 """
 import json
 import sys

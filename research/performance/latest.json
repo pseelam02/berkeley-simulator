@@ -1,0 +1,167 @@
+{
+ "measuredAt": "2026-12-06T22:44:25.076Z",
+ "url": "http://localhost:4173",
+ "machine": {
+  "cpu": "Apple M5 Pro",
+  "cores": 18,
+  "memoryGB": 48,
+  "platform": "darwin 25.6.0",
+  "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version)",
+  "browser": "Google Chrome (headless, Playwright), 1280x720, device pixel ratio 1"
+ },
+ "load": {
+  "entryScreenMs": 31,
+  "worldReadyMs": 1835,
+  "requests": 24,
+  "transferredKB": 8081,
+  "byExtensionKB": {
+   "http:": 1,
+   "css": 11,
+   "js": 3618,
+   "woff2": 93,
+   "png": 376,
+   "bin": 817,
+   "json": 1241,
+   "jpg": 1925
+  }
+ },
+ "jsHeapMB": 145,
+ "distClient": "8736 KB",
+ "drawing": [
+  {
+   "quality": "high",
+   "view": "sather-gate-from-sproul",
+   "fps": 60,
+   "drawCalls": 509,
+   "triangles": 1099057,
+   "geometries": 314,
+   "textures": 59
+  },
+  {
+   "quality": "high",
+   "view": "upper-sproul",
+   "fps": 60,
+   "drawCalls": 610,
+   "triangles": 1091325,
+   "geometries": 361,
+   "textures": 81
+  },
+  {
+   "quality": "high",
+   "view": "campanile-from-campanile-way",
+   "fps": 60,
+   "drawCalls": 426,
+   "triangles": 1040031,
+   "geometries": 468,
+   "textures": 82
+  },
+  {
+   "quality": "high",
+   "view": "doe-from-memorial-glade",
+   "fps": 60,
+   "drawCalls": 479,
+   "triangles": 1070602,
+   "geometries": 561,
+   "textures": 87
+  },
+  {
+   "quality": "high",
+   "view": "campus-aerial",
+   "fps": 60,
+   "drawCalls": 582,
+   "triangles": 959894,
+   "geometries": 590,
+   "textures": 87
+  },
+  {
+   "quality": "medium",
+   "view": "sather-gate-from-sproul",
+   "fps": 60,
+   "drawCalls": 445,
+   "triangles": 895684,
+   "geometries": 608,
+   "textures": 87
+  },
+  {
+   "quality": "medium",
+   "view": "upper-sproul",
+   "fps": 60,
+   "drawCalls": 542,
+   "triangles": 938509,
+   "geometries": 610,
+   "textures": 87
+  },
+  {
+   "quality": "medium",
+   "view": "campanile-from-campanile-way",
+   "fps": 60,
+   "drawCalls": 386,
+   "triangles": 880971,
+   "geometries": 615,
+   "textures": 87
+  },
+  {
+   "quality": "medium",
+   "view": "doe-from-memorial-glade",
+   "fps": 60,
+   "drawCalls": 427,
+   "triangles": 848305,
+   "geometries": 634,
+   "textures": 87
+  },
+  {
+   "quality": "medium",
+   "view": "campus-aerial",
+   "fps": 60,
+   "drawCalls": 517,
+   "triangles": 795221,
+   "geometries": 634,
+   "textures": 87
+  },
+  {
+   "quality": "low",
+   "view": "sather-gate-from-sproul",
+   "fps": 60,
+   "drawCalls": 302,
+   "triangles": 616134,
+   "geometries": 634,
+   "textures": 87
+  },
+  {
+   "quality": "low",
+   "view": "upper-sproul",
+   "fps": 60,
+   "drawCalls": 388,
+   "triangles": 643839,
+   "geometries": 635,
+   "textures": 87
+  },
+  {
+   "quality": "low",
+   "view": "campanile-from-campanile-way",
+   "fps": 60,
+   "drawCalls": 275,
+   "triangles": 565667,
+   "geometries": 635,
+   "textures": 87
+  },
+  {
+   "quality": "low",
+   "view": "doe-from-memorial-glade",
+   "fps": 60,
+   "drawCalls": 340,
+   "triangles": 591770,
+   "geometries": 644,
+   "textures": 87
+  },
+  {
+   "quality": "low",
+   "view": "campus-aerial",
+   "fps": 60,
+   "drawCalls": 411,
+   "triangles": 609438,
+   "geometries": 647,
+   "textures": 87
+  }
+ ]
+}

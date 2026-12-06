@@ -1,8 +1,8 @@
 /**
  * Shape of the generated world data in this folder:
  *
- *   campus.json    vector data (scripts/build-campus-data.mjs)
- *   terrain.json   terrain grid description and regional backdrop heights (scripts/process-elevation/terrain.py)
+ *   campus.json    vector data (scripts/generate-buildings/build-campus-data.mjs)
+ *   terrain.json   terrain grid description and regional backdrop heights (scripts/generate-terrain/terrain.py)
  *   terrain.bin    terrain heights
  *   cover.png      ground-cover classes
  *

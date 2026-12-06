@@ -1,0 +1,39 @@
+{
+ "name": "Memorial Glade",
+ "slug": "memorial-glade",
+ "osmId": null,
+ "centre": {
+  "campusFrame": {
+   "x": 64,
+   "z": -324
+  },
+  "wgs84": {
+   "lat": 37.873214,
+   "lon": -122.259383
+  }
+ },
+ "footprint": null,
+ "lidar": null,
+ "model": {
+  "level": "generic",
+  "component": null,
+  "measured": [
+   "lawn outline (map)",
+   "ground levels (LiDAR)",
+   "trees at the edges (LiDAR)"
+  ],
+  "estimated": [],
+  "notYetModelled": [
+   "Memorial Pool setting",
+   "brick terrace with the round skylight",
+   "bronze plaques"
+  ]
+ },
+ "research": {
+  "notes": "notes.md",
+  "measurements": "measurements.json",
+  "referenceImages": 8,
+  "imageSources": "references/sources.json"
+ },
+ "updated": "2026-12-06"
+}

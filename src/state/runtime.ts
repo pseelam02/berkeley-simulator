@@ -39,6 +39,9 @@ export const runtime = {
     frameMs: 16.7,
     drawCalls: 0,
     triangles: 0,
+    /** Objects held on the graphics card. */
+    geometries: 0,
+    textures: 0,
   },
   /**
    * Photo mode: a fixed camera used to compare the game with reference

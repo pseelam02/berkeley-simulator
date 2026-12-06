@@ -1,0 +1,59 @@
+{
+ "name": "Eshleman Hall",
+ "slug": "eshleman-hall",
+ "osmId": "w417682513",
+ "centre": {
+  "campusFrame": {
+   "x": -104.7,
+   "z": 149.5
+  },
+  "wgs84": {
+   "lat": 37.868759,
+   "lon": -122.26041
+  }
+ },
+ "footprint": {
+  "source": "OpenStreetMap way 417682513 (ODbL)",
+  "vertices": 21,
+  "areaM2": 1283,
+  "extentM": [
+   71.1,
+   21.8
+  ]
+ },
+ "lidar": {
+  "source": "USGS 3DEP LiDAR CA_AlamedaCounty_2021_B21 (public domain)",
+  "groundNAVD88": [
+   75.3,
+   80.3
+  ],
+  "eaveNAVD88": 100.1,
+  "topNAVD88": 103.9,
+  "eaveAboveLowGround": 24.8,
+  "topAboveLowGround": 28.5,
+  "roofParts": 9,
+  "tileShare": 0
+ },
+ "model": {
+  "level": "facade",
+  "component": "src/game/world/campus/buildingStyles.ts",
+  "measured": [
+   "footprint, roof parts and heights (map, LiDAR)"
+  ],
+  "estimated": [
+   "window bands"
+  ],
+  "notYetModelled": [
+   "three glass boxes of the north face",
+   "portal to Bancroft Way",
+   "bridge to the Student Union"
+  ]
+ },
+ "research": {
+  "notes": "notes.md",
+  "measurements": "measurements.json",
+  "referenceImages": 6,
+  "imageSources": "references/sources.json"
+ },
+ "updated": "2026-12-06"
+}
