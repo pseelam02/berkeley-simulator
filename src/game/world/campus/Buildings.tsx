@@ -9,7 +9,7 @@ import { HIDDEN_BUILDINGS, LANDMARK_BUILDINGS } from '../sites';
 import { triangulate } from '../surfaces';
 import { heightAt } from '../terrain/heightfield';
 import { resolveStyle, type ResolvedStyle } from './buildingStyles';
-import { facadeTexture, tileTexture, type FacadeKind } from './facadeTextures';
+import { facadeTexture, tileNormalMap, tileTexture, type FacadeKind } from './facadeTextures';
 
 type MaterialKey = `facade:${FacadeKind}` | `shop:${number}` | 'plain' | 'tile';
 
@@ -17,7 +17,7 @@ type MaterialKey = `facade:${FacadeKind}` | `shop:${number}` | 'plain' | 'tile';
 const FOUNDATION = 1.5;
 const CORNICE_OUT = 0.28;
 /** One repeat of the tile texture covers this many metres of roof. */
-const TILE_REPEAT = 1.7;
+const TILE_REPEAT = 2.3;
 const WHITE = new THREE.Color(1, 1, 1);
 const DEG = Math.PI / 180;
 
@@ -259,7 +259,8 @@ function addBuilding(b: CampusBuilding, rs: ResolvedStyle, buffers: MeshBufferSe
   const plinth = trim.clone().multiplyScalar(0.78);
   const plinthLow = plinth.clone().multiplyScalar(0.8);
   const tiled = (b.tile ?? (style.roof === 'tile' ? 1 : 0)) > 0.12;
-  const pitchedColor = tiled ? new THREE.Color(style.roof === 'tile' ? style.roofColor : '#b25a41') : new THREE.Color('#6d7178');
+  // The tile photograph carries the colour; each roof is only nudged lighter or darker.
+  const pitchedColor = tiled ? new THREE.Color(1.18, 1.05, 1.0).multiplyScalar(0.92 + rs.seed * 0.2) : new THREE.Color('#6d7178');
   const flatColor = b.roofRgb ? new THREE.Color().setRGB(b.roofRgb[0] / 255, b.roofRgb[1] / 255, b.roofRgb[2] / 255, THREE.SRGBColorSpace).multiplyScalar(0.82) : new THREE.Color(style.roofColor);
 
   const plain = buffers.get('plain');
@@ -410,7 +411,7 @@ function addBuilding(b: CampusBuilding, rs: ResolvedStyle, buffers: MeshBufferSe
 
 function createMaterial(key: MaterialKey): THREE.Material {
   if (key === 'plain') return new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.92, metalness: 0 });
-  if (key === 'tile') return new THREE.MeshStandardMaterial({ map: tileTexture(), vertexColors: true, roughness: 0.82, metalness: 0 });
+  if (key === 'tile') return new THREE.MeshStandardMaterial({ map: tileTexture(), normalMap: tileNormalMap(), vertexColors: true, roughness: 0.78, metalness: 0 });
   if (key.startsWith('shop:')) return new THREE.MeshStandardMaterial({ map: facadeTexture('shop', Number(key.slice(5))), vertexColors: true, roughness: 0.85 });
   return new THREE.MeshStandardMaterial({ map: facadeTexture(key.slice(7) as FacadeKind), vertexColors: true, roughness: 0.9, metalness: 0 });
 }

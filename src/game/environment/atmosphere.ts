@@ -8,16 +8,17 @@ export const ATMOSPHERE = {
   /** Unit vector pointing from the ground towards the sun: a warm mid-afternoon sun in the south-west. */
   sunDirection: new THREE.Vector3(-0.5, 0.74, 0.44).normalize(),
   sunColor: '#fff0d6',
-  sunIntensity: 3.0,
+  sunIntensity: 3.4,
   skyZenith: '#2f6fd0',
   skyMid: '#74aeea',
   /** Colour of the sky at the horizon; distance fog uses the same colour so far objects melt into it. */
   horizon: '#cfe3f2',
+  /** Colour of light bounced up from sunlit ground, as seen in the environment map. */
+  groundBounce: '#8f8a72',
+  /** Strength of the sky's environment lighting on physically based materials. */
+  environmentIntensity: 0.95,
+  /** A little flat sky light for the few materials that ignore the environment map. */
   hemisphereSky: '#d3e7ff',
   hemisphereGround: '#8a9668',
-  hemisphereIntensity: 1.2,
-  /** Sky light bouncing in from the north-east, opposite the sun. */
-  fillDirection: new THREE.Vector3(0.45, 0.5, -0.74).normalize(),
-  fillColor: '#cfe0ff',
-  fillIntensity: 0.55,
+  hemisphereIntensity: 0.22,
 } as const;

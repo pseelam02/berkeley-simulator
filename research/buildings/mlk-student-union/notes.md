@@ -9,9 +9,9 @@ Image note: Commons thumbnails are 1280 px wide (the server's fixed step above 1
 | | | Source |
 |---|---|---|
 | Original architects | De Mars and Hardison, Associated Architects (Vernon DeMars, Donald Hardison); landscape Lawrence Halprin and Associates | [PCAD 23221](https://pcad.lib.washington.edu/building/23221) |
-| Original dates | "constructed 1959-1960"; the four-building student centre was "completed between 1960 and 1964". The structural engineers of the renovation call it "a 1958 concrete building". | PCAD; [Rutherford + Chekene](https://www.ruthchek.com/projects/uc-berkeley-lower-sproul-redevelopment-project) |
+| Original dates | "constructed 1959-1960" (PCAD building page); "Union Building (1961)" in PCAD's summary of the four-building student centre, which was "completed between 1960 and 1964". The structural engineers of the renovation call it "a 1958 concrete building". | [PCAD 23221](https://pcad.lib.washington.edu/building/23221); [PCAD 23220](https://pcad.lib.washington.edu/building/23220); [Rutherford + Chekene](https://www.ruthchek.com/projects/uc-berkeley-lower-sproul-redevelopment-project) |
 | Name | Renamed for Dr King in 1985. Also signed and mapped as "ASUC Student Union" / "MLK Building". | PCAD; OSM `alt_name` |
-| Renovation | Lower Sproul Redevelopment: Moore Ruble Yudell (design principal Mario Violich), CMG Landscape Architecture, Rutherford + Chekene, McCarthy Building Companies. Construction began 2012; completion August 2015; opening ceremony 27 October 2015. | [Architectural Record](https://www.architecturalrecord.com/articles/10221-lower-sproul-redevelopment); [Berkeley News 26 Aug 2015](https://news.berkeley.edu/?p=52077) |
+| Renovation | Lower Sproul Redevelopment: Moore Ruble Yudell (design principal Mario Violich), CMG Landscape Architecture, Rutherford + Chekene, McCarthy Building Companies. Construction began 2012; completion August 2015; opening ceremony announced for 27 October 2015. | [Architectural Record](https://www.architecturalrecord.com/articles/10221-lower-sproul-redevelopment); [Berkeley News 26 Aug 2015](https://news.berkeley.edu/?p=52077) |
 | What the renovation did | Kept the building; added "two major additions"; "increased in size by nearly 30,000 square feet"; new campus store on the Bancroft edge; new "living room" and dining level toward Lower Sproul; new outdoor stair; glassed-in bridge to the new Eshleman Hall. | Rutherford + Chekene; Berkeley News; Architectural Record |
 | Storeys | "5 stories" (PCAD); "Floors: 6" in the campus access guide, which counts the basement. | PCAD; [dac.berkeley.edu](https://dac.berkeley.edu/navigating-berkeley/buildings/martin-luther-king-jr-student-union) |
 | Style | Mid-century modern pavilion: thin concrete piers, wrap-around balcony, flat roof with a projecting sun-screen trellis. Wikipedia groups the Lower Sproul buildings as "brutalist-style 1960s-era buildings". | [Wikipedia: Sproul Plaza](https://en.wikipedia.org/wiki/Sproul_Plaza) |
@@ -122,7 +122,7 @@ Heights are estimates: balcony floor about 7 m and roof slab about 21–22 m abo
 
 ## Not confirmed
 
-- Exact opening year of the original building (sources give construction 1959–60 and "1958").
+- Exact opening date of the original building (sources give construction 1959–60, completion 1961, and "1958").
 - Exact bay counts (east about 15, north and south about 10) and therefore bay spacing.
 - All heights.
 - What is behind the mesh screen on the west face, and the exact extent of the west addition in plan.

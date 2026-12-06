@@ -78,8 +78,6 @@ export function Lighting() {
     <>
       <hemisphereLight args={[ATMOSPHERE.hemisphereSky, ATMOSPHERE.hemisphereGround, ATMOSPHERE.hemisphereIntensity]} />
       <directionalLight ref={light} color={ATMOSPHERE.sunColor} intensity={ATMOSPHERE.sunIntensity} target={target} />
-      {/* Cool, shadowless fill from the opposite side keeps north-facing facades readable. */}
-      <directionalLight color={ATMOSPHERE.fillColor} intensity={ATMOSPHERE.fillIntensity} position={[ATMOSPHERE.fillDirection.x, ATMOSPHERE.fillDirection.y, ATMOSPHERE.fillDirection.z]} />
       <primitive object={target} />
     </>
   );

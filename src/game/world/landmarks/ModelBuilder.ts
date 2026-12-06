@@ -8,7 +8,7 @@
  * landmark still costs only a handful of draw calls.
  */
 import * as THREE from 'three';
-import { facadeTexture, tileTexture } from '../campus/facadeTextures';
+import { facadeTexture, tileNormalMap, tileTexture } from '../campus/facadeTextures';
 import { surfaceTexture } from '../campus/surfaceTextures';
 import { boxOnGround, placeShapes, ramp, type ColliderShape } from '../../physics/StaticColliders';
 import { MeshBufferSet } from '../meshBuffer';
@@ -24,7 +24,7 @@ export function landmarkMaterials(): Record<PartMaterial, THREE.Material> {
       stone: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.9, metalness: 0 }),
       metal: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.55, metalness: 0.2 }),
       glass: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.2, metalness: 0.25 }),
-      tile: new THREE.MeshStandardMaterial({ map: tileTexture(), vertexColors: true, roughness: 0.82, metalness: 0 }),
+      tile: new THREE.MeshStandardMaterial({ map: tileTexture(), normalMap: tileNormalMap(), vertexColors: true, roughness: 0.78, metalness: 0 }),
       facade: new THREE.MeshStandardMaterial({ map: facadeTexture('classical'), vertexColors: true, roughness: 0.9, metalness: 0 }),
       paving: new THREE.MeshStandardMaterial({
         map: surfaceTexture('plaza'),

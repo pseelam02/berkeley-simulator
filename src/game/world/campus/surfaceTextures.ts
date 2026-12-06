@@ -1,13 +1,14 @@
 import * as THREE from 'three';
 import { mulberry32 } from '../geo';
+import { photoTexture } from '../photoTextures';
 import type { Surface } from './pathStyle';
 
 export type SurfaceKey = Surface | 'plaza' | 'steps' | 'water';
 
 /** Metres covered by one repeat of each ground texture. */
 export const SURFACE_TILE: Record<SurfaceKey, number> = {
-  asphalt: 6,
-  concrete: 4,
+  asphalt: 3.6,
+  concrete: 1.5,
   paving: 3,
   brick: 2,
   dirt: 5,
@@ -143,7 +144,9 @@ function draw(key: SurfaceKey): HTMLCanvasElement {
 
 const cache = new Map<SurfaceKey, THREE.CanvasTexture>();
 
-export function surfaceTexture(key: SurfaceKey): THREE.CanvasTexture {
+export function surfaceTexture(key: SurfaceKey): THREE.Texture {
+  if (key === 'asphalt') return photoTexture('asphalt:color');
+  if (key === 'concrete') return photoTexture('concrete:color');
   let texture = cache.get(key);
   if (!texture) {
     texture = new THREE.CanvasTexture(draw(key));
@@ -163,6 +166,8 @@ export function surfaceTexture(key: SurfaceKey): THREE.CanvasTexture {
 export function surfaceMaterial(key: SurfaceKey, layer: number): THREE.MeshStandardMaterial {
   return new THREE.MeshStandardMaterial({
     map: surfaceTexture(key),
+    // The photographs are darker than these surfaces look in sunlight; match the terrain shader.
+    color: key === 'asphalt' ? new THREE.Color(0.78, 0.78, 0.78) : key === 'concrete' ? new THREE.Color(1.42, 1.42, 1.44) : new THREE.Color(1, 1, 1),
     vertexColors: true,
     roughness: key === 'water' ? 0.25 : 0.95,
     metalness: 0,

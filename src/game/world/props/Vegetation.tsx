@@ -1,3 +1,4 @@
+import { useFrame } from '@react-three/fiber';
 import { useMemo } from 'react';
 import * as THREE from 'three';
 import { QUALITY } from '../../quality';
@@ -10,18 +11,19 @@ import { OCC, occupancyAt } from '../occupancy';
 import { isKeptClear, isTreeless } from '../sites';
 import { heightAt } from '../terrain/heightfield';
 import { InstancedProps, type PropInstance } from './InstancedProps';
-import { broadleafGeometry, coniferGeometry, planeTreeGeometry, shrubGeometry } from './propGeometry';
+import { shrubModel, treeMaterials, treeModels, treeWind, type TreeHabit } from './treeModels';
 
-type TreeModel = 'broadleaf' | 'plane' | 'conifer';
+const HABITS: TreeHabit[] = ['broadleaf', 'oak', 'plane', 'redwood', 'eucalyptus'];
 
-/** Height and crown radius of each tree model at scale 1, metres. */
-const MODEL_SIZE: Record<TreeModel, { height: number; radius: number }> = {
-  broadleaf: { height: 6.4, radius: 2.6 },
-  plane: { height: 6.8, radius: 3.2 },
-  conifer: { height: 20.3, radius: 3.1 },
-};
-
-const TREE_TINTS = [0.92, 1.0, 1.08];
+/** Which model a surveyed tree gets: its recorded kind where known, otherwise its shape. */
+function habitOf(kind: number, height: number, radius: number): TreeHabit {
+  if (kind === TREE.conifer) return 'redwood';
+  if (kind === TREE.plane) return 'plane';
+  if (kind === TREE.eucalyptus) return 'eucalyptus';
+  if (kind === TREE.oak) return 'oak';
+  // Broad and low crowns have the habit of the campus's coast live oaks.
+  return radius / height > 0.42 && height < 17 ? 'oak' : 'broadleaf';
+}
 
 /**
  * Trees and shrubs.
@@ -32,41 +34,41 @@ const TREE_TINTS = [0.92, 1.0, 1.08];
  */
 export function Vegetation() {
   const density = useSettings((s) => QUALITY[s.quality].vegetation);
-  const geometry = useMemo(
-    () => ({ broadleaf: broadleafGeometry(), plane: planeTreeGeometry(), conifer: coniferGeometry(), shrub: shrubGeometry() }),
-    [],
-  );
-  const material = useMemo(() => new THREE.MeshStandardMaterial({ vertexColors: true, flatShading: true, roughness: 0.95 }), []);
+  const models = useMemo(treeModels, []);
+  const materials = useMemo(treeMaterials, []);
+  const shrub = useMemo(shrubModel, []);
 
-  const { byModel, colliders } = useMemo(() => {
-    const groups: Record<TreeModel, PropInstance[]> = { broadleaf: [], plane: [], conifer: [] };
+  const { byHabit, colliders } = useMemo(() => {
+    const groups = Object.fromEntries(HABITS.map((h) => [h, [] as PropInstance[]])) as Record<TreeHabit, PropInstance[]>;
     const shapes: ColliderShape[] = [];
     for (const [x, z, h, r, kind] of campus.trees) {
       if (isTreeless(x, z)) continue;
-      const model: TreeModel = kind === TREE.conifer ? 'conifer' : kind === TREE.plane ? 'plane' : 'broadleaf';
-      const size = MODEL_SIZE[model];
+      const habit = habitOf(kind, h, r);
+      const model = models[habit];
       const hsh = hash2(x * 1.7, z * 2.3);
-      const tint = TREE_TINTS[Math.floor(hsh * TREE_TINTS.length)] * (kind === TREE.eucalyptus ? 0.86 : kind === TREE.oak ? 0.82 : 1);
-      const wide = Math.max(1.3, r) / size.radius;
+      const warm = hash2(z * 0.9, x * 1.3);
+      // Individual trees differ a little in tone; oaks are darker, planes brighter.
+      const tone = (habit === 'oak' ? 0.78 : habit === 'plane' ? 1.08 : 0.94) * (0.9 + hsh * 0.22);
+      const wide = Math.max(habit === 'redwood' ? 1.6 : 1.4, r) / model.radius;
       const y = heightAt(x, z);
-      groups[model].push({
+      groups[habit].push({
         x,
-        y: y - 0.12,
+        y: y - 0.1,
         z,
         rotY: hsh * Math.PI * 2,
         sx: wide,
-        sy: h / size.height,
-        sz: wide,
-        color: new THREE.Color(tint * (0.97 + hsh * 0.08), tint, tint * (0.9 + hsh * 0.12)),
+        sy: h,
+        sz: wide * (0.9 + warm * 0.2),
+        color: new THREE.Color(tone * (0.96 + warm * 0.1), tone, tone * (0.86 + warm * 0.14)),
       });
-      shapes.push({ type: 'cylinder', x, y: y + 1.7, z, halfHeight: 1.8, radius: Math.min(0.9, 0.16 + h * 0.014) });
+      shapes.push({ type: 'cylinder', x, y: y + 1.7, z, halfHeight: 1.8, radius: Math.min(1.0, 0.16 + h * 0.014) });
     }
-    return { byModel: groups, colliders: shapes };
-  }, []);
+    return { byHabit: groups, colliders: shapes };
+  }, [models]);
 
   const shrubs = useMemo(() => {
     const out: PropInstance[] = [];
-    const step = 2.6;
+    const step = 2.4;
     for (let gz = EXTENT.minZ + 2; gz < EXTENT.maxZ - 2; gz += step) {
       for (let gx = EXTENT.minX + 2; gx < EXTENT.maxX - 2; gx += step) {
         const x = gx + hash2(gx, gz) * step;
@@ -74,28 +76,32 @@ export function Vegetation() {
         if (cover.at(x, z) !== COVER.planting) continue;
         if (hash2(x * 3.1, z * 1.3) > density) continue;
         if (occupancyAt(x, z) & (OCC.building | OCC.path | OCC.water) || isKeptClear(x, z)) continue;
-        const s = 0.7 + hash2(x, z * 2) * 0.8;
-        out.push({
-          x,
-          y: heightAt(x, z) - 0.08,
-          z,
-          rotY: hash2(x * 3, z * 5) * 6.28,
-          sx: s * (0.9 + hash2(x, z * 2) * 0.5),
-          sy: s,
-          sz: s,
-          color: new THREE.Color().setHSL(0.27 + hash2(x, z) * 0.06, 0.4, 0.5 + hash2(z, x) * 0.14),
-        });
+        const s = 0.8 + hash2(x, z * 2) * 0.9;
+        const tone = 0.7 + hash2(z, x) * 0.3;
+        out.push({ x, y: heightAt(x, z) - 0.06, z, rotY: hash2(x * 3, z * 5) * 6.28, sx: s * 1.25, sy: s, sz: s * 1.25, color: new THREE.Color(tone * 0.95, tone, tone * 0.85) });
       }
     }
     return out;
   }, [density]);
 
+  useFrame((_, dt) => {
+    treeWind.value += dt;
+  });
+
   return (
     <group name="vegetation">
-      <InstancedProps instances={byModel.broadleaf} geometry={geometry.broadleaf.near} farGeometry={geometry.broadleaf.far} material={material} />
-      <InstancedProps instances={byModel.plane} geometry={geometry.plane.near} farGeometry={geometry.plane.far} material={material} />
-      <InstancedProps instances={byModel.conifer} geometry={geometry.conifer.near} farGeometry={geometry.conifer.far} material={material} />
-      <InstancedProps instances={shrubs} geometry={geometry.shrub.near} material={material} range="near" castShadow={false} />
+      {HABITS.map((habit) => (
+        <InstancedProps
+          key={habit}
+          instances={byHabit[habit]}
+          geometry={models[habit].near}
+          farGeometry={models[habit].far}
+          material={materials[models[habit].foliage].near}
+          farMaterial={materials[models[habit].foliage].far}
+          chunkSize={160}
+        />
+      ))}
+      <InstancedProps instances={shrubs} geometry={shrub} material={materials.leaf.near} range="near" castShadow={false} chunkSize={128} />
       <StaticColliders shapes={colliders} group="prop" />
     </group>
   );

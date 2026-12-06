@@ -21,6 +21,7 @@ const fragmentShader = /* glsl */ `
   uniform vec3 uHorizon;
   uniform vec3 uSunDirection;
   uniform vec3 uSunColor;
+  uniform float uSunDisc;
   varying vec3 vDirection;
   void main() {
     vec3 dir = normalize(vDirection);
@@ -29,7 +30,7 @@ const fragmentShader = /* glsl */ `
     color = mix(color, uZenith, smoothstep(0.18, 0.85, h));
     // Warm glow and disc around the sun.
     float s = max(dot(dir, uSunDirection), 0.0);
-    color += uSunColor * (pow(s, 900.0) * 3.0 + pow(s, 48.0) * 0.22 + pow(s, 6.0) * 0.07);
+    color += uSunColor * (pow(s, 900.0) * 3.0 * uSunDisc + pow(s, 48.0) * 0.22 + pow(s, 6.0) * 0.07);
     gl_FragColor = vec4(color, 1.0);
     #include <colorspace_fragment>
   }
@@ -39,6 +40,7 @@ const fragmentShader = /* glsl */ `
 export function Sky() {
   const mesh = useRef<THREE.Mesh>(null);
   const scene = useThree((s) => s.scene);
+  const gl = useThree((s) => s.gl);
   const viewDistance = useSettings((s) => QUALITY[s.quality].viewDistance);
 
   const material = useMemo(
@@ -52,6 +54,7 @@ export function Sky() {
           uHorizon: { value: new THREE.Color(ATMOSPHERE.horizon) },
           uSunDirection: { value: ATMOSPHERE.sunDirection.clone() },
           uSunColor: { value: new THREE.Color(ATMOSPHERE.sunColor) },
+          uSunDisc: { value: 1 },
         },
         side: THREE.BackSide,
         depthWrite: false,
@@ -62,12 +65,34 @@ export function Sky() {
   );
 
   useEffect(() => {
-    scene.fog = new THREE.Fog(ATMOSPHERE.horizon, Math.min(90, viewDistance * 0.2), viewDistance);
+    // Haze thickens with the square of distance: near things stay clear, the far campus pales into the sky.
+    scene.fog = new THREE.FogExp2(ATMOSPHERE.horizon, 1.45 / viewDistance);
     scene.background = new THREE.Color(ATMOSPHERE.horizon);
     return () => {
       scene.fog = null;
     };
   }, [scene, viewDistance]);
+
+  // The same sky lights the world: it is rendered once into an environment map, so surfaces
+  // facing away from the sun are filled with blue sky light and glossy ones reflect it.
+  useEffect(() => {
+    const pmrem = new THREE.PMREMGenerator(gl);
+    const env = new THREE.Scene();
+    const skyMaterial = material.clone();
+    skyMaterial.uniforms.uSunDisc.value = 0; // the sun itself is a separate light
+    env.add(new THREE.Mesh(new THREE.SphereGeometry(50, 32, 16), skyMaterial));
+    // Below the horizon: light bounced off sunlit ground.
+    env.add(new THREE.Mesh(new THREE.SphereGeometry(49, 32, 8, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), new THREE.MeshBasicMaterial({ color: ATMOSPHERE.groundBounce, side: THREE.BackSide, fog: false })));
+    const target = pmrem.fromScene(env, 0.02);
+    scene.environment = target.texture;
+    scene.environmentIntensity = ATMOSPHERE.environmentIntensity;
+    return () => {
+      scene.environment = null;
+      target.dispose();
+      pmrem.dispose();
+      skyMaterial.dispose();
+    };
+  }, [gl, scene, material]);
 
   // Keep the dome centred on the viewer so it can never be clipped or reached.
   useFrame(({ camera }) => {

@@ -23,6 +23,8 @@ interface Props {
   /** Cheaper stand-in used beyond the quality preset's LOD distance. */
   farGeometry?: THREE.BufferGeometry;
   material: THREE.Material;
+  /** Material for the far stand-in, if it differs. */
+  farMaterial?: THREE.Material;
   castShadow?: boolean;
   /** 'far' props (trees) are drawn out to the fog limit; 'near' props (benches, shrubs) only close by. */
   range?: 'far' | 'near';
@@ -49,7 +51,7 @@ const WHITE = new THREE.Color(1, 1, 1);
  * frustum-cull, and that switches to a simpler mesh (or disappears) with
  * distance.
  */
-export function InstancedProps({ instances, geometry, farGeometry, material, castShadow = true, range = 'far', chunkSize = 96 }: Props) {
+export function InstancedProps({ instances, geometry, farGeometry, material, farMaterial, castShadow = true, range = 'far', chunkSize = 96 }: Props) {
   const preset = useSettings((s) => QUALITY[s.quality]);
   const timer = useRef(0);
 
@@ -63,8 +65,8 @@ export function InstancedProps({ instances, geometry, farGeometry, material, cas
       bucket.push(inst);
     }
     const list: Chunk[] = [];
-    const build = (geo: THREE.BufferGeometry, items: PropInstance[]) => {
-      const mesh = new THREE.InstancedMesh(geo, material, items.length);
+    const build = (geo: THREE.BufferGeometry, items: PropInstance[], mat: THREE.Material = material) => {
+      const mesh = new THREE.InstancedMesh(geo, mat, items.length);
       items.forEach((it, i) => {
         _q.setFromAxisAngle(UP, it.rotY);
         mesh.setMatrixAt(i, _m.compose(_p.set(it.x, it.y, it.z), _q, _s.set(it.sx, it.sy, it.sz)));
@@ -80,13 +82,13 @@ export function InstancedProps({ instances, geometry, farGeometry, material, cas
     for (const items of buckets.values()) {
       const near = build(geometry, items);
       near.castShadow = castShadow;
-      const far = farGeometry ? build(farGeometry, items) : null;
+      const far = farGeometry ? build(farGeometry, items, farMaterial ?? material) : null;
       if (far) far.visible = false;
       const sphere = near.boundingSphere!;
       list.push({ center: sphere.center.clone(), radius: sphere.radius, near, far });
     }
     return { group: root, chunks: list };
-  }, [instances, geometry, farGeometry, material, castShadow, chunkSize]);
+  }, [instances, geometry, farGeometry, material, farMaterial, castShadow, chunkSize]);
 
   useEffect(
     () => () => {

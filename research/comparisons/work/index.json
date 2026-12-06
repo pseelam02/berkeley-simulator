@@ -1,5 +1,5 @@
 {
- "capturedAt": "2026-12-06T21:10:52.564Z",
+ "capturedAt": "2026-12-06T21:29:17.343Z",
  "quality": "high",
  "size": "1280x720",
  "url": "http://localhost:5173/?debug=1",
@@ -9,24 +9,24 @@
    "title": "Sather Gate from Sproul Plaza",
    "file": "research/comparisons/work/sather-gate-from-sproul.jpg",
    "fps": 60,
-   "drawCalls": 441,
-   "triangles": 1199113
+   "drawCalls": 446,
+   "triangles": 983165
   },
   {
-   "id": "upper-sproul",
-   "title": "Upper Sproul Plaza looking north",
-   "file": "research/comparisons/work/upper-sproul.jpg",
+   "id": "lower-sproul",
+   "title": "Lower Sproul Plaza looking east to the Student Union",
+   "file": "research/comparisons/work/lower-sproul.jpg",
    "fps": 60,
-   "drawCalls": 530,
-   "triangles": 1289315
+   "drawCalls": 507,
+   "triangles": 975255
   },
   {
    "id": "campanile-from-memorial-glade",
    "title": "The Campanile from Memorial Glade",
    "file": "research/comparisons/work/campanile-from-memorial-glade.jpg",
    "fps": 60,
-   "drawCalls": 414,
-   "triangles": 1207233
+   "drawCalls": 404,
+   "triangles": 936683
   },
   {
    "id": "doe-from-memorial-glade",
@@ -34,23 +34,23 @@
    "file": "research/comparisons/work/doe-from-memorial-glade.jpg",
    "fps": 60,
    "drawCalls": 431,
-   "triangles": 1166636
+   "triangles": 978696
   },
   {
-   "id": "strawberry-creek",
-   "title": "Strawberry Creek from the Sather Gate bridge, looking east",
-   "file": "research/comparisons/work/strawberry-creek.jpg",
+   "id": "telegraph-entrance",
+   "title": "Campus entrance at Telegraph and Bancroft",
+   "file": "research/comparisons/work/telegraph-entrance.jpg",
    "fps": 60,
-   "drawCalls": 462,
-   "triangles": 1315955
+   "drawCalls": 542,
+   "triangles": 1047598
   },
   {
    "id": "campus-aerial",
    "title": "Aerial overview of the campus core, looking north-east",
    "file": "research/comparisons/work/campus-aerial.jpg",
    "fps": 60,
-   "drawCalls": 465,
-   "triangles": 1190584
+   "drawCalls": 499,
+   "triangles": 890744
   }
  ]
 }

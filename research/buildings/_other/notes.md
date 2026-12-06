@@ -13,11 +13,11 @@ Rules followed: facts come from pages fetched on the research date (linked); app
 | **Eshleman Hall** | **Replaced.** Old tower (1965) demolished 2013; current five-storey building opened autumn 2015. | See `../eshleman-hall/`. |
 | **Martin Luther King Jr. Student Union** | Standing; renovated and extended 2012–2015. | See `../mlk-student-union/`. |
 | **Evans Hall** | **Standing and occupied, but condemned.** Demolition was announced in February 2022; I found no date and no demolition project on the campus project lists. Mathematics still gives its address as Evans; Statistics has moved to the Gateway. | Wikipedia: "In February 2022, the university announced that due to cost, Evans Hall will not be seismically renovated and will be demolished." ([link](https://en.wikipedia.org/wiki/Evans_Hall_(UC_Berkeley))); math.berkeley.edu footer: "Department of Mathematics 970 Evans Hall"; statistics.berkeley.edu: "Department of Statistics 3150 Gateway Building 2300 Hearst Ave". |
-| **Moffitt Library** | **Reopened after a long closure.** Closed from late December 2024 for renovation of floors 1–3; the project is listed "Recently Completed, Completion: August 2026". OSM still carries "closed until fall 2026", which is now stale. | [capitalstrategies.berkeley.edu/moffitt-renovation](https://capitalstrategies.berkeley.edu/moffitt-renovation); Wikipedia's article describes floors of the library in use in early December 2026. The December 2024 closing date comes from a search-result title on ue.berkeley.edu that I did not open. |
+| **Moffitt Library** | **Reopened after a long closure.** Closed from late December 2024 for renovation of floors 1–3; the project page reads "Project Phase: Recently Completed Completion: August 2026". OSM still carries "closed until fall 2026", which is now stale. | [capitalstrategies.berkeley.edu/moffitt-renovation](https://capitalstrategies.berkeley.edu/moffitt-renovation); Wikipedia's article describes floors of the library in use in early December 2026. The December 2024 closing date comes from a search-result title on ue.berkeley.edu that I did not open. |
 | **Stephens Hall** | Standing; exterior refurbished (completion April 2023). | [capitalstrategies.berkeley.edu/stephens-hall](https://capitalstrategies.berkeley.edu/stephens-hall) |
 | Chavez Student Center, Zellerbach Hall, Valley Life Sciences Building, California Hall, Durant Hall, Hearst Memorial Mining Building | Standing, names unchanged; no current project found. | Official map pages fetched for each except the Chavez centre, which has no page under the slug I tried. |
 
-Related renames noted in the same sources: LeConte Hall became Physics North and Physics South (2020), Kroeber Hall lost its name in 2021, Wurster Hall is now Bauer Wurster Hall (OSM), and the Bechtel Engineering Center has become the Grimes Engineering Center.
+Related changes noted in the same sources: Boalt and LeConte halls lost their names in 2020 (the former LeConte Hall is mapped in OSM as "Physics North & Physics South"), Kroeber Hall lost its name in 2021, Wurster Hall is mapped as Bauer Wurster Hall (OSM: change announced December 2020), and the Bechtel Engineering Center has become the Grimes Engineering Center.
 
 ## 2. Major construction inside Bancroft Way / Oxford Street / Hearst Avenue / Gayley Road
 
@@ -27,9 +27,9 @@ From the campus Capital Strategies project pages fetched 2026-12-06.
 
 | Project | Where | Status | Source |
 |---|---|---|---|
-| Undergraduate Academic Building | Former car park west of Dwinelle Hall; five-storey wing along Campanile Way, three-storey wing facing Dwinelle | "Recently Completed, Completion: May 2026" | [link](https://capitalstrategies.berkeley.edu/undergraduate-academic-building) |
-| Barbara and Gerson Bakar Gateway ("the Gateway") | "on Hearst Avenue at Arch Street", site of Tolman Hall (demolished, "Completed: Winter 2019"); 367,270 sq ft | "Recently Completed, Completion: Summer 2026" | [link](https://capitalstrategies.berkeley.edu/gateway) |
-| Grimes Engineering Center | Encases the former Bechtel Engineering Center north of Memorial Glade; "adds 35,500 square feet of space across two new floors" | "Completion: May 2025" | [link](https://capitalstrategies.berkeley.edu/engineering-student-center) |
+| Undergraduate Academic Building | Former car park west of Dwinelle Hall; five-storey wing along Campanile Way, three-storey wing facing Dwinelle | "Project Phase: Recently Completed Completion: May 2026" | [link](https://capitalstrategies.berkeley.edu/undergraduate-academic-building) |
+| Barbara and Gerson Bakar Gateway ("the Gateway") | "on Hearst Avenue at Arch Street", site of Tolman Hall (demolished, "Completed: Winter 2019"); 367,270 sq ft | "Project Phase: Recently Completed Completion: Summer 2026" | [link](https://capitalstrategies.berkeley.edu/gateway) |
+| Grimes Engineering Center | Encases the former Bechtel Engineering Center, overlooking Memorial Glade; "adds 35,500 square feet of space across two new floors" | "Completion: May 2025" | [link](https://capitalstrategies.berkeley.edu/engineering-student-center) |
 | Creekside Center | Former Dwinelle Annex, renovated | "Completion: March 2025" | [link](https://capitalstrategies.berkeley.edu/dwinelle-annex) |
 | Switch Station #8 | Inside the restored Old Art Gallery (the 1904 powerhouse) | "Completion: July 2025" | [link](https://capitalstrategies.berkeley.edu/switch-station-8) |
 | Bancroft Parking Structure Replacement | Bancroft Way between College Avenue and Bowditch Street, by Hearst Gymnasium | "officially opened on September 2, 2026" | [link](https://capitalstrategies.berkeley.edu/bancroft-parking) |
@@ -39,12 +39,12 @@ From the campus Capital Strategies project pages fetched 2026-12-06.
 
 | Project | Where | Status | Source |
 |---|---|---|---|
-| Heathcock Hall (College of Chemistry) | "Gayley Road and University Drive", between Latimer and Lewis halls; six floors | "Construction, Anticipated Completion: Early 2027" | [link](https://capitalstrategies.berkeley.edu/heathcock) |
-| Berkeley Clean Energy Campus, Phase 1 | Electrified heating and cooling plant "Located beneath North Field" (the lawn east of the Social Sciences Building, north of Hearst Gymnasium), plus pipe trenching to about 30 buildings | "Work on Phase 1 of the project will begin mid-2026 and continue through 2030."; "Utility relocation work for the EHCP (summer 2026 - spring 2027) EHCP and TES construction (spring 2027 - summer 2029)" | [link](https://cleanenergycampus.berkeley.edu/) |
+| Heathcock Hall (College of Chemistry) | "Gayley Road and University Drive", between Latimer and Lewis halls; six floors | "Project Phase: Construction Anticipated Completion: Early 2027" | [link](https://capitalstrategies.berkeley.edu/heathcock) |
+| Berkeley Clean Energy Campus, Phase 1 | Electrified heating and cooling plant "Located beneath North Field", plus pipe trenching to about 30 buildings. OSM already maps a construction area named "Clean Energy Campus" (check date 2026-07-19) covering the open ground east of the Social Sciences Building and north of Hearst Gymnasium, about [x 131…311, z −41…88] in the project frame | "Work on Phase 1 of the project will begin mid-2026 and continue through 2030."; "Utility relocation work for the EHCP (summer 2026 - spring 2027) EHCP and TES construction (spring 2027 - summer 2029)" | [link](https://cleanenergycampus.berkeley.edu/) |
 
 Also on the active list but outside or on the edge of the bounded area: Bancroft-Fulton Student Housing, Bakar Labs for Energy & Materials and IGI–Bakar Labs (both on the demolished University Hall site west of Oxford Street), Judith E. Heumann House (People's Park), Cal Softball Field and Beach Volleyball. Anchor House (1950 Oxford Street) was completed in August 2024.
 
-For the game map this means: the construction-site polygon for the Undergraduate Academic Building should now be a finished building; the "Bancroft Parking Structure Replacement" site is a finished garage; North Field is, or is about to be, a fenced works site; and Heathcock Hall is a live site on the east edge.
+For the game map this means: the construction-site polygon for the Undergraduate Academic Building should now be a finished building; the "Bancroft Parking Structure Replacement" site is a finished garage; North Field is mapped as a works site (OSM, July 2026) with plant construction scheduled from spring 2027; and Heathcock Hall is a live site on the east edge.
 
 ## 3. Building by building
 
@@ -80,7 +80,7 @@ For the game map this means: the construction-site polygon for the Undergraduate
 ### Evans Hall
 - **Architect / year:** "a 10-story building designed by Gardner A. Dailey and completed in 1971" ([Wikipedia](https://en.wikipedia.org/wiki/Campus_of_the_University_of_California,_Berkeley)).
 - **Style:** late-modern concrete slab tower.
-- **Storeys:** 10 (Wikipedia); OSM says 11. I count ten window rows on the visible face in the photograph, plus roof penthouses.
+- **Storeys:** 10 (Wikipedia); OSM says 11. I count about ten window rows on the visible face in the photograph, plus roof penthouses.
 - **Roof:** flat, with two tiers of blank plant penthouses.
 - **Walls:** painted concrete. Wikipedia: "Today, the building sports a blue-green exterior with orange-red accents." In the May 2022 photograph it reads as grey-beige with terracotta-orange caps on the pier tops.
 - **Most recognisable:** (1) the tallest slab in the central campus, with full-height projecting piers; (2) orange-red pier caps and recessed paired windows; (3) the stacked penthouse blocks on top.
@@ -104,7 +104,7 @@ For the game map this means: the construction-site polygon for the Undergraduate
 - **Storeys:** two main storeys on a low base (OSM 2).
 - **Roof:** red clay tile hip with a long copper-framed skylight along the ridge, green with patina and trimmed with cresting and finials.
 - **Walls:** "granite from the nearby Raymond quarries"; pale grey-white ashlar.
-- **Most recognisable:** (1) the green copper ridge skylight on the red roof; (2) the long eleven-bay granite front with a central doorway lettered "CALIFORNIA HALL" and hooded ground-floor windows; (3) its long low proportion, about 65 × 31 m.
+- **Most recognisable:** (1) the green copper ridge skylight on the red roof; (2) the long granite front (about eleven bays; one end is hidden by a tree in the photograph) with a central doorway lettered "CALIFORNIA HALL" and hooded ground-floor windows; (3) its long low proportion, about 65 × 31 m.
 - **Photo:** `california-hall-west-front-2009.jpg`.
 
 ### Durant Hall
@@ -157,7 +157,7 @@ For the game map this means: the construction-site polygon for the Undergraduate
 
 - A demolition date for Evans Hall, and whether any part of it has been vacated beyond Statistics.
 - The exact closing date of Moffitt Library in December 2024 and the exterior appearance after the 2026 renovation.
-- Whether North Field was already fenced off in December 2026 (the schedule says utility work from summer 2026).
+- The exact extent of hoardings on North Field in December 2026 (OSM mapped a construction area in July 2026; the schedule says utility work from summer 2026).
 - Whether "Social Sciences Building" has been replaced by a permanent name (none found).
 - The exact month Philosophy Hall became the permanent name (2023 per the campus, 2024 per Wikipedia).
 - Zellerbach Hall's completion year (1968 per Wikipedia, 1964 per PCAD's summary of the student centre).

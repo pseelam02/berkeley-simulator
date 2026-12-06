@@ -1,0 +1,106 @@
+[
+ {
+  "name": "lawn",
+  "asset": "Grass004",
+  "source": "ambientCG",
+  "page": "https://ambientcg.com/view?id=Grass004",
+  "download": "https://ambientcg.com/get?file=Grass004_1K-JPG.zip",
+  "licence": "CC0 1.0 Universal",
+  "used_for": "mown lawn in the terrain shader",
+  "files": [
+   {
+    "file": "src/assets/textures/lawn_color.jpg",
+    "bytes": 353195
+   }
+  ],
+  "accessed": "2026-12-06"
+ },
+ {
+  "name": "earth",
+  "asset": "Ground076",
+  "source": "ambientCG",
+  "page": "https://ambientcg.com/view?id=Ground076",
+  "download": "https://ambientcg.com/get?file=Ground076_1K-JPG.zip",
+  "licence": "CC0 1.0 Universal",
+  "used_for": "bare earth, mulch and dry grass in the terrain shader",
+  "files": [
+   {
+    "file": "src/assets/textures/earth_color.jpg",
+    "bytes": 379429
+   }
+  ],
+  "accessed": "2026-12-06"
+ },
+ {
+  "name": "asphalt",
+  "asset": "Asphalt031",
+  "source": "ambientCG",
+  "page": "https://ambientcg.com/view?id=Asphalt031",
+  "download": "https://ambientcg.com/get?file=Asphalt031_1K-JPG.zip",
+  "licence": "CC0 1.0 Universal",
+  "used_for": "roads and car parks in the terrain shader and road ribbons",
+  "files": [
+   {
+    "file": "src/assets/textures/asphalt_color.jpg",
+    "bytes": 348033
+   }
+  ],
+  "accessed": "2026-12-06"
+ },
+ {
+  "name": "concrete",
+  "asset": "Concrete049",
+  "source": "ambientCG",
+  "page": "https://ambientcg.com/view?id=Concrete049",
+  "download": "https://ambientcg.com/get?file=Concrete049_1K-JPG.zip",
+  "licence": "CC0 1.0 Universal",
+  "used_for": "exposed-aggregate concrete: pavements and plazas",
+  "files": [
+   {
+    "file": "src/assets/textures/concrete_color.jpg",
+    "bytes": 422472
+   }
+  ],
+  "accessed": "2026-12-06"
+ },
+ {
+  "name": "pavers",
+  "asset": "PavingStones128",
+  "source": "ambientCG",
+  "page": "https://ambientcg.com/view?id=PavingStones128",
+  "download": "https://ambientcg.com/get?file=PavingStones128_1K-JPG.zip",
+  "licence": "CC0 1.0 Universal",
+  "used_for": "concrete unit pavers (Lower Sproul Plaza)",
+  "files": [
+   {
+    "file": "src/assets/textures/pavers_color.jpg",
+    "bytes": 199711
+   },
+   {
+    "file": "src/assets/textures/pavers_normal.jpg",
+    "bytes": 237889
+   }
+  ],
+  "accessed": "2026-12-06"
+ },
+ {
+  "name": "rooftile",
+  "asset": "RoofingTiles014A",
+  "source": "ambientCG",
+  "page": "https://ambientcg.com/view?id=RoofingTiles014A",
+  "download": "https://ambientcg.com/get?file=RoofingTiles014A_1K-JPG.zip",
+  "licence": "CC0 1.0 Universal",
+  "used_for": "red clay roof tile",
+  "files": [
+   {
+    "file": "src/assets/textures/rooftile_color.jpg",
+    "bytes": 100741
+   },
+   {
+    "file": "src/assets/textures/rooftile_normal.jpg",
+    "bytes": 128729
+   }
+  ],
+  "accessed": "2026-12-06"
+ }
+]

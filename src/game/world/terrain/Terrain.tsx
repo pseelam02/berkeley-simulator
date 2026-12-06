@@ -1,6 +1,11 @@
-import { useMemo } from 'react';
+import { useFrame } from '@react-three/fiber';
+import { useMemo, useRef } from 'react';
 import * as THREE from 'three';
+import { QUALITY } from '../../quality';
+import { runtime } from '../../../state/runtime';
+import { useSettings } from '../../../state/settings';
 import { EXTENT } from '../data/campus';
+import { photoTexture } from '../photoTextures';
 import { StaticColliders, type ColliderShape } from '../../physics/StaticColliders';
 import { createCoverWeightsTexture, createGroundDetailTexture, createGroundTile } from './groundCover';
 import { TERRAIN_NX, TERRAIN_NZ, TERRAIN_STEP, terrainHeights } from './heightfield';
@@ -13,16 +18,30 @@ function heightIndex(ix: number, iz: number): number {
   return Math.min(TERRAIN_NZ - 1, Math.max(0, iz)) * TERRAIN_NX + Math.min(TERRAIN_NX - 1, Math.max(0, ix));
 }
 
-function buildChunk(cx: number, cz: number): THREE.BufferGeometry {
+interface ChunkLevels {
+  centre: THREE.Vector3;
+  radius: number;
+  /** Full, half and quarter resolution; coarser levels have a hanging skirt that hides seams. */
+  levels: THREE.BufferGeometry[];
+}
+
+function buildChunk(cx: number, cz: number): ChunkLevels {
   const ix0 = cx * CHUNK;
   const iz0 = cz * CHUNK;
   const ix1 = Math.min(ix0 + CHUNK, TERRAIN_NX - 1);
   const iz1 = Math.min(iz0 + CHUNK, TERRAIN_NZ - 1);
   const w = ix1 - ix0 + 1;
   const d = iz1 - iz0 + 1;
-  const positions = new Float32Array(w * d * 3);
-  const normals = new Float32Array(w * d * 3);
-  const uvs = new Float32Array(w * d * 2);
+  // Vertices: the grid, then a copy of the border ring dropped down for skirts.
+  const border: number[] = [];
+  for (let x = 0; x < w; x++) border.push(x);
+  for (let z = 1; z < d; z++) border.push(z * w + (w - 1));
+  for (let x = w - 2; x >= 0; x--) border.push((d - 1) * w + x);
+  for (let z = d - 2; z >= 1; z--) border.push(z * w);
+  const count = w * d + border.length;
+  const positions = new Float32Array(count * 3);
+  const normals = new Float32Array(count * 3);
+  const uvs = new Float32Array(count * 2);
   const spanX = EXTENT.maxX - EXTENT.minX;
   const spanZ = EXTENT.maxZ - EXTENT.minZ;
 
@@ -47,31 +66,64 @@ function buildChunk(cx: number, cz: number): THREE.BufferGeometry {
       uvs[v * 2 + 1] = (z - EXTENT.minZ) / spanZ;
     }
   }
-  const indices = new Uint16Array((w - 1) * (d - 1) * 6);
-  let i = 0;
-  for (let z = 0; z < d - 1; z++) {
-    for (let x = 0; x < w - 1; x++) {
-      const a = z * w + x;
-      const b = a + 1;
-      const c = a + w;
-      const e = c + 1;
-      // Split along the b-c diagonal; heightfield.heightAt and the physics heightfield use the same split.
-      indices[i++] = a;
-      indices[i++] = c;
-      indices[i++] = b;
-      indices[i++] = b;
-      indices[i++] = c;
-      indices[i++] = e;
+  border.forEach((src, k) => {
+    const t = w * d + k;
+    positions[t * 3] = positions[src * 3];
+    positions[t * 3 + 1] = positions[src * 3 + 1] - 2.5;
+    positions[t * 3 + 2] = positions[src * 3 + 2];
+    normals[t * 3] = normals[src * 3];
+    normals[t * 3 + 1] = normals[src * 3 + 1];
+    normals[t * 3 + 2] = normals[src * 3 + 2];
+    uvs[t * 2] = uvs[src * 2];
+    uvs[t * 2 + 1] = uvs[src * 2 + 1];
+  });
+  const position = new THREE.BufferAttribute(positions, 3);
+  const normal = new THREE.BufferAttribute(normals, 3);
+  const uv = new THREE.BufferAttribute(uvs, 2);
+
+  const level = (stride: number): THREE.BufferGeometry => {
+    const indices: number[] = [];
+    for (let z = 0; z < d - 1; z += stride) {
+      const z2 = Math.min(d - 1, z + stride);
+      for (let x = 0; x < w - 1; x += stride) {
+        const x2 = Math.min(w - 1, x + stride);
+        const a = z * w + x;
+        const b = z * w + x2;
+        const c = z2 * w + x;
+        const e = z2 * w + x2;
+        // Split along the b-c diagonal; heightfield.heightAt and the physics heightfield use the same split.
+        indices.push(a, c, b, b, c, e);
+      }
     }
-  }
-  const geometry = new THREE.BufferGeometry();
-  geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-  geometry.setAttribute('normal', new THREE.BufferAttribute(normals, 3));
-  geometry.setAttribute('uv', new THREE.BufferAttribute(uvs, 2));
-  geometry.setIndex(new THREE.BufferAttribute(indices, 1));
-  geometry.computeBoundingSphere();
-  geometry.computeBoundingBox();
-  return geometry;
+    if (stride > 1) {
+      // Skirt: join each coarse border vertex to its dropped copy.
+      const ring: number[] = [];
+      border.forEach((src, k) => {
+        const x = src % w;
+        const z = Math.floor(src / w);
+        const onGrid = (x % stride === 0 || x === w - 1) && (z % stride === 0 || z === d - 1);
+        if (onGrid) ring.push(k);
+      });
+      for (let k = 0; k < ring.length; k++) {
+        const a = border[ring[k]];
+        const b = border[ring[(k + 1) % ring.length]];
+        const a2 = w * d + ring[k];
+        const b2 = w * d + ring[(k + 1) % ring.length];
+        indices.push(a, a2, b, b, a2, b2, a, b, a2, b, b2, a2);
+      }
+    }
+    const geometry = new THREE.BufferGeometry();
+    geometry.setAttribute('position', position);
+    geometry.setAttribute('normal', normal);
+    geometry.setAttribute('uv', uv);
+    geometry.setIndex(indices);
+    geometry.computeBoundingSphere();
+    geometry.computeBoundingBox();
+    return geometry;
+  };
+  const levels = [level(1), level(2), level(4)];
+  const sphere = levels[0].boundingSphere!;
+  return { centre: sphere.center.clone(), radius: sphere.radius, levels };
 }
 
 /** A wall hanging down from the terrain's outer edge so the world never shows a gap at its rim. */
@@ -125,10 +177,10 @@ function createGroundMaterial(): THREE.MeshStandardMaterial {
   const uniforms = {
     uWeights: { value: createCoverWeightsTexture() },
     uDetail: { value: createGroundDetailTexture() },
-    uLawn: { value: createGroundTile('lawn') },
-    uEarth: { value: createGroundTile('earth') },
-    uAsphalt: { value: createGroundTile('asphalt') },
-    uConcrete: { value: createGroundTile('concrete') },
+    uLawn: { value: photoTexture('lawn:color') },
+    uEarth: { value: photoTexture('earth:color') },
+    uAsphalt: { value: photoTexture('asphalt:color') },
+    uConcrete: { value: photoTexture('concrete:color') },
     uPlanting: { value: createGroundTile('planting') },
   };
   const material = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.96, metalness: 0 });
@@ -164,15 +216,16 @@ vec3 groundTile( sampler2D tex, vec2 p, float size ) {
 	vec4 gw = texture2D( uWeights, vMapUv );
 	float gConcrete = clamp( 1.0 - gw.r - gw.g - gw.b - gw.a, 0.0, 1.0 );
 	vec2 gp = vGroundPos.xz;
-	vec3 gLawn = groundTile( uLawn, gp, 2.6 );
-	vec3 gEarth = groundTile( uEarth, gp, 3.4 );
-	vec3 gAsphalt = groundTile( uAsphalt, gp, 3.0 );
-	vec3 gConc = groundTile( uConcrete, gp, 4.2 );
+	// Photographs, nudged to the colours these surfaces have on campus.
+	vec3 gLawn = groundTile( uLawn, gp, 2.4 ) * vec3( 0.92, 1.0, 0.86 );
+	vec3 gEarth = groundTile( uEarth, gp, 3.0 ) * vec3( 0.82, 0.9, 0.98 );
+	vec3 gAsphalt = groundTile( uAsphalt, gp, 3.6 ) * 0.78;
+	vec3 gConc = groundTile( uConcrete, gp, 1.5 ) * vec3( 1.42, 1.42, 1.44 );
 	vec3 gPlant = groundTile( uPlanting, gp, 2.2 );
 	vec3 gCol = gLawn * gw.r + gEarth * gw.g + gAsphalt * gw.b + gPlant * gw.a + gConc * gConcrete;
 	float gMacro = texture2D( uDetail, gp / 41.0 ).r;
 	float gMeso = texture2D( uDetail, gp / 7.3 ).r;
-	gCol *= 0.74 + gMacro * 0.34 + gMeso * 0.2;
+	gCol *= 0.8 + gMacro * 0.28 + gMeso * 0.12;
 	// Steep ground: wall where the surroundings are paved, bare earth elsewhere.
 	float gSteep = smoothstep( 0.78, 0.56, vGroundUp );
 	vec3 gWall = mix( gEarth * 0.72, gConc * 0.8, clamp( gConcrete + gw.b, 0.0, 1.0 ) );
@@ -185,21 +238,47 @@ vec3 groundTile( sampler2D tex, vec2 p, float size ) {
 }
 
 export function Terrain() {
-  const { chunks, skirt, collider } = useMemo(() => {
-    const list: THREE.BufferGeometry[] = [];
+  const lodDistance = useSettings((s) => QUALITY[s.quality].lodDistance);
+  const { chunks, skirt, collider, root } = useMemo(() => {
+    const material = createGroundMaterial();
+    const group = new THREE.Group();
+    const list: Array<ChunkLevels & { meshes: THREE.Mesh[] }> = [];
     for (let cz = 0; cz * CHUNK < TERRAIN_NZ - 1; cz++) {
-      for (let cx = 0; cx * CHUNK < TERRAIN_NX - 1; cx++) list.push(buildChunk(cx, cz));
+      for (let cx = 0; cx * CHUNK < TERRAIN_NX - 1; cx++) {
+        const chunk = buildChunk(cx, cz);
+        const meshes = chunk.levels.map((geometry, i) => {
+          const mesh = new THREE.Mesh(geometry, material);
+          mesh.receiveShadow = true;
+          mesh.visible = i === 2;
+          group.add(mesh);
+          return mesh;
+        });
+        list.push({ ...chunk, meshes });
+      }
     }
-    return { chunks: list, skirt: buildSkirt(), collider: buildCollider() };
+    return { chunks: list, skirt: buildSkirt(), collider: buildCollider(), root: group };
   }, []);
-  const material = useMemo(createGroundMaterial, []);
   const skirtMaterial = useMemo(() => new THREE.MeshStandardMaterial({ color: '#77705f', roughness: 1, side: THREE.DoubleSide }), []);
+  const timer = useRef(0);
+
+  // Ground near the viewer is drawn at full resolution; further away at half, then a quarter.
+  useFrame((_, dt) => {
+    timer.current -= dt;
+    if (timer.current > 0) return;
+    timer.current = 0.25;
+    const cam = runtime.camera;
+    const full = lodDistance * 1.5;
+    const half = lodDistance * 3.6;
+    for (const c of chunks) {
+      const dist = Math.hypot(c.centre.x - cam.x, c.centre.y - cam.y, c.centre.z - cam.z) - c.radius;
+      const level = dist < full ? 0 : dist < half ? 1 : 2;
+      for (let i = 0; i < 3; i++) c.meshes[i].visible = i === level;
+    }
+  });
 
   return (
     <group name="terrain">
-      {chunks.map((geometry, i) => (
-        <mesh key={i} geometry={geometry} material={material} receiveShadow />
-      ))}
+      <primitive object={root} />
       <mesh geometry={skirt} material={skirtMaterial} />
       <StaticColliders shapes={collider} group="world" />
     </group>

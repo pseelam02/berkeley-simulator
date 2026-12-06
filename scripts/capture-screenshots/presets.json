@@ -1,19 +1,220 @@
 {
-  "note": "Camera presets for comparing the game with reference photographs. Positions are metres in the campus frame (shared/frame.json): origin Sather Gate, +x campus east, -z campus north. `eye` and `h` are heights above the ground at that point. `fov` is the vertical field of view in degrees.",
-  "presets": [
-    { "id": "sather-gate-from-sproul", "title": "Sather Gate from Sproul Plaza", "camera": { "x": 2.5, "z": 27, "eye": 1.65 }, "lookAt": { "x": 2.5, "z": -2, "h": 5 }, "fov": 50 },
-    { "id": "sather-gate-facing-sproul", "title": "Sather Gate from the bridge, looking south to Sproul Plaza", "camera": { "x": 2.5, "z": -24, "eye": 1.65 }, "lookAt": { "x": 2.5, "z": -2, "h": 4.5 }, "fov": 50 },
-    { "id": "upper-sproul", "title": "Upper Sproul Plaza looking north", "camera": { "x": 1, "z": 132, "eye": 1.65 }, "lookAt": { "x": 3, "z": 40, "h": 3 }, "fov": 55 },
-    { "id": "sproul-hall", "title": "Sproul Hall and the Mario Savio Steps from the plaza", "camera": { "x": -6, "z": 80, "eye": 1.65 }, "lookAt": { "x": 40, "z": 80, "h": 9 }, "fov": 60 },
-    { "id": "lower-sproul", "title": "Lower Sproul Plaza looking east to the Student Union", "camera": { "x": -112, "z": 112, "eye": 1.65 }, "lookAt": { "x": -45, "z": 108, "h": 6 }, "fov": 60 },
-    { "id": "campanile-from-esplanade", "title": "The Campanile from its esplanade", "camera": { "x": 136, "z": -178, "eye": 1.65 }, "lookAt": { "x": 180, "z": -178, "h": 42 }, "fov": 75 },
-    { "id": "campanile-from-memorial-glade", "title": "The Campanile from Memorial Glade", "camera": { "x": 40, "z": -335, "eye": 1.65 }, "lookAt": { "x": 180, "z": -178, "h": 45 }, "fov": 50 },
-    { "id": "doe-from-memorial-glade", "title": "Doe Library north front from Memorial Glade", "camera": { "x": 62, "z": -340, "eye": 1.65 }, "lookAt": { "x": 38, "z": -262, "h": 9 }, "fov": 55 },
-    { "id": "wheeler-hall", "title": "Wheeler Hall south front", "camera": { "x": 52, "z": -52, "eye": 1.65 }, "lookAt": { "x": 52, "z": -85, "h": 9 }, "fov": 60 },
-    { "id": "dwinelle-hall", "title": "Dwinelle Hall from Dwinelle Plaza", "camera": { "x": 2, "z": -62, "eye": 1.65 }, "lookAt": { "x": -45, "z": -72, "h": 7 }, "fov": 60 },
-    { "id": "strawberry-creek", "title": "Strawberry Creek from the Sather Gate bridge, looking east", "camera": { "x": 8.5, "z": -14, "eye": 1.65 }, "lookAt": { "x": 60, "z": -22, "h": -1.5 }, "fov": 55 },
-    { "id": "faculty-glade", "title": "Faculty Glade", "camera": { "x": 300, "z": -78, "eye": 1.65 }, "lookAt": { "x": 345, "z": -110, "h": 3 }, "fov": 60 },
-    { "id": "telegraph-entrance", "title": "Campus entrance at Telegraph and Bancroft", "camera": { "x": 2, "z": 181, "eye": 1.65 }, "lookAt": { "x": 2, "z": 120, "h": 4 }, "fov": 55 },
-    { "id": "campus-aerial", "title": "Aerial overview of the campus core, looking north-east", "camera": { "x": -150, "z": 230, "eye": 230 }, "lookAt": { "x": 80, "z": -120, "h": 0 }, "fov": 50, "standAt": { "x": 20, "z": 20 } }
-  ]
+ "note": "Camera presets for comparing the game with reference photographs. Positions are metres in the campus frame (shared/frame.json): origin Sather Gate, +x campus east, -z campus north. `eye` and `h` are heights above the ground at that point. `fov` is the vertical field of view in degrees.",
+ "presets": [
+  {
+   "id": "sather-gate-from-sproul",
+   "title": "Sather Gate from Sproul Plaza",
+   "camera": {
+    "x": 1.2,
+    "z": 24,
+    "eye": 1.65
+   },
+   "lookAt": {
+    "x": 0.25,
+    "z": -0.75,
+    "h": 4.4
+   },
+   "fov": 50
+  },
+  {
+   "id": "sather-gate-facing-sproul",
+   "title": "Sather Gate from the bridge, looking south to Sproul Plaza",
+   "camera": {
+    "x": 0.25,
+    "z": -22,
+    "eye": 2.8
+   },
+   "lookAt": {
+    "x": 0.25,
+    "z": -0.75,
+    "h": 4.6
+   },
+   "fov": 50,
+   "note": "Camera stands on the bridge deck, which is about 1.1 m above the creek bank the terrain reports here."
+  },
+  {
+   "id": "upper-sproul",
+   "title": "Upper Sproul Plaza looking north",
+   "camera": {
+    "x": 1,
+    "z": 132,
+    "eye": 1.65
+   },
+   "lookAt": {
+    "x": 3,
+    "z": 40,
+    "h": 3
+   },
+   "fov": 55
+  },
+  {
+   "id": "sproul-hall",
+   "title": "Sproul Hall and the Mario Savio Steps from the plaza",
+   "camera": {
+    "x": -6,
+    "z": 80,
+    "eye": 1.65
+   },
+   "lookAt": {
+    "x": 40,
+    "z": 80,
+    "h": 9
+   },
+   "fov": 60
+  },
+  {
+   "id": "lower-sproul",
+   "title": "Lower Sproul Plaza looking east to the Student Union",
+   "camera": {
+    "x": -112,
+    "z": 112,
+    "eye": 1.65
+   },
+   "lookAt": {
+    "x": -45,
+    "z": 108,
+    "h": 6
+   },
+   "fov": 60
+  },
+  {
+   "id": "campanile-from-esplanade",
+   "title": "The Campanile from its esplanade",
+   "camera": {
+    "x": 136,
+    "z": -178,
+    "eye": 1.65
+   },
+   "lookAt": {
+    "x": 180,
+    "z": -178,
+    "h": 42
+   },
+   "fov": 75
+  },
+  {
+   "id": "campanile-from-memorial-glade",
+   "title": "The Campanile from Memorial Glade",
+   "camera": {
+    "x": 40,
+    "z": -335,
+    "eye": 1.65
+   },
+   "lookAt": {
+    "x": 180,
+    "z": -178,
+    "h": 45
+   },
+   "fov": 50
+  },
+  {
+   "id": "doe-from-memorial-glade",
+   "title": "Doe Library north front from Memorial Glade",
+   "camera": {
+    "x": 62,
+    "z": -340,
+    "eye": 1.65
+   },
+   "lookAt": {
+    "x": 38,
+    "z": -262,
+    "h": 9
+   },
+   "fov": 55
+  },
+  {
+   "id": "wheeler-hall",
+   "title": "Wheeler Hall south front",
+   "camera": {
+    "x": 52,
+    "z": -52,
+    "eye": 1.65
+   },
+   "lookAt": {
+    "x": 52,
+    "z": -85,
+    "h": 9
+   },
+   "fov": 60
+  },
+  {
+   "id": "dwinelle-hall",
+   "title": "Dwinelle Hall from Dwinelle Plaza",
+   "camera": {
+    "x": 2,
+    "z": -62,
+    "eye": 1.65
+   },
+   "lookAt": {
+    "x": -45,
+    "z": -72,
+    "h": 7
+   },
+   "fov": 60
+  },
+  {
+   "id": "strawberry-creek",
+   "title": "Strawberry Creek and the Sather Gate bridge from the south bank",
+   "camera": {
+    "x": 30,
+    "z": -6,
+    "eye": 1.65
+   },
+   "lookAt": {
+    "x": 8,
+    "z": -14,
+    "h": 0.5
+   },
+   "fov": 55
+  },
+  {
+   "id": "faculty-glade",
+   "title": "Faculty Glade",
+   "camera": {
+    "x": 300,
+    "z": -78,
+    "eye": 1.65
+   },
+   "lookAt": {
+    "x": 345,
+    "z": -110,
+    "h": 3
+   },
+   "fov": 60
+  },
+  {
+   "id": "telegraph-entrance",
+   "title": "Campus entrance at Telegraph and Bancroft",
+   "camera": {
+    "x": 2,
+    "z": 181,
+    "eye": 1.65
+   },
+   "lookAt": {
+    "x": 2,
+    "z": 120,
+    "h": 4
+   },
+   "fov": 55
+  },
+  {
+   "id": "campus-aerial",
+   "title": "Aerial overview of the campus core, looking north-east",
+   "camera": {
+    "x": -150,
+    "z": 230,
+    "eye": 230
+   },
+   "lookAt": {
+    "x": 80,
+    "z": -120,
+    "h": 0
+   },
+   "fov": 50,
+   "standAt": {
+    "x": 20,
+    "z": 20
+   }
+  }
+ ]
 }

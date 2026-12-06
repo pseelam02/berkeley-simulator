@@ -1,15 +1,13 @@
 import { useFrame } from '@react-three/fiber';
 import { useMemo, useRef } from 'react';
 import * as THREE from 'three';
-import { EXTENT } from '../world/data/campus';
+import { EXTENT, terrainMeta } from '../world/data/campus';
 import { clamp, hash2, lerp, smoothstep } from '../world/geo';
 import { heightAt } from '../world/terrain/heightfield';
 import { ATMOSPHERE } from './atmosphere';
 
 const CENTER_X = (EXTENT.minX + EXTENT.maxX) / 2;
 const CENTER_Z = (EXTENT.minZ + EXTENT.maxZ) / 2;
-/** Height of San Francisco Bay relative to Sather Gate (which is about 83 m above sea level). */
-const SEA_LEVEL = -82;
 
 /** Smooth value noise in two dimensions, 0..1. */
 function noise(x: number, z: number): number {
@@ -26,14 +24,24 @@ function noise(x: number, z: number): number {
   return lerp(lerp(a, b, sx), lerp(c, d, sx), sz);
 }
 
+const REGION = terrainMeta.regional;
+/** Height of the sea surface in the game's units. */
+const SEA_LEVEL = -terrainMeta.datum;
+
 /**
- * The lie of the land around the campus: it falls gently west towards the Bay
- * and climbs east into the Berkeley hills.
+ * The lie of the land around the campus, from a coarse copy of the USGS
+ * elevation model: the flatlands falling to the Bay in the west and the
+ * Berkeley hills climbing in the east.
  */
 function regionalHeight(x: number, z: number): number {
-  const slope = 0.062 * x - 0.012 * z - 2;
-  const hills = smoothstep(380, 2400, x) * (150 + 150 * noise(z / 900 + 3.7, x / 1400) + 70 * noise(x / 330, z / 330));
-  return Math.max(SEA_LEVEL, slope + hills);
+  const gx = clamp((x - REGION.x0) / REGION.step, 0, REGION.n - 1.001);
+  const gz = clamp((z - REGION.z0) / REGION.step, 0, REGION.n - 1.001);
+  const ix = Math.floor(gx);
+  const iz = Math.floor(gz);
+  const fx = gx - ix;
+  const fz = gz - iz;
+  const at = (i: number, j: number) => REGION.data[j * REGION.n + i];
+  return lerp(lerp(at(ix, iz), at(ix + 1, iz), fx), lerp(at(ix, iz + 1), at(ix + 1, iz + 1), fx), fz);
 }
 
 /** Distance outside the campus terrain rectangle (0 inside). */
@@ -44,7 +52,7 @@ function outside(x: number, z: number): number {
 }
 
 function buildLand(): THREE.BufferGeometry {
-  const rings = [150, 230, 300, 370, 450, 560, 700, 900, 1200, 1600, 2200, 3000, 4200, 6000];
+  const rings = [150, 230, 300, 370, 450, 560, 700, 900, 1200, 1600, 2100, 2700, 3400, 4200, 5200, 6400, 7600, 8800];
   const segments = 96;
   const positions: number[] = [];
   const colors: number[] = [];
@@ -68,12 +76,13 @@ function buildLand(): THREE.BufferGeometry {
       const y = lerp(near, regionalHeight(x, z), smoothstep(0, 260, d));
       positions.push(x, y, z);
 
-      const hilly = smoothstep(350, 1500, x);
-      c.copy(x < -200 || z > 190 ? city : green).lerp(hill, hilly);
+      // Hills are where the land stands well above the campus.
+      const hilly = smoothstep(40, 220, y);
+      c.copy(y < 60 ? city : green).lerp(hill, hilly);
       c.lerp(forest, hilly * smoothstep(0.45, 0.7, noise(x / 260 + 9, z / 260)) * 0.8);
       if (y <= SEA_LEVEL + 0.5) c.copy(bay);
       // Bake in distance haze beyond the reach of the scene fog so far hills stay readable.
-      c.lerp(haze, clamp((r - 900) / 6500, 0, 0.72));
+      c.lerp(haze, clamp((r - 1800) / 8000, 0, 0.6));
       colors.push(c.r, c.g, c.b);
     }
   }

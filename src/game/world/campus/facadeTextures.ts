@@ -4,6 +4,7 @@
  * per-building wall colour (stored in vertex colours) tints them.
  */
 import * as THREE from 'three';
+import { photoTexture } from '../photoTextures';
 
 export type FacadeKind = 'classical' | 'ribbon' | 'punched' | 'grid' | 'shop' | 'garage';
 
@@ -145,35 +146,11 @@ export function facadeTexture(kind: FacadeKind, variant = 0): THREE.CanvasTextur
   return texture;
 }
 
-/** Rows of clay barrel tiles; tinted by vertex colour. */
-export function tileTexture(): THREE.CanvasTexture {
-  const key = 'tile';
-  let texture = cache.get(key);
-  if (!texture) {
-    const canvas = document.createElement('canvas');
-    canvas.width = canvas.height = 128;
-    const g = canvas.getContext('2d')!;
-    g.fillStyle = '#e9e9e9';
-    g.fillRect(0, 0, 128, 128);
-    for (let row = 0; row < 4; row++) {
-      const y = row * 32;
-      const grad = g.createLinearGradient(0, y, 0, y + 32);
-      grad.addColorStop(0, 'rgba(255,255,255,0.35)');
-      grad.addColorStop(0.75, 'rgba(0,0,0,0)');
-      grad.addColorStop(1, 'rgba(0,0,0,0.42)');
-      g.fillStyle = grad;
-      g.fillRect(0, y, 128, 32);
-    }
-    for (let col = 0; col < 8; col++) {
-      const x = col * 16;
-      const grad = g.createLinearGradient(x, 0, x + 16, 0);
-      grad.addColorStop(0, 'rgba(0,0,0,0.26)');
-      grad.addColorStop(0.5, 'rgba(255,255,255,0.14)');
-      grad.addColorStop(1, 'rgba(0,0,0,0.26)');
-      g.fillStyle = grad;
-      g.fillRect(x, 0, 16, 128);
-    }
-    cache.set(key, (texture = finish(canvas)));
-  }
-  return texture;
+/** Red clay roof tile (photograph); tinted by vertex colour. */
+export function tileTexture(): THREE.Texture {
+  return photoTexture('rooftile:color');
+}
+
+export function tileNormalMap(): THREE.Texture {
+  return photoTexture('rooftile:normal');
 }

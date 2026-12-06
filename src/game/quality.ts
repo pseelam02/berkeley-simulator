@@ -7,7 +7,7 @@ export interface QualityPreset {
   shadowMapSize: number;
   /** Half-width of the area around the player that receives shadows, metres. */
   shadowRadius: number;
-  /** Distance at which fog fully hides the world, metres. */
+  /** Distance at which haze has all but hidden the world, metres; nothing is drawn beyond it. */
   viewDistance: number;
   /** Fraction of scattered vegetation that is created. */
   vegetation: number;
@@ -22,7 +22,7 @@ export const QUALITY: Record<Quality, QualityPreset> = {
     maxDpr: 1,
     shadowMapSize: 0,
     shadowRadius: 0,
-    viewDistance: 380,
+    viewDistance: 720,
     vegetation: 0.5,
     lodDistance: 70,
     propDistance: 110,
@@ -31,7 +31,7 @@ export const QUALITY: Record<Quality, QualityPreset> = {
     maxDpr: 1.5,
     shadowMapSize: 2048,
     shadowRadius: 95,
-    viewDistance: 620,
+    viewDistance: 1300,
     vegetation: 0.8,
     lodDistance: 120,
     propDistance: 190,
@@ -40,7 +40,7 @@ export const QUALITY: Record<Quality, QualityPreset> = {
     maxDpr: 2,
     shadowMapSize: 4096,
     shadowRadius: 140,
-    viewDistance: 900,
+    viewDistance: 1900,
     vegetation: 1,
     lodDistance: 190,
     propDistance: 300,

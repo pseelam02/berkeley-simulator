@@ -2,7 +2,7 @@
   "name": "Martin Luther King Jr. Student Union",
   "slug": "mlk-student-union",
   "architect": "Original: De Mars and Hardison, Associated Architects (Vernon DeMars, Donald Hardison), landscape Lawrence Halprin and Associates. 2012-2015 renovation and additions: Moore Ruble Yudell Architects & Planners with CMG Landscape Architecture.",
-  "completed": "Original constructed 1959-1960 (PCAD); renovated and extended 2012-2015 (project completion August 2015, opening ceremony 27 October 2015)",
+  "completed": "Original constructed 1959-1960 and listed as completed 1961 (PCAD); renovated and extended 2012-2015 (project completion August 2015, opening ceremony announced for 27 October 2015)",
   "style": "Mid-century modern concrete pavilion with pier colonnade, wrap-around balcony and projecting roof trellis; 2015 glass, metal-mesh and board-formed-concrete additions",
   "verified": [
     {
@@ -18,6 +18,13 @@
       "unit": "years",
       "source_url": "https://pcad.lib.washington.edu/building/23221",
       "quote": "The University of California, Berkeley (UCB) Student Union was one component of a student center composed of four buildings planned in the late 1950s and completed between 1960 and 1964."
+    },
+    {
+      "what": "Completion year of the Union Building within the four-building student centre",
+      "value": 1961,
+      "unit": "year",
+      "source_url": "https://pcad.lib.washington.edu/building/23220",
+      "quote": "contained four component buildings: the Student Center (completed in 1960), Union Building (1961), Office Building (1963) and the Auditorium and Theatre (1964)."
     },
     {
       "what": "Year renamed for Martin Luther King Jr.",
@@ -185,7 +192,7 @@
     }
   ],
   "known_unknowns": [
-    "Exact year the original building opened (PCAD: constructed 1959-1960; structural engineers: '1958 concrete building'; a 1961 opening is often quoted but was not confirmed in a fetched source).",
+    "Exact opening date of the original building: PCAD gives 'constructed 1959-1960' on the building's own page and 'Union Building (1961)' on the Chavez centre page; the structural engineers call it 'a 1958 concrete building'.",
     "Exact pier bay counts and spacing on each face.",
     "Every height (no drawing or stated figure found).",
     "Exact plan extent of the 2015 west addition; the OSM outline shows only small offsets on that side.",
