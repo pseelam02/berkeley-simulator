@@ -1,0 +1,254 @@
+{
+  "name": "The Bancroft Library (built as the Doe Library Annex)",
+  "slug": "bancroft-library",
+  "architect": "Arthur Brown Jr.",
+  "completed": "1949 (gutted and seismically rebuilt inside 2005-2008; reopened January 2009)",
+  "style": "Stripped classical: 'the minimalism of Art Moderne style' (Interiors & Sources, 2009); 'architecturally compatible with the original building' (National Register text)",
+  "verified": [
+    {
+      "what": "Year built, and original name",
+      "value": "1949; Doe Library Annex",
+      "unit": "year",
+      "source_url": "https://newsarchive.berkeley.edu/news/media/releases/2009/01/21_bancroftlib.shtml",
+      "quote": "The Doe Library Annex, Bancroft's home since its construction in 1949, was in serious need of reconstruction and reconfiguration."
+    },
+    {
+      "what": "Architect",
+      "value": "Arthur Brown Jr.",
+      "unit": "attribution",
+      "source_url": "https://www.berkeley.edu/map/bancroft-library/",
+      "quote": "The building, designed by Arthur Brown Jr., reopened in 2009 after a major seismic upgrade; its newly renovated interior is one of the campus’s most beautiful spaces."
+    },
+    {
+      "what": "Relation to Doe Library (text layer reads '19^9')",
+      "value": "1949 addition to Doe Library",
+      "unit": "description",
+      "source_url": "https://npgallery.nps.gov/NRHP/GetAsset/NRHP/64000062_text",
+      "quote": "The Bancroft Library, a 1949 addition to Doe Library, is architecturally compatible with the original building."
+    },
+    {
+      "what": "Cladding and windows",
+      "value": "terra cotta imitating granite; original aluminium windows",
+      "unit": "material",
+      "source_url": "https://www.iands.design/home/article/10177622/cover-story-good-vibrations",
+      "quote": "“We were able to save the shell and add seismic protection,” explains Blessing, noting that the façade’s trompe l’oeil “granite” exterior [actually terra cotta] and original aluminum Kawneer windows were protected in the historic district."
+    },
+    {
+      "what": "Style and gross size as described in 2009 ('130,000-foot')",
+      "value": "Art Moderne minimalism; 130,000 sq ft",
+      "unit": "description",
+      "source_url": "https://www.iands.design/home/article/10177622/cover-story-good-vibrations",
+      "quote": "But the 130,000-foot Doe Annex was built to house the Bancroft collections in 1949, when Brown had already embraced the minimalism of Art Moderne style."
+    },
+    {
+      "what": "Front doors after the renovation",
+      "value": "bronze",
+      "unit": "material",
+      "source_url": "https://www.iands.design/home/article/10177622/cover-story-good-vibrations",
+      "quote": "Walk in through the library’s new bronze front doors, and the two-story classical entry rotunda appropriately heralds the magnificence of the Bancroft’s scholarly treasures, which include three major research collections—the Mark Twain Papers, the Regional Oral History Office (ROHO) and the Center for Tebtunis Papryi—in addition to more than 600,000 volumes, 60 million manuscripts, millions of photographs, and numerous maps, paintings and diaries."
+    },
+    {
+      "what": "Interior levels after the retrofit",
+      "value": "six levels including the basement (previously nine)",
+      "unit": "levels",
+      "source_url": "https://newsarchive.berkeley.edu/news/media/releases/2009/01/21_bancroftlib.shtml",
+      "quote": "Three mezzanine levels were eliminated because they couldn't be retrofitted, converting the formerly nine-level Bancroft into a six-level building (including the basement) with about 75,000 square feet of surface space assigned for library purposes."
+    },
+    {
+      "what": "Link to Doe Library",
+      "value": "public passageway restored in the renovation",
+      "unit": "feature",
+      "source_url": "https://newsarchive.berkeley.edu/news/media/releases/2009/01/21_bancroftlib.shtml",
+      "quote": "A public passageway between Bancroft and the campus's adjacent Doe Library that was removed in 1972 has been restored."
+    },
+    {
+      "what": "Renovation period",
+      "value": "June 2005 to October 2008",
+      "unit": "years",
+      "source_url": "https://en.wikipedia.org/wiki/Bancroft_Library",
+      "quote": "From June 2005 to October 2008, the library underwent a total renovation and seismic retrofitting."
+    },
+    {
+      "what": "Listing among Arthur Brown Jr.'s campus works",
+      "value": "Bancroft Library (originally Doe Annex), 1949",
+      "unit": "year",
+      "source_url": "https://en.wikipedia.org/wiki/Campus_of_the_University_of_California,_Berkeley",
+      "quote": "At Berkeley, he designed many of his last works, including the Cyclotron Building, 1940; Sproul Hall, 1941; Minor Hall, 1941; Donner Laboratory, 1942; and Bancroft Library (originally Doe Annex), 1949."
+    },
+    {
+      "what": "Site",
+      "value": "former site of North Hall, facing South Hall across the Campanile axis",
+      "unit": "description",
+      "source_url": "https://npgallery.nps.gov/GetAsset/4b3da765-50e9-418c-abd9-de031c353301",
+      "quote": "South Hall sits at the head of the Campanile axis opposite the Bancroft Library, which occupies the former site of North Hall."
+    },
+    {
+      "what": "Inscription over the east entrance (read in references/04 and references/05)",
+      "value": "THE BANCROFT LIBRARY",
+      "unit": "inscription",
+      "source_url": "https://commons.wikimedia.org/wiki/File:The_Bancroft_Library,_Berkeley,_2022.jpg",
+      "quote": "THE BANCROFT LIBRARY"
+    }
+  ],
+  "estimated": [
+    {
+      "what": "Footprint bounding box including the links to Doe, east-west x north-south",
+      "value": "44.6 x 57.2",
+      "unit": "m",
+      "basis": "computed from the OpenStreetMap outline (way 24024508 'Bancroft Library', retrieved 2026-12-06 via the Overpass API, ODbL) after rotating the map 16.5 degrees so that the axes follow the campus grid; OSM outlines are traced from aerial imagery, so expect about +/- 1 m"
+    },
+    {
+      "what": "East wall, length",
+      "value": 55.3,
+      "unit": "m",
+      "basis": "computed from the OpenStreetMap outline (way 24024508 'Bancroft Library', retrieved 2026-12-06 via the Overpass API, ODbL) after rotating the map 16.5 degrees so that the axes follow the campus grid; OSM outlines are traced from aerial imagery, so expect about +/- 1 m"
+    },
+    {
+      "what": "Main block depth, east-west (without the links)",
+      "value": "32 to 34",
+      "unit": "m",
+      "basis": "computed from the OpenStreetMap outline (way 24024508 'Bancroft Library', retrieved 2026-12-06 via the Overpass API, ODbL) after rotating the map 16.5 degrees so that the axes follow the campus grid; OSM outlines are traced from aerial imagery, so expect about +/- 1 m"
+    },
+    {
+      "what": "East front: window bays",
+      "value": 18,
+      "unit": "bays",
+      "basis": "counted in references/02 (all 18 upper windows visible) and references/01"
+    },
+    {
+      "what": "East front, ground floor: windows left of the door, right of the door (the door takes the two centre bays)",
+      "value": [
+        8,
+        8
+      ],
+      "unit": "windows",
+      "basis": "counted in references/01 (right side) and references/02"
+    },
+    {
+      "what": "East front: attic windows",
+      "value": 27,
+      "unit": "windows",
+      "basis": "counted in two overlapping enlargements of references/02; references/01 shows 24 with the rest behind a tree"
+    },
+    {
+      "what": "East front: bay width",
+      "value": 2.8,
+      "unit": "m",
+      "basis": "references/01 (frontal view), scaled so that the east wall equals 55.3 m"
+    },
+    {
+      "what": "Top of the main cornice above ground-floor level",
+      "value": 10,
+      "unit": "m",
+      "basis": "references/01 (frontal view), scaled so that the east wall equals 55.3 m (11.6 m above the pavement, less about 1.4 m of entrance steps); the north side in references/06 gives the same; +/- 0.5 m"
+    },
+    {
+      "what": "Top of the attic band above ground-floor level",
+      "value": 13.3,
+      "unit": "m",
+      "basis": "references/01 and references/06; +/- 0.5 m"
+    },
+    {
+      "what": "Roof ridge above ground-floor level",
+      "value": 17.5,
+      "unit": "m",
+      "basis": "references/06 and references/08, corrected roughly for the ridge standing well behind the wall plane, give 16.5 to 19.5 m; the LiDAR ridge level in this project's building-massing.json (112.75 m) is 17.6 m above the adjoining terrace (95.13 m)"
+    },
+    {
+      "what": "Top of the metal roof penthouse above ground-floor level",
+      "value": 20.9,
+      "unit": "m",
+      "basis": "references/06 and references/08, same rough correction, give 18.5 to 22.5 m; the LiDAR top level (116.01 m) is 20.9 m above the adjoining terrace"
+    },
+    {
+      "what": "LiDAR cross-check: ground level (4th percentile, median, 96th percentile); tile eave; ridge; top of roof penthouse",
+      "value": [
+        [
+          89.74,
+          92.59,
+          94.62
+        ],
+        108.84,
+        112.75,
+        116.01
+      ],
+      "unit": "m NAVD88",
+      "basis": "copied on 2026-12-06 from research/geographic/building-massing.json in this project (USGS 3DEP LiDAR CA_AlamedaCounty_2021_B21 over OpenStreetMap footprints, produced by a separate task); heights are metres NAVD88; not independently checked here; the highest ground is the east (South Hall Road) side; the terrace on the north side is at 95.13 m in the same file"
+    },
+    {
+      "what": "Roof penthouse: length along the east front",
+      "value": 22.5,
+      "unit": "m",
+      "basis": "41 per cent of the facade length in references/01"
+    },
+    {
+      "what": "Entrance steps: risers in the lower and upper flights",
+      "value": [
+        3,
+        6
+      ],
+      "unit": "risers",
+      "basis": "counted in references/04; could be one more in the upper flight"
+    },
+    {
+      "what": "Windows of the east front, width x height: upper floor (4 x 4 panes), ground floor (4 x 6 panes)",
+      "value": "1.6 x 2.5; 1.6 x 3.65",
+      "unit": "m",
+      "basis": "references/04, scaled from the 2.8 m bay; pane rows +/- 1"
+    },
+    {
+      "what": "Door: clear opening width x height including the transom; outer width of the stone frame",
+      "value": "2.2 x 3.9; 3.9",
+      "unit": "m",
+      "basis": "references/04, same scaling"
+    },
+    {
+      "what": "North side: window bays on each of two floors; attic windows",
+      "value": [
+        10,
+        15
+      ],
+      "unit": "windows",
+      "basis": "counted in an enlargement of references/06"
+    },
+    {
+      "what": "Main cornice lower than the cornice of Doe's north wing by",
+      "value": 3,
+      "unit": "m",
+      "basis": "comparison of the two cornices in references/06, where both buildings appear side by side (3 to 5 m); about 3 m if Howard's 18.3 m is taken from Doe's entrance terrace and Bancroft's 10 m from the higher north terrace"
+    },
+    {
+      "what": "South wall set back north of the line of Doe's south wall",
+      "value": "3 to 5",
+      "unit": "m",
+      "basis": "computed from the OpenStreetMap outline (way 24024508 and relation 21101411, retrieved 2026-12-06 via the Overpass API, ODbL) after rotating the map 16.5 degrees so that the axes follow the campus grid; OSM outlines are traced from aerial imagery, so expect about +/- 1 m"
+    },
+    {
+      "what": "Distance from the east wall to the centre line of South Hall Road",
+      "value": 14.6,
+      "unit": "m",
+      "basis": "computed from the OpenStreetMap outline (ways 24024508 and 6336139, retrieved 2026-12-06 via the Overpass API, ODbL) after rotating the map 16.5 degrees so that the axes follow the campus grid; OSM outlines are traced from aerial imagery, so expect about +/- 1 m"
+    },
+    {
+      "what": "Sather Tower centre: east of the east wall, and south of the building's mid-point",
+      "value": [
+        60,
+        47
+      ],
+      "unit": "m",
+      "basis": "computed from the OpenStreetMap outline (ways 24024508 and 24024507, retrieved 2026-12-06 via the Overpass API, ODbL) after rotating the map 16.5 degrees so that the axes follow the campus grid; OSM outlines are traced from aerial imagery, so expect about +/- 1 m"
+    }
+  ],
+  "known_unknowns": [
+    "The SOUTH side (facing Campanile Way): seen only steeply from above (references/07) and at a glancing angle (references/08). It probably repeats the north side (10 bays, 15 attic windows) but that is not confirmed.",
+    "The WEST side abuts Doe Library and the link buildings; it was not seen.",
+    "All heights are photograph-based; the ridge and penthouse heights in particular are uncertain by a metre or two.",
+    "Whether the grey metal roof penthouse dates from the 2005-2008 renovation (likely, but no source read says so).",
+    "The cladding is identified as terra cotta imitating granite by a single trade article (an editorial insertion in a quotation); it was not checked against a second source.",
+    "The door looks like wood with glass in references/04; the 2009 article calls the new front doors bronze.",
+    "Level count: 'six-level building (including the basement)' (2009 press release) versus building:levels=5 (OSM tag). Outside, two tall storeys and an attic show above ground on the east.",
+    "The plan and heights of the link buildings between Bancroft and Doe.",
+    "The Wikipedia article on the Bancroft Library gives no architectural description; no National Register description of this building was found (it is a later addition inside the listed district)."
+  ],
+  "last_updated": "2026-12-06"
+}

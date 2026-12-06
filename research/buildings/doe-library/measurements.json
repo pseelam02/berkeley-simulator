@@ -1,0 +1,412 @@
+{
+  "name": "Doe Memorial Library",
+  "slug": "doe-library",
+  "architect": "John Galen Howard (PCAD: designed 'along with his close associate, William C. Hays'; Wikipedia: Émile Bénard won the 1900 competition for the library's design)",
+  "completed": "1911 (north wing and first phase; opened 26 June 1911) and 1917 (south block completed)",
+  "style": "Beaux-Arts classical: 'Neoclassical-style' (Wikipedia), 'Beaux Arts building' (berkeley.edu); Corinthian order on the main front according to Howard (1912)",
+  "verified": [
+    {
+      "what": "Length of the main (north) front (224 ft 6 in)",
+      "value": 68.43,
+      "unit": "m",
+      "source_url": "https://archive.org/stream/oflibrdedication00univrich/oflibrdedication00univrich_djvu.txt",
+      "quote": "The main front of the building measures 224 feet and 6 inches in length, and is 60 feet in height to the top of the cornice; from front to rear is 262 feet."
+    },
+    {
+      "what": "Height of the main front to the top of the cornice (60 ft); the datum is not stated",
+      "value": 18.29,
+      "unit": "m",
+      "source_url": "https://archive.org/stream/oflibrdedication00univrich/oflibrdedication00univrich_djvu.txt",
+      "quote": "The main front of the building measures 224 feet and 6 inches in length, and is 60 feet in height to the top of the cornice; from front to rear is 262 feet."
+    },
+    {
+      "what": "Overall depth, front to rear (262 ft)",
+      "value": 79.86,
+      "unit": "m",
+      "source_url": "https://archive.org/stream/oflibrdedication00univrich/oflibrdedication00univrich_djvu.txt",
+      "quote": "The main front of the building measures 224 feet and 6 inches in length, and is 60 feet in height to the top of the cornice; from front to rear is 262 feet."
+    },
+    {
+      "what": "Main reading room plan, interior (53 ft x 210 ft); it fills the north wing",
+      "value": "16.15 x 64.01",
+      "unit": "m",
+      "source_url": "https://archive.org/stream/oflibrdedication00univrich/oflibrdedication00univrich_djvu.txt",
+      "quote": "The main reading-room is 53 feet by 210 feet in size, and 45 feet in height from the floor to the highest point of the elliptical barrel vault with which the room is ceiled."
+    },
+    {
+      "what": "Main reading room height, floor to crown of vault, interior (45 ft)",
+      "value": 13.72,
+      "unit": "m",
+      "source_url": "https://archive.org/stream/oflibrdedication00univrich/oflibrdedication00univrich_djvu.txt",
+      "quote": "The main reading-room is 53 feet by 210 feet in size, and 45 feet in height from the floor to the highest point of the elliptical barrel vault with which the room is ceiled."
+    },
+    {
+      "what": "Central book-stack court, plan (100 ft square)",
+      "value": 30.48,
+      "unit": "m",
+      "source_url": "https://archive.org/stream/oflibrdedication00univrich/oflibrdedication00univrich_djvu.txt",
+      "quote": "The stack is therefore placed in the center of the structure, in a court one hundred feet square, nine (or, perhaps, in the future, ten) stack stories in height (I am speaking of the completed building), and lighted from above."
+    },
+    {
+      "what": "Exterior wall material",
+      "value": "white granite from Raymond, California",
+      "unit": "material",
+      "source_url": "https://archive.org/stream/oflibrdedication00univrich/oflibrdedication00univrich_djvu.txt",
+      "quote": "The exterior of the building is of white granite from Raymond, California."
+    },
+    {
+      "what": "Roof covering and metal trim (a printed page number falls inside this sentence in the scanned text and is omitted here)",
+      "value": "red Mission tile; copper cresting and gutters",
+      "unit": "material",
+      "source_url": "https://archive.org/stream/oflibrdedication00univrich/oflibrdedication00univrich_djvu.txt",
+      "quote": "The roofs are red \"Mission\" tile with copper cresting, gutters, etc."
+    },
+    {
+      "what": "Reading-room lighting: north windows, one arched window at each end, three roof lights (line-break hyphens of the scanned text removed)",
+      "value": 3,
+      "unit": "ceiling lights",
+      "source_url": "https://archive.org/stream/oflibrdedication00univrich/oflibrdedication00univrich_djvu.txt",
+      "quote": "The main reading-room takes up the whole length of the north front, on the second story, and is lighted chiefly by high north windows, supplemented by a single great arched window on the east and west ends, and by three ceiling lights."
+    },
+    {
+      "what": "Order and capitals of the main front",
+      "value": "Corinthian; capitals with serpents holding an open book",
+      "unit": "order",
+      "source_url": "https://archive.org/stream/oflibrdedication00univrich/oflibrdedication00univrich_djvu.txt",
+      "quote": "The capitals are of half-opened acanthus fronds, from among which serpents (symbol of Athene), rise and coil to uphold an open book."
+    },
+    {
+      "what": "Number of engaged columns on the north elevation (text layer of the scan reads 'floor still', evidently 'floor sill')",
+      "value": 16,
+      "unit": "columns",
+      "source_url": "https://npgallery.nps.gov/GetAsset/6fa46a88-024b-4181-bbc5-3880477a229a",
+      "quote": "The north elevation of the loan hall is articulated by a wide floor still supporting 16 engaged, fluted columns, whose composite caps feature serpents and open books."
+    },
+    {
+      "what": "Arrangement of the columns",
+      "value": "paired at the corners and on either side of the central bay",
+      "unit": "arrangement",
+      "source_url": "https://npgallery.nps.gov/GetAsset/6fa46a88-024b-4181-bbc5-3880477a229a",
+      "quote": "The columns are paired at the corners and on either side of the central bay."
+    },
+    {
+      "what": "Windows between the columns of the north front, not counting the central one (a line-break hyphen in the text layer normalised)",
+      "value": 10,
+      "unit": "windows",
+      "source_url": "https://npgallery.nps.gov/GetAsset/6fa46a88-024b-4181-bbc5-3880477a229a",
+      "quote": "Above the portal are two Ionic columns set on either side of a bronze-framed window which, with the other ten windows set between the columns to either side, lights the interior."
+    },
+    {
+      "what": "Gable ends (east and west) of the north wing",
+      "value": "pediment broken by one great arched window",
+      "unit": "feature",
+      "source_url": "https://npgallery.nps.gov/GetAsset/6fa46a88-024b-4181-bbc5-3880477a229a",
+      "quote": "Each pediment is broken by a great arched window with bronze frame and rosette bosses like the windows on the north side."
+    },
+    {
+      "what": "Construction stages",
+      "value": "1907-1911 and 1914-1917",
+      "unit": "years",
+      "source_url": "https://npgallery.nps.gov/GetAsset/6fa46a88-024b-4181-bbc5-3880477a229a",
+      "quote": "Built in two stages from 1907-1911 and 1914-1917, Doe Library consists of the earlier north wing containing the lobby sequence and the original Loan Hall, and the later section with the present Loan Hall, the stacks and offices, and service areas."
+    },
+    {
+      "what": "Ground area and storeys as reported in a builder's notice of 1917 (200 ft square; four stories)",
+      "value": 60.96,
+      "unit": "m (side of square)",
+      "source_url": "https://archive.org/details/architectenginee5017sanf/page/n127/mode/1up",
+      "quote": "The structure covers a ground area 200 feet square and is four stories high."
+    },
+    {
+      "what": "Ground breaking",
+      "value": "1906-08-03",
+      "unit": "date",
+      "source_url": "https://pcad.lib.washington.edu/building/1694/",
+      "quote": "Administrators broke ground for the majestic building on 08/03/1906."
+    },
+    {
+      "what": "End of first phase and public opening",
+      "value": "1911-06-26",
+      "unit": "date",
+      "source_url": "https://pcad.lib.washington.edu/building/1694/",
+      "quote": "Construction of Doe's Library's first phase concluded in 05/1911, and the building was officially opened to the public on 06/26/1911."
+    },
+    {
+      "what": "Height of the central stack space, the 'Doe Core' (70 ft)",
+      "value": 21.34,
+      "unit": "m",
+      "source_url": "https://en.wikipedia.org/wiki/Doe_Memorial_Library",
+      "quote": "Doe Core is 70 feet tall."
+    },
+    {
+      "what": "Underground Gardner (Main) Stacks in front of the building",
+      "value": "built 1994; four large skylights",
+      "unit": "feature",
+      "source_url": "https://en.wikipedia.org/wiki/Doe_Memorial_Library",
+      "quote": "The Main Stacks were constructed in 1994 with four large skylights to allow for natural lighting of the underground structure."
+    },
+    {
+      "what": "Gardner Stacks completion date according to PCAD (differs from Wikipedia's 1994)",
+      "value": "1995-12",
+      "unit": "date",
+      "source_url": "https://pcad.lib.washington.edu/building/1694/",
+      "quote": "The University of California completed construction of the four-floor Gardner Stacks onto the Doe Library in 12/1995."
+    },
+    {
+      "what": "Figure over the main entrance",
+      "value": "Athena (called Minerva in the National Register text)",
+      "unit": "feature",
+      "source_url": "https://www.berkeley.edu/map/doe-memorial-library/",
+      "quote": "The placement of Athena, the Greek goddess of wisdom, over the main entrance reflects Berkeley's aspiration to become the \"Athens of the West.\""
+    }
+  ],
+  "estimated": [
+    {
+      "what": "Footprint bounding box, east-west x north-south",
+      "value": "69.1 x 80.7",
+      "unit": "m",
+      "basis": "computed from the OpenStreetMap outline (relation 21101411 'Doe Memorial Library', retrieved 2026-12-06 via the Overpass API, ODbL) after rotating the map 16.5 degrees so that the axes follow the campus grid; OSM outlines are traced from aerial imagery, so expect about +/- 1 m"
+    },
+    {
+      "what": "North wing plan, east-west x north-south",
+      "value": "69.2 x 20.7",
+      "unit": "m",
+      "basis": "computed from the OpenStreetMap outline (relation 21101411 'Doe Memorial Library', retrieved 2026-12-06 via the Overpass API, ODbL) after rotating the map 16.5 degrees so that the axes follow the campus grid; OSM outlines are traced from aerial imagery, so expect about +/- 1 m"
+    },
+    {
+      "what": "South block plan, east-west x north-south",
+      "value": "62.0 x 60.0",
+      "unit": "m",
+      "basis": "computed from the OpenStreetMap outline (relation 21101411 'Doe Memorial Library', retrieved 2026-12-06 via the Overpass API, ODbL) after rotating the map 16.5 degrees so that the axes follow the campus grid; OSM outlines are traced from aerial imagery, so expect about +/- 1 m"
+    },
+    {
+      "what": "Inset of the south block's west and east walls behind the ends of the north wing",
+      "value": 3.4,
+      "unit": "m",
+      "basis": "computed from the OpenStreetMap outline (relation 21101411 'Doe Memorial Library', retrieved 2026-12-06 via the Overpass API, ODbL) after rotating the map 16.5 degrees so that the axes follow the campus grid; OSM outlines are traced from aerial imagery, so expect about +/- 1 m"
+    },
+    {
+      "what": "Column centres on the north front, distances east or west of the centre line",
+      "value": [
+        4.7,
+        7.1,
+        11.7,
+        16.5,
+        21.2,
+        25.9,
+        30.6,
+        33.0
+      ],
+      "unit": "m",
+      "basis": "pixel positions of the 16 columns in references/04 (frontal panorama), scaled so that the plinth of the front equals Howard's 68.43 m; +/- 0.2 m"
+    },
+    {
+      "what": "Ordinary bay (column centre to column centre) on the north front",
+      "value": 4.7,
+      "unit": "m",
+      "basis": "same measurement"
+    },
+    {
+      "what": "Spacing of the two columns of a pair",
+      "value": 2.4,
+      "unit": "m",
+      "basis": "same measurement"
+    },
+    {
+      "what": "Central bay (centre to centre of the inner columns)",
+      "value": 9.4,
+      "unit": "m",
+      "basis": "same measurement"
+    },
+    {
+      "what": "Top of the basement storey / sill course on which the columns stand, above the entrance terrace",
+      "value": 5.4,
+      "unit": "m",
+      "basis": "vertical proportions in references/04 scaled to Howard's 18.29 m (terrace to top of cornice); references/02 gives 5.2 m; +/- 0.3 m"
+    },
+    {
+      "what": "Column height including base and capital",
+      "value": 9.9,
+      "unit": "m",
+      "basis": "references/04 and references/02 scaled as above; +/- 0.3 m"
+    },
+    {
+      "what": "Column shaft diameter",
+      "value": 1.1,
+      "unit": "m",
+      "basis": "width of a shaft in references/02, scaled from the bay spacing; +/- 0.1 m"
+    },
+    {
+      "what": "Entablature height (top of capitals to top of cornice)",
+      "value": 2.8,
+      "unit": "m",
+      "basis": "references/04 scaled as above; references/02 (seen from below) gives 2.4 m"
+    },
+    {
+      "what": "Copper cresting above the cornice",
+      "value": 0.9,
+      "unit": "m",
+      "basis": "references/02 and references/04; +/- 0.2 m"
+    },
+    {
+      "what": "Main windows between columns, width x height (3 x 3 panes)",
+      "value": "2.8 x 5.7",
+      "unit": "m",
+      "basis": "references/04 scaled as above; sill about 8.1 m and head about 13.8 m above the terrace"
+    },
+    {
+      "what": "Basement windows, width x height (two lights with a transom)",
+      "value": "2.5 x 2.6",
+      "unit": "m",
+      "basis": "references/04 scaled as above; +/- 0.3 m"
+    },
+    {
+      "what": "Door opening, width x height including the bronze transom panel",
+      "value": "3.3 x 5.6",
+      "unit": "m",
+      "basis": "references/02, scaled from the central bay taken as 9.4 m"
+    },
+    {
+      "what": "Door hood width",
+      "value": 5.2,
+      "unit": "m",
+      "basis": "references/02, same scaling"
+    },
+    {
+      "what": "Ionic colonnettes in the central window, height",
+      "value": 5.8,
+      "unit": "m",
+      "basis": "references/02, same scaling"
+    },
+    {
+      "what": "Roof pitch of the north wing",
+      "value": 20,
+      "unit": "degrees",
+      "basis": "apparent height of the tile slope in references/01 (taken from higher ground about 120 m away), corrected for the viewing angle; consistent with the roof being hidden by the cornice in the ground-level view references/04; +/- 3 degrees"
+    },
+    {
+      "what": "Ridge of the north wing above the entrance terrace",
+      "value": 22,
+      "unit": "m",
+      "basis": "18.29 m cornice plus half the 20.7 m depth times tan(20 degrees); +/- 1 m"
+    },
+    {
+      "what": "Skylights on the north roof slope: lengths of west, centre and east skylights",
+      "value": [
+        14,
+        9.5,
+        14
+      ],
+      "unit": "m",
+      "basis": "references/01, scaled from the facade length; the south slope has three similar dark skylights (references/06)"
+    },
+    {
+      "what": "Risers in the semicircular steps: upper flight, lower flight",
+      "value": [
+        6,
+        6
+      ],
+      "unit": "risers",
+      "basis": "counted in enlargements of references/04 and references/02; could be one more or less in each flight"
+    },
+    {
+      "what": "Height of the curved retaining wall between the foot of the steps and the lawn",
+      "value": 0.8,
+      "unit": "m",
+      "basis": "references/04 (blocks of the wall against the step risers); range 0.6 to 1.0 m"
+    },
+    {
+      "what": "Terrace pavilions with glass pyramid roofs: number",
+      "value": 4,
+      "unit": "pavilions",
+      "basis": "counted in references/01"
+    },
+    {
+      "what": "Terrace pavilions: distance of centres from the centre line (inner, outer)",
+      "value": [
+        16,
+        30
+      ],
+      "unit": "m",
+      "basis": "references/01, scaled from the facade and reduced for their being nearer the camera; OSM maps a 'Builders of Berkeley' plaque on each inner pavilion at 12 m either side of the axis and 16 m north of the facade; +/- 2 m"
+    },
+    {
+      "what": "Terrace pavilions: width and wall height",
+      "value": "7 wide, 3 high",
+      "unit": "m",
+      "basis": "references/01; a glass pyramid about 1 m high sits on top; +/- 1 m"
+    },
+    {
+      "what": "Level of the brick terrace north-east of the building (over the Main Stacks) above the entrance terrace",
+      "value": 5,
+      "unit": "m",
+      "basis": "references/03 appears to have been taken from that terrace: it looks level at the column bases and down onto the pavilion roofs; a view from the glade (bancroft-library/references/06) shows the same; the LiDAR-derived building-massing.json in this project puts the terrace at 95.13 m against a median ground level of 89.92 m round Doe, a difference of 5.2 m; +/- 1 m"
+    },
+    {
+      "what": "LiDAR cross-check: ground level round the building (4th percentile, median, 96th percentile)",
+      "value": [
+        87.43,
+        89.92,
+        90.52
+      ],
+      "unit": "m NAVD88",
+      "basis": "copied on 2026-12-06 from research/geographic/building-massing.json in this project (USGS 3DEP LiDAR CA_AlamedaCounty_2021_B21 over OpenStreetMap footprints, produced by a separate task); heights are metres NAVD88; not independently checked here"
+    },
+    {
+      "what": "LiDAR cross-check: eaves of the south block; highest ridge of the outer roofs (the north wing); top of the central hipped roof with the glass pyramid",
+      "value": [
+        105.74,
+        112.31,
+        116.8
+      ],
+      "unit": "m NAVD88",
+      "basis": "copied on 2026-12-06 from research/geographic/building-massing.json in this project (USGS 3DEP LiDAR CA_AlamedaCounty_2021_B21 over OpenStreetMap footprints, produced by a separate task); heights are metres NAVD88; not independently checked here; that is about 15.8 m, 22.4 m and 26.9 m above the median ground level, so the central roof, not the north wing, is the highest point"
+    },
+    {
+      "what": "West side of the south block: number of bays (triple, nine singles, triple)",
+      "value": 11,
+      "unit": "bays",
+      "basis": "counted in references/07 (state in 1917)"
+    },
+    {
+      "what": "Dormers on the south block roof: south slope, east slope (minimum visible)",
+      "value": [
+        7,
+        4
+      ],
+      "unit": "dormers",
+      "basis": "counted in references/05; trees and the frame edge hide the rest"
+    },
+    {
+      "what": "Clear distance from the south wall to Wheeler Hall across Campanile Way",
+      "value": 32.6,
+      "unit": "m",
+      "basis": "computed from the OpenStreetMap outline (relation 21101411 and way 1410826203, retrieved 2026-12-06 via the Overpass API, ODbL) after rotating the map 16.5 degrees so that the axes follow the campus grid; OSM outlines are traced from aerial imagery, so expect about +/- 1 m"
+    },
+    {
+      "what": "Clear distance from the west wall to California Hall",
+      "value": 37,
+      "unit": "m",
+      "basis": "computed from the OpenStreetMap outline (relation 21101411 and way 24024512, retrieved 2026-12-06 via the Overpass API, ODbL) after rotating the map 16.5 degrees so that the axes follow the campus grid; OSM outlines are traced from aerial imagery, so expect about +/- 1 m"
+    }
+  ],
+  "known_unknowns": [
+    "Present ground-level appearance of the WEST and SOUTH sides of the south block: only 1917 plates and one 2015 view from above were found. Whether the west range now has a tile slope with dormers like the south and east ranges is unconfirmed.",
+    "When the tile roof slopes, dormers and the central hipped roof with glass pyramid were added to the south block (the 1917 plates show a flat parapet).",
+    "Number of window bays on the south side (only the two end bays were seen).",
+    "A recent close view of the WEST gable end: the only image found was published in 1920.",
+    "Height of the roof ridge: no source gives it; the 22 m figure is an estimate.",
+    "Datum of Howard's 60 ft cornice height (the present terrace was rebuilt in the 1990s over the Gardner Stacks).",
+    "Exact riser counts of the north steps, height of the curved wall, and the size and positions of the four terrace pavilions (estimates only).",
+    "Capitals: 'Corinthian' (Howard, 1912) versus 'composite' (National Register text). The serpents and open book they both describe could not be made out in the 1280 px photographs.",
+    "Inscription location: the National Register text says the door lintel is inscribed 'The University Library'; the photographs show the words on the main frieze and none on the lintel.",
+    "The National Register text mentions 'the arched windows' of the north elevation; the photographs show square-headed windows there.",
+    "Storey count: 'four stories' (1917 notice), '9 stories' (PCAD, probably the stack levels), 'Floors: 5' (campus accessibility page), building:levels=5 (OSM tag).",
+    "Gardner Stacks date: 1994 (Wikipedia, OSM tag) versus 12/1995 (PCAD). The stacks architect, 'Esherick Homsey Dodge and Davis', comes only from an OSM tag.",
+    "The Mark Twain statue that Wikipedia places 'at the library's entrance' was not seen in any photograph of the north entrance; its position is unknown.",
+    "Design credit: Wikipedia says Émile Bénard won the 1900 competition for the library's design; the other sources credit John Galen Howard (with William C. Hays).",
+    "The Commons geotag of references/03 does not match the view; the camera position given in sources.json is inferred from the picture.",
+    "HABS/HAER material at the Library of Congress could not be consulted (the site refused automated requests)."
+  ],
+  "last_updated": "2026-12-06"
+}

@@ -1,0 +1,324 @@
+{
+  "name": "South Hall",
+  "slug": "south-hall",
+  "architect": "David Farquharson (firm given as 'Farquharson & Kenitzer' in the National Register form and as 'Kenitzer and Farquharson' by PCAD)",
+  "completed": "1873 (cornerstone 9 October 1872; completed in the fall of 1873)",
+  "style": "Second Empire ('Napoleon III style' in Wikipedia)",
+  "verified": [
+    {
+      "what": "Cornerstone and completion",
+      "value": "1872-10-09; completed fall 1873",
+      "unit": "date",
+      "source_url": "https://npgallery.nps.gov/GetAsset/4b3da765-50e9-418c-abd9-de031c353301",
+      "quote": "The surviving building of the original University nucleus, the cornerstone for South Hall was laid October 9, 1872; the structure was completed in the fall of 1873."
+    },
+    {
+      "what": "Style",
+      "value": "Second Empire",
+      "unit": "style",
+      "source_url": "https://npgallery.nps.gov/GetAsset/4b3da765-50e9-418c-abd9-de031c353301",
+      "quote": "The design exhibits the stylistic traits of the Second Empire style though modified in its decorative detail and use of materials."
+    },
+    {
+      "what": "Architect and material",
+      "value": "David Farquharson; brick",
+      "unit": "attribution",
+      "source_url": "https://www.berkeley.edu/map/south-hall/",
+      "quote": "The brick structure, designed by Scottish architect David Farquharson, is a rare and distinguished example of the Second Empire style."
+    },
+    {
+      "what": "Firm named on the National Register form",
+      "value": "Farquharson & Kenitzer",
+      "unit": "attribution",
+      "source_url": "https://npgallery.nps.gov/GetAsset/4b3da765-50e9-418c-abd9-de031c353301",
+      "quote": "Builder/Architect: Farquharson & Kenitzer"
+    },
+    {
+      "what": "Storeys and floor area (29,500 sq ft)",
+      "value": "4 storeys; 2741 m2",
+      "unit": "floor area",
+      "source_url": "https://www.ischool.berkeley.edu/about/southhall",
+      "quote": "South Hall was completed in 1873 for a total cost of $197,000. Its four stories contain 29,500 square feet."
+    },
+    {
+      "what": "Roof",
+      "value": "mansard with dormer banks, round (oeil de boeuf) windows, iron cresting, many chimneys",
+      "unit": "description",
+      "source_url": "https://npgallery.nps.gov/GetAsset/4b3da765-50e9-418c-abd9-de031c353301",
+      "quote": "The mansard roof is enlivened by banks of dormers with ornamental hood moldings, oeil de boeuf windows, iron cresting, and numerous chimneys and exhaust flues for the former chemistry labs."
+    },
+    {
+      "what": "Composition of the east front",
+      "value": "central block with wings; separate roof forms; exterior chimney breasts",
+      "unit": "description",
+      "source_url": "https://npgallery.nps.gov/GetAsset/4b3da765-50e9-418c-abd9-de031c353301",
+      "quote": "The east facade, now the most visible, has a central block with wings marked by separate roof forms and exterior chimney breasts."
+    },
+    {
+      "what": "Corner and division pilasters",
+      "value": "fluted cast-iron pilasters",
+      "unit": "description",
+      "source_url": "https://npgallery.nps.gov/GetAsset/4b3da765-50e9-418c-abd9-de031c353301",
+      "quote": "A modified form of fluted cast iron pilaster reinforces the building corners and marks the division between the wings and central block."
+    },
+    {
+      "what": "North and south end walls (text layer reads \"state f s\" for \"state's\")",
+      "value": "cast-iron relief panels under the cornice",
+      "unit": "description",
+      "source_url": "https://npgallery.nps.gov/GetAsset/4b3da765-50e9-418c-abd9-de031c353301",
+      "quote": "Beneath the bracketed cornice on the north and south facades are low relief panels of cast iron coated with sand paint depicting the state's native fruits and grains."
+    },
+    {
+      "what": "Ground floor",
+      "value": "rusticated stone base",
+      "unit": "description",
+      "source_url": "https://npgallery.nps.gov/GetAsset/4b3da765-50e9-418c-abd9-de031c353301",
+      "quote": "The ground floor is treated as a rusticated stone base."
+    },
+    {
+      "what": "Original and present side of the entrance",
+      "value": "originally west; moved to the east",
+      "unit": "description",
+      "source_url": "https://npgallery.nps.gov/GetAsset/4b3da765-50e9-418c-abd9-de031c353301",
+      "quote": "The entry stair originally faced west, but was removed to the east facade after the construction of Wheeler."
+    },
+    {
+      "what": "East porch as described in 1981",
+      "value": "segmental arches, square corner supports, balustrade with urn finials",
+      "unit": "description",
+      "source_url": "https://npgallery.nps.gov/GetAsset/4b3da765-50e9-418c-abd9-de031c353301",
+      "quote": "The east entrance porch, now glazed, has segmental arches and square corner supports surmounted by a balustrade with urn-like finials."
+    },
+    {
+      "what": "Porch material since 1997",
+      "value": "glass fiber reinforced concrete (previously painted wood)",
+      "unit": "material",
+      "source_url": "https://www.ischool.berkeley.edu/about/southhall",
+      "quote": "The structure of the porch, wood painted to simulate stone, was replaced in 1997 with glass fiber reinforced concrete."
+    },
+    {
+      "what": "Inscription on the glass transom over the east doors (read in references/07)",
+      "value": "SOUTH HALL / A.D. 1873",
+      "unit": "inscription",
+      "source_url": "https://www.flickr.com/photos/49503165485@N01/306941076",
+      "quote": "SOUTH HALL A.D. 1873"
+    },
+    {
+      "what": "Small bear in the porch balustrade",
+      "value": "third circle from the left of the balcony railing",
+      "unit": "feature",
+      "source_url": "https://en.wikipedia.org/wiki/South_Hall_(UC_Berkeley)",
+      "quote": "Campus tour guides often point out a small stone bear, sculpted by Michael H. Casey, in the architecture of South Hall, on the balcony railing above the entrance, in the third circle from the left, claiming it is the smallest bear statue on campus."
+    },
+    {
+      "what": "CLAIMED interior ceiling height (25 ft); this does NOT fit the storey heights measured from photographs, see known_unknowns",
+      "value": 7.62,
+      "unit": "m",
+      "source_url": "https://www.ischool.berkeley.edu/about/southhall",
+      "quote": "The interior of the building boasts 25 foot ceilings and wood wainscoting throughout the spacious hallways."
+    },
+    {
+      "what": "Renovation",
+      "value": 1968,
+      "unit": "year",
+      "source_url": "https://www.ischool.berkeley.edu/about/southhall",
+      "quote": "In 1968, in celebration of the University's centennial and under the direction of Prof. Kenneth Cardwell, the building was renovated."
+    },
+    {
+      "what": "Seismic retrofit",
+      "value": "mid-1980s",
+      "unit": "years",
+      "source_url": "https://www.ischool.berkeley.edu/about/southhall",
+      "quote": "South Hall underwent an earthquake retrofit in the mid 1980's."
+    }
+  ],
+  "estimated": [
+    {
+      "what": "Footprint bounding box, east-west x north-south",
+      "value": "17.7 x 45.7",
+      "unit": "m",
+      "basis": "computed from the OpenStreetMap outline (way 24024509 'South Hall', retrieved 2026-12-06 via the Overpass API, ODbL) after rotating the map 16.5 degrees so that the axes follow the campus grid; OSM outlines are traced from aerial imagery, so expect about +/- 1 m"
+    },
+    {
+      "what": "Lengths along the building: south wing, central block, north wing",
+      "value": [
+        10.4,
+        25.0,
+        10.2
+      ],
+      "unit": "m",
+      "basis": "computed from the OpenStreetMap outline (way 24024509 'South Hall', retrieved 2026-12-06 via the Overpass API, ODbL) after rotating the map 16.5 degrees so that the axes follow the campus grid; OSM outlines are traced from aerial imagery, so expect about +/- 1 m"
+    },
+    {
+      "what": "Depth east-west: wings, central block",
+      "value": [
+        16.2,
+        17.5
+      ],
+      "unit": "m",
+      "basis": "computed from the OpenStreetMap outline (way 24024509 'South Hall', retrieved 2026-12-06 via the Overpass API, ODbL) after rotating the map 16.5 degrees so that the axes follow the campus grid; OSM outlines are traced from aerial imagery, so expect about +/- 1 m"
+    },
+    {
+      "what": "West side: projection of the central block beyond the wings",
+      "value": 1.2,
+      "unit": "m",
+      "basis": "computed from the OpenStreetMap outline (way 24024509 'South Hall', retrieved 2026-12-06 via the Overpass API, ODbL) after rotating the map 16.5 degrees so that the axes follow the campus grid; OSM outlines are traced from aerial imagery, so expect about +/- 1 m"
+    },
+    {
+      "what": "East side: projection of the wings beyond the central block",
+      "value": 0.6,
+      "unit": "m",
+      "basis": "impression from references/05 and references/04, where the wing walls and cornice step forward of the centre; OSM draws the east wall straight; range 0.3 to 1.0 m"
+    },
+    {
+      "what": "Top of the rusticated stone basement above the east lawn",
+      "value": 2.4,
+      "unit": "m",
+      "basis": "references/01 (frontal view), scaled so that the east front equals 45.7 m (the result shifts by about 4 per cent depending on whether the cornice overhang is counted in that length); +/- 0.3 m"
+    },
+    {
+      "what": "Entrance (first-floor) level above the east lawn",
+      "value": 3.0,
+      "unit": "m",
+      "basis": "references/01 (frontal view), scaled so that the east front equals 45.7 m (the result shifts by about 4 per cent depending on whether the cornice overhang is counted in that length); +/- 0.3 m"
+    },
+    {
+      "what": "Belt course between the two brick storeys",
+      "value": 8.4,
+      "unit": "m",
+      "basis": "references/01 (frontal view), scaled so that the east front equals 45.7 m (the result shifts by about 4 per cent depending on whether the cornice overhang is counted in that length); +/- 0.4 m"
+    },
+    {
+      "what": "Top of the main cornice",
+      "value": 14.8,
+      "unit": "m",
+      "basis": "references/01 (frontal view), scaled so that the east front equals 45.7 m (the result shifts by about 4 per cent depending on whether the cornice overhang is counted in that length) gives 14.4 to 14.6 m; the LiDAR eave level in this project's building-massing.json is 15.1 m above the median ground; +/- 0.5 m"
+    },
+    {
+      "what": "Top of the central mansard (edge of the roof deck)",
+      "value": 18.4,
+      "unit": "m",
+      "basis": "references/01 (frontal view), scaled so that the east front equals 45.7 m (the result shifts by about 4 per cent depending on whether the cornice overhang is counted in that length) gives 17.5 m uncorrected, about 18.4 m once allowance is made for the deck edge standing some 2 m behind the wall plane; the LiDAR median roof level is 18.5 m above the median ground; +/- 0.6 m"
+    },
+    {
+      "what": "Top of the iron cresting on the central block",
+      "value": 19.5,
+      "unit": "m",
+      "basis": "references/01 (frontal view), scaled so that the east front equals 45.7 m (the result shifts by about 4 per cent depending on whether the cornice overhang is counted in that length), corrected in the same way; LiDAR 90th-percentile roof level 20.0 m above the median ground; +/- 0.7 m"
+    },
+    {
+      "what": "Roof deck of the end wings",
+      "value": 17.2,
+      "unit": "m",
+      "basis": "references/01 (frontal view), scaled so that the east front equals 45.7 m (the result shifts by about 4 per cent depending on whether the cornice overhang is counted in that length), corrected in the same way; +/- 0.7 m"
+    },
+    {
+      "what": "Tops of the large wing chimney stacks (they stand in the wall plane)",
+      "value": 18.1,
+      "unit": "m",
+      "basis": "references/01 (frontal view), scaled so that the east front equals 45.7 m (the result shifts by about 4 per cent depending on whether the cornice overhang is counted in that length); +/- 0.6 m"
+    },
+    {
+      "what": "Tops of the tallest chimney stacks on the central roof",
+      "value": 21.5,
+      "unit": "m",
+      "basis": "references/01 (frontal view), scaled so that the east front equals 45.7 m (the result shifts by about 4 per cent depending on whether the cornice overhang is counted in that length), corrected for standing about 5 m behind the wall plane; LiDAR 99.5th-percentile return 22.4 m above the median ground; +/- 1 m"
+    },
+    {
+      "what": "LiDAR cross-check: ground level (4th percentile, median, 96th percentile); eave; median roof; 99.5th-percentile roof return",
+      "value": [
+        [
+          92.08,
+          92.5,
+          92.79
+        ],
+        107.59,
+        110.97,
+        114.85
+      ],
+      "unit": "m NAVD88",
+      "basis": "copied on 2026-12-06 from research/geographic/building-massing.json in this project (USGS 3DEP LiDAR CA_AlamedaCounty_2021_B21 over OpenStreetMap footprints, produced by a separate task); heights are metres NAVD88; not independently checked here"
+    },
+    {
+      "what": "Window spacing in the central block of the east front",
+      "value": 2.95,
+      "unit": "m",
+      "basis": "references/01 (frontal view), scaled so that the east front equals 45.7 m (the result shifts by about 4 per cent depending on whether the cornice overhang is counted in that length)"
+    },
+    {
+      "what": "Windows of the east front, width x height: upper (round-arched), lower (segmental)",
+      "value": "1.2 x 3.3; 1.2 x 3.7",
+      "unit": "m",
+      "basis": "references/01 (frontal view), scaled so that the east front equals 45.7 m (the result shifts by about 4 per cent depending on whether the cornice overhang is counted in that length); +/- 0.2 m"
+    },
+    {
+      "what": "Porch width over its cornice; overall width of the double stair",
+      "value": [
+        5.3,
+        12.4
+      ],
+      "unit": "m",
+      "basis": "references/01 (frontal view), scaled so that the east front equals 45.7 m (the result shifts by about 4 per cent depending on whether the cornice overhang is counted in that length)"
+    },
+    {
+      "what": "Rise of each stair flight and approximate risers",
+      "value": "3.0 m; about 18 risers",
+      "unit": "m / risers",
+      "basis": "references/01 (frontal view), scaled so that the east front equals 45.7 m (the result shifts by about 4 per cent depending on whether the cornice overhang is counted in that length); riser count inferred from the rise, not counted"
+    },
+    {
+      "what": "Chimney stacks in total",
+      "value": 19,
+      "unit": "stacks",
+      "basis": "counted in an enlargement of references/04 (view from above): four in a row on each end wall, one large stack on the east and on the west face of each wing (four), and about seven smaller ones through the roof decks; could be 18 to 20"
+    },
+    {
+      "what": "Dormers on the east mansard of the central block (groups of 3, 2, 3)",
+      "value": 8,
+      "unit": "dormers",
+      "basis": "counted in references/01"
+    },
+    {
+      "what": "Round dormers: on the east face of each wing; on the north end",
+      "value": [
+        2,
+        3
+      ],
+      "unit": "dormers",
+      "basis": "counted in references/01 and an enlargement of references/03"
+    },
+    {
+      "what": "North end: blind bays with relief panels (upper storey)",
+      "value": 5,
+      "unit": "bays",
+      "basis": "counted in an enlargement of references/03"
+    },
+    {
+      "what": "Clear distance to Wheeler Hall (west)",
+      "value": 12.6,
+      "unit": "m",
+      "basis": "computed from the OpenStreetMap outline (ways 24024509 and 1410826203, retrieved 2026-12-06 via the Overpass API, ODbL) after rotating the map 16.5 degrees so that the axes follow the campus grid; OSM outlines are traced from aerial imagery, so expect about +/- 1 m"
+    },
+    {
+      "what": "Distance from the east wall to the centre line of South Hall Road",
+      "value": 27.5,
+      "unit": "m",
+      "basis": "computed from the OpenStreetMap outline (ways 24024509 and 6336139, retrieved 2026-12-06 via the Overpass API, ODbL) after rotating the map 16.5 degrees so that the axes follow the campus grid; OSM outlines are traced from aerial imagery, so expect about +/- 1 m"
+    }
+  ],
+  "known_unknowns": [
+    "The WEST long side as it is today. Only the top of its south-west corner was seen (references/08). The National Register form (1981) speaks of 'the east and west porches'; whether a west porch survives, and the window arrangement of the west side, are unconfirmed. A 1901 colour postcard (Commons: 'University of California, Berkeley, Calif (NYPL b12647398-62350).tiff', public domain) appears to show a long porch on the west front before the entrance was moved; it is too coarse to model from and was not stored.",
+    "The SOUTH end: not photographed. The National Register form says it has relief panels like the north end, and references/04 shows a matching row of four chimney stacks.",
+    "The lower storey of the NORTH end is hidden by trees in every photograph.",
+    "Exact number of chimney stacks (18 to 20) and which of them are original flues.",
+    "Ceiling height: the School of Information page says '25 foot ceilings', but the two brick storeys measure about 6 m floor to floor in references/01, so 25 ft (7.6 m) cannot be a general clear height.",
+    "How far the wings project on the east side (OSM draws that wall straight).",
+    "The stone of the basement is not named in any source read ('rusticated stone base').",
+    "The bear in the porch balustrade (Wikipedia) and the 'satyric heads' on the downspouts (National Register) are too small to see in the photographs.",
+    "The National Register form (1981) calls the east porch 'now glazed'; photographs from 2006 to 2018 show it open. The porch was rebuilt in 1997.",
+    "Date of references/03: its Flickr page returned HTTP 404 on 2026-12-06; licence and author are as recorded by Openverse.",
+    "Riser count of the east stair (not countable in the photographs).",
+    "HABS/HAER material at the Library of Congress could not be consulted."
+  ],
+  "last_updated": "2026-12-06"
+}

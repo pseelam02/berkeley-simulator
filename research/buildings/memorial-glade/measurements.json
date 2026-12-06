@@ -1,0 +1,492 @@
+{
+  "name": "Memorial Glade (with the Memorial Pool)",
+  "slug": "memorial-glade",
+  "architect": "Not established. Proposed in the 1956 Long Range Development Plan (William Wurster, according to Wikipedia) and laid out in the mid-1990s over the underground Gardner Stacks; no landscape architect's name was found in this session",
+  "completed": "1997 (year on the dedication plaques); most of the lawn was ready by 1995-96",
+  "style": "Informal open lawn glade with a small formal circular memorial pool",
+  "verified": [
+    {
+      "what": "How the glade came about",
+      "value": "after the Gardner Stacks were built and wartime temporary buildings removed",
+      "unit": "description",
+      "source_url": "https://www.berkeley.edu/map/memorial-glade/",
+      "quote": "Construction of the library's underground Gardner Stacks and removal of the temporary structures allowed the creation of this major green open space, conducive to personal reflection and informal leisure activities."
+    },
+    {
+      "what": "Position of the Memorial Pool",
+      "value": "north-west corner of the glade",
+      "unit": "position",
+      "source_url": "https://www.berkeley.edu/map/memorial-glade/",
+      "quote": "At the northwest corner of the glade is a memorial pool honoring members of the campus community who lost their lives in World War II."
+    },
+    {
+      "what": "Kind of pool",
+      "value": "reflecting pool",
+      "unit": "feature",
+      "source_url": "https://www.berkeley.edu/map/memorial-pool/",
+      "quote": "This reflecting pool is at the northwest corner of Memorial Glade and honors members of the campus community who lost their lives in World War II."
+    },
+    {
+      "what": "Donors and purpose",
+      "value": "classes of 1945, 1946 and 1947; World War II memorial",
+      "unit": "description",
+      "source_url": "https://news.berkeley.edu/2017/05/26/campus-memorials-honor-veterans/",
+      "quote": "Memorial Glade was made possible by the \"War Classes\" of 1945, 1946 and 1947 as a 50th anniversary remembrance honoring those who served in WW II."
+    },
+    {
+      "what": "Parts of the memorial; number of pavement plaques",
+      "value": 3,
+      "unit": "bronze plaques",
+      "source_url": "https://news.berkeley.edu/2017/05/26/campus-memorials-honor-veterans/",
+      "quote": "The memorial includes the planted glade, adjacent pool and three bronze plaques set in the pavement at the entrances."
+    },
+    {
+      "what": "State of the work in August 1995",
+      "value": "last temporary building removed; lawn about to open",
+      "unit": "date",
+      "source_url": "https://newsarchive.berkeley.edu/news/berkeleyan/1995/0823/glade.html",
+      "quote": "With the last of the World War II-era temporary buildings gone, the restoration of Memorial Glade near Doe Library is looking especially appealing."
+    },
+    {
+      "what": "Intended role (1995)",
+      "value": "largest open gathering space on campus",
+      "unit": "description",
+      "source_url": "https://newsarchive.berkeley.edu/news/berkeleyan/1995/0823/glade.html",
+      "quote": "The glade will serve as the largest open gathering space on campus and with the new landscaping will provide an extension of the natural woodlands and glades that characterize the campus."
+    },
+    {
+      "what": "Decade of creation",
+      "value": "1990s",
+      "unit": "years",
+      "source_url": "https://capitalstrategies.berkeley.edu/sites/default/files/2004_-_landscape_master_plan.pdf",
+      "quote": "The removal of temporary buildings installed in the glade after WWII allowed for the creation of the adjacent Memorial Glade in the 1990s."
+    },
+    {
+      "what": "What lies north of the glade",
+      "value": "Observatory Hill slopes down to it",
+      "unit": "position",
+      "source_url": "https://capitalstrategies.berkeley.edu/sites/default/files/2004_-_landscape_master_plan.pdf",
+      "quote": "Observatory Hill slopes to the west and south from the North Gate, descending to Haviland Hall on the west and Memorial Glade on the south."
+    },
+    {
+      "what": "Underground stacks beneath it",
+      "value": "under Doe's entrance plaza and much of the glade",
+      "unit": "feature",
+      "source_url": "https://en.wikipedia.org/wiki/Doe_Memorial_Library",
+      "quote": "It is located immediately in front of the Doe Library building, underneath Doe's entrance plaza and a significant portion of Memorial Glade (all of which were dug up during the mid-1990s and then later rebuilt)."
+    },
+    {
+      "what": "First proposal",
+      "value": "1956 Long Range Development Plan",
+      "unit": "year",
+      "source_url": "https://en.wikipedia.org/wiki/Campus_of_the_University_of_California,_Berkeley",
+      "quote": "He also retained Brown's shortened main axis and first proposed the development of what would become Memorial Glade, north of Doe Library; in the immediate aftermath of the war, that space was occupied by temporary buildings."
+    },
+    {
+      "what": "Building on the north side",
+      "value": "McCone Hall, 7 storeys, 1961",
+      "unit": "feature",
+      "source_url": "https://en.wikipedia.org/wiki/Campus_of_the_University_of_California,_Berkeley",
+      "quote": "McCone Hall, a 7-story building designed by John Carl Warnecke, was built in 1961 across from the Doe Memorial Library on the northern side of Memorial Glade and adjoined to the western side of Hesse Hall."
+    },
+    {
+      "what": "Tall building to the east",
+      "value": "Evans Hall, 10 storeys, 1971",
+      "unit": "feature",
+      "source_url": "https://en.wikipedia.org/wiki/Campus_of_the_University_of_California,_Berkeley",
+      "quote": "Evans Hall, a 10-story building designed by Gardner A. Dailey and completed in 1971, is the tallest instructional building on the campus and houses the offices of faculty in mathematics, statistics, and economics."
+    },
+    {
+      "what": "Library on the north-west side",
+      "value": "C. V. Starr East Asian Library, dedicated October 2007",
+      "unit": "feature",
+      "source_url": "https://en.wikipedia.org/wiki/Campus_of_the_University_of_California,_Berkeley",
+      "quote": "The first free-standing buildings to be devoted to East Asian Studies in the United States, the Library is open after completion and dedication in October 2007."
+    },
+    {
+      "what": "Inscription on the bronze seal plaques (read in references/07; line breaks marked with /)",
+      "value": "see quote",
+      "unit": "inscription",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Cal_Memorial_Glade_plaque.JPG",
+      "quote": "DEDICATED BY THE CLASSES OF 1945, 1946, AND 1947 / MEMORIAL GLADE / 19 97 / THE UNIVERSITY OF CALIFORNIA / LET THERE BE LIGHT / 1868 / TO U.C. BERKELEY STUDENTS, FACULTY, AND / STAFF WHO SERVED IN WORLD WAR II"
+    },
+    {
+      "what": "Inscription of the plaque at the Memorial Pool as transcribed in OpenStreetMap (the plaque itself is not legible in references/06)",
+      "value": "see quote",
+      "unit": "inscription",
+      "source_url": "https://www.openstreetmap.org/node/12233615945",
+      "quote": "Memorial Pool Dedicated by the classes of 1945, 1946, and 1947 to U.C. Berkeley students, faculty, and staff who lost their lives in World War II 1997"
+    }
+  ],
+  "estimated": [
+    {
+      "what": "Lawn (as mapped), bounding box east-west x north-south",
+      "value": "99.9 x 73.6",
+      "unit": "m",
+      "basis": "computed from the OpenStreetMap outline (way 24026037 'Memorial Glade', landuse=recreation_ground, surface=grass, retrieved 2026-12-06 via the Overpass API, ODbL) after rotating the map 16.5 degrees so that the axes follow the campus grid; OSM outlines are traced from aerial imagery, so expect about +/- 1 m"
+    },
+    {
+      "what": "Lawn (as mapped), area",
+      "value": 5360,
+      "unit": "m2",
+      "basis": "computed from the OpenStreetMap outline (way 24026037 'Memorial Glade', landuse=recreation_ground, surface=grass, retrieved 2026-12-06 via the Overpass API, ODbL) after rotating the map 16.5 degrees so that the axes follow the campus grid; OSM outlines are traced from aerial imagery, so expect about +/- 1 m"
+    },
+    {
+      "what": "Lawn outline, campus frame (x east, y north, metres; origin = centre of Doe Library's footprint), clockwise from the south-east corner",
+      "value": [
+        [
+          86.8,
+          67.1
+        ],
+        [
+          68.8,
+          68.9
+        ],
+        [
+          53.6,
+          68.5
+        ],
+        [
+          40.1,
+          69.4
+        ],
+        [
+          28.2,
+          72.9
+        ],
+        [
+          18.3,
+          78.1
+        ],
+        [
+          3.7,
+          88.6
+        ],
+        [
+          -10.4,
+          100.2
+        ],
+        [
+          -13.1,
+          103.7
+        ],
+        [
+          -12.9,
+          108.3
+        ],
+        [
+          -4.2,
+          120.4
+        ],
+        [
+          3.4,
+          128.9
+        ],
+        [
+          13.8,
+          135.6
+        ],
+        [
+          27.7,
+          140.1
+        ],
+        [
+          34.6,
+          140.7
+        ],
+        [
+          49.7,
+          138.8
+        ],
+        [
+          62.9,
+          132.1
+        ],
+        [
+          73.8,
+          122.9
+        ],
+        [
+          81.1,
+          112.0
+        ],
+        [
+          85.8,
+          98.9
+        ],
+        [
+          86.8,
+          92.0
+        ]
+      ],
+      "unit": "m",
+      "basis": "computed from the OpenStreetMap outline (way 24026037 'Memorial Glade', landuse=recreation_ground, surface=grass, retrieved 2026-12-06 via the Overpass API, ODbL) after rotating the map 16.5 degrees so that the axes follow the campus grid; OSM outlines are traced from aerial imagery, so expect about +/- 1 m; simplified to 21 of the 36 mapped points"
+    },
+    {
+      "what": "Lawn centre: east of Doe Library's centre line, and north of Doe's north wall",
+      "value": [
+        37,
+        64
+      ],
+      "unit": "m",
+      "basis": "computed from the OpenStreetMap outline (way 24026037 'Memorial Glade', landuse=recreation_ground, surface=grass, retrieved 2026-12-06 via the Overpass API, ODbL) after rotating the map 16.5 degrees so that the axes follow the campus grid; OSM outlines are traced from aerial imagery, so expect about +/- 1 m"
+    },
+    {
+      "what": "South edge of the mapped lawn north of Doe's north wall",
+      "value": 27,
+      "unit": "m",
+      "basis": "computed from the OpenStreetMap outline (way 24026037 'Memorial Glade', landuse=recreation_ground, surface=grass, retrieved 2026-12-06 via the Overpass API, ODbL) after rotating the map 16.5 degrees so that the axes follow the campus grid; OSM outlines are traced from aerial imagery, so expect about +/- 1 m"
+    },
+    {
+      "what": "Memorial Pool: diameter",
+      "value": 6.1,
+      "unit": "m",
+      "basis": "computed from the OpenStreetMap outline (way 128463532 'Memorial Pool', retrieved 2026-12-06 via the Overpass API, ODbL) after rotating the map 16.5 degrees so that the axes follow the campus grid; OSM outlines are traced from aerial imagery, so expect about +/- 1 m"
+    },
+    {
+      "what": "Memorial Pool: centre in the campus frame (x, y)",
+      "value": [
+        -33.0,
+        112.3
+      ],
+      "unit": "m",
+      "basis": "computed from the OpenStreetMap outline (way 128463532, retrieved 2026-12-06 via the Overpass API, ODbL) after rotating the map 16.5 degrees so that the axes follow the campus grid; OSM outlines are traced from aerial imagery, so expect about +/- 1 m; its rim is 17 m from the nearest point of the mapped lawn, to the west-north-west of the lawn's western tip"
+    },
+    {
+      "what": "Memorial Pool: diameter of the surrounding sett-paved circle",
+      "value": 15,
+      "unit": "m",
+      "basis": "proportion of plaza to pool in references/06; range 13 to 17 m"
+    },
+    {
+      "what": "Pavement plaques with the University seal: positions in the campus frame (x, y)",
+      "value": [
+        [
+          -34,
+          80
+        ],
+        [
+          83,
+          65
+        ],
+        [
+          -5,
+          124
+        ]
+      ],
+      "unit": "m",
+      "basis": "OpenStreetMap nodes 234653487, 260544559 and 9999005100, same projection; the second is the round paving feature at the foot of the stair in references/03"
+    },
+    {
+      "what": "Terrace over the Main Stacks on the south edge (with the circular skylight): outline box in the campus frame, x range and y range",
+      "value": [
+        [
+          34.2,
+          80.4
+        ],
+        [
+          22.3,
+          62.0
+        ]
+      ],
+      "unit": "m",
+      "basis": "computed from the OpenStreetMap outline (relation 21101300 'Main Stacks', retrieved 2026-12-06 via the Overpass API, ODbL) after rotating the map 16.5 degrees so that the axes follow the campus grid; OSM outlines are traced from aerial imagery, so expect about +/- 1 m"
+    },
+    {
+      "what": "Circular skylight drum on that terrace: diameter and height",
+      "value": "11 to 12 across; about 2 high",
+      "unit": "m",
+      "basis": "references/08, scaled from the person standing at the balustrade"
+    },
+    {
+      "what": "Level of that terrace above Doe Library's entrance terrace",
+      "value": 5,
+      "unit": "m",
+      "basis": "see doe-library/measurements.json; +/- 1.5 m"
+    },
+    {
+      "what": "Lawn edge to C. V. Starr East Asian Library (north-west)",
+      "value": 21,
+      "unit": "m",
+      "basis": "computed from the OpenStreetMap outline (ways 24026037 and 24024349, retrieved 2026-12-06 via the Overpass API, ODbL) after rotating the map 16.5 degrees so that the axes follow the campus grid; OSM outlines are traced from aerial imagery, so expect about +/- 1 m; nearest points"
+    },
+    {
+      "what": "Lawn edge to McCone Hall (north) and to McLaughlin Hall (north-east)",
+      "value": [
+        34,
+        20
+      ],
+      "unit": "m",
+      "basis": "computed from the OpenStreetMap outline (ways 24026037, 24025437 and 24025435, retrieved 2026-12-06 via the Overpass API, ODbL) after rotating the map 16.5 degrees so that the axes follow the campus grid; OSM outlines are traced from aerial imagery, so expect about +/- 1 m; nearest points"
+    },
+    {
+      "what": "Lawn edge to Evans Hall (east)",
+      "value": 77,
+      "unit": "m",
+      "basis": "computed from the OpenStreetMap outline (way 24026037 and relation 6411209, retrieved 2026-12-06 via the Overpass API, ODbL) after rotating the map 16.5 degrees so that the axes follow the campus grid; OSM outlines are traced from aerial imagery, so expect about +/- 1 m"
+    },
+    {
+      "what": "Lawn's western tip to Moffitt Library",
+      "value": 60,
+      "unit": "m",
+      "basis": "computed from the OpenStreetMap outline (ways 24026037 and 24025027, retrieved 2026-12-06 via the Overpass API, ODbL) after rotating the map 16.5 degrees so that the axes follow the campus grid; OSM outlines are traced from aerial imagery, so expect about +/- 1 m"
+    },
+    {
+      "what": "Centre line of University Drive (asphalt) round the north and east sides of the lawn, campus frame, west to east then south",
+      "value": [
+        [
+          -59,
+          137
+        ],
+        [
+          -9,
+          133
+        ],
+        [
+          3,
+          136
+        ],
+        [
+          19,
+          141
+        ],
+        [
+          34,
+          143
+        ],
+        [
+          50,
+          142
+        ],
+        [
+          62,
+          137
+        ],
+        [
+          72,
+          130
+        ],
+        [
+          82,
+          118
+        ],
+        [
+          89,
+          104
+        ],
+        [
+          90,
+          88
+        ],
+        [
+          90,
+          65
+        ],
+        [
+          90,
+          41
+        ]
+      ],
+      "unit": "m",
+      "basis": "computed from the OpenStreetMap outline (ways 234529352, 234529361, 234529339 and 234529347 'University Drive', retrieved 2026-12-06 via the Overpass API, ODbL) after rotating the map 16.5 degrees so that the axes follow the campus grid; OSM outlines are traced from aerial imagery, so expect about +/- 1 m"
+    },
+    {
+      "what": "Centre line of Sather Road (pedestrian, asphalt) along the west side of the lawn, campus frame, north to south",
+      "value": [
+        [
+          3,
+          136
+        ],
+        [
+          -5,
+          124
+        ],
+        [
+          -14,
+          112
+        ],
+        [
+          -18,
+          105
+        ],
+        [
+          -25,
+          93
+        ],
+        [
+          -34,
+          80
+        ],
+        [
+          -44,
+          66
+        ],
+        [
+          -48,
+          52
+        ],
+        [
+          -51,
+          38
+        ]
+      ],
+      "unit": "m",
+      "basis": "computed from the OpenStreetMap outline (way 6347096 'Sather Road', retrieved 2026-12-06 via the Overpass API, ODbL) after rotating the map 16.5 degrees so that the axes follow the campus grid; OSM outlines are traced from aerial imagery, so expect about +/- 1 m"
+    },
+    {
+      "what": "Lawn edge to Sather Tower, to Bancroft Library's north wall and to Doe Library's north wall",
+      "value": [
+        131,
+        48,
+        30
+      ],
+      "unit": "m",
+      "basis": "computed from the OpenStreetMap outline (way 24026037, ways 24024507 and 24024508, relation 21101411, retrieved 2026-12-06 via the Overpass API, ODbL) after rotating the map 16.5 degrees so that the axes follow the campus grid; OSM outlines are traced from aerial imagery, so expect about +/- 1 m"
+    },
+    {
+      "what": "LiDAR cross-check: median ground level at the buildings round the glade: Moffitt Library (west), Doe Library (south-west), East Asian Library (north-west), McCone Hall (north), McLaughlin Hall (north-east), Evans Hall (east)",
+      "value": [
+        81.6,
+        89.92,
+        89.42,
+        96.54,
+        96.54,
+        100.81
+      ],
+      "unit": "m NAVD88",
+      "basis": "copied on 2026-12-06 from research/geographic/building-massing.json in this project (USGS 3DEP LiDAR CA_AlamedaCounty_2021_B21 over OpenStreetMap footprints, produced by a separate task); heights are metres NAVD88; not independently checked here"
+    },
+    {
+      "what": "LiDAR cross-check: ground beside the Main Stacks terrace on the south edge (4th and 96th percentiles) and the terrace surface",
+      "value": [
+        [
+          90.01,
+          94.12
+        ],
+        95.13
+      ],
+      "unit": "m NAVD88",
+      "basis": "copied on 2026-12-06 from research/geographic/building-massing.json in this project (USGS 3DEP LiDAR CA_AlamedaCounty_2021_B21 over OpenStreetMap footprints, produced by a separate task); heights are metres NAVD88; not independently checked here; this suggests the lawn's south edge rises about 4 m from west to east, and that the terrace stands about 5 m above the ground at its west end and about 1 m at its east end"
+    },
+    {
+      "what": "Direction of fall of the lawn",
+      "value": "down towards the west",
+      "unit": "direction",
+      "basis": "seen in references/04 (from the east, looking down the slope) and references/05 (from the west, looking up); no surveyed levels of the lawn itself were found"
+    }
+  ],
+  "known_unknowns": [
+    "Designer or landscape architect of the glade and of the Memorial Pool: not found.",
+    "Completion: the lawn was 'ready for use soon' in August 1995 with the remainder due 'next summer'; the plaques are dated 1997. No single completion date was found.",
+    "Ground levels and the amount of fall across the lawn.",
+    "Whether Evans Hall still stands in December 2026. It is in every photograph (latest 2022) and still mapped in OpenStreetMap; a web search in this session did not settle its demolition status.",
+    "The wedge of lawn directly in front of Doe Library's steps (south-west of the diagonal path) is not part of the mapped polygon; its outline was not measured.",
+    "Widths and exact lines of the asphalt paths; only the lawn edge is mapped.",
+    "Size of the paved circle round the Memorial Pool, the depth of the pool and the species of the hedge behind it.",
+    "Which entrance the plaque in references/07 belongs to (three such plaques are mapped).",
+    "Tree species. The 2004 Landscape Master Plan was read only as extracted text.",
+    "The names 'Campanile Glade' (2004 plan) for the rougher lawn east of the glade's east road, and the identity of the tile-roofed hall north-east of the lawn as McLaughlin Hall, rest on the OSM layout matched to the photographs, not on a caption.",
+    "No Wikipedia article exists for Memorial Glade; berkeleyheritage.com and lib.berkeley.edu yielded nothing specific on it in this session."
+  ],
+  "last_updated": "2026-12-06"
+}

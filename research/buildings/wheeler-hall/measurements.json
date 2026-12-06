@@ -1,0 +1,327 @@
+{
+  "name": "Wheeler Hall",
+  "slug": "wheeler-hall",
+  "architect": "John Galen Howard",
+  "completed": "1917 (cornerstone laid 23 March 1916; dedicated 16 May 1917)",
+  "style": "Beaux-Arts classical with a giant Ionic order: 'French Baroque facade' (berkeley.edu), 'Classical Revival style' (Wikipedia)",
+  "verified": [
+    {
+      "what": "Direction faced by the principal facade",
+      "value": "south",
+      "unit": "direction",
+      "source_url": "https://npgallery.nps.gov/GetAsset/c17b8a62-7201-4301-92b9-590c57b0d3cf",
+      "quote": "The principal facade faces south and is dominated by a central section with seven equal bays flanked by two slightly projecting bays with arched windows and paired pilasters."
+    },
+    {
+      "what": "Bays in the colonnaded central section of the south front",
+      "value": 7,
+      "unit": "bays",
+      "source_url": "https://npgallery.nps.gov/GetAsset/c17b8a62-7201-4301-92b9-590c57b0d3cf",
+      "quote": "The principal facade faces south and is dominated by a central section with seven equal bays flanked by two slightly projecting bays with arched windows and paired pilasters."
+    },
+    {
+      "what": "Arched entrances in the rusticated base of the south front (text layer of the scanned form; obvious OCR slips corrected)",
+      "value": 9,
+      "unit": "doorways",
+      "source_url": "https://npgallery.nps.gov/GetAsset/c17b8a62-7201-4301-92b9-590c57b0d3cf",
+      "quote": "Horizontally, the central part of the facade has 3 zones: a rusticated base with 9 deeply recessed, arched entrances leading to the lobby; a middle two-story zone with a shallow colonnaded gallery in a modified giant Ionic order, framed by two end bays with paired Ionic pilasters on either side of round-headed, recessed window; and an attic story set back from the Classic entablature with 6 monumental urns over the columns below."
+    },
+    {
+      "what": "Urns on the entablature over the columns (text layer of the scanned form; obvious OCR slips corrected)",
+      "value": 6,
+      "unit": "urns",
+      "source_url": "https://npgallery.nps.gov/GetAsset/c17b8a62-7201-4301-92b9-590c57b0d3cf",
+      "quote": "Horizontally, the central part of the facade has 3 zones: a rusticated base with 9 deeply recessed, arched entrances leading to the lobby; a middle two-story zone with a shallow colonnaded gallery in a modified giant Ionic order, framed by two end bays with paired Ionic pilasters on either side of round-headed, recessed window; and an attic story set back from the Classic entablature with 6 monumental urns over the columns below."
+    },
+    {
+      "what": "Order of the gallery (text layer of the scanned form; obvious OCR slips corrected)",
+      "value": "giant Ionic, two storeys high",
+      "unit": "order",
+      "source_url": "https://npgallery.nps.gov/GetAsset/c17b8a62-7201-4301-92b9-590c57b0d3cf",
+      "quote": "Horizontally, the central part of the facade has 3 zones: a rusticated base with 9 deeply recessed, arched entrances leading to the lobby; a middle two-story zone with a shallow colonnaded gallery in a modified giant Ionic order, framed by two end bays with paired Ionic pilasters on either side of round-headed, recessed window; and an attic story set back from the Classic entablature with 6 monumental urns over the columns below."
+    },
+    {
+      "what": "Storeys, structure and cladding (text layer of the scanned form; obvious OCR slips corrected)",
+      "value": "four-story, steel-framed, granite-sheathed",
+      "unit": "description",
+      "source_url": "https://npgallery.nps.gov/GetAsset/c17b8a62-7201-4301-92b9-590c57b0d3cf",
+      "quote": "A massive, four-story, steel-framed, granite-sheathed block just west of South Hall, Wheeler is aligned with the main campus axis."
+    },
+    {
+      "what": "Plan shape",
+      "value": "square, broken only by projecting end bays on the east and west",
+      "unit": "description",
+      "source_url": "https://npgallery.nps.gov/GetAsset/c17b8a62-7201-4301-92b9-590c57b0d3cf",
+      "quote": "Only the projecting end bays of the east and west elevations break the square plan."
+    },
+    {
+      "what": "Blocks flanking the central section of the south front",
+      "value": "secondary blocks with tiled hip roofs and quoins",
+      "unit": "description",
+      "source_url": "https://npgallery.nps.gov/GetAsset/c17b8a62-7201-4301-92b9-590c57b0d3cf",
+      "quote": "This section is flanked by secondary blocks with tiled hip roofs and quoins."
+    },
+    {
+      "what": "Entrance steps (text layer of the scanned form; obvious OCR slips corrected)",
+      "value": "one flight running into the slope",
+      "unit": "description",
+      "source_url": "https://npgallery.nps.gov/GetAsset/c17b8a62-7201-4301-92b9-590c57b0d3cf",
+      "quote": "A flight of steps running into the slopes creates a partial plinth for the building and levels the site."
+    },
+    {
+      "what": "Attic storey (text layer of the scanned form; obvious OCR slips corrected)",
+      "value": "set back; fluted pilasters; moulded cornice with blank frieze",
+      "unit": "description",
+      "source_url": "https://npgallery.nps.gov/GetAsset/c17b8a62-7201-4301-92b9-590c57b0d3cf",
+      "quote": "The attic story follows the plan of the middle zone and is punctuated with fluted pilasters that support a molded cornice capped by a blank frieze."
+    },
+    {
+      "what": "Cornerstone and completion",
+      "value": "1916-03-23; completed 1917",
+      "unit": "date",
+      "source_url": "https://npgallery.nps.gov/NRHP/GetAsset/NRHP/64000062_text",
+      "quote": "The cornerstone was laid March 23, 1916; the structure was completed in 1917."
+    },
+    {
+      "what": "Construction dates and storeys according to PCAD",
+      "value": "1915-1917; 4 stories",
+      "unit": "years",
+      "source_url": "https://pcad.lib.washington.edu/building/1100/",
+      "quote": "Dates: constructed 1915-1917 4 stories"
+    },
+    {
+      "what": "Year built and floor count on the campus accessibility page",
+      "value": "1917; 5 floors",
+      "unit": "years",
+      "source_url": "https://dac.berkeley.edu/wayfinding/campus-buildings/wheeler-hall",
+      "quote": "Building Details Floors: 5 Year built: 1917"
+    },
+    {
+      "what": "Campus description of the south front",
+      "value": "French Baroque; arched doorways; Ionic columns; urn-shaped lamps",
+      "unit": "description",
+      "source_url": "https://www.berkeley.edu/map/wheeler-hall/",
+      "quote": "The French Baroque facade includes arched doorways leading into a vaulted auditorium lobby, ionic columns across the middle floors, and a colonnade ornamented with urn-shaped lamps symbolizing, according to designer John Galen Howard, \"the light of learning.\""
+    },
+    {
+      "what": "Caption of the 1917 plate that shows the colonnaded front (references/04), confirming its orientation; read from the page image, the OCR text of the caption being garbled",
+      "value": "south",
+      "unit": "direction",
+      "source_url": "https://archive.org/details/architectenginee5017sanf/page/n49/mode/1up",
+      "quote": "WHEELER HALL—SOUTH FACADE"
+    },
+    {
+      "what": "Contemporary judgment of the west side (Irving F. Morrow, 1917; OCR slips in the scanned text corrected)",
+      "value": "west facade singled out as the finest",
+      "unit": "opinion",
+      "source_url": "https://archive.org/details/architectenginee5017sanf/page/n45/mode/1up",
+      "quote": "If our impulse to return and linger is to be credited, the west facade of Wheeler Hall is the finest thing on the Campus of the University of California."
+    }
+  ],
+  "estimated": [
+    {
+      "what": "Footprint bounding box, east-west x north-south",
+      "value": "64.9 x 56.9",
+      "unit": "m",
+      "basis": "computed from the OpenStreetMap outline (way 1410826203 'Wheeler Hall', retrieved 2026-12-06 via the Overpass API, ODbL) after rotating the map 16.5 degrees so that the axes follow the campus grid; OSM outlines are traced from aerial imagery, so expect about +/- 1 m"
+    },
+    {
+      "what": "South front, total length",
+      "value": 64.0,
+      "unit": "m",
+      "basis": "computed from the OpenStreetMap outline (way 1410826203 'Wheeler Hall', retrieved 2026-12-06 via the Overpass API, ODbL) after rotating the map 16.5 degrees so that the axes follow the campus grid; OSM outlines are traced from aerial imagery, so expect about +/- 1 m"
+    },
+    {
+      "what": "South front: central section (two pavilions plus the seven-bay colonnade)",
+      "value": 36.2,
+      "unit": "m",
+      "basis": "computed from the OpenStreetMap outline (way 1410826203 'Wheeler Hall', retrieved 2026-12-06 via the Overpass API, ODbL) after rotating the map 16.5 degrees so that the axes follow the campus grid; OSM outlines are traced from aerial imagery, so expect about +/- 1 m; taken between the two intermediate nodes on the south wall"
+    },
+    {
+      "what": "South front: west and east secondary blocks, widths",
+      "value": [
+        14.5,
+        13.3
+      ],
+      "unit": "m",
+      "basis": "computed from the OpenStreetMap outline (way 1410826203 'Wheeler Hall', retrieved 2026-12-06 via the Overpass API, ODbL) after rotating the map 16.5 degrees so that the axes follow the campus grid; OSM outlines are traced from aerial imagery, so expect about +/- 1 m"
+    },
+    {
+      "what": "West side: north pavilion, recessed centre, south end block (lengths north to south)",
+      "value": [
+        11.1,
+        33.6,
+        11.8
+      ],
+      "unit": "m",
+      "basis": "computed from the OpenStreetMap outline (way 1410826203 'Wheeler Hall', retrieved 2026-12-06 via the Overpass API, ODbL) after rotating the map 16.5 degrees so that the axes follow the campus grid; OSM outlines are traced from aerial imagery, so expect about +/- 1 m"
+    },
+    {
+      "what": "West side: depth of the recess behind the end blocks",
+      "value": "3.0 to 4.1",
+      "unit": "m",
+      "basis": "computed from the OpenStreetMap outline (way 1410826203 'Wheeler Hall', retrieved 2026-12-06 via the Overpass API, ODbL) after rotating the map 16.5 degrees so that the axes follow the campus grid; OSM outlines are traced from aerial imagery, so expect about +/- 1 m"
+    },
+    {
+      "what": "East side: north pavilion, recessed centre, south end block (lengths north to south)",
+      "value": [
+        10.1,
+        32.3,
+        14.2
+      ],
+      "unit": "m",
+      "basis": "computed from the OpenStreetMap outline (way 1410826203 'Wheeler Hall', retrieved 2026-12-06 via the Overpass API, ODbL) after rotating the map 16.5 degrees so that the axes follow the campus grid; OSM outlines are traced from aerial imagery, so expect about +/- 1 m"
+    },
+    {
+      "what": "East side: depth of the recess behind the end blocks",
+      "value": "2.5 to 4.3",
+      "unit": "m",
+      "basis": "computed from the OpenStreetMap outline (way 1410826203 'Wheeler Hall', retrieved 2026-12-06 via the Overpass API, ODbL) after rotating the map 16.5 degrees so that the axes follow the campus grid; OSM outlines are traced from aerial imagery, so expect about +/- 1 m"
+    },
+    {
+      "what": "North side, length",
+      "value": 63.3,
+      "unit": "m",
+      "basis": "computed from the OpenStreetMap outline (way 1410826203 'Wheeler Hall', retrieved 2026-12-06 via the Overpass API, ODbL) after rotating the map 16.5 degrees so that the axes follow the campus grid; OSM outlines are traced from aerial imagery, so expect about +/- 1 m"
+    },
+    {
+      "what": "Column spacing in the south colonnade, centre to centre",
+      "value": 3.5,
+      "unit": "m",
+      "basis": "pixel spacing of the six columns in references/01 scaled so that pavilions plus colonnade equal the 36.2 m central section; +/- 0.2 m"
+    },
+    {
+      "what": "Width of each end pavilion of the south front",
+      "value": 5.8,
+      "unit": "m",
+      "basis": "(36.2 - 7 x 3.5) / 2; +/- 0.5 m"
+    },
+    {
+      "what": "Gallery floor (top of the rusticated arcade storey) above the top of the south steps",
+      "value": 5,
+      "unit": "m",
+      "basis": "references/01 with the scale above; +/- 0.5 m"
+    },
+    {
+      "what": "Top of the main cornice above the top of the south steps",
+      "value": 15,
+      "unit": "m",
+      "basis": "references/01 gives about 14 m (looking up, so foreshortened); the 1917 west elevation in references/06 gives 10.2 m from the belt course to the cornice, to which a ground storey of 4.5 to 5 m is added; +/- 1 m"
+    },
+    {
+      "what": "Top of the set-back attic above the top of the south steps: centre, and the taller blocks over the pavilions",
+      "value": [
+        18,
+        19
+      ],
+      "unit": "m",
+      "basis": "references/02 and references/01; +/- 1 m"
+    },
+    {
+      "what": "LiDAR cross-check: ground level round the building (4th percentile, median, 96th percentile)",
+      "value": [
+        88.35,
+        89.6,
+        90.31
+      ],
+      "unit": "m NAVD88",
+      "basis": "copied on 2026-12-06 from research/geographic/building-massing.json in this project (USGS 3DEP LiDAR CA_AlamedaCounty_2021_B21 over OpenStreetMap footprints, produced by a separate task); heights are metres NAVD88; not independently checked here"
+    },
+    {
+      "what": "LiDAR cross-check: general flat-roof level of the outer ranges; auditorium roof inside the ring (eave, ridge); highest penthouse",
+      "value": [
+        108.2,
+        [
+          98.58,
+          104.53
+        ],
+        111.4
+      ],
+      "unit": "m NAVD88",
+      "basis": "copied on 2026-12-06 from research/geographic/building-massing.json in this project (USGS 3DEP LiDAR CA_AlamedaCounty_2021_B21 over OpenStreetMap footprints, produced by a separate task); heights are metres NAVD88; not independently checked here; 108.2 is 18.6 m above the median ground and 19.9 m above the lowest (west) ground, which agrees with the photograph-based attic height"
+    },
+    {
+      "what": "Top of the main cornice above the ground on the west side",
+      "value": 17.5,
+      "unit": "m",
+      "basis": "lower plate of references/06 (near-elevation), scaled so that the west side equals 56.9 m; +/- 1 m"
+    },
+    {
+      "what": "West side: belt course over the ground storey, above the west ground",
+      "value": 7.4,
+      "unit": "m",
+      "basis": "same plate"
+    },
+    {
+      "what": "West side: storey height (window head to window head)",
+      "value": 4.5,
+      "unit": "m",
+      "basis": "same plate"
+    },
+    {
+      "what": "West side: window spacing in the recessed centre (7 bays)",
+      "value": 4.55,
+      "unit": "m",
+      "basis": "same plate"
+    },
+    {
+      "what": "South steps: risers at the west end, falling to none at the east end",
+      "value": "12 to 14",
+      "unit": "risers",
+      "basis": "counted in an enlargement of references/02 and in references/04; rise about 2 m at the west end"
+    },
+    {
+      "what": "Dormers on the east roof slope: south end block, centre, north pavilion",
+      "value": [
+        1,
+        7,
+        1
+      ],
+      "unit": "dormers",
+      "basis": "counted in references/07"
+    },
+    {
+      "what": "Dormers on the north roof slope (shed type, yellow cheeks)",
+      "value": 10,
+      "unit": "dormers",
+      "basis": "counted in references/07; 9 to 11, they overlap in the view"
+    },
+    {
+      "what": "North side: window bays",
+      "value": 13,
+      "unit": "bays",
+      "basis": "counted in references/05 (2 + stair bay + 7 + stair bay + 2)"
+    },
+    {
+      "what": "Clear distance to South Hall (east) and to Doe Library (north)",
+      "value": [
+        12.6,
+        32.6
+      ],
+      "unit": "m",
+      "basis": "computed from the OpenStreetMap outline (ways 1410826203, 24024509 and relation 21101411, retrieved 2026-12-06 via the Overpass API, ODbL) after rotating the map 16.5 degrees so that the axes follow the campus grid; OSM outlines are traced from aerial imagery, so expect about +/- 1 m"
+    },
+    {
+      "what": "Clear distance to Durant Hall (west)",
+      "value": 40,
+      "unit": "m",
+      "basis": "computed from the OpenStreetMap outline (ways 1410826203 and 24025026, retrieved 2026-12-06 via the Overpass API, ODbL) after rotating the map 16.5 degrees so that the axes follow the campus grid; OSM outlines are traced from aerial imagery, so expect about +/- 1 m"
+    }
+  ],
+  "known_unknowns": [
+    "Number of window bays on the south face of the EAST secondary block: one is visible beside the pavilion (references/04, references/03), the rest is behind a tree in every photograph. The west block shows two.",
+    "Present state of the WEST side: only the 1917 plates were found.",
+    "The ground storey of the secondary blocks on the south front is hidden by planting in the recent photographs.",
+    "When the roof dormers were added: none appear in the 1917 plates.",
+    "Roof of the west range: assumed to mirror the east (tile slope with dormers); it faces away from the only aerial view found.",
+    "All heights are photograph-based estimates; no dimensioned drawing was found.",
+    "Storey count: 'four-story' (National Register, PCAD) versus 'Floors: 5' (campus accessibility page, which also mentions a basement and a mezzanine entrance level).",
+    "Exact riser count of the south steps.",
+    "Whether the six urns still work as lamps (berkeley.edu calls them 'urn-shaped lamps').",
+    "Door finish: yellow-ochre in the 2007 photograph (references/02), varnished wood in 2020 (references/01).",
+    "No carved building name was found on the exterior in any photograph.",
+    "Geometry of the interior light court and auditorium roof is known only from one oblique aerial view (references/07).",
+    "HABS/HAER material at the Library of Congress could not be consulted."
+  ],
+  "last_updated": "2026-12-06"
+}
