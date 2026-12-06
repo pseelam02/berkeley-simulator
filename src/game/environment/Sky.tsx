@@ -80,6 +80,11 @@ export function Sky() {
     const env = new THREE.Scene();
     const skyMaterial = material.clone();
     skyMaterial.uniforms.uSunDisc.value = 0; // the sun itself is a separate light
+    // Light from the sky is far less blue than the sky looks: thin cloud, haze and everything
+    // the sun is shining on all add white light. Shadows are cool, not blue.
+    skyMaterial.uniforms.uZenith.value = new THREE.Color(ATMOSPHERE.skyLightZenith);
+    skyMaterial.uniforms.uMid.value = new THREE.Color(ATMOSPHERE.skyLightMid);
+    skyMaterial.uniforms.uHorizon.value = new THREE.Color(ATMOSPHERE.skyLightHorizon);
     env.add(new THREE.Mesh(new THREE.SphereGeometry(50, 32, 16), skyMaterial));
     // Below the horizon: light bounced off sunlit ground.
     env.add(new THREE.Mesh(new THREE.SphereGeometry(49, 32, 8, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), new THREE.MeshBasicMaterial({ color: ATMOSPHERE.groundBounce, side: THREE.BackSide, fog: false })));

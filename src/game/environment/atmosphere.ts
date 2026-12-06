@@ -13,8 +13,12 @@ export const ATMOSPHERE = {
   skyMid: '#74aeea',
   /** Colour of the sky at the horizon; distance fog uses the same colour so far objects melt into it. */
   horizon: '#cfe3f2',
+  /** The sky as a light source (see Sky.tsx): paler than the sky as seen. */
+  skyLightZenith: '#9db9de',
+  skyLightMid: '#c3d5ea',
+  skyLightHorizon: '#e6ebee',
   /** Colour of light bounced up from sunlit ground, as seen in the environment map. */
-  groundBounce: '#8f8a72',
+  groundBounce: '#a39c86',
   /** Strength of the sky's environment lighting on physically based materials. */
   environmentIntensity: 0.95,
   /** A little flat sky light for the few materials that ignore the environment map. */

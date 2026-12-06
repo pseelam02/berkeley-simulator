@@ -8,7 +8,7 @@
 import { WORLD } from '../../../shared/constants';
 import { campus } from './data/campus';
 import type { Pt } from './data/types';
-import { distToPolyline, distToRing, pointInPolygon, pointInRing, rectRing, ringBounds, type Bounds } from './geo';
+import { distToPolyline, distToRing, pointInPolygon, pointInRing, ringBounds, type Bounds } from './geo';
 import { pathWidth } from './campus/pathStyle';
 import {
   BUILDING,
@@ -17,7 +17,7 @@ import {
   DOE_FORECOURT_RING,
   HIDDEN_BUILDINGS,
   LUDWIGS_FOUNTAIN,
-  SAVIO_STEPS,
+  SAVIO_STEPS_RING,
   SPROUL_PLAZA_RING,
 } from './sites';
 
@@ -39,8 +39,7 @@ const AUTHORED: Zone[] = [
   { name: 'Sather Gate', contains: (x, z) => Math.abs(x) < 12 && z > -6 && z < 9 },
   { name: 'Sather Gate Bridge', contains: (x, z) => Math.abs(x) < 8 && z <= -6 && z > -30 },
   { name: "Ludwig's Fountain", contains: within(LUDWIGS_FOUNTAIN.x, LUDWIGS_FOUNTAIN.z, LUDWIGS_FOUNTAIN.radius + 3) },
-  { name: 'Savio Steps', contains: (x, z) => x > SAVIO_STEPS.x0 - 3 && x < SAVIO_STEPS.x1 && z > SAVIO_STEPS.minZ - 2 && z < SAVIO_STEPS.maxZ + 2 },
-  { name: 'Sproul Hall', contains: inRing(rectRing(SAVIO_STEPS.x1, 56, 40, 104)) },
+  { name: 'Mario Savio Steps', contains: inRing(SAVIO_STEPS_RING) },
   { name: 'Upper Sproul Plaza', contains: (x, z) => pointInRing(x, z, SPROUL_PLAZA_RING) || (x > -21 && x < 18 && z > 1 && z < 168) },
   { name: 'Bancroft & Telegraph', contains: (x, z) => z >= 168 && Math.abs(x) < 16 },
   { name: 'The Campanile', contains: inRing(CAMPANILE_TERRACE_RING) },

@@ -42,10 +42,10 @@ export const BUILDING_NAME_OVERRIDES: Record<string, string> = {
 
 /**
  * Buildings modelled entirely by hand in landmarks/, so the generic generator
- * skips them. (Sproul Hall and Doe keep their generated walls and roof; their
- * landmark components add porticos, colonnades and steps on top.)
+ * skips them. (Doe keeps its generated walls and roof; its landmark component
+ * adds the colonnade and steps on top.)
  */
-export const LANDMARK_BUILDINGS = new Set<string>([BUILDING.campanile]);
+export const LANDMARK_BUILDINGS = new Set<string>([BUILDING.campanile, BUILDING.sproulHall]);
 
 /** Buildings that exist in the data but should not be drawn (underground or replaced). */
 export const HIDDEN_BUILDINGS = new Set<string>([
@@ -80,21 +80,22 @@ export const SPROUL_PLAZA_RING: Pt[] = [
   [-14, 20],
 ];
 
-/** The Savio Steps run east from the plaza up to Sproul Hall's terrace. */
-export const SAVIO_STEPS = {
-  /** x where the bottom step starts and where the top landing begins. */
-  x0: 17.5,
-  x1: 25.5,
-  minZ: 66,
-  maxZ: 94,
-} as const;
-
-export const SPROUL_TERRACE_RING: Pt[] = rectRing(SAVIO_STEPS.x1, 58.5, 39.5, 101.5);
-const SPROUL_FORECOURT_RING: Pt[] = rectRing(12, 56, 42, 104);
+/**
+ * Sproul Hall's forecourt: the Mario Savio Steps climb 3.35 m in three flights
+ * from x = 12.7 (plaza) to x = 34.9 (portico), centred on z = 81.3 (LiDAR section).
+ */
+const SPROUL_FORECOURT_RING: Pt[] = rectRing(12.2, 60.5, 39.5, 102);
+/** Extent of the steps and terraces (the lowest flight is the widest). */
+export const SAVIO_STEPS_RING: Pt[] = rectRing(12.9, 61.2, 38.6, 101.4);
+/**
+ * Ground under the modelled steps is dropped out of the way (they are solid down to it); the
+ * raised lawns either side of the narrower upper flights keep their surveyed height.
+ */
+const SAVIO_PADS: Pt[][] = [rectRing(12.9, 61.6, 20.3, 101.0), rectRing(20.3, 66.8, 29.2, 95.9), rectRing(29.2, 68.4, 38.6, 94.2)];
 
 /**
  * The map has several small paved polygons in front of Sproul Hall. They are
- * replaced by the hand-built terrace and Savio Steps, so they are skipped.
+ * replaced by the hand-built terraces and steps, so they are skipped.
  */
 export function isAuthoredForecourt(area: { ring: Pt[] }): boolean {
   const [cx, cz] = ringCentroid(area.ring);
@@ -180,7 +181,7 @@ export interface GroundPad {
  * which rises about 0.6 m towards Sproul Hall and falls again to Bancroft Way.
  */
 export const GROUND_PADS: GroundPad[] = [
-  { id: 'sproul-terrace', ring: SPROUL_TERRACE_RING, y: 'auto', flat: 0.4, falloff: 3 },
+  ...SAVIO_PADS.map((ring, i) => ({ id: `savio-steps-${i}`, ring, y: LEVEL.sproulPlaza - 0.35, flat: 0, falloff: 0.7 })),
   { id: 'ludwigs-fountain', ring: circleRing(LUDWIGS_FOUNTAIN.x, LUDWIGS_FOUNTAIN.z, LUDWIGS_FOUNTAIN.radius + 1.5), y: 'auto', flat: 1, falloff: 3 },
   { id: 'campanile-terrace', ring: CAMPANILE_TERRACE_RING, y: 'auto', flat: 1, falloff: 5 },
   { id: 'doe-forecourt', ring: DOE_FORECOURT_RING, y: 'auto', flat: 1, falloff: 5 },

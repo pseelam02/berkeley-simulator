@@ -62,7 +62,8 @@ const _pos = new THREE.Vector3();
 const _one = new THREE.Vector3(1, 1, 1);
 
 export class ModelBuilder {
-  private readonly set = new MeshBufferSet<PartMaterial>();
+  private readonly set = new MeshBufferSet<string>();
+  private readonly custom = new Map<string, THREE.Material>();
   private readonly world = new THREE.Matrix4();
   private readonly shapes: ColliderShape[] = [];
 
@@ -75,8 +76,37 @@ export class ModelBuilder {
     this.world.makeRotationY(rotY).setPosition(originX, originY, originZ);
   }
 
+  /**
+   * Makes a material of the landmark's own (a facade texture, say) available to
+   * `add` and `wall` under the returned key.
+   */
+  use(material: THREE.Material): string {
+    const key = `custom:${material.uuid}`;
+    this.custom.set(key, material);
+    return key;
+  }
+
+  /**
+   * Upright rectangle from (x0, z0) to (x1, z1) between heights y0 and y1. Walking from the
+   * first point to the second, the wall faces your right (so a front wall is listed left to
+   * right as you look at it). Texture coordinates run u0..u1 along it and v0..v1 up it.
+   */
+  wall(material: PartMaterial | string, x0: number, z0: number, x1: number, z1: number, y0: number, y1: number, u0 = 0, u1 = 1, v0 = 0, v1 = 1, color: string | THREE.Color = '#ffffff'): this {
+    const dx = x1 - x0;
+    const dz = z1 - z0;
+    const len = Math.hypot(dx, dz) || 1;
+    const nx = -dz / len;
+    const nz = dx / len;
+    const geometry = new THREE.BufferGeometry();
+    geometry.setAttribute('position', new THREE.Float32BufferAttribute([x0, y0, z0, x1, y0, z1, x1, y1, z1, x0, y1, z0], 3));
+    geometry.setAttribute('normal', new THREE.Float32BufferAttribute([nx, 0, nz, nx, 0, nz, nx, 0, nz, nx, 0, nz], 3));
+    geometry.setAttribute('uv', new THREE.Float32BufferAttribute([u0, v0, u1, v0, u1, v1, u0, v1], 2));
+    geometry.setIndex([0, 1, 2, 0, 2, 3]);
+    return this.add(material, geometry, color);
+  }
+
   /** Adds any geometry, positioned at (x, y, z) in the landmark frame. The geometry is consumed. */
-  add(material: PartMaterial, geometry: THREE.BufferGeometry, color: string | THREE.Color, x = 0, y = 0, z = 0, placement?: Placement): this {
+  add(material: PartMaterial | string, geometry: THREE.BufferGeometry, color: string | THREE.Color, x = 0, y = 0, z = 0, placement?: Placement): this {
     _euler.set(placement?.rotX ?? 0, placement?.rotY ?? 0, placement?.rotZ ?? 0, 'YXZ');
     _local.compose(_pos.set(x, y, z), _quat.setFromEuler(_euler), _one).premultiply(this.world);
     geometry.applyMatrix4(_local);
@@ -86,7 +116,7 @@ export class ModelBuilder {
   }
 
   /** Box whose base is at height y. */
-  box(material: PartMaterial, w: number, h: number, d: number, x: number, y: number, z: number, color: string | THREE.Color, placement?: Placement): this {
+  box(material: PartMaterial | string, w: number, h: number, d: number, x: number, y: number, z: number, color: string | THREE.Color, placement?: Placement): this {
     return this.add(material, new THREE.BoxGeometry(w, h, d), color, x, y + h / 2, z, placement);
   }
 
@@ -139,7 +169,7 @@ export class ModelBuilder {
    * in the landmark frame; `width` is measured across the flight. Also registers a
    * smooth ramp collider.
    */
-  stairs(x: number, y: number, z: number, dir: 'x+' | 'x-' | 'z+' | 'z-', run: number, rise: number, width: number, color: string): this {
+  stairs(x: number, y: number, z: number, dir: 'x+' | 'x-' | 'z+' | 'z-', run: number, rise: number, width: number, color: string | THREE.Color): this {
     const count = Math.max(1, Math.round(rise / 0.155));
     const tread = run / count;
     const dx = dir === 'x+' ? 1 : dir === 'x-' ? -1 : 0;
@@ -148,8 +178,9 @@ export class ModelBuilder {
       const h = (rise * (i + 1)) / count;
       const along = (i + 0.5) * tread;
       // Each step is a block from the base up to its tread, so the flight is solid.
-      if (dx !== 0) this.box('stone', tread + 0.02, h + 0.6, width, x + dx * along, y - 0.6, z, i % 2 ? color : shade(color, 0.97));
-      else this.box('stone', width, h + 0.6, tread + 0.02, x, y - 0.6, z + dz * along, i % 2 ? color : shade(color, 0.97));
+      const tone = i % 2 ? color : typeof color === 'string' ? shade(color, 0.97) : color.clone().multiplyScalar(0.97);
+      if (dx !== 0) this.box('stone', tread + 0.02, h + 0.6, width, x + dx * along, y - 0.6, z, tone);
+      else this.box('stone', width, h + 0.6, tread + 0.02, x, y - 0.6, z + dz * along, tone);
     }
     // The ramp starts half a riser up so feet stay close to the treads all the way.
     this.collide(ramp(x, y + (rise / count) * 0.5, z, x + dx * run, y + rise, z + dz * run, width, 0.7));
@@ -272,9 +303,9 @@ export class ModelBuilder {
     return new THREE.Vector3(x, y, z).applyMatrix4(this.world);
   }
 
-  meshes(): Array<{ key: PartMaterial; geometry: THREE.BufferGeometry; material: THREE.Material }> {
-    const mats = landmarkMaterials();
-    return this.set.entries().map(([key, geometry]) => ({ key, geometry, material: mats[key] }));
+  meshes(): Array<{ key: string; geometry: THREE.BufferGeometry; material: THREE.Material }> {
+    const mats = landmarkMaterials() as Record<string, THREE.Material>;
+    return this.set.entries().map(([key, geometry]) => ({ key, geometry, material: mats[key] ?? this.custom.get(key)! }));
   }
 
   /** All collision shapes, converted to world space. */
