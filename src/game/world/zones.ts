@@ -5,6 +5,7 @@
  * buildings), so new areas are labelled automatically. A few hand-authored
  * zones cover the landmarks. To add one, append to AUTHORED.
  */
+import { WORLD } from '../../../shared/constants';
 import { campus } from './data/campus';
 import type { Pt } from './data/types';
 import { distToPolyline, distToRing, pointInPolygon, pointInRing, rectRing, ringBounds, type Bounds } from './geo';
@@ -28,8 +29,13 @@ interface Zone {
 const inRing = (ring: Pt[]) => (x: number, z: number) => pointInRing(x, z, ring);
 const within = (cx: number, cz: number, r: number) => (x: number, z: number) => Math.hypot(x - cx, z - cz) <= r;
 
+const EDGE = 2.5;
+const B = WORLD.playable;
+
 /** Checked in order; the first match wins. */
 const AUTHORED: Zone[] = [
+  // The playable area ends at an invisible boundary; say so rather than leave the player guessing.
+  { name: 'Edge of the simulated campus', contains: (x, z) => x < B.minX + EDGE || x > B.maxX - EDGE || z < B.minZ + EDGE || z > B.maxZ - EDGE },
   { name: 'Sather Gate', contains: (x, z) => Math.abs(x) < 12 && z > -6 && z < 9 },
   { name: 'Sather Gate Bridge', contains: (x, z) => Math.abs(x) < 8 && z <= -6 && z > -30 },
   { name: "Ludwig's Fountain", contains: within(LUDWIGS_FOUNTAIN.x, LUDWIGS_FOUNTAIN.z, LUDWIGS_FOUNTAIN.radius + 3) },
