@@ -40,6 +40,20 @@ export const runtime = {
     drawCalls: 0,
     triangles: 0,
   },
+  /**
+   * Photo mode: a fixed camera used to compare the game with reference
+   * photographs. Driven by the debug API and scripts/capture-screenshots.
+   */
+  photo: {
+    active: false,
+    x: 0,
+    y: 0,
+    z: 0,
+    tx: 0,
+    ty: 0,
+    tz: 0,
+    fov: 50,
+  },
   /** Seconds since the render loop started. */
   time: 0,
 };

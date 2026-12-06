@@ -680,3 +680,9 @@ kbd {
     height: 150px;
   }
 }
+
+/* Photo mode (reference-photo comparisons): the picture only. */
+.photo-mode .hud,
+.photo-mode .entry {
+  display: none !important;
+}

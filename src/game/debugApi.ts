@@ -3,6 +3,7 @@
  * development builds or when the page is opened with `?debug`. The automated
  * end-to-end test drives and inspects the game through it.
  */
+import { WORLD } from '../../shared/constants';
 import { net } from '../net/NetworkClient';
 import { useChat } from '../state/chat';
 import { useHud } from '../state/hud';
@@ -53,6 +54,34 @@ export function installDebugApi(): void {
       runtime.camera.yaw = yaw;
       if (pitch !== undefined) runtime.camera.pitch = pitch;
       if (distance !== undefined) runtime.camera.distance = distance;
+    },
+    /**
+     * Photo mode. Puts the camera `eye` metres above the ground at (x, z), looking at a point
+     * `h` metres above the ground at (lookAt.x, lookAt.z), hides the interface and the local
+     * avatar, and moves the player underneath so detail levels and shadows follow the view.
+     */
+    photo(view: { x: number; z: number; eye?: number; lookAt: { x: number; z: number; h?: number }; fov?: number; standAt?: { x: number; z: number } }) {
+      const p = runtime.photo;
+      p.x = view.x;
+      p.z = view.z;
+      p.y = heightAt(view.x, view.z) + (view.eye ?? 1.65);
+      p.tx = view.lookAt.x;
+      p.tz = view.lookAt.z;
+      p.ty = heightAt(view.lookAt.x, view.lookAt.z) + (view.lookAt.h ?? 1.65);
+      p.fov = view.fov ?? 50;
+      p.active = true;
+      document.body.classList.add('photo-mode');
+      const stand = view.standAt ?? view;
+      playerCommands.teleport = { x: stand.x, z: stand.z };
+      return { x: p.x, y: p.y, z: p.z };
+    },
+    photoOff() {
+      runtime.photo.active = false;
+      document.body.classList.remove('photo-mode');
+    },
+    /** Extent of the walkable world, so tools can tell whether a point exists in this build. */
+    bounds() {
+      return { ...WORLD.playable };
     },
     setQuality(quality: Quality) {
       useSettings.getState().setQuality(quality);

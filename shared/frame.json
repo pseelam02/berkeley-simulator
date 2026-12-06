@@ -1,0 +1,19 @@
+{
+  "description": "Definition of the campus frame used by the game, the server and every data script. Positions are metres on a local tangent plane.",
+  "origin": {
+    "lat": 37.8702403,
+    "lon": -122.259509,
+    "what": "Sather Gate (OpenStreetMap node 288992419)"
+  },
+  "rotationDeg": 9.25,
+  "rotationMeaning": "+x (campus east) is true east rotated this many degrees counter-clockwise, so the Sproul Plaza / Sather Road axis runs along -z (campus north).",
+  "horizontalDatum": "NAD83(2011), treated as identical to OpenStreetMap's WGS84 coordinates (see docs/GEOGRAPHIC_DATA.md for the measured agreement)",
+  "verticalDatum": "NAVD88 metres; y = 0 is the ground at the origin",
+  "extent": {
+    "minX": -700,
+    "maxX": 920,
+    "minZ": -700,
+    "maxZ": 330
+  },
+  "extentMeaning": "Everything that is modelled, including the non-walkable surroundings: downtown blocks west of Oxford Street, Northside, Memorial Stadium and the foot of the hills to the east, and the first blocks south of Bancroft Way."
+}

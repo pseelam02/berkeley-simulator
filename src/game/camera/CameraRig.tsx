@@ -53,6 +53,21 @@ export function CameraRig() {
     const cam = runtime.camera;
     const playing = useSession.getState().phase === 'playing' && runtime.player.active;
 
+    const photo = runtime.photo;
+    if (photo.active) {
+      camera.position.set(photo.x, photo.y, photo.z);
+      camera.lookAt(photo.tx, photo.ty, photo.tz);
+      if (Math.abs(camera.fov - photo.fov) > 0.01) {
+        camera.fov = photo.fov;
+        camera.updateProjectionMatrix();
+      }
+      cam.x = photo.x;
+      cam.y = photo.y;
+      cam.z = photo.z;
+      s.blend = 1;
+      return;
+    }
+
     cinematicPose(runtime.time, _cinePos, _cineLook);
 
     if (playing) {

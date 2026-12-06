@@ -1,0 +1,117 @@
+{
+ "capturedAt": "2026-12-06T20:35:54.180Z",
+ "quality": "high",
+ "size": "1280x720",
+ "url": "http://localhost:5173/?debug=1",
+ "shots": [
+  {
+   "id": "sather-gate-from-sproul",
+   "title": "Sather Gate from Sproul Plaza",
+   "file": "research/comparisons/before/sather-gate-from-sproul.jpg",
+   "fps": 60,
+   "drawCalls": 273,
+   "triangles": 289637
+  },
+  {
+   "id": "sather-gate-facing-sproul",
+   "title": "Sather Gate from the bridge, looking south to Sproul Plaza",
+   "file": "research/comparisons/before/sather-gate-facing-sproul.jpg",
+   "fps": 60,
+   "drawCalls": 210,
+   "triangles": 234358
+  },
+  {
+   "id": "upper-sproul",
+   "title": "Upper Sproul Plaza looking north",
+   "file": "research/comparisons/before/upper-sproul.jpg",
+   "fps": 60,
+   "drawCalls": 304,
+   "triangles": 306617
+  },
+  {
+   "id": "sproul-hall",
+   "title": "Sproul Hall and the Mario Savio Steps from the plaza",
+   "file": "research/comparisons/before/sproul-hall.jpg",
+   "fps": 60,
+   "drawCalls": 201,
+   "triangles": 227998
+  },
+  {
+   "id": "lower-sproul",
+   "title": "Lower Sproul Plaza looking east to the Student Union",
+   "file": "research/comparisons/before/lower-sproul.jpg",
+   "fps": 60,
+   "drawCalls": 241,
+   "triangles": 250524
+  },
+  {
+   "id": "campanile-from-esplanade",
+   "title": "The Campanile from its esplanade",
+   "file": "research/comparisons/before/campanile-from-esplanade.jpg",
+   "fps": 60,
+   "drawCalls": 153,
+   "triangles": 223262
+  },
+  {
+   "id": "campanile-from-memorial-glade",
+   "title": "The Campanile from Memorial Glade",
+   "file": "research/comparisons/before/campanile-from-memorial-glade.jpg",
+   "fps": 60,
+   "drawCalls": 228,
+   "triangles": 278257
+  },
+  {
+   "id": "doe-from-memorial-glade",
+   "title": "Doe Library north front from Memorial Glade",
+   "file": "research/comparisons/before/doe-from-memorial-glade.jpg",
+   "fps": 60,
+   "drawCalls": 268,
+   "triangles": 300889
+  },
+  {
+   "id": "wheeler-hall",
+   "title": "Wheeler Hall south front",
+   "file": "research/comparisons/before/wheeler-hall.jpg",
+   "fps": 60,
+   "drawCalls": 259,
+   "triangles": 310505
+  },
+  {
+   "id": "dwinelle-hall",
+   "title": "Dwinelle Hall from Dwinelle Plaza",
+   "file": "research/comparisons/before/dwinelle-hall.jpg",
+   "fps": 60,
+   "drawCalls": 186,
+   "triangles": 230793
+  },
+  {
+   "id": "strawberry-creek",
+   "title": "Strawberry Creek from the Sather Gate bridge, looking east",
+   "file": "research/comparisons/before/strawberry-creek.jpg",
+   "fps": 60,
+   "drawCalls": 226,
+   "triangles": 261254
+  },
+  {
+   "id": "faculty-glade",
+   "title": "Faculty Glade",
+   "skipped": "camera position is outside the world of this build"
+  },
+  {
+   "id": "telegraph-entrance",
+   "title": "Campus entrance at Telegraph and Bancroft",
+   "file": "research/comparisons/before/telegraph-entrance.jpg",
+   "fps": 60,
+   "drawCalls": 299,
+   "triangles": 297461
+  },
+  {
+   "id": "campus-aerial",
+   "title": "Aerial overview of the campus core, looking north-east",
+   "file": "research/comparisons/before/campus-aerial.jpg",
+   "fps": 60,
+   "drawCalls": 248,
+   "triangles": 231827
+  }
+ ]
+}

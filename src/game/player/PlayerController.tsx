@@ -206,6 +206,7 @@ export function PlayerController() {
     p.anim = airborne ? ANIM.air : p.speed > MOVE.runThreshold ? ANIM.run : p.speed > 0.4 ? ANIM.walk : ANIM.idle;
 
     // --- pose the avatar
+    rig.root.visible = !runtime.photo.active;
     rig.root.position.set(p.x, p.y, p.z);
     rig.root.rotation.y = p.yaw;
     rig.update(dt, { speed: p.speed, grounded: !airborne, verticalSpeed: mo.vy });
