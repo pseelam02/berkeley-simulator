@@ -14,9 +14,10 @@
  * `heightAt` interpolates exactly the same triangles the terrain mesh and its
  * physics collider use, so anything placed with it sits precisely on the ground.
  */
-import { campus, EXTENT, terrainMeta, terrainSamples } from '../data/campus';
+import { EXTENT, campus, cover, terrainMeta, terrainSamples } from '../data/campus';
 import type { Pt } from '../data/types';
 import { clamp, densify, distToRing, pointInRing, ringBounds, smoothstep } from '../geo';
+import { COVER } from '../data/types';
 import { GROUND_EDGES, GROUND_PADS } from '../sites';
 
 export const TERRAIN_STEP = terrainMeta.step;
@@ -147,6 +148,26 @@ function cutCreeks(): void {
       waterY.push(level);
     }
     creeks.push({ name: way.name, pts, waterY });
+    // The channel is hidden under trees in the aerial photograph, so the ground-cover map guesses
+    // at it. A creek bed is bare earth and stones, and its banks carry low planting, not lawn.
+    for (let k = 0; k < pts.length - 1; k++) {
+      const [x0, z0] = pts[k];
+      const [x1, z1] = pts[k + 1];
+      const steps = Math.max(1, Math.ceil(Math.hypot(x1 - x0, z1 - z0) / 0.5));
+      for (let j = 0; j < steps; j++) {
+        const cx = x0 + ((x1 - x0) * j) / steps;
+        const cz = z0 + ((z1 - z0) * j) / steps;
+        for (let dz = -4.5; dz <= 4.5; dz += 0.5) {
+          for (let dx = -4.5; dx <= 4.5; dx += 0.5) {
+            const d = Math.hypot(dx, dz);
+            if (d > 4.5) continue;
+            const kind = cover.at(cx + dx, cz + dz);
+            if (kind === COVER.asphalt || kind === COVER.concrete) continue;
+            cover.set(cx + dx, cz + dz, d < 2.0 ? COVER.earth : COVER.planting);
+          }
+        }
+      }
+    }
   }
 }
 

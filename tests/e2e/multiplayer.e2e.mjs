@@ -244,10 +244,18 @@ async function main() {
   const wall = (await a.state()).player;
   check('Sproul Hall wall blocks the player', wall.x > 35.5 && wall.x < 38.9, `stopped at x=${fmt(wall.x)}`);
   check('terrace is above plaza level', terraceY > 1.5, `y=${fmt(terraceY)}`);
-  await a.teleport(15, 80, -Math.PI / 2); // foot of the Savio Steps
-  await a.hold(['KeyW'], 3400); // long enough to reach the terrace even at a low frame rate
+  await a.teleport(11, 83.4, -Math.PI / 2); // on the plaza, in front of the Mario Savio Steps
+  const plazaY = (await a.state()).player.y;
+  await a.hold(['KeyW'], 6200); // three flights and two terraces, 24 m in all
   const climbed = (await a.state()).player;
-  check('stairs can be climbed', climbed.y > 1.9 && climbed.x > 25.5, `x=${fmt(climbed.x)} y=${fmt(climbed.y)}`);
+  check('the Savio Steps can be climbed to the portico', climbed.y - plazaY > 3.0 && climbed.x > 33, `x=${fmt(climbed.x)} rose ${fmt(climbed.y - plazaY)} m`);
+
+  await a.teleport(150.3, -172.7, -Math.PI / 2); // on Campanile Way, below the tower's west stair
+  const wayY = (await a.state()).player.y;
+  await a.hold(['KeyW'], 4600);
+  const podium = (await a.state()).player;
+  check('the Campanile stair climbs to the podium', podium.y - wayY > 2.6 && podium.x > 164 && podium.x < 173.5, `x=${fmt(podium.x)} rose ${fmt(podium.y - wayY)} m`);
+  await a.shot('04b-campanile');
   await a.setCamera(-Math.PI / 2, 0.12, 12);
   await sleep(500);
   await a.shot('04-sproul-hall');

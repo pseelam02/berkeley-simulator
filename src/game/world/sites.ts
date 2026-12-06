@@ -8,7 +8,7 @@
 import { buildingById } from './data/campus';
 import type { Pt } from './data/types';
 import { circleRing, pointInRing, rectRing, ringCentroid } from './geo';
-import { footprintSite, siteRect } from './site';
+import { footprintSite, siteRect, type Site } from './site';
 
 /** OSM ids of buildings that get special treatment. Ids are stable across renames. */
 export const BUILDING = {
@@ -140,9 +140,11 @@ const SPROUL_FORECOURT_RING: Pt[] = rectRing(12.2, 60.5, 39.5, 102);
 export const SAVIO_STEPS_RING: Pt[] = rectRing(12.9, 61.2, 38.6, 101.4);
 /**
  * Ground under the modelled steps is dropped out of the way (they are solid down to it); the
- * raised lawns either side of the narrower upper flights keep their surveyed height.
+ * raised lawns either side of the narrower upper flights keep their surveyed height. The ground
+ * is sampled every 2 m, so a pit must begin more than that inside the foot of a flight, or the
+ * walker meets a dip in front of the first step and cannot get onto it.
  */
-const SAVIO_PADS: Pt[][] = [rectRing(12.9, 61.6, 20.3, 101.0), rectRing(20.3, 66.8, 29.2, 95.9), rectRing(29.2, 68.4, 38.6, 94.2)];
+const SAVIO_PADS: Pt[][] = [rectRing(14.7, 61.6, 20.3, 101.0), rectRing(20.3, 66.8, 29.2, 95.9), rectRing(29.2, 68.4, 38.6, 94.2)];
 
 /**
  * The map has several small paved polygons in front of Sproul Hall. They are
@@ -190,11 +192,85 @@ export const SATHER_BRIDGE = { start: 0.7, length: 28.9, width: 17.9, rise: 1.5 
 // ---------------------------------------------------------------------------
 // The Campanile and its esplanade
 // ---------------------------------------------------------------------------
-/** Front = the side facing west down Campanile Way. */
-export const CAMPANILE_SITE = footprintSite(buildingById(BUILDING.campanile)!.ring, [-1, 0]);
-/** Extent of the paved terrace around the tower, in the tower's own frame. */
-export const CAMPANILE_TERRACE = { x0: -17, x1: 18, z0: -20, z1: 20 } as const;
-export const CAMPANILE_TERRACE_RING = siteRect(CAMPANILE_SITE, CAMPANILE_TERRACE.x0, CAMPANILE_TERRACE.z0, CAMPANILE_TERRACE.x1, CAMPANILE_TERRACE.z1);
+/**
+ * Sather Tower. Position and rotation from the map footprint (checked against LiDAR); sizes and
+ * levels as documented in research/buildings/campanile: the 1914 engineering description, LiDAR
+ * (cornice, parapet, drum, obelisk tips, top) and a telephoto photograph scaled to those levels.
+ * Heights are above the podium paving, which is 16.04 m above the Sather Gate datum (LiDAR).
+ */
+export const CAMPANILE = {
+  x: 178.1,
+  z: -175.6,
+  /** The tower and its esplanade are turned 6 degrees from the Sproul Plaza axis. */
+  rotY: 0.105,
+  podiumY: 16.04,
+  /** 33 ft square at the base, 30 ft 6 in at the top of the shaft. */
+  baseWidth: 10.06,
+  topWidth: 9.3,
+  drumWidth: 7.4,
+  pyramidBase: 6.8,
+  pyramidTop: 1.4,
+  levels: {
+    /** Centres of the seven slit windows (estimated from photographs: even spacing of about 7.5 m). */
+    slits: [2.7, 10, 17.5, 25, 32.5, 40, 47.5],
+    clock: 54,
+    /** 189 ft 6 in. */
+    shaftTop: 57.8,
+    belfryFloor: 59.5,
+    sill: 61,
+    archSpring: 66.55,
+    archCrown: 67.4,
+    /** 224 ft 2 in. */
+    friezeFoot: 68.3,
+    cornice: 70.2,
+    parapet: 72.7,
+    pyramidFoot: 76,
+    obeliskTip: 77.4,
+    lanternFoot: 87.6,
+    /** Highest LiDAR return; equals the 303 ft of the 1914 description. (The university quotes 307 ft.) */
+    top: 92.4,
+  },
+  /** The podium, in the tower's own frame: x = its east, z = its south. From the map and LiDAR profiles. */
+  podium: {
+    /** Half-size of the pale paving round the tower. */
+    paved: 12,
+    /** Corner walls carrying the balustrades (map), each an L. */
+    walls: [
+      [[-17.6, -3.7], [-17.8, -17.0], [-12.9, -17.1]],
+      [[11.6, -18.3], [17.4, -18.4], [17.6, -4.6]],
+      [[17.9, 4.1], [18.1, 16.6], [12.7, 16.7]],
+      [[-12.1, 17.7], [-17.5, 17.7], [-17.5, 4.1]],
+    ] as Pt[][],
+    /** 22 brick steps, 7.7 m wide, climbing 3.1 m (map: step count and width; LiDAR: levels). */
+    westStair: { foot: -22.6, top: -12.2, footY: -3.26, topY: -0.2, width: 7.3 },
+    /** Two flights side by side on the south (map), dropping 1.4 m (LiDAR). Their width is estimated. */
+    southStairs: { x: [-3.0, 4.1], top: 15.8, foot: 21.2, topY: -0.3, footY: -1.72, width: 2.4 },
+    /** Steps down to the road at the north end of the esplanade (map; LiDAR: 1.67 m). Width estimated. */
+    northSteps: { x: -1.65, foot: -83.0, top: -78.0, footY: -2.18, topY: -0.51, width: 5.2 },
+    /** Entrance canopy on the north face: plan from the map, 3.0 m high (LiDAR). */
+    canopy: { x0: -2.8, x1: 2.5, z0: -10.3, z1: -5.3, height: 3.0 },
+    lincoln: [1.3, 5.75] as Pt,
+    howard: [0.05, -15.0] as Pt,
+    /** The "4.0 Ball" at the crossing of the esplanade's walks: x, z and height relative to the podium. */
+    ball: [-0.9, -45.6, -0.42] as [number, number, number],
+    /** Brick walks of the esplanade as rectangles [x0, z0, x1, z1] (map centre lines; widths from the aerial photograph). */
+    walks: [
+      [-2.9, -78, 2.3, -12],
+      [-14.2, -25.0, 13.1, -22.0],
+      [-14.4, -48.0, 13.0, -43.2],
+      [-14.2, -68.3, 12.4, -65.3],
+      [-14.0, -66.8, -11.0, -23.5],
+      [9.8, -66.8, 12.8, -23.5],
+    ] as Array<[number, number, number, number]>,
+  },
+} as const;
+
+/** The tower's own frame: +x = its east, +z = its south. */
+export const CAMPANILE_SITE: Site = { cx: CAMPANILE.x, cz: CAMPANILE.z, rotY: CAMPANILE.rotY, width: CAMPANILE.baseWidth, depth: CAMPANILE.baseWidth };
+/** The level paved square the tower stands on. */
+export const CAMPANILE_TERRACE_RING = siteRect(CAMPANILE_SITE, -12.5, -12.5, 12.5, 12.5);
+/** The whole composition: podium, stairs and the esplanade of plane trees running north. */
+export const CAMPANILE_ESPLANADE_RING = siteRect(CAMPANILE_SITE, -19, -84, 16.5, 22);
 
 // ---------------------------------------------------------------------------
 // Doe Memorial Library
@@ -212,12 +288,13 @@ export const DOE_FORECOURT_RING = siteRect(DOE_SITE, -DOE_FORECOURT.halfWidth, D
 export const KEEP_CLEAR: Pt[][] = [
   SPROUL_FORECOURT_RING,
   rectRing(-16, -33, 16.5, 7), // Sather Gate, its balustrades and its bridge
-  CAMPANILE_TERRACE_RING,
+  CAMPANILE_ESPLANADE_RING,
   DOE_FORECOURT_RING,
 ];
 
 /** Structures the map does not record as buildings; LiDAR "trees" found on them are their own tops. */
 const NO_TREES: Pt[][] = [
+  CAMPANILE_TERRACE_RING,
   rectRing(SATHER_GATE.x - 10.5, SATHER_GATE.z - 1.8, SATHER_GATE.x + 10.5, SATHER_GATE.z + 1.8),
   rectRing(SATHER_GATE.x - 8.6, SATHER_GATE.z - SATHER_BRIDGE.length, SATHER_GATE.x + 8.6, SATHER_GATE.z - 1),
 ];
@@ -268,8 +345,12 @@ export interface GroundPad {
  * which rises about 0.6 m towards Sproul Hall and falls again to Bancroft Way.
  */
 export const GROUND_PADS: GroundPad[] = [
-  ...SAVIO_PADS.map((ring, i) => ({ id: `savio-steps-${i}`, ring, y: LEVEL.sproulPlaza - 0.35, flat: 0, falloff: 0.7 })),
+  ...SAVIO_PADS.map((ring, i) => ({ id: `savio-steps-${i}`, ring, y: LEVEL.sproulPlaza - 0.35, flat: 0, falloff: 0.5 })),
   { id: 'ludwigs-fountain', ring: circleRing(LUDWIGS_FOUNTAIN.x, LUDWIGS_FOUNTAIN.z, LUDWIGS_FOUNTAIN.radius + 0.6), y: 'auto', flat: 0.5, falloff: 3 },
-  { id: 'campanile-terrace', ring: CAMPANILE_TERRACE_RING, y: 'auto', flat: 1, falloff: 5 },
+  { id: 'campanile-terrace', ring: CAMPANILE_TERRACE_RING, y: CAMPANILE.podiumY, flat: 0.5, falloff: 4.5 },
+  // The ground under the modelled stairs is dropped out of their way.
+  { id: 'campanile-west-stair', ring: siteRect(CAMPANILE_SITE, -19.6, -3.5, -12.6, 3.5), y: CAMPANILE.podiumY - 3.7, flat: 0, falloff: 0.4 },
+  { id: 'campanile-south-stairs', ring: siteRect(CAMPANILE_SITE, -4.1, 16.2, 5.2, 18.4), y: CAMPANILE.podiumY - 2.1, flat: 0, falloff: 0.4 },
+  { id: 'campanile-north-steps', ring: siteRect(CAMPANILE_SITE, -4.1, -80.2, 0.8, -78.4), y: CAMPANILE.podiumY - 2.5, flat: 0, falloff: 0.4 },
   { id: 'doe-forecourt', ring: DOE_FORECOURT_RING, y: 'auto', flat: 1, falloff: 5 },
 ];

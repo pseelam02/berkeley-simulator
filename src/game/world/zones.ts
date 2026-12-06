@@ -13,6 +13,7 @@ import { pathWidth } from './campus/pathStyle';
 import {
   BUILDING,
   BUILDING_NAME_OVERRIDES,
+  CAMPANILE_ESPLANADE_RING,
   CAMPANILE_TERRACE_RING,
   DOE_FORECOURT_RING,
   HIDDEN_BUILDINGS,
@@ -43,6 +44,7 @@ const AUTHORED: Zone[] = [
   { name: 'Upper Sproul Plaza', contains: (x, z) => pointInRing(x, z, SPROUL_PLAZA_RING) || (x > -21 && x < 18 && z > 1 && z < 168) },
   { name: 'Bancroft & Telegraph', contains: (x, z) => z >= 168 && Math.abs(x) < 16 },
   { name: 'The Campanile', contains: inRing(CAMPANILE_TERRACE_RING) },
+  { name: 'Campanile Esplanade', contains: inRing(CAMPANILE_ESPLANADE_RING) },
   { name: 'Campanile Esplanade', contains: (x, z) => x > 146 && x < 194 && z > -248 && z < -190 },
   { name: 'Doe Memorial Library', contains: inRing(DOE_FORECOURT_RING) },
 ];

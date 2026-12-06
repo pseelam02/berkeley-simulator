@@ -54,6 +54,13 @@ export const cover = {
     if (ix < 0 || iz < 0 || ix >= this.width || iz >= this.height) return 0;
     return this.data[iz * this.width + ix];
   },
+  /** Overrides the class of one cell (used where hand-placed features know better than the aerial photo). */
+  set(x: number, z: number, kind: number): void {
+    const ix = Math.floor((x - EXTENT.minX) / this.res);
+    const iz = Math.floor((z - EXTENT.minZ) / this.res);
+    if (ix < 0 || iz < 0 || ix >= this.width || iz >= this.height) return;
+    this.data[iz * this.width + ix] = kind;
+  },
 };
 
 const buildingsById = new Map<string, CampusBuilding>(campus.buildings.map((b) => [b.id, b]));

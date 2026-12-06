@@ -75,6 +75,10 @@ export function installDebugApi(): void {
       playerCommands.teleport = { x: stand.x, z: stand.z };
       return { x: p.x, y: p.y, z: p.z };
     },
+    /** What a ray from (x, y, z) towards (dx, dy, dz) hits in the collision world, within `max` metres. */
+    probe(x: number, y: number, z: number, dx: number, dy: number, dz: number, max = 50) {
+      return runtime.probe ? runtime.probe(x, y, z, dx, dy, dz, max) : null;
+    },
     photoOff() {
       runtime.photo.active = false;
       document.body.classList.remove('photo-mode');

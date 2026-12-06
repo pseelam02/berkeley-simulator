@@ -1,5 +1,4 @@
-import { useFrame } from '@react-three/fiber';
-import { useMemo, useRef } from 'react';
+import { useMemo } from 'react';
 import * as THREE from 'three';
 import { EXTENT, terrainMeta } from '../world/data/campus';
 import { clamp, hash2, lerp, smoothstep } from '../world/geo';
@@ -103,76 +102,16 @@ function buildLand(): THREE.BufferGeometry {
   return geometry;
 }
 
-function buildCloud(seed: number): THREE.BufferGeometry {
-  const parts: THREE.BufferGeometry[] = [];
-  const puffs = 5 + Math.floor(hash2(seed, 1) * 4);
-  for (let i = 0; i < puffs; i++) {
-    const r = 0.55 + hash2(seed, i + 2) * 0.6;
-    const g = new THREE.IcosahedronGeometry(r, 1);
-    g.scale(1.25, 0.62, 1);
-    g.translate((i - puffs / 2) * 0.72 + hash2(i, seed) * 0.4, hash2(seed + 5, i) * 0.3, (hash2(i + 9, seed) - 0.5) * 1.1);
-    parts.push(g);
-  }
-  // Merge by hand: all parts share the same attributes.
-  const total = parts.reduce((n, g) => n + g.getAttribute('position').count, 0);
-  const positions = new Float32Array(total * 3);
-  let offset = 0;
-  for (const g of parts) {
-    positions.set(g.getAttribute('position').array as Float32Array, offset);
-    offset += g.getAttribute('position').count * 3;
-    g.dispose();
-  }
-  const merged = new THREE.BufferGeometry();
-  merged.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-  merged.computeVertexNormals();
-  return merged;
-}
-
-const CLOUD_COUNT = 22;
-const CLOUD_RANGE = 3200;
-
 /**
- * Everything beyond the playable campus: far ground falling away to the Bay,
- * the Berkeley hills to the east, and slow low-poly clouds.
+ * Everything beyond the playable campus: far ground falling away to the Bay
+ * and the Berkeley hills to the east. (Clouds are part of the sky.)
  */
 export function Backdrop() {
   const land = useMemo(buildLand, []);
-  const landMaterial = useMemo(() => new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true }), []);
-  const clouds = useRef<THREE.Group>(null);
-
-  const cloudSet = useMemo(() => {
-    const geometries = [0, 1, 2, 3].map((i) => buildCloud(i * 13 + 1));
-    const material = new THREE.MeshLambertMaterial({ color: '#ffffff', emissive: '#b8c8dc', emissiveIntensity: 0.55, flatShading: true, fog: false });
-    const items = Array.from({ length: CLOUD_COUNT }, (_, i) => {
-      const scale = 70 + hash2(i, 3) * 130;
-      return {
-        geometry: geometries[i % geometries.length],
-        position: [(hash2(i, 7) - 0.5) * 2 * CLOUD_RANGE, 330 + hash2(i, 11) * 260, (hash2(i, 17) - 0.5) * 2 * CLOUD_RANGE] as [number, number, number],
-        scale: [scale, scale * 0.8, scale] as [number, number, number],
-        rotation: hash2(i, 23) * Math.PI * 2,
-      };
-    });
-    return { material, items };
-  }, []);
-
-  // Clouds drift east and wrap around.
-  useFrame((_, dt) => {
-    const group = clouds.current;
-    if (!group) return;
-    for (const cloud of group.children) {
-      cloud.position.x += dt * 5.5;
-      if (cloud.position.x > CLOUD_RANGE) cloud.position.x -= CLOUD_RANGE * 2;
-    }
-  });
-
+  const landMaterial = useMemo(() => new THREE.MeshLambertMaterial({ vertexColors: true }), []);
   return (
     <group name="backdrop">
       <mesh geometry={land} material={landMaterial} />
-      <group ref={clouds}>
-        {cloudSet.items.map((cloud, i) => (
-          <mesh key={i} geometry={cloud.geometry} material={cloudSet.material} position={cloud.position} scale={cloud.scale} rotation={[0, cloud.rotation, 0]} />
-        ))}
-      </group>
     </group>
   );
 }

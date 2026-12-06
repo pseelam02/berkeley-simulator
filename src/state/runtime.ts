@@ -56,6 +56,11 @@ export const runtime = {
   },
   /** Seconds since the render loop started. */
   time: 0,
+  /**
+   * Casts a ray through the collision world (set by the player controller once physics is up).
+   * Returns the distance to the first solid thing and what it is, or null.
+   */
+  probe: null as null | ((x: number, y: number, z: number, dx: number, dy: number, dz: number, max: number) => { distance: number; shape: string; at: [number, number, number]; size: number[] } | null),
 };
 
 export type Runtime = typeof runtime;

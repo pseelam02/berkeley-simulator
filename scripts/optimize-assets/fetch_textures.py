@@ -34,6 +34,10 @@ ASSETS = {
 }
 
 
+# How far each photograph's contrast is reduced (0 = as shot).
+SOFTEN = {"concrete": 0.55, "asphalt": 0.3}
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     CACHE.mkdir(parents=True, exist_ok=True)
@@ -51,6 +55,11 @@ def main():
                     continue
                 member = next(n for n in zf.namelist() if n.endswith(suffix))
                 im = Image.open(io.BytesIO(zf.read(member))).convert("RGB").resize((1024, 1024), Image.LANCZOS)
+                if out_suffix == "color" and name in SOFTEN:
+                    # The photograph is of a coarser finish than the surface it stands for: keep its
+                    # grain but pull every pixel part of the way towards the average colour.
+                    mean = Image.new("RGB", im.size, im.resize((1, 1), Image.BOX).getpixel((0, 0)))
+                    im = Image.blend(im, mean, SOFTEN[name])
                 dest = OUT / f"{name}_{out_suffix}.jpg"
                 im.save(dest, quality=quality, optimize=True)
                 files.append({"file": str(dest.relative_to(ROOT)), "bytes": dest.stat().st_size})

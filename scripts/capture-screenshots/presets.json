@@ -78,17 +78,32 @@
    "fov": 60
   },
   {
-   "id": "campanile-from-esplanade",
-   "title": "The Campanile from its esplanade",
+   "id": "campanile-from-campanile-way",
+   "title": "The Campanile from the foot of its west stair (the classic view)",
    "camera": {
-    "x": 136,
-    "z": -178,
+    "x": 146,
+    "z": -171,
     "eye": 1.65
    },
    "lookAt": {
-    "x": 180,
-    "z": -178,
-    "h": 42
+    "x": 178.1,
+    "z": -175.6,
+    "h": 30
+   },
+   "fov": 80
+  },
+  {
+   "id": "campanile-from-esplanade",
+   "title": "The Campanile from the central walk of its esplanade",
+   "camera": {
+    "x": 172.0,
+    "z": -230.2,
+    "eye": 1.65
+   },
+   "lookAt": {
+    "x": 178.1,
+    "z": -175.6,
+    "h": 30
    },
    "fov": 75
   },
@@ -154,18 +169,19 @@
   },
   {
    "id": "strawberry-creek",
-   "title": "Strawberry Creek and the Sather Gate bridge from the south bank",
+   "title": "Strawberry Creek from the Sather Gate bridge, looking upstream",
    "camera": {
-    "x": 30,
-    "z": -6,
-    "eye": 1.65
+    "x": 7.4,
+    "z": -15,
+    "eye": 2.4
    },
    "lookAt": {
-    "x": 8,
-    "z": -14,
-    "h": 0.5
+    "x": 45,
+    "z": -22,
+    "h": -2.5
    },
-   "fov": 55
+   "fov": 60,
+   "note": "Camera stands on the bridge deck, about 0.8 m above the ground the terrain reports here."
   },
   {
    "id": "faculty-glade",

@@ -73,7 +73,8 @@ function drawAtlas(kind: 'leaf' | 'needle' | 'gum', bark: [string, string]): THR
         }
       }
     } else {
-      const count = kind === 'gum' ? 60 : 135;
+      // Leaves are drawn near their real size: about 20 cm on a mature tree.
+      const count = kind === 'gum' ? 130 : 380;
       for (let k = 0; k < count; k++) {
         // Leaves crowd the middle of the cluster and thin out to a ragged edge.
         const r = Math.pow(rng(), 0.62) * (CELL * 0.47);
@@ -81,7 +82,7 @@ function drawAtlas(kind: 'leaf' | 'needle' | 'gum', bark: [string, string]): THR
         const x = Math.cos(a) * r * (kind === 'gum' ? 0.8 : 1);
         const y = Math.sin(a) * r;
         const front = k / count;
-        const size = kind === 'gum' ? 15 + rng() * 11 : 8.5 + rng() * 8;
+        const size = kind === 'gum' ? 9 + rng() * 6 : 4.6 + rng() * 4.4;
         const hue = kind === 'gum' ? 84 + rng() * 26 : 80 + rng() * 34;
         const sat = kind === 'gum' ? 15 + rng() * 14 : 32 + rng() * 24;
         const light = (kind === 'gum' ? 25 : 17) + front * 19 + rng() * 9;

@@ -82,7 +82,8 @@ export function Game() {
       camera={{ fov: 46, near: 0.5, far: 6000, position: [0.6, 3, 44] }}
       onCreated={({ gl }) => {
         gl.toneMapping = THREE.ACESFilmicToneMapping;
-        gl.toneMappingExposure = 1.0;
+        // Exposed as a camera would be for a sunny day: white walls in full sun sit just under clipping.
+        gl.toneMappingExposure = 0.8;
       }}
     >
       <FrameClock />

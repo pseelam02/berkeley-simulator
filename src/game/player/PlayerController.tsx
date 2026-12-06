@@ -80,6 +80,19 @@ export function PlayerController() {
         .setTranslation(spawn.x, spawn.y + HALF_HEIGHT + SKIN, spawn.z)
         .setCollisionGroups(COLLIDE.player),
     );
+    // For the debug API: what would a ray through the collision world hit?
+    runtime.probe = (x, y, z, dx, dy, dz, max) => {
+      const len = Math.hypot(dx, dy, dz) || 1;
+      const ray = new rapier.Ray({ x, y, z }, { x: dx / len, y: dy / len, z: dz / len });
+      const hit = world.castRay(ray, max, true, undefined, undefined, collider);
+      if (!hit) return null;
+      const c = hit.collider;
+      const t = c.translation();
+      const shape = c.shape as unknown as { type: number; halfExtents?: { x: number; y: number; z: number }; radius?: number; halfHeight?: number };
+      const names: Record<number, string> = { 0: 'ball', 1: 'box', 2: 'capsule', 6: 'trimesh', 7: 'heightfield', 10: 'cylinder' };
+      const size = shape.halfExtents ? [shape.halfExtents.x, shape.halfExtents.y, shape.halfExtents.z] : shape.radius !== undefined ? [shape.radius, shape.halfHeight ?? 0] : [];
+      return { distance: hit.timeOfImpact, shape: names[shape.type] ?? String(shape.type), at: [t.x, t.y, t.z], size };
+    };
     const controller = world.createCharacterController(SKIN);
     controller.setUp({ x: 0, y: 1, z: 0 });
     controller.setSlideEnabled(true);

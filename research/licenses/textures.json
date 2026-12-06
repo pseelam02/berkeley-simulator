@@ -42,7 +42,7 @@
   "files": [
    {
     "file": "src/assets/textures/asphalt_color.jpg",
-    "bytes": 348033
+    "bytes": 281975
    }
   ],
   "accessed": "2026-12-06"
@@ -58,7 +58,7 @@
   "files": [
    {
     "file": "src/assets/textures/concrete_color.jpg",
-    "bytes": 422472
+    "bytes": 263252
    }
   ],
   "accessed": "2026-12-06"
