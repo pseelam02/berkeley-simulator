@@ -1,0 +1,236 @@
+import { useEffect, useState } from 'react';
+import { isTyping } from '../game/input/keyboard';
+import { locationAt } from '../game/world/zones';
+import { useChat } from '../state/chat';
+import { useHud } from '../state/hud';
+import { usePlayers } from '../state/players';
+import { runtime } from '../state/runtime';
+import { useSession } from '../state/session';
+import { useSettings, type Quality } from '../state/settings';
+import { Chat } from './Chat';
+import { Minimap } from './Minimap';
+
+function toggleFullscreen(): void {
+  if (document.fullscreenElement) void document.exitFullscreen();
+  else void document.documentElement.requestFullscreen().catch(() => {});
+}
+
+/** Keyboard shortcuts for the interface (movement keys live in game/input/keyboard.ts). */
+function useHotkeys(): void {
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (isTyping() || e.metaKey || e.ctrlKey || e.altKey) return;
+      const hud = useHud.getState();
+      switch (e.code) {
+        case 'Enter':
+        case 'KeyT':
+        case 'Slash':
+          e.preventDefault();
+          useChat.getState().setOpen(true);
+          break;
+        case 'KeyM':
+          hud.set({ mapExpanded: !hud.mapExpanded });
+          break;
+        case 'KeyH':
+          hud.set({ controlsVisible: !hud.controlsVisible });
+          break;
+        case 'KeyF':
+          toggleFullscreen();
+          break;
+        case 'Escape':
+          if (hud.mapExpanded || hud.settingsOpen) hud.set({ mapExpanded: false, settingsOpen: false });
+          break;
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
+}
+
+/** Works out which named place the player is standing in, a few times a second. */
+function useLocationTracker(): void {
+  useEffect(() => {
+    const update = () => {
+      const p = runtime.player;
+      if (!p.active) return;
+      const name = locationAt(p.x, p.z);
+      if (name !== useHud.getState().location) useHud.getState().set({ location: name });
+    };
+    update();
+    const id = window.setInterval(update, 250);
+    return () => window.clearInterval(id);
+  }, []);
+}
+
+function LocationBadge() {
+  const location = useHud((s) => s.location);
+  return (
+    <div className="hud-pill location" data-testid="location">
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+        <path
+          fill="currentColor"
+          d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.6A2.6 2.6 0 1 1 12 6.4a2.6 2.6 0 0 1 0 5.2Z"
+        />
+      </svg>
+      <span key={location} className="location-name">
+        {location}
+      </span>
+    </div>
+  );
+}
+
+function OnlineCount() {
+  const joined = useSession((s) => s.joined);
+  const connection = useSession((s) => s.connection);
+  const others = usePlayers((s) => s.roster.length);
+  const state = joined ? 'online' : connection === 'offline' ? 'offline' : 'connecting';
+  const label = joined ? `${others + 1} online` : state === 'offline' ? 'Offline · solo' : 'Connecting…';
+  return (
+    <div className={`hud-pill online online--${state}`} data-testid="online-count" title={joined ? 'Players in this world' : 'Not connected to the server'}>
+      <span className="status-dot" />
+      {label}
+    </div>
+  );
+}
+
+function FpsReadout() {
+  const [text, setText] = useState('');
+  useEffect(() => {
+    const id = window.setInterval(() => {
+      const perf = runtime.perf;
+      setText(`${Math.round(perf.fps)} fps · ${perf.drawCalls} draws · ${(perf.triangles / 1000).toFixed(0)}k tris`);
+    }, 500);
+    return () => window.clearInterval(id);
+  }, []);
+  return <div className="fps">{text}</div>;
+}
+
+const QUALITY_LABELS: Array<[Quality, string]> = [
+  ['low', 'Low'],
+  ['medium', 'Medium'],
+  ['high', 'High'],
+];
+
+function SettingsPopover() {
+  const settings = useSettings();
+  return (
+    <div className="settings" role="dialog" aria-label="Settings">
+      <div className="settings-row">
+        <span className="settings-label">Graphics</span>
+        <div className="segmented">
+          {QUALITY_LABELS.map(([value, label]) => (
+            <button key={value} type="button" className={settings.quality === value ? 'is-active' : ''} onClick={() => settings.setQuality(value)}>
+              {label}
+            </button>
+          ))}
+        </div>
+      </div>
+      <label className="settings-row">
+        <span className="settings-label">Mouse sensitivity</span>
+        <input type="range" min="0.3" max="2.5" step="0.05" value={settings.sensitivity} onChange={(e) => settings.setSensitivity(Number(e.target.value))} />
+      </label>
+      <label className="settings-row settings-row--check">
+        <input type="checkbox" checked={settings.invertY} onChange={(e) => settings.setInvertY(e.target.checked)} />
+        <span>Invert vertical look</span>
+      </label>
+      <label className="settings-row settings-row--check">
+        <input type="checkbox" checked={settings.showFps} onChange={(e) => settings.setShowFps(e.target.checked)} />
+        <span>Show frame rate</span>
+      </label>
+    </div>
+  );
+}
+
+const CONTROLS: Array<[string, string]> = [
+  ['W A S D', 'Move'],
+  ['Mouse', 'Look around'],
+  ['Shift', 'Sprint'],
+  ['Space', 'Jump'],
+  ['Enter', 'Chat'],
+  ['M', 'Campus map'],
+  ['Esc', 'Release mouse'],
+];
+
+function ControlsGuide() {
+  const visible = useHud((s) => s.controlsVisible);
+  if (!visible) {
+    return (
+      <button className="hud-pill controls-toggle" type="button" onClick={() => useHud.getState().set({ controlsVisible: true })}>
+        <kbd>H</kbd> Controls
+      </button>
+    );
+  }
+  return (
+    <div className="controls">
+      <div className="controls-head">
+        <span>Controls</span>
+        <button type="button" onClick={() => useHud.getState().set({ controlsVisible: false })} aria-label="Hide controls">
+          <kbd>H</kbd> hide
+        </button>
+      </div>
+      <dl>
+        {CONTROLS.map(([keys, action]) => (
+          <div key={action} className="controls-row">
+            <dt>
+              <kbd>{keys}</kbd>
+            </dt>
+            <dd>{action}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  );
+}
+
+/** In-game interface: location, player count, minimap, chat, controls and settings. */
+export function Hud() {
+  const pointerLocked = useHud((s) => s.pointerLocked);
+  const settingsOpen = useHud((s) => s.settingsOpen);
+  const mapExpanded = useHud((s) => s.mapExpanded);
+  const chatOpen = useChat((s) => s.open);
+  const showFps = useSettings((s) => s.showFps);
+  useHotkeys();
+  useLocationTracker();
+
+  return (
+    <div className="hud">
+      <div className="hud-top">
+        <LocationBadge />
+        <div className="hud-top-right">
+          <OnlineCount />
+          <button
+            className={`hud-icon${settingsOpen ? ' is-active' : ''}`}
+            type="button"
+            aria-label="Settings"
+            title="Settings"
+            onClick={() => useHud.getState().set({ settingsOpen: !settingsOpen })}
+          >
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+              <path fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" d="M4 7h9M19 7h1M4 12h3M13 12h7M4 17h10M20 17h0" />
+              <circle cx="16" cy="7" r="2.2" fill="none" stroke="currentColor" strokeWidth="2" />
+              <circle cx="10" cy="12" r="2.2" fill="none" stroke="currentColor" strokeWidth="2" />
+              <circle cx="17" cy="17" r="2.2" fill="none" stroke="currentColor" strokeWidth="2" />
+            </svg>
+          </button>
+          <button className="hud-icon" type="button" aria-label="Fullscreen" title="Fullscreen (F)" onClick={toggleFullscreen}>
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+              <path fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />
+            </svg>
+          </button>
+        </div>
+      </div>
+      {settingsOpen && <SettingsPopover />}
+      {showFps && <FpsReadout />}
+
+      {!pointerLocked && !chatOpen && !mapExpanded && !settingsOpen && <div className="look-hint">Click the world to look around</div>}
+
+      <div className="hud-bottom-left">
+        <Chat />
+        <Minimap />
+      </div>
+      <div className="hud-bottom-right">
+        <ControlsGuide />
+      </div>
+    </div>
+  );
+}
