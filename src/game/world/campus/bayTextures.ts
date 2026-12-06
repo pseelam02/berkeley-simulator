@@ -60,6 +60,8 @@ export interface BaySpec {
   bands?: BayBand[];
   /** Colour of window frames and glazing bars. */
   frame?: string;
+  /** Colour of surrounds, sills, hoods and bands where it differs from the wall (stone dressings on brick). */
+  trim?: string;
   /** Brick bond instead of ashlar courses. */
   brick?: boolean;
   /** Fully glazed wall behind the openings' mullions (curtain wall). */
@@ -115,6 +117,7 @@ export function drawBay(spec: BaySpec, seed = 1): HTMLCanvasElement {
   const X = (x: number) => (x + spec.width / 2) * PPM;
   const Y = (y: number) => H - y * PPM;
   const rng = mulberry32(seed * 977 + 13);
+  const trim = (k: number) => (spec.trim ? shadeHex(spec.trim, k / 1.07) : shadeHex(spec.wall, k));
 
   // ---- wall
   g.fillStyle = spec.wall;
@@ -225,7 +228,7 @@ export function drawBay(spec: BaySpec, seed = 1): HTMLCanvasElement {
       g.lineJoin = 'miter';
       path();
       g.lineWidth = m * 2;
-      g.strokeStyle = shadeHex(spec.wall, 1.07);
+      g.strokeStyle = trim(1.07);
       g.stroke();
       g.restore();
       g.fillStyle = 'rgba(0,0,0,0.16)';
@@ -233,7 +236,7 @@ export function drawBay(spec: BaySpec, seed = 1): HTMLCanvasElement {
     }
     if (o.hood) {
       const hw = w + 0.5 * PPM;
-      g.fillStyle = shadeHex(spec.wall, 1.1);
+      g.fillStyle = trim(1.1);
       g.fillRect((x0 + x1) / 2 - hw / 2, yt - 0.34 * PPM, hw, 0.16 * PPM);
       g.fillStyle = 'rgba(0,0,0,0.3)';
       g.fillRect((x0 + x1) / 2 - hw / 2, yt - 0.18 * PPM, hw, 0.07 * PPM);
@@ -289,7 +292,7 @@ export function drawBay(spec: BaySpec, seed = 1): HTMLCanvasElement {
     g.restore();
     if (o.kind !== 'door' && o.kind !== 'panel') {
       // Sill: a light top edge with a shadow beneath.
-      g.fillStyle = shadeHex(spec.wall, 1.1);
+      g.fillStyle = trim(1.1);
       g.fillRect(x0 - 0.1 * PPM, yb, w + 0.2 * PPM, 0.09 * PPM);
       g.fillStyle = 'rgba(0,0,0,0.26)';
       g.fillRect(x0 - 0.1 * PPM, yb + 0.09 * PPM, w + 0.2 * PPM, 0.07 * PPM);
@@ -297,7 +300,7 @@ export function drawBay(spec: BaySpec, seed = 1): HTMLCanvasElement {
     if (o.balcony) {
       const bw = w + 0.5 * PPM;
       const bx = (x0 + x1) / 2 - bw / 2;
-      g.fillStyle = shadeHex(spec.wall, 1.08);
+      g.fillStyle = trim(1.08);
       g.fillRect(bx, yb, bw, 0.14 * PPM);
       g.fillStyle = 'rgba(0,0,0,0.3)';
       g.fillRect(bx, yb + 0.14 * PPM, bw, 0.12 * PPM);
@@ -317,7 +320,7 @@ export function drawBay(spec: BaySpec, seed = 1): HTMLCanvasElement {
   for (const band of spec.bands ?? []) {
     const yb = Y(band.y);
     const h = band.height * PPM;
-    g.fillStyle = band.color ?? shadeHex(spec.wall, 1.08);
+    g.fillStyle = band.color ?? trim(1.08);
     g.fillRect(0, yb - h, W, h);
     g.fillStyle = 'rgba(255,255,255,0.2)';
     g.fillRect(0, yb - h, W, Math.max(1.5, h * 0.16));

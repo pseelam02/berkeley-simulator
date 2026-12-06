@@ -5,6 +5,7 @@
  */
 import * as THREE from 'three';
 import { photoTexture } from '../photoTextures';
+import { drawBay, type BaySpec } from './bayTextures';
 
 export type FacadeKind = 'classical' | 'ribbon' | 'punched' | 'grid' | 'shop' | 'garage';
 
@@ -40,76 +41,35 @@ function glass(g: CanvasRenderingContext2D, x: number, y: number, w: number, h: 
   g.restore();
 }
 
-function draw(kind: FacadeKind, variant: number): HTMLCanvasElement {
+/**
+ * One storey of one bay for each family of building, in metres. Walls are drawn near white so
+ * the per-building wall colour (stored in vertex colours) tints them.
+ */
+const WALL = '#f0efec';
+const BAYS: Record<Exclude<FacadeKind, 'shop'>, BaySpec> = {
+  // Beaux-Arts: a tall many-paned window in a stone surround, a string course at each floor.
+  classical: { width: 4.2, height: 4.5, wall: WALL, courses: 0.5, openings: [{ sill: 1.05, width: 1.5, height: 2.75, panes: [3, 5], surround: true }], bands: [{ y: 0, height: 0.2 }] },
+  // Plain punched window, as on stucco halls, dormitories and apartments.
+  punched: { width: 3.6, height: 3.6, wall: WALL, openings: [{ sill: 0.95, width: 1.35, height: 1.75, panes: [2, 3] }] },
+  // Post-war: a strip of windows between concrete spandrels.
+  ribbon: { width: 5.2, height: 4.0, wall: WALL, openings: [{ sill: 1.0, width: 4.9, height: 1.85, panes: [4, 1] }], bands: [{ y: 0, height: 0.16 }, { y: 2.85, height: 0.1 }], frame: '#5d6468' },
+  // Curtain wall: glass from floor to floor behind thin mullions, an opaque band at each slab.
+  grid: { width: 4.0, height: 4.2, wall: WALL, curtain: true, pier: 0.14, pierColor: '#dfe3e4', openings: [], bands: [{ y: 0, height: 0.55, color: '#b9c3c8' }, { y: 2.5, height: 0.07, color: '#dfe3e4' }] },
+  // Open parking decks: a dark slot under each concrete band.
+  garage: { width: 6.0, height: 3.0, wall: WALL, openings: [{ sill: 1.1, width: 5.6, height: 1.55, kind: 'panel', color: '#23282c' }], bands: [{ y: 0, height: 0.2 }] },
+};
+/** Each texture holds this many different bays, so neighbouring windows are not identical. */
+const ACROSS = 4;
+const UP = 2;
+
+function drawShop(variant: number): HTMLCanvasElement {
   const canvas = document.createElement('canvas');
   canvas.width = canvas.height = SIZE;
   const g = canvas.getContext('2d')!;
   const S = SIZE;
   g.fillStyle = '#e6e6e6';
   g.fillRect(0, 0, S, S);
-
-  if (kind === 'classical') {
-    // Tall window with stone surround, sill and a string course at the floor line.
-    g.fillStyle = '#d2d2d2';
-    g.fillRect(0, 0, 8, S);
-    g.fillRect(S - 8, 0, 8, S);
-    g.fillStyle = '#f7f7f7';
-    g.fillRect(70, 38, 116, 180);
-    g.fillStyle = '#bdbdbd';
-    g.fillRect(70, 218, 116, 5);
-    glass(g, 82, 50, 92, 160);
-    g.fillStyle = '#eeeeee';
-    g.fillRect(126, 50, 4, 160);
-    g.fillRect(82, 104, 92, 4);
-    g.fillRect(82, 158, 92, 4);
-    g.fillStyle = '#fafafa';
-    g.fillRect(62, 26, 132, 13);
-    g.fillRect(64, 222, 128, 9);
-    g.fillStyle = '#c9c9c9';
-    g.fillRect(0, 244, S, 4);
-    g.fillStyle = '#f2f2f2';
-    g.fillRect(0, 248, S, 8);
-  } else if (kind === 'ribbon') {
-    // Mid-century strip windows over a plain spandrel.
-    glass(g, 14, 62, S - 28, 104, '#5f7c96', '#31445a');
-    g.fillStyle = '#f1f1f1';
-    for (const x of [14, 90, 166, S - 20]) g.fillRect(x, 62, 6, 104);
-    g.fillRect(14, 58, S - 28, 5);
-    g.fillRect(14, 165, S - 28, 6);
-    g.fillStyle = '#cfcfcf';
-    g.fillRect(0, 240, S, 5);
-    g.fillStyle = '#d9d9d9';
-    g.fillRect(0, 0, 5, S);
-  } else if (kind === 'punched') {
-    // Simple window, as on dormitories and apartments.
-    g.fillStyle = '#f4f4f4';
-    g.fillRect(74, 64, 108, 120);
-    glass(g, 82, 72, 92, 104, '#607a92', '#34465a');
-    g.fillStyle = '#f0f0f0';
-    g.fillRect(126, 72, 4, 104);
-    g.fillStyle = '#c4c4c4';
-    g.fillRect(70, 184, 116, 6);
-    g.fillStyle = '#d6d6d6';
-    g.fillRect(0, 246, S, 4);
-  } else if (kind === 'grid') {
-    // Curtain wall: mostly glass, thin mullions.
-    glass(g, 0, 0, S, S, '#6d8ba6', '#3a5068');
-    g.fillStyle = '#ededed';
-    g.fillRect(0, 0, S, 10);
-    g.fillRect(0, 0, 8, S);
-    g.fillRect(124, 0, 6, S);
-    g.fillStyle = 'rgba(20, 30, 45, 0.35)';
-    g.fillRect(0, 178, S, 78);
-    g.fillStyle = '#e2e2e2';
-    g.fillRect(0, 176, S, 5);
-  } else if (kind === 'garage') {
-    // Open parking decks: dark slot under a concrete band.
-    g.fillStyle = '#20252b';
-    g.fillRect(0, 70, S, 110);
-    g.fillStyle = '#d0d0d0';
-    g.fillRect(0, 176, S, 6);
-    g.fillRect(0, 0, 14, S);
-  } else {
+  {
     // Shopfront with awning; the awning colour varies between textures.
     const awnings = ['#b8433a', '#2f6f5a', '#27508a', '#d39b21', '#7a3f7a'];
     g.fillStyle = '#dcdcdc';
@@ -137,12 +97,48 @@ function draw(kind: FacadeKind, variant: number): HTMLCanvasElement {
   return canvas;
 }
 
+function draw(spec: BaySpec, up = UP): HTMLCanvasElement {
+  const first = drawBay(spec, 1);
+  const canvas = document.createElement('canvas');
+  canvas.width = first.width * ACROSS;
+  canvas.height = first.height * up;
+  const g = canvas.getContext('2d')!;
+  for (let j = 0; j < up; j++) {
+    for (let i = 0; i < ACROSS; i++) g.drawImage(i + j === 0 ? first : drawBay(spec, 2 + i + j * ACROSS), i * first.width, j * first.height);
+  }
+  return canvas;
+}
+
 const cache = new Map<string, THREE.CanvasTexture>();
 
 export function facadeTexture(kind: FacadeKind, variant = 0): THREE.CanvasTexture {
   const key = `${kind}:${kind === 'shop' ? variant % 5 : 0}`;
   let texture = cache.get(key);
-  if (!texture) cache.set(key, (texture = finish(draw(kind, variant))));
+  if (!texture) {
+    if (kind === 'shop') texture = finish(drawShop(variant));
+    else {
+      texture = finish(draw(BAYS[kind]));
+      // Texture coordinates count bays and storeys; one image spans several of each.
+      texture.repeat.set(1 / ACROSS, 1 / UP);
+    }
+    cache.set(key, texture);
+  }
+  return texture;
+}
+
+/**
+ * Texture for a building with its own facade description: `storeys` = 2 for an upper storey
+ * that repeats up the wall, 1 for a ground storey drawn once. Texture coordinates count bays
+ * across and storeys up, as for the generic kinds.
+ */
+export function authoredFacadeTexture(spec: BaySpec, storeys: 1 | 2): THREE.CanvasTexture {
+  const key = `authored:${storeys}:${JSON.stringify(spec)}`;
+  let texture = cache.get(key);
+  if (!texture) {
+    texture = finish(draw(spec, storeys));
+    texture.repeat.set(1 / ACROSS, 1 / storeys);
+    cache.set(key, texture);
+  }
   return texture;
 }
 

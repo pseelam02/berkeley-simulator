@@ -9,6 +9,7 @@
  */
 import type { CampusBuilding } from '../data/types';
 import { hash2 } from '../geo';
+import type { BaySpec } from './bayTextures';
 import type { FacadeKind } from './facadeTextures';
 
 export type RoofKind = 'flat' | 'tile' | 'mansard';
@@ -117,6 +118,74 @@ const BY_NAME: Record<string, { style: StyleKey; height?: number }> = {
   'The Edge': { style: 'dorm', height: 26 },
   'Bancroft Dance Studio': { style: 'cottage', height: 6 },
   "O'Brien Breezeway": { style: 'modern', height: 7 },
+};
+
+/**
+ * Buildings whose walls are described individually, in their real colours: one storey of one
+ * bay, and the ground storey where it differs. Window shapes, rhythms and materials follow the
+ * photographs and notes in research/buildings/<name>; bay widths are the wall length divided by
+ * the bay count where a count is recorded there, otherwise estimated from photographs.
+ */
+export interface AuthoredFacade {
+  storey: BaySpec;
+  ground?: BaySpec;
+}
+
+const GRANITE = '#d9d5ca';
+export const AUTHORED: Record<string, AuthoredFacade> = {
+  // DeMars & Hardison, 1961: thin full-height concrete piers, terracotta panels and glass between, a balcony band at each floor.
+  'Martin Luther King Jr. Student Union': {
+    storey: { width: 4.5, height: 4.7, wall: '#a9614b', pier: 0.5, pierColor: '#d6d1c4', frame: '#4b5053', openings: [{ sill: 1.45, width: 3.7, height: 2.75, panes: [3, 1] }], bands: [{ y: 0, height: 0.4, color: '#cfc9bb' }] },
+    ground: { width: 4.5, height: 4.2, wall: '#cfc9bb', curtain: true, pier: 0.5, pierColor: '#d6d1c4', openings: [], bands: [{ y: 3.85, height: 0.35, color: '#cfc9bb' }, { y: 2.3, height: 0.07, color: '#8d9396' }] },
+  },
+  // Arthur Brown Jr., 1949: a flat granite wall with a plain grid of tall windows; no columns or arches.
+  'Bancroft Library': {
+    storey: { width: 3.45, height: 5.4, wall: GRANITE, courses: 0.52, frame: '#3d4343', openings: [{ sill: 1.15, width: 1.55, height: 3.3, panes: [3, 6] }], bands: [{ y: 0, height: 0.22 }] },
+  },
+  // David Farquharson, 1873: red brick with stone-coloured dressings over a grey stone basement; round-arched upper windows.
+  'South Hall': {
+    storey: { width: 3.3, height: 4.9, wall: '#8c4a39', brick: true, trim: '#cfc6b3', frame: '#e9e4d6', openings: [{ sill: 1.15, width: 1.15, height: 2.85, arch: true, panes: [2, 4], surround: true }], bands: [{ y: 0, height: 0.28 }] },
+    ground: { width: 3.3, height: 3.1, wall: '#9b978f', courses: 0.45, frame: '#e9e4d6', openings: [{ sill: 1.0, width: 1.1, height: 1.5, panes: [2, 2] }], bands: [{ y: 2.85, height: 0.25, color: '#cfc6b3' }] },
+  },
+  // John Galen Howard, 1917: granite; a rusticated, arcaded ground storey under two storeys of tall windows.
+  'Wheeler Hall': {
+    storey: { width: 4.4, height: 4.7, wall: GRANITE, courses: 0.52, frame: '#3d4343', openings: [{ sill: 1.05, width: 1.6, height: 3.0, panes: [3, 5], surround: true }], bands: [{ y: 0, height: 0.2 }] },
+    ground: { width: 4.4, height: 5.0, wall: '#d2cec3', rustication: 5.0, frame: '#3d4343', openings: [{ sill: 0.9, width: 1.9, height: 3.3, arch: true, panes: [2, 4] }], bands: [{ y: 4.7, height: 0.3 }] },
+  },
+  // John Galen Howard, 1911: granite; a full basement storey under the main floor's tall windows.
+  'Doe Memorial Library': {
+    storey: { width: 5.2, height: 6.2, wall: GRANITE, courses: 0.52, frame: '#3d4343', openings: [{ sill: 1.2, width: 2.3, height: 4.1, panes: [4, 6], surround: true }], bands: [{ y: 0, height: 0.25 }] },
+    ground: { width: 5.2, height: 5.4, wall: '#d2cec3', rustication: 5.4, frame: '#3d4343', openings: [{ sill: 1.6, width: 1.6, height: 2.0, panes: [3, 3] }], bands: [{ y: 5.1, height: 0.3 }] },
+  },
+  // Weihe, Frick & Kruse, 1952: cream-painted concrete with wide metal windows and no classical detail.
+  'Dwinelle Hall': {
+    storey: { width: 4.3, height: 3.9, wall: '#e2d8be', frame: '#5c6366', openings: [{ sill: 1.0, width: 3.0, height: 1.95, panes: [4, 2] }], bands: [{ y: 0, height: 0.14 }] },
+  },
+  // Moore Ruble Yudell, 2015: cream terracotta walls with long louvred window bands.
+  'Eshleman Hall': {
+    storey: { width: 4.2, height: 4.3, wall: '#e3dbc6', frame: '#70777a', openings: [{ sill: 0.95, width: 3.8, height: 2.3, panes: [3, 1] }], bands: [{ y: 0, height: 0.12, color: '#bdb6a4' }] },
+  },
+  // Vernon DeMars, 1968: board-marked concrete, almost windowless above the lobby.
+  'Zellerbach Hall': {
+    storey: { width: 6.0, height: 5.0, wall: '#b9b3a6', courses: 1.25, openings: [] },
+    ground: { width: 6.0, height: 5.2, wall: '#b9b3a6', curtain: true, pier: 0.6, pierColor: '#c2bcae', openings: [], bands: [{ y: 4.8, height: 0.4, color: '#b9b3a6' }] },
+  },
+  // Gardner Dailey, 1971: a raw concrete slab with deep vertical fins and a grid of windows.
+  'Evans Hall': {
+    storey: { width: 3.2, height: 3.9, wall: '#b7b1a3', pier: 0.55, pierColor: '#c6c0b2', frame: '#3f4447', openings: [{ sill: 1.0, width: 2.1, height: 1.9, panes: [2, 1] }], bands: [{ y: 0, height: 0.5, color: '#aaa496' }] },
+  },
+  // Aleck Wilson, 1964 (formerly Barrows Hall): concrete with continuous window bands.
+  'Social Sciences Building': {
+    storey: { width: 4.6, height: 3.8, wall: '#cfc8b6', frame: '#555b5e', openings: [{ sill: 1.0, width: 4.3, height: 1.7, panes: [4, 1] }], bands: [{ y: 0, height: 0.2, color: '#bdb6a4' }] },
+  },
+  // John Carl Warnecke, 1970: concrete frame, deep-set glazing between heavy floor slabs.
+  'Moffitt Undergraduate Library': {
+    storey: { width: 5.4, height: 4.4, wall: '#c2bcae', pier: 0.6, pierColor: '#cbc5b7', frame: '#3f4447', openings: [{ sill: 0.4, width: 4.5, height: 3.0, panes: [3, 1] }], bands: [{ y: 0, height: 0.55, color: '#b3ad9f' }, { y: 3.9, height: 0.5, color: '#b3ad9f' }] },
+  },
+  // Hardison & DeMars, 1960: white concrete frame, glass walls.
+  'César E. Chavez Student Center': {
+    storey: { width: 4.6, height: 4.0, wall: '#e8e5dc', pier: 0.35, pierColor: '#efece4', frame: '#5c6366', openings: [{ sill: 0.9, width: 3.9, height: 2.5, panes: [3, 1] }], bands: [{ y: 0, height: 0.3, color: '#efece4' }] },
+  },
 };
 
 function styleForType(b: CampusBuilding, area: number): StyleKey {

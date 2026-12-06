@@ -8,10 +8,10 @@ import { MeshBuffer, MeshBufferSet } from '../meshBuffer';
 import { HIDDEN_BUILDINGS, LANDMARK_BUILDINGS } from '../sites';
 import { triangulate } from '../surfaces';
 import { heightAt } from '../terrain/heightfield';
-import { resolveStyle, type ResolvedStyle } from './buildingStyles';
-import { facadeTexture, tileNormalMap, tileTexture, type FacadeKind } from './facadeTextures';
+import { AUTHORED, resolveStyle, type BuildingStyle, type ResolvedStyle } from './buildingStyles';
+import { authoredFacadeTexture, facadeTexture, tileNormalMap, tileTexture, type FacadeKind } from './facadeTextures';
 
-type MaterialKey = `facade:${FacadeKind}` | `shop:${number}` | 'plain' | 'tile';
+type MaterialKey = `facade:${FacadeKind}` | `shop:${number}` | `bay:${string}` | `ground:${string}` | 'plain' | 'tile';
 
 /** How far walls continue below the lowest adjacent ground. */
 const FOUNDATION = 1.5;
@@ -219,7 +219,7 @@ function addPitchedRoof(buffer: MeshBuffer, part: Part, eaves: Array<[Pt, Pt]>, 
 }
 
 function addBuilding(b: CampusBuilding, rs: ResolvedStyle, buffers: MeshBufferSet<MaterialKey>, collision: Collision): void {
-  const { style } = rs;
+  let style: BuildingStyle = rs.style;
   const area = Math.abs(ringArea(b.ring));
   const holes = b.holes ?? [];
   const [cx, cz] = ringCentroid(b.ring);
@@ -247,13 +247,17 @@ function addBuilding(b: CampusBuilding, rs: ResolvedStyle, buffers: MeshBufferSe
 
   // ---- vertical layout of the facade -------------------------------------------------
   const tall = mainTop - g0;
-  const shop = !!style.shopfront && tall > 6.5 && area > 70;
+  // A building with its own facade description uses its storey as the bay and floor module.
+  const authored = b.name ? AUTHORED[b.name] : undefined;
+  if (authored) style = { ...style, bay: authored.storey.width, floor: authored.storey.height };
+  const groundSpec = authored?.ground && tall > authored.ground.height + 2.5 ? authored.ground : undefined;
+  const shop = !authored && !!style.shopfront && tall > 6.5 && area > 70;
   // The plinth rises to just above the highest ground, so sloping sites show a basement wall.
   const plinthTop = Math.min(Math.max(g1 + 0.35, g0 + 0.6), g0 + style.floor);
-  const shopTop = shop ? plinthTop + 3.6 : plinthTop;
+  const shopTop = groundSpec ? plinthTop + groundSpec.height : shop ? plinthTop + 3.6 : plinthTop;
   const floorH = Math.max(2.6, (mainTop - shopTop) / Math.max(1, Math.round((mainTop - shopTop) / style.floor)));
 
-  const wall = new THREE.Color(rs.wall).multiplyScalar(0.95 + rs.seed * 0.08);
+  const wall = authored ? new THREE.Color(authored.storey.wall) : new THREE.Color(rs.wall).multiplyScalar(0.95 + rs.seed * 0.08);
   const wallLow = wall.clone().multiplyScalar(0.84); // darker towards the ground: cheap ambient occlusion
   const trim = new THREE.Color(style.trim);
   const plinth = trim.clone().multiplyScalar(0.78);
@@ -264,8 +268,12 @@ function addBuilding(b: CampusBuilding, rs: ResolvedStyle, buffers: MeshBufferSe
   const flatColor = b.roofRgb ? new THREE.Color().setRGB(b.roofRgb[0] / 255, b.roofRgb[1] / 255, b.roofRgb[2] / 255, THREE.SRGBColorSpace).multiplyScalar(0.82) : new THREE.Color(style.roofColor);
 
   const plain = buffers.get('plain');
-  const facade = buffers.get(`facade:${style.facade}`);
-  const shopBuffer = shop ? buffers.get(`shop:${Math.floor(rs.seed * 5)}`) : null;
+  const facade = buffers.get(authored ? `bay:${b.name}` : `facade:${style.facade}`);
+  const shopBuffer = groundSpec ? buffers.get(`ground:${b.name}`) : shop ? buffers.get(`shop:${Math.floor(rs.seed * 5)}`) : null;
+  const groundBay = groundSpec ? groundSpec.width : 5.4;
+  // An authored facade is drawn in its real colours, so it is not tinted.
+  const facadeLow = authored ? WHITE : shop ? wall : wallLow;
+  const facadeHigh = authored ? WHITE : wall;
 
   // ---- outer walls: follow the footprint, as tall as the roof part behind each stretch ----
   // Courtyard rings are walked backwards so the same maths yields normals pointing into the courtyard.
@@ -300,12 +308,12 @@ function addBuilding(b: CampusBuilding, rs: ResolvedStyle, buffers: MeshBufferSe
 
         plain.wall(ax, az, bx, bz, base, pTop, nx, nz, 0, 1, 0, 1, plinthLow, plinth);
         if (shopBuffer && sTop > pTop + 0.5) {
-          if (runLen >= 3) shopBuffer.wall(ax, az, bx, bz, pTop, sTop, nx, nz, 0, Math.max(1, Math.round(runLen / 5.4)), 0, 1, WHITE, WHITE);
+          if (runLen >= 3) shopBuffer.wall(ax, az, bx, bz, pTop, sTop, nx, nz, 0, Math.max(1, Math.round(runLen / groundBay)), 0, 1, WHITE, WHITE);
           else plain.wall(ax, az, bx, bz, pTop, sTop, nx, nz, 0, 1, 0, 1, wallLow, wall);
         }
         if (wallTop > sTop + 0.2) {
           const floors = Math.max(1, Math.round((wallTop - sTop) / floorH));
-          if (len >= 2.6 && wallTop - sTop >= 2.2) facade.wall(ax, az, bx, bz, sTop, wallTop, nx, nz, run.t0 * bays, run.t1 * bays, 0, floors, shop ? wall : wallLow, wall);
+          if (len >= 2.6 && wallTop - sTop >= 2.2) facade.wall(ax, az, bx, bz, sTop, wallTop, nx, nz, run.t0 * bays, run.t1 * bays, 0, floors, facadeLow, facadeHigh);
           else plain.wall(ax, az, bx, bz, sTop, wallTop, nx, nz, 0, 1, 0, 1, shop ? wall : wallLow, wall);
         }
 
@@ -382,7 +390,7 @@ function addBuilding(b: CampusBuilding, rs: ResolvedStyle, buffers: MeshBufferSe
           const drop = selfTop - run.y;
           const runLen = len * (run.t1 - run.t0);
           if (drop >= 3 && runLen >= 5) {
-            facade.wall(ax, az, bx, bz, run.y - 0.1, selfTop, nx, nz, 0, Math.max(1, Math.round(runLen / style.bay)), 0, Math.max(1, Math.round(drop / floorH)), wall, wall);
+            facade.wall(ax, az, bx, bz, run.y - 0.1, selfTop, nx, nz, 0, Math.max(1, Math.round(runLen / style.bay)), 0, Math.max(1, Math.round(drop / floorH)), facadeHigh, facadeHigh);
           } else {
             plain.wall(ax, az, bx, bz, run.y - 0.1, selfTop, nx, nz, 0, 1, 0, 1, wallLow, wall);
           }
@@ -412,6 +420,8 @@ function addBuilding(b: CampusBuilding, rs: ResolvedStyle, buffers: MeshBufferSe
 function createMaterial(key: MaterialKey): THREE.Material {
   if (key === 'plain') return new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.92, metalness: 0 });
   if (key === 'tile') return new THREE.MeshStandardMaterial({ map: tileTexture(), normalMap: tileNormalMap(), vertexColors: true, roughness: 0.78, metalness: 0 });
+  if (key.startsWith('bay:')) return new THREE.MeshStandardMaterial({ map: authoredFacadeTexture(AUTHORED[key.slice(4)].storey, 2), vertexColors: true, roughness: 0.9, metalness: 0 });
+  if (key.startsWith('ground:')) return new THREE.MeshStandardMaterial({ map: authoredFacadeTexture(AUTHORED[key.slice(7)].ground!, 1), vertexColors: true, roughness: 0.9, metalness: 0 });
   if (key.startsWith('shop:')) return new THREE.MeshStandardMaterial({ map: facadeTexture('shop', Number(key.slice(5))), vertexColors: true, roughness: 0.85 });
   return new THREE.MeshStandardMaterial({ map: facadeTexture(key.slice(7) as FacadeKind), vertexColors: true, roughness: 0.9, metalness: 0 });
 }
