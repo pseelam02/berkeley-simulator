@@ -195,8 +195,12 @@ export class ModelBuilder {
       if (dx !== 0) this.box('stone', tread + 0.02, h + 0.6, width, x + dx * along, y - 0.6, z, tone);
       else this.box('stone', width, h + 0.6, tread + 0.02, x, y - 0.6, z + dz * along, tone);
     }
-    // The ramp starts half a riser up so feet stay close to the treads all the way.
-    this.collide(ramp(x, y + (rise / count) * 0.5, z, x + dx * run, y + rise, z + dz * run, width, 0.7));
+    // The ramp passes half a riser above the foot so feet stay close to the treads all the way. It is
+    // carried on down below the foot: the walker can only get onto a ramp whose leading edge is within
+    // a few centimetres of the ground, and the real ground is seldom exactly where the model assumes.
+    const y0 = y + (rise / count) * 0.5;
+    const ext = (0.4 * run) / (y + rise - y0);
+    this.collide(ramp(x - dx * ext, y0 - 0.4, z - dz * ext, x + dx * run, y + rise, z + dz * run, width, 0.7));
     return this;
   }
 
@@ -297,6 +301,21 @@ export class ModelBuilder {
   /** Registers collision shapes given in the landmark frame. */
   collide(...shapes: ColliderShape[]): this {
     this.shapes.push(...shapes);
+    return this;
+  }
+
+  /** Uses a geometry's own triangles as a collision shape (curved steps and the like). The geometry is not consumed. */
+  collideMesh(geometry: THREE.BufferGeometry, x = 0, y = 0, z = 0): this {
+    const p = geometry.getAttribute('position');
+    const vertices = new Float32Array(p.count * 3);
+    for (let i = 0; i < p.count; i++) {
+      vertices[i * 3] = p.getX(i) + x;
+      vertices[i * 3 + 1] = p.getY(i) + y;
+      vertices[i * 3 + 2] = p.getZ(i) + z;
+    }
+    const index = geometry.getIndex();
+    const indices = index ? Uint32Array.from(index.array as ArrayLike<number>) : Uint32Array.from({ length: p.count }, (_, i) => i);
+    this.shapes.push({ type: 'trimesh', vertices, indices });
     return this;
   }
 

@@ -3,6 +3,8 @@ import { Paths } from './campus/Paths';
 import { Plazas } from './campus/Plazas';
 import { Campanile } from './landmarks/Campanile';
 import { DoeLibrary } from './landmarks/DoeLibrary';
+import { SouthHall } from './landmarks/SouthHall';
+import { WheelerHall } from './landmarks/WheelerHall';
 import { SatherGate } from './landmarks/SatherGate';
 import { SproulHall } from './landmarks/SproulHall';
 import { SproulPlaza } from './landmarks/SproulPlaza';
@@ -28,6 +30,8 @@ export function World() {
       <SproulHall />
       <Campanile />
       <DoeLibrary />
+      <WheelerHall />
+      <SouthHall />
     </group>
   );
 }

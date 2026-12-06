@@ -5,10 +5,9 @@
  *
  * Coordinates: metres, origin at Sather Gate, +x campus east, -z campus north.
  */
-import { buildingById } from './data/campus';
 import type { Pt } from './data/types';
 import { circleRing, pointInRing, rectRing, ringCentroid } from './geo';
-import { footprintSite, siteRect, type Site } from './site';
+import { siteRect, siteToWorld, type Site } from './site';
 
 /** OSM ids of buildings that get special treatment. Ids are stable across renames. */
 export const BUILDING = {
@@ -275,11 +274,61 @@ export const CAMPANILE_ESPLANADE_RING = siteRect(CAMPANILE_SITE, -19, -84, 16.5,
 // ---------------------------------------------------------------------------
 // Doe Memorial Library
 // ---------------------------------------------------------------------------
-/** Front = the north facade, facing Memorial Glade. */
-export const DOE_SITE = footprintSite(buildingById(BUILDING.doeLibrary)!.ring, [0, -1]);
-/** Paved forecourt in front of the north entrance: half-width and depth in metres. */
-export const DOE_FORECOURT = { halfWidth: 34, depth: 17 } as const;
-export const DOE_FORECOURT_RING = siteRect(DOE_SITE, -DOE_FORECOURT.halfWidth, DOE_SITE.depth / 2 - 1, DOE_FORECOURT.halfWidth, DOE_SITE.depth / 2 + DOE_FORECOURT.depth);
+/**
+ * Doe Library's north front (John Galen Howard, 1911). Frame: origin at the middle of the north
+ * wall (map footprint), +z out of the front towards Memorial Glade, +x to the right as you face
+ * it (west). The entrance terrace is level for 22.5 m out from the wall; on the axis two short
+ * curved flights of steps descend from it in a recess of the terrace front (LiDAR profile).
+ */
+export const DOE = {
+  x: 30.95,
+  z: -252.5,
+  rotY: Math.PI + 0.1246,
+  /** Length of the north bar (map; Howard gives 224 ft 6 in). */
+  front: 69.2,
+  /** Terrace level above the datum (LiDAR). */
+  terraceY: 7.44,
+  /** The terrace is level for 22.5 m out from the wall, except on the axis, where the steps start 16 m out (LiDAR). */
+  terraceDepth: 22.5,
+  /** Half-width and inner depth of the recess in the terrace front that holds the steps (aerial photograph; estimated). */
+  recess: { half: 13, depth: 12 },
+  /** Two short curved flights drop 1.74 m to the walk in front (LiDAR profile on the axis: 16-19 m and 21-24 m out). */
+  drop: 1.74,
+} as const;
+export const DOE_SITE: Site = { cx: DOE.x, cz: DOE.z, rotY: DOE.rotY, width: DOE.front, depth: 0 };
+/** The entrance terrace: a rectangle with the stair recess cut out of the middle of its front. */
+export const DOE_FORECOURT_RING: Pt[] = [
+  siteToWorld(DOE_SITE, -36, -0.5),
+  siteToWorld(DOE_SITE, 36, -0.5),
+  siteToWorld(DOE_SITE, 36, DOE.terraceDepth),
+  siteToWorld(DOE_SITE, DOE.recess.half, DOE.terraceDepth),
+  siteToWorld(DOE_SITE, DOE.recess.half, DOE.recess.depth),
+  siteToWorld(DOE_SITE, -DOE.recess.half, DOE.recess.depth),
+  siteToWorld(DOE_SITE, -DOE.recess.half, DOE.terraceDepth),
+  siteToWorld(DOE_SITE, -36, DOE.terraceDepth),
+];
+
+/**
+ * Wheeler Hall's south (main) front. Frame: origin at the middle of the south wall (map), at the
+ * level of the doors (LiDAR: 7.10 m above datum), +x east along the front, +z out of it.
+ */
+export const WHEELER = {
+  x: 52.65,
+  z: -84.2,
+  rotY: 0.1186,
+  doorY: 7.1,
+  /** Middle of the colonnade: the plain blocks either side are 14.5 m and 13.3 m long. */
+  axis: 0.55,
+  /** Six columns making seven bays (verified count); the spacing is estimated from photographs. */
+  columnSpacing: 3.5,
+  pavilionWidth: 5.8,
+} as const;
+
+/**
+ * South Hall's east (entrance) front. Frame: origin at the middle of the east wall (map) on the
+ * lawn (LiDAR: 10.05 m above datum), +z out of the front (east), +x to the right as you face it (north).
+ */
+export const SOUTH_HALL = { x: 112.5, z: -107.75, rotY: Math.PI / 2 + 0.1193, groundY: 10.05, front: 45.4 } as const;
 
 // ---------------------------------------------------------------------------
 // Keep-clear zones and ground pads
@@ -290,6 +339,7 @@ export const KEEP_CLEAR: Pt[][] = [
   rectRing(-16, -33, 16.5, 7), // Sather Gate, its balustrades and its bridge
   CAMPANILE_ESPLANADE_RING,
   DOE_FORECOURT_RING,
+  siteRect(DOE_SITE, -DOE.recess.half - 1, DOE.recess.depth - 1, DOE.recess.half + 1, DOE.terraceDepth + 4.5), // Doe's curved steps
 ];
 
 /** Structures the map does not record as buildings; LiDAR "trees" found on them are their own tops. */
@@ -352,5 +402,7 @@ export const GROUND_PADS: GroundPad[] = [
   { id: 'campanile-west-stair', ring: siteRect(CAMPANILE_SITE, -19.6, -3.5, -12.6, 3.5), y: CAMPANILE.podiumY - 3.7, flat: 0, falloff: 0.4 },
   { id: 'campanile-south-stairs', ring: siteRect(CAMPANILE_SITE, -4.1, 16.2, 5.2, 18.4), y: CAMPANILE.podiumY - 2.1, flat: 0, falloff: 0.4 },
   { id: 'campanile-north-steps', ring: siteRect(CAMPANILE_SITE, -4.1, -80.2, 0.8, -78.4), y: CAMPANILE.podiumY - 2.5, flat: 0, falloff: 0.4 },
-  { id: 'doe-forecourt', ring: DOE_FORECOURT_RING, y: 'auto', flat: 1, falloff: 5 },
+  { id: 'doe-forecourt', ring: DOE_FORECOURT_RING, y: DOE.terraceY, flat: 0.3, falloff: 2.5 },
+  // The ground under the curved steps is dropped out of their way (well inside the foot of the lower flight).
+  { id: 'doe-steps', ring: siteRect(DOE_SITE, -8, DOE.recess.depth + 0.5, 8, DOE.recess.depth + 8.5), y: DOE.terraceY - DOE.drop - 0.5, flat: 0, falloff: 0.5 },
 ];
