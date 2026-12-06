@@ -1,3 +1,4 @@
+import compression from 'compression';
 import express from 'express';
 import { existsSync } from 'node:fs';
 import { createServer, type Server as HttpServer } from 'node:http';
@@ -51,6 +52,8 @@ export function createGameServer(options: GameServerOptions = {}): GameServer {
 
   const staticDir = options.staticDir;
   if (staticDir && existsSync(path.join(staticDir, 'index.html'))) {
+    // The client bundle is a few megabytes of JavaScript; gzip cuts it to about a third.
+    app.use(compression());
     app.use(
       express.static(staticDir, {
         index: false,

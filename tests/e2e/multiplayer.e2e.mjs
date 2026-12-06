@@ -173,6 +173,7 @@ async function main() {
   check('spawns on Sproul Plaza near Sather Gate', spawnDistance < 60 && Math.abs(s.player.x) < 15 && s.player.z > 1, `${fmt(spawnDistance)} m from the gate`);
   check('location badge names the place', /sproul/i.test(await a.page.locator('[data-testid=location]').innerText()));
   check('player counter shows 1 online', /1 online/i.test(await a.page.locator('[data-testid=online-count]').innerText()));
+  console.log(`  info  mouse capture (pointer lock) ${s.pointerLocked ? 'engaged on entering' : 'not granted by this browser; drag-to-look is used instead'}`);
   await a.shot('02-spawn');
 
   console.log('\nMovement');
