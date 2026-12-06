@@ -29,6 +29,7 @@ export function EntryScreen() {
     }
   });
   const [entering, setEntering] = useState(false);
+  const [touchOnly] = useState(() => window.matchMedia?.('(hover: none) and (pointer: coarse)').matches ?? false);
   const input = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -89,6 +90,7 @@ export function EntryScreen() {
           <span className="status-dot" />
           {statusText(connection, online)}
         </p>
+        {touchOnly && <p className="entry-note">Berkeley Simulator needs a keyboard and mouse. Touch controls are not available yet.</p>}
       </div>
 
       <p className="entry-disclaimer">

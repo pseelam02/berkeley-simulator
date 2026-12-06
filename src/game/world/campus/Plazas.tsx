@@ -33,9 +33,9 @@ export function Plazas() {
     for (const area of campus.areas) {
       if (area.kind !== 'plaza' || isAuthoredForecourt(area)) continue;
       const key = plazaSurface(area);
-      addFlatPolygon(buffers.get(key), area.ring, area.holes, padHeight(area.id) + 0.085, SURFACE_TILE[key]);
+      addFlatPolygon(buffers.get(key), area.ring, area.holes, padHeight(area.id) + 0.02, SURFACE_TILE[key]);
     }
-    addFlatPolygon(buffers.get('plaza'), SPROUL_PLAZA_RING, undefined, LEVEL.sproulPlaza + 0.09, SURFACE_TILE.plaza);
+    addFlatPolygon(buffers.get('plaza'), SPROUL_PLAZA_RING, undefined, LEVEL.sproulPlaza + 0.022, SURFACE_TILE.plaza);
 
     const waterBuffer = new MeshBuffer();
     for (const creek of creekProfiles) {

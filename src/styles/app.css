@@ -213,6 +213,17 @@ input {
   background: #f0705a;
 }
 
+.entry-note {
+  margin: 12px 0 0;
+  padding: 10px 14px;
+  max-width: 440px;
+  font-size: 13.5px;
+  color: #ffe2b0;
+  background: rgba(253, 181, 21, 0.14);
+  border: 1px solid rgba(253, 181, 21, 0.4);
+  border-radius: 10px;
+}
+
 .entry-disclaimer {
   position: absolute;
   left: clamp(24px, 6vw, 96px);

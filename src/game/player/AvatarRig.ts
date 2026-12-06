@@ -197,7 +197,7 @@ export class AvatarRig {
     buildLeg(this.hipR, this.kneeR, -1);
 
     this.blob = new THREE.Mesh(blobGeometry, getBlobMaterial());
-    this.blob.position.y = 0.03;
+    this.blob.position.y = 0.07;
     this.blob.visible = false;
     this.blob.renderOrder = 1;
     this.root.add(this.blob);
@@ -217,7 +217,7 @@ export class AvatarRig {
   setHeightAboveGround(height: number): void {
     if (!this.blob.visible) return;
     const h = Math.max(0, height);
-    this.blob.position.y = 0.03 - h;
+    this.blob.position.y = 0.07 - h;
     const s = clamp(1 - h * 0.18, 0.35, 1);
     this.blob.scale.set(s, 1, s);
   }

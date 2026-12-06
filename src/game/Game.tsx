@@ -1,6 +1,7 @@
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { Physics } from '@react-three/rapier';
-import { Suspense, useEffect } from 'react';
+import { PerformanceMonitor } from '@react-three/drei';
+import { Suspense, useEffect, useState } from 'react';
 import * as THREE from 'three';
 import { runtime } from '../state/runtime';
 import { useSession } from '../state/session';
@@ -65,12 +66,15 @@ function ReadySignal() {
 export function Game() {
   const maxDpr = useSettings((s) => QUALITY[s.quality].maxDpr);
   const playing = useSession((s) => s.phase === 'playing');
+  // 1 = full resolution for the chosen quality; lowered automatically if the frame rate sags.
+  const [resolution, setResolution] = useState(1);
+  const dpr = Math.max(0.7, Math.min(maxDpr, window.devicePixelRatio || 1) * (0.6 + 0.4 * resolution));
 
   return (
     <Canvas
       className="game-canvas"
       shadows="percentage"
-      dpr={[1, maxDpr]}
+      dpr={dpr}
       gl={{ antialias: true, powerPreference: 'high-performance' }}
       camera={{ fov: 46, near: 0.5, far: 6000, position: [0.6, 3, 44] }}
       onCreated={({ gl }) => {
@@ -80,6 +84,8 @@ export function Game() {
     >
       <FrameClock />
       <InputBindings />
+      {/* Steps the resolution down while the frame rate stays low, and back up once it recovers. */}
+      <PerformanceMonitor factor={1} step={0.2} onChange={({ factor }) => setResolution(factor)} />
       <Sky />
       <Lighting />
       <Backdrop />

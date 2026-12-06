@@ -91,19 +91,23 @@ export function pathSurface(p: CampusPath): Surface {
   }
 }
 
-/** Vertical order so overlapping surfaces layer predictably (metres above the ground). */
+/**
+ * Height of a path above the ground, in metres. Kept small so feet do not
+ * visibly sink into paving; draw order between overlapping surfaces is handled
+ * by polygon offset in surfaceTextures.ts.
+ */
 export function pathLift(p: CampusPath): number {
   switch (p.kind) {
     case 'secondary':
     case 'tertiary':
     case 'unclassified':
     case 'residential':
-      return 0.03;
+      return 0.02;
     case 'service':
-      return 0.045;
+      return 0.03;
     case 'pedestrian':
-      return 0.06;
+      return 0.04;
     default:
-      return p.sub === 'crossing' ? 0.055 : 0.075;
+      return p.sub === 'crossing' ? 0.042 : 0.045;
   }
 }

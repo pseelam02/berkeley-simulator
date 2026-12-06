@@ -30,7 +30,7 @@ function build(): ModelBuilder {
   const half = site.width / 2;
 
   // Forecourt paving.
-  b.box('paving', DOE_FORECOURT.halfWidth * 2, 0.05, DOE_FORECOURT.depth + 0.5, 0, 0.03, front + DOE_FORECOURT.depth / 2 - 0.25, '#ffffff');
+  b.box('paving', DOE_FORECOURT.halfWidth * 2, 0.02, DOE_FORECOURT.depth + 0.5, 0, 0.012, front + DOE_FORECOURT.depth / 2 - 0.25, '#ffffff');
 
   // Podium the colonnade stands on, split by the entrance stair.
   const stairHalf = 8;

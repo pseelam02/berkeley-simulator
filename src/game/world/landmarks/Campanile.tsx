@@ -99,7 +99,7 @@ function build(): ModelBuilder {
 
   // Paved esplanade around the tower.
   const t = CAMPANILE_TERRACE;
-  b.box('paving', t.x1 - t.x0, 0.05, t.z1 - t.z0, (t.x0 + t.x1) / 2, 0.03, (t.z0 + t.z1) / 2, '#ffffff');
+  b.box('paving', t.x1 - t.x0, 0.02, t.z1 - t.z0, (t.x0 + t.x1) / 2, 0.012, (t.z0 + t.z1) / 2, '#ffffff');
 
   // Stepped plinth and the base storey with its doorway.
   b.box('stone', 13.8, 0.3, 13.8, 0, 0, 0, GRANITE_DARK);

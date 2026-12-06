@@ -24,7 +24,7 @@ function build(): ModelBuilder {
 
   // Terrace paving and its low edge walls.
   const terraceFront = ORIGIN.x - SAVIO_STEPS.x1; // distance from the facade to the top of the steps
-  b.box('paving', 43, 0.05, terraceFront + 3.4, -1.4, 0.03, (terraceFront - 3.4) / 2, '#ffffff');
+  b.box('paving', 43, 0.02, terraceFront + 3.4, -1.4, 0.012, (terraceFront - 3.4) / 2, '#ffffff');
   const stepsHalf = (SAVIO_STEPS.maxZ - SAVIO_STEPS.minZ) / 2;
   const stepsCentre = (SAVIO_STEPS.maxZ + SAVIO_STEPS.minZ) / 2 - ORIGIN.z;
   for (const side of [-1, 1]) {
@@ -46,7 +46,7 @@ function build(): ModelBuilder {
     b.box('stone', 1.05, 0.14, run / 2 + 0.1, x, 0.6, terraceFront + run * 0.25, shade(STONE, 1.05));
   }
   // Apron joining the plaza paving to the foot of the steps.
-  b.box('paving', stepsHalf * 2 + 2, 0.05, 4.2, stepsCentre, -rise + 0.04, terraceFront + run + 1.9, '#ffffff');
+  b.box('paving', stepsHalf * 2 + 2, 0.02, 4.2, stepsCentre, -rise + 0.012, terraceFront + run + 1.9, '#ffffff');
 
   // Portico: podium, four giant Ionic columns between corner piers, entablature.
   b.solidBox('stone', halfWidth * 2 + 0.6, podium, depth + 0.5, 0, 0, (depth + 0.5) / 2, STONE_DARK);
