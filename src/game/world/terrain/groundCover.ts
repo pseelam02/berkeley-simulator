@@ -152,3 +152,10 @@ export function createGroundDetailTexture(): THREE.CanvasTexture {
   texture.anisotropy = 4;
   return texture;
 }
+
+let sharedDetail: THREE.CanvasTexture | null = null;
+
+/** One shared copy of the tiling noise, for surfaces that only need broad tonal variation. */
+export function groundDetailTexture(): THREE.CanvasTexture {
+  return (sharedDetail ??= createGroundDetailTexture());
+}

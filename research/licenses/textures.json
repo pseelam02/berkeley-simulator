@@ -84,6 +84,38 @@
   "accessed": "2026-12-06"
  },
  {
+  "name": "brick",
+  "asset": "PavingStones114",
+  "source": "ambientCG",
+  "page": "https://ambientcg.com/view?id=PavingStones114",
+  "download": "https://ambientcg.com/get?file=PavingStones114_1K-JPG.zip",
+  "licence": "CC0 1.0 Universal",
+  "used_for": "red brick paving laid herringbone (Sproul Plaza, brick paths)",
+  "files": [
+   {
+    "file": "src/assets/textures/brick_color.jpg",
+    "bytes": 233972
+   }
+  ],
+  "accessed": "2026-12-06"
+ },
+ {
+  "name": "darkpavers",
+  "asset": "Tiles138",
+  "source": "ambientCG",
+  "page": "https://ambientcg.com/view?id=Tiles138",
+  "download": "https://ambientcg.com/get?file=Tiles138_1K-JPG.zip",
+  "licence": "CC0 1.0 Universal",
+  "used_for": "dark square unit pavers (Sproul Plaza's tree groves)",
+  "files": [
+   {
+    "file": "src/assets/textures/darkpavers_color.jpg",
+    "bytes": 230398
+   }
+  ],
+  "accessed": "2026-12-06"
+ },
+ {
   "name": "rooftile",
   "asset": "RoofingTiles014A",
   "source": "ambientCG",

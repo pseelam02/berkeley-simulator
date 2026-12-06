@@ -9,6 +9,10 @@ heights are printed relative to the datum (the ground at Sather Gate) unless not
   plan X0,Z0,X1,Z1 OUT.png [YMIN YMAX]
                                  a plan drawing of the returns in a rectangle, coloured by height
 
+  crop X0,Z0,X1,Z1 OUT.jpg [PX_PER_M]
+                                 the aerial photograph, LiDAR intensity and height above ground for a
+                                 rectangle, side by side, with a 10 m grid labelled in campus coordinates
+
     python scripts/process-elevation/measure.py profile 0,40,0,-40 2
 """
 import json
@@ -69,9 +73,52 @@ def points_in(x0, z0, x1, z1, pad=0.0):
     return np.vstack(out) if out else np.zeros((0, 4))
 
 
+def crop(x0, z0, x1, z1, out, scale=4.0):
+    """Aerial photo, LiDAR intensity and canopy/roof height for a rectangle, with a labelled grid."""
+    from PIL import Image, ImageDraw
+
+    R = np.load(F.CACHE / "rasters" / "campus_05m.npz")
+    A = np.load(F.CACHE / "aerial" / "naip_05m.npz")
+    lo_x, hi_x, lo_z, hi_z = min(x0, x1), max(x0, x1), min(z0, z1), max(z0, z1)
+    c0, c1 = int((lo_x - E["minX"]) / RES), int((hi_x - E["minX"]) / RES)
+    r0, r1 = int((lo_z - E["minZ"]) / RES), int((hi_z - E["minZ"]) / RES)
+    sl = (slice(r0, r1), slice(c0, c1))
+    rgb = np.dstack([A["r"][sl], A["g"][sl], A["b"][sl]]).astype(np.float32)
+    rgb = np.clip((rgb - np.percentile(rgb, 1)) / (np.percentile(rgb, 99.5) - np.percentile(rgb, 1)) * 255, 0, 255)
+    inten = R["intensity"][sl]
+    ok = np.isfinite(inten)
+    lo, hi = np.percentile(inten[ok], [2, 98]) if ok.any() else (0, 1)
+    grey = np.where(ok, np.clip((inten - lo) / max(hi - lo, 1e-6), 0, 1) * 255, 0)
+    dsm = np.where(np.isfinite(R["dsm"][sl]), R["dsm"][sl], R["dtm"][sl])
+    nd = np.clip(dsm - R["dtm"][sl], 0, 30) / 30
+    height = np.dstack([nd * 255, (1 - np.abs(nd - 0.5) * 2) * 200, (1 - nd) * 120 + 40])
+    panels = [("aerial photo (NAIP)", rgb), ("LiDAR intensity", np.dstack([grey] * 3)), ("height above ground, 0-30 m", height)]
+    k = scale * RES
+    w, h = int((c1 - c0) * k), int((r1 - r0) * k)
+    sheet = Image.new("RGB", (len(panels) * (w + 34) + 4, h + 40), "#101010")
+    d = ImageDraw.Draw(sheet)
+    for i, (title, arr) in enumerate(panels):
+        im = Image.fromarray(arr.astype(np.uint8)).resize((w, h), Image.BICUBIC)
+        ox, oy = i * (w + 34) + 30, 20
+        sheet.paste(im, (ox, oy))
+        d.text((ox, 4), title, fill="#ffd54f")
+        for gx in range(int(np.ceil(lo_x / 10) * 10), int(hi_x) + 1, 10):
+            px = ox + (gx - lo_x) * scale
+            d.line([(px, oy), (px, oy + h)], fill=(255, 255, 0) if gx == 0 else (255, 255, 255), width=1)
+            d.text((px + 2, oy + h + 2), str(gx), fill="#cccccc")
+        for gz in range(int(np.ceil(lo_z / 10) * 10), int(hi_z) + 1, 10):
+            py = oy + (gz - lo_z) * scale
+            d.line([(ox, py), (ox + w, py)], fill=(255, 255, 0) if gz == 0 else (255, 255, 255), width=1)
+            d.text((ox - 28, py - 5), str(gz), fill="#cccccc")
+    sheet.save(out, quality=88)
+    print(f"wrote {out} {sheet.size}; x {lo_x:g}..{hi_x:g} (left to right), z {lo_z:g}..{hi_z:g} (top to bottom)")
+
+
 def main():
     cmd = sys.argv[1]
     x0, z0, x1, z1 = (float(v) for v in sys.argv[2].split(","))
+    if cmd == "crop":
+        return crop(x0, z0, x1, z1, sys.argv[3], float(sys.argv[4]) if len(sys.argv) > 4 else 4.0)
     if cmd == "profile":
         dtm, dsm, datum = rasters()
         step = float(sys.argv[3]) if len(sys.argv) > 3 else 2.0

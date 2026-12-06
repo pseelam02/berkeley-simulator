@@ -296,7 +296,7 @@ export function treeModels(): Record<TreeHabit, TreeModel> {
     // Coast live oak: short trunk, heavy spreading limbs, crown wider than tall.
     oak: { ...dome({ radius: 0.5, trunk: 0.26, trunkRadius: 0.034, centre: 0.6, half: 0.4, cards: 34, cardSize: 0.25, bark: [0.36, 0.33, 0.3], limbs: 5, seed: 8, fill: 0.55 }), foliage: 'leaf' },
     // London plane as kept on campus: stout pale trunk, compact dense head.
-    plane: { ...dome({ radius: 0.4, trunk: 0.44, trunkRadius: 0.032, centre: 0.72, half: 0.29, cards: 28, cardSize: 0.22, bark: [0.74, 0.72, 0.62], limbs: 5, seed: 12, fill: 0.4 }), foliage: 'leaf' },
+    plane: { ...dome({ radius: 0.4, trunk: 0.44, trunkRadius: 0.032, centre: 0.72, half: 0.29, cards: 28, cardSize: 0.22, bark: [1.12, 1.1, 0.98], limbs: 5, seed: 12, fill: 0.4 }), foliage: 'leaf' },
     // Coast redwood: straight red-brown trunk, narrow cone of hanging sprays.
     redwood: { near: coneTree(0.17, [0.5, 0.3, 0.22], 'near'), far: coneTree(0.17, [0.5, 0.3, 0.22], 'far'), radius: 0.17, foliage: 'needle' },
     // Blue gum: very tall pale trunk bare for more than half its height, open grey-green crown.

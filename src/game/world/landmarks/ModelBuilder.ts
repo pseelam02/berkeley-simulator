@@ -105,6 +105,19 @@ export class ModelBuilder {
     return this.add(material, geometry, color);
   }
 
+  /**
+   * Level rectangle facing up, from (x0, z0) to (x1, z1) at height y, textured in metres:
+   * the texture repeats every `tile` metres.
+   */
+  floor(material: PartMaterial | string, x0: number, z0: number, x1: number, z1: number, y: number, tile = 1, color: string | THREE.Color = '#ffffff'): this {
+    const geometry = new THREE.BufferGeometry();
+    geometry.setAttribute('position', new THREE.Float32BufferAttribute([x0, y, z0, x0, y, z1, x1, y, z1, x1, y, z0], 3));
+    geometry.setAttribute('normal', new THREE.Float32BufferAttribute([0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0], 3));
+    geometry.setAttribute('uv', new THREE.Float32BufferAttribute([x0 / tile, z0 / tile, x0 / tile, z1 / tile, x1 / tile, z1 / tile, x1 / tile, z0 / tile], 2));
+    geometry.setIndex(x1 > x0 === z1 > z0 ? [0, 1, 2, 0, 2, 3] : [0, 2, 1, 0, 3, 2]);
+    return this.add(material, geometry, color);
+  }
+
   /** Adds any geometry, positioned at (x, y, z) in the landmark frame. The geometry is consumed. */
   add(material: PartMaterial | string, geometry: THREE.BufferGeometry, color: string | THREE.Color, x = 0, y = 0, z = 0, placement?: Placement): this {
     _euler.set(placement?.rotX ?? 0, placement?.rotY ?? 0, placement?.rotZ ?? 0, 'YXZ');

@@ -66,18 +66,69 @@ export const LEVEL = {
 // ---------------------------------------------------------------------------
 // Sproul Plaza
 // ---------------------------------------------------------------------------
-/** Paved extent of Upper Sproul Plaza, from Bancroft Way to Sather Gate. */
+/**
+ * Upper Sproul Plaza. Lawrence Halprin's 1962 design alternates light and dark along the walk:
+ * brick at the gate, dark paving under the plane trees, the open brick square in front of
+ * Sproul Hall, dark paving again, and a brick forecourt on Bancroft Way. The boundaries are
+ * read from LiDAR return intensity and the aerial photograph (research/buildings/sproul-plaza).
+ */
+export const SPROUL = {
+  /** West and east edges of the paving between the trees. */
+  west: -9.2,
+  east: 14.1,
+  /** Where the bands change, going south from the gate. */
+  northGrove: [5.5, 65.2],
+  centre: [65.2, 95.6],
+  southGrove: [95.6, 151.4],
+  forecourt: [151.4, 165.5],
+  /** Pale concrete bands divide the brick square on a 7.25 m grid. */
+  bandX: [-19.0, -11.75, -4.5, 3.0, 10.0],
+  bandZ: [66.0, 73.25, 80.5, 87.75, 95.0],
+  /** West edge of the brick square, at the head of the stairs down to Lower Sproul. */
+  centreWest: -22,
+  /** North-east corner of the student union, which cuts into the square. */
+  unionCorner: [-9.2, 88.6],
+} as const;
+
+export const SPROUL_ZONES: Record<'northGrove' | 'centre' | 'southGrove' | 'forecourt' | 'cafeTerrace', Pt[]> = {
+  northGrove: rectRing(SPROUL.west, SPROUL.northGrove[0], SPROUL.east, SPROUL.northGrove[1]),
+  centre: [
+    [SPROUL.centreWest, SPROUL.centre[0]],
+    [13.3, SPROUL.centre[0]],
+    [13.3, SPROUL.centre[1]],
+    [SPROUL.unionCorner[0], SPROUL.centre[1]],
+    [SPROUL.unionCorner[0], SPROUL.unionCorner[1]],
+    [SPROUL.centreWest, SPROUL.unionCorner[1]],
+  ],
+  southGrove: rectRing(SPROUL.west, SPROUL.southGrove[0], SPROUL.east, SPROUL.southGrove[1]),
+  forecourt: [
+    [-9.5, SPROUL.forecourt[0]],
+    [23, SPROUL.forecourt[0]],
+    [23, 157.5],
+    [28, 159],
+    [28, SPROUL.forecourt[1]],
+    [-12, SPROUL.forecourt[1]],
+    [-12, 158.5],
+    [-9.5, 158.5],
+  ],
+  /** Raised terrace of the Golden Bear Cafe, west of the north grove. */
+  cafeTerrace: rectRing(-14.5, 22, SPROUL.west, SPROUL.northGrove[1]),
+};
+
+/** Paved extent of Upper Sproul Plaza, from Bancroft Way to Sather Gate (for the map and place names). */
 export const SPROUL_PLAZA_RING: Pt[] = [
   [-9, 1],
   [9, 1],
-  [14, 20],
-  [14, 167.5],
-  [-10.5, 167.5],
-  [-10.5, 92],
-  [-20, 92],
-  [-20, 64],
-  [-14, 64],
-  [-14, 20],
+  [SPROUL.east, 20],
+  [SPROUL.east, SPROUL.forecourt[1]],
+  [-12, SPROUL.forecourt[1]],
+  [SPROUL.west, SPROUL.centre[1]],
+  [SPROUL.west, SPROUL.unionCorner[1]],
+  [SPROUL.centreWest, SPROUL.unionCorner[1]],
+  [SPROUL.centreWest, SPROUL.centre[0]],
+  [-14.5, SPROUL.centre[0]],
+  [-14.5, 22],
+  [SPROUL.west, 22],
 ];
 
 /**
@@ -102,7 +153,28 @@ export function isAuthoredForecourt(area: { ring: Pt[] }): boolean {
   return pointInRing(cx, cz, SPROUL_FORECOURT_RING);
 }
 
-export const LUDWIGS_FOUNTAIN = { x: -10, z: 74, radius: 5.2 } as const;
+/**
+ * Ludwig's Fountain: a plain low concrete ring on a grid intersection of the brick square,
+ * 12 m west of the plaza's centre line. Position and size from LiDAR and the aerial photograph.
+ */
+export const LUDWIGS_FOUNTAIN = { x: -11.8, z: 73.3, radius: 3.6, rimHeight: 0.42, darkRing: 4.9 } as const;
+
+/**
+ * The Free Speech Monument, a flush granite disc at a grid intersection of the brick square.
+ * Position from the aerial photograph and LiDAR intensity (a pale disc about 2 m across at
+ * 0.5 m resolution); the diameter is an estimate.
+ */
+export const FREE_SPEECH_MONUMENT = { x: 3.0, z: 87.9, radius: 0.9 } as const;
+
+/**
+ * Low concrete kerb walls hold the raised lawns along the east side of the plaza:
+ * [z from, z to] at x = SPROUL.east (LiDAR cross-sections at seven stations).
+ */
+export const SPROUL_KERBS: Array<[number, number]> = [
+  [13, 29.4],
+  [32.6, 61.2],
+  [101.4, 147],
+];
 
 // ---------------------------------------------------------------------------
 // Sather Gate and the bridge over Strawberry Creek behind it
@@ -158,6 +230,21 @@ export function isKeptClear(x: number, z: number): boolean {
   return KEEP_CLEAR.some((ring) => pointInRing(x, z, ring));
 }
 
+/**
+ * Places where paving runs level right up to a wall or kerb. The surveyed ground is a smooth
+ * surface, so the foot of a bank creeps out over the paving; every ground sample inside the
+ * rectangle instead takes the height of the paving just outside it, on the side named.
+ */
+export interface GroundEdge {
+  minX: number;
+  minZ: number;
+  maxX: number;
+  maxZ: number;
+  from: 'west' | 'east' | 'north' | 'south';
+}
+
+export const GROUND_EDGES: GroundEdge[] = SPROUL_KERBS.map(([z0, z1]) => ({ minX: SPROUL.east - 1.6, minZ: z0, maxX: SPROUL.east + 0.2, maxZ: z1, from: 'west' as const }));
+
 export interface GroundPad {
   id: string;
   ring: Pt[];
@@ -182,7 +269,7 @@ export interface GroundPad {
  */
 export const GROUND_PADS: GroundPad[] = [
   ...SAVIO_PADS.map((ring, i) => ({ id: `savio-steps-${i}`, ring, y: LEVEL.sproulPlaza - 0.35, flat: 0, falloff: 0.7 })),
-  { id: 'ludwigs-fountain', ring: circleRing(LUDWIGS_FOUNTAIN.x, LUDWIGS_FOUNTAIN.z, LUDWIGS_FOUNTAIN.radius + 1.5), y: 'auto', flat: 1, falloff: 3 },
+  { id: 'ludwigs-fountain', ring: circleRing(LUDWIGS_FOUNTAIN.x, LUDWIGS_FOUNTAIN.z, LUDWIGS_FOUNTAIN.radius + 0.6), y: 'auto', flat: 0.5, falloff: 3 },
   { id: 'campanile-terrace', ring: CAMPANILE_TERRACE_RING, y: 'auto', flat: 1, falloff: 5 },
   { id: 'doe-forecourt', ring: DOE_FORECOURT_RING, y: 'auto', flat: 1, falloff: 5 },
 ];

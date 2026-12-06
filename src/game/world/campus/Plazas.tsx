@@ -4,7 +4,7 @@ import { campus } from '../data/campus';
 import type { CampusArea } from '../data/types';
 import { ringCentroid } from '../geo';
 import { MeshBuffer, MeshBufferSet } from '../meshBuffer';
-import { isAuthoredForecourt, SPROUL_PLAZA_RING } from '../sites';
+import { isAuthoredForecourt, LUDWIGS_FOUNTAIN } from '../sites';
 import { addDrapedPolygon, addFlatPolygon, addRibbon } from '../surfaces';
 import { creekProfiles, heightAt } from '../terrain/heightfield';
 import { SURFACE_TILE, surfaceMaterial, type SurfaceKey } from './surfaceTextures';
@@ -35,7 +35,6 @@ export function Plazas() {
       const key = plazaSurface(area);
       addDrapedPolygon(buffers.get(key), area.ring, area.holes, 0.03, SURFACE_TILE[key]);
     }
-    addDrapedPolygon(buffers.get('plaza'), SPROUL_PLAZA_RING, undefined, 0.035, SURFACE_TILE.plaza);
 
     const waterBuffer = new MeshBuffer();
     for (const creek of creekProfiles) {
@@ -44,6 +43,8 @@ export function Plazas() {
     for (const area of campus.areas) {
       if (area.kind !== 'water' && area.kind !== 'pool' && area.kind !== 'fountain') continue;
       const [cx, cz] = ringCentroid(area.ring);
+      // Ludwig's Fountain is modelled by hand, basin and water included.
+      if (Math.hypot(cx - LUDWIGS_FOUNTAIN.x, cz - LUDWIGS_FOUNTAIN.z) < 8) continue;
       addFlatPolygon(waterBuffer, area.ring, area.holes, heightAt(cx, cz) + 0.18, SURFACE_TILE.water);
     }
 

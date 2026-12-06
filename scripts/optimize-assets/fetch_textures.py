@@ -28,6 +28,8 @@ ASSETS = {
     "asphalt": ("Asphalt031", False, "roads and car parks in the terrain shader and road ribbons"),
     "concrete": ("Concrete049", False, "exposed-aggregate concrete: pavements and plazas"),
     "pavers": ("PavingStones128", True, "concrete unit pavers (Lower Sproul Plaza)"),
+    "brick": ("PavingStones114", False, "red brick paving laid herringbone (Sproul Plaza, brick paths)"),
+    "darkpavers": ("Tiles138", False, "dark square unit pavers (Sproul Plaza's tree groves)"),
     "rooftile": ("RoofingTiles014A", True, "red clay roof tile"),
 }
 

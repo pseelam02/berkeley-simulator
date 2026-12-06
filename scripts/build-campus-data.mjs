@@ -333,20 +333,39 @@ async function main() {
       for (const poly of polygonsOf(f.geometry)) if (poly.ring) groves.push({ kind: 3, ring: poly.ring });
     }
   }
-  const lidarTrees = readJson(path.join(GEO, 'trees-lidar.json')).trees;
-  const trees = [];
-  for (const [x, z, h, r, fullness] of lidarTrees) {
-    if (!inExt([x, z], -1)) continue;
-    let kind = 0;
-    let best = null;
-    for (const o of osmTrees) {
+  const lidarTrees = readJson(path.join(GEO, 'trees-lidar.json')).trees.filter(([x, z]) => inExt([x, z], -1));
+  // A canopy top is not where the trunk stands, and a mapped tree is. Pair each mapped tree with
+  // the nearest canopy top (one to one, closest pairs first): the tree then stands at its mapped
+  // spot with the height and crown width the LiDAR measured. This keeps formal rows straight.
+  const pairs = [];
+  lidarTrees.forEach(([x, z], li) => {
+    osmTrees.forEach((o, oi) => {
       const d = Math.hypot(o.x - x, o.z - z);
-      if (d < 4.5 && (!best || d < best.d)) best = { d, o };
+      if (d < 4.5) pairs.push({ d, li, oi });
+    });
+  });
+  pairs.sort((a, b) => a.d - b.d);
+  const trunkOf = new Map();
+  for (const { li, oi } of pairs) {
+    if (trunkOf.has(li) || osmTrees[oi].used) continue;
+    osmTrees[oi].used = true;
+    trunkOf.set(li, osmTrees[oi]);
+  }
+  const anchored = osmTrees.filter((o) => o.used);
+  const trees = [];
+  let moved = 0;
+  let merged = 0;
+  lidarTrees.forEach(([lx, lz, h, r, fullness], li) => {
+    const trunk = trunkOf.get(li);
+    // A second canopy top right beside a mapped trunk is another limb of that same tree.
+    if (!trunk && anchored.some((o) => Math.hypot(o.x - lx, o.z - lz) < 2.5)) {
+      merged++;
+      return;
     }
-    if (best) {
-      best.o.used = true;
-      if (best.o.kind >= 0) kind = best.o.kind;
-    }
+    const x = trunk ? trunk.x : lx;
+    const z = trunk ? trunk.z : lz;
+    if (trunk) moved++;
+    let kind = trunk && trunk.kind >= 0 ? trunk.kind : 0;
     if (kind === 0) {
       const grove = groves.find((g) => pointInRing([x, z], g.ring));
       if (grove && h > 22) kind = grove.kind;
@@ -354,7 +373,7 @@ async function main() {
       else if (h >= 15 && fullness < 0.64 && r / h < 0.3) kind = 1;
     }
     trees.push([r1(x), r1(z), r1(h), r1(r), kind]);
-  }
+  });
   // Mapped trees the canopy model missed (small or pollarded) are added at their mapped spot.
   let added = 0;
   for (const o of osmTrees) {
@@ -459,7 +478,7 @@ async function main() {
   console.log(`  paths      ${paths.length}: ${count(paths, 'kind')}`);
   console.log(`  areas      ${areas.length}: ${count(areas, 'kind')}`);
   console.log(`  barriers   ${barriers.length}: ${count(barriers, 'kind')}`);
-  console.log(`  trees      ${trees.length} (${added} from the map only): broadleaf ${trees.filter((t) => t[4] === 0).length}, conifer ${trees.filter((t) => t[4] === 1).length}, plane ${trees.filter((t) => t[4] === 2).length}, eucalyptus ${trees.filter((t) => t[4] === 3).length}, oak ${trees.filter((t) => t[4] === 4).length}`);
+  console.log(`  trees      ${trees.length} (${moved} stand at mapped trunks, ${merged} extra tops merged, ${added} from the map only): broadleaf ${trees.filter((t) => t[4] === 0).length}, conifer ${trees.filter((t) => t[4] === 1).length}, plane ${trees.filter((t) => t[4] === 2).length}, eucalyptus ${trees.filter((t) => t[4] === 3).length}, oak ${trees.filter((t) => t[4] === 4).length}`);
   console.log(`  streams ${waterways.length}; benches ${benches.length}; lamps ${lamps.length}; pois ${pois.length}; entrances ${entrances.length}; ${Object.entries(furniture).map(([k, v]) => `${k} ${v.length}`).join(', ')}`);
   const required = {
     w24025028: 'Sproul Hall', r21101411: 'Doe Memorial Library', w24024507: 'Campanile (Sather Tower)', w1410826203: 'Wheeler Hall',

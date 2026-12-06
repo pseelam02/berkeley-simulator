@@ -17,7 +17,7 @@
 import { campus, EXTENT, terrainMeta, terrainSamples } from '../data/campus';
 import type { Pt } from '../data/types';
 import { clamp, densify, distToRing, pointInRing, ringBounds, smoothstep } from '../geo';
-import { GROUND_PADS } from '../sites';
+import { GROUND_EDGES, GROUND_PADS } from '../sites';
 
 export const TERRAIN_STEP = terrainMeta.step;
 export const TERRAIN_NX = terrainMeta.nx;
@@ -194,6 +194,21 @@ function gradePaths(): void {
     if (pad.offset) y += pad.offset;
     padHeights.set(pad.id, y);
     applyPad(pad.ring, y, pad.flat, pad.falloff);
+  }
+  for (const edge of GROUND_EDGES) {
+    const dx = edge.from === 'west' ? -1 : edge.from === 'east' ? 1 : 0;
+    const dz = edge.from === 'north' ? -1 : edge.from === 'south' ? 1 : 0;
+    forCells(edge.minX, edge.minZ, edge.maxX, edge.maxZ, (i, x, z) => {
+      if (x < edge.minX || x > edge.maxX || z < edge.minZ || z > edge.maxZ) return;
+      // Walk out of the rectangle to the first sample beyond it.
+      let px = x;
+      let pz = z;
+      while (px >= edge.minX && px <= edge.maxX && pz >= edge.minZ && pz <= edge.maxZ) {
+        px += dx * TERRAIN_STEP;
+        pz += dz * TERRAIN_STEP;
+      }
+      heights[i] = sample(heights, px, pz);
+    });
   }
   cutCreeks();
 })();

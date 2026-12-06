@@ -14,6 +14,7 @@
 import { useMemo } from 'react';
 import * as THREE from 'three';
 import { bayMaterial, type BaySpec } from '../campus/bayTextures';
+import { SURFACE_TILE, surfaceMaterial } from '../campus/surfaceTextures';
 import { LEVEL } from '../sites';
 import { Inscription } from './Inscription';
 import { LandmarkModel } from './LandmarkModel';
@@ -246,10 +247,11 @@ function build(): ModelBuilder {
   slab(t1.z0, t1.z1, t1.half, yT1, shade(STEP, 0.98));
   b.stairs(cx, H.plaza, f1.z1, 'z-', f1.z1 - f1.z0, yT1 - H.plaza, f1.half * 2, STEP);
   // Brick panels framed in concrete on the terraces.
+  const brick = b.use(surfaceMaterial('brick', 0));
   for (const [t, y] of [[t2, yT2], [t1, yT1]] as const) {
     for (let k = -2; k <= 2; k++) {
       const w = (t.half * 2 - 3) / 5;
-      b.box('stone', w - 0.5, 0.02, t.z1 - t.z0 - 1.2, cx + k * w, y, (t.z0 + t.z1) / 2, '#a8644e');
+      b.floor(brick, cx + k * w - w / 2 + 0.25, t.z0 + 0.6, cx + k * w + w / 2 - 0.25, t.z1 - 0.6, y + 0.012, SURFACE_TILE.brick);
     }
   }
   // Cheek walls beside the top flight, each ending in a block that carries a lamp standard.
