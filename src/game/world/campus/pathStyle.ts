@@ -108,6 +108,7 @@ export function pathLift(p: CampusPath): number {
     case 'pedestrian':
       return 0.04;
     default:
-      return p.sub === 'crossing' ? 0.042 : 0.045;
+      // Crossings sit highest so their stripes always win over the road and kerb ramps beneath.
+      return p.sub === 'crossing' ? 0.055 : 0.042;
   }
 }

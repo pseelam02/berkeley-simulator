@@ -151,7 +151,9 @@ function addBuilding(b: CampusBuilding, rs: ResolvedStyle, buffers: MeshBufferSe
   };
 
   const box = orientedBox(b.ring);
-  const rectangular = holes.length === 0 && area / (box.w * box.d) > 0.8;
+  // Only true rectangles get a single hipped roof; L-, U- and E-shaped footprints would have it
+  // bridge their courtyards, so they get a roof that follows the outline instead.
+  const rectangular = holes.length === 0 && area / (box.w * box.d) > 0.92;
   const eaveY = top + 0.12;
 
   if (style.roof === 'tile' && rectangular) {
