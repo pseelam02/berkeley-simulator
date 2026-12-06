@@ -1,0 +1,351 @@
+{
+  "name": "Sather Tower (the Campanile)",
+  "slug": "campanile",
+  "architect": "John Galen Howard (engineering with Charles Derleth Jr.)",
+  "completed": "Tower structure 1914-1915 (steel frame Jan 1914; 'Late 1915: Construction of the tower is complete'); opened to visitors 24 March 1916; bells 1917. National Register form says 'Completed in 1914'.",
+  "style": "Free version of St Mark's Campanile, Venice, with classical detail. Wikipedia infobox: Gothic Revival; National Register nomination: Neo-Classic campus group.",
+  "frame_note": "Positions use the project's campus frame (shared/frame.json): origin = OSM Sather Gate node, x = campus east, z = campus south (campus north is -z), metres. Heights are above the podium paving at the tower's foot (98.6 m NAVD88) unless stated.",
+  "verified": [
+    {
+      "what": "Total height as given by current university sources",
+      "value": 307,
+      "unit": "ft",
+      "source_url": "https://visit.berkeley.edu/campus-attractions/campanile",
+      "quote": "Visible for miles at 307 feet, the Campanile is the second-tallest freestanding clock and bell tower in the world, and an integral part of the campus experience."
+    },
+    {
+      "what": "Total height (Wikipedia)",
+      "value": 307,
+      "unit": "ft",
+      "source_url": "https://en.wikipedia.org/wiki/Sather_Tower",
+      "quote": "At 307 feet (94 m) tall, it is the second-tallest free-standing bell-and-clock-tower in the world."
+    },
+    {
+      "what": "Height above ground in the 1914 engineering description",
+      "value": 303,
+      "unit": "ft",
+      "source_url": "https://pcad.lib.washington.edu/building/1687/",
+      "quote": "The tower is a steel-frame structure, fireproofed with concrete and faced with granite, 303 ft. aove ground and 28 ft. below, with a base 33 ft. in. square, tapering to 30 ft. 6 in. square at a height of 189 ft. 6 in. above the ground."
+    },
+    {
+      "what": "Plan size at the base (square; inches missing in the source)",
+      "value": 33,
+      "unit": "ft",
+      "source_url": "https://pcad.lib.washington.edu/building/1687/",
+      "quote": "The tower is a steel-frame structure, fireproofed with concrete and faced with granite, 303 ft. aove ground and 28 ft. below, with a base 33 ft. in. square, tapering to 30 ft. 6 in. square at a height of 189 ft. 6 in. above the ground."
+    },
+    {
+      "what": "Plan size at the top of the tapered shaft (square)",
+      "value": 30.5,
+      "unit": "ft",
+      "source_url": "https://pcad.lib.washington.edu/building/1687/",
+      "quote": "The tower is a steel-frame structure, fireproofed with concrete and faced with granite, 303 ft. aove ground and 28 ft. below, with a base 33 ft. in. square, tapering to 30 ft. 6 in. square at a height of 189 ft. 6 in. above the ground."
+    },
+    {
+      "what": "Height at which the taper ends (top of shaft)",
+      "value": 189.5,
+      "unit": "ft",
+      "source_url": "https://pcad.lib.washington.edu/building/1687/",
+      "quote": "The tower is a steel-frame structure, fireproofed with concrete and faced with granite, 303 ft. aove ground and 28 ft. below, with a base 33 ft. in. square, tapering to 30 ft. 6 in. square at a height of 189 ft. 6 in. above the ground."
+    },
+    {
+      "what": "Height at which 'the crowning pyramid begins' (top of the 30 ft 6 in square section)",
+      "value": 224.17,
+      "unit": "ft",
+      "source_url": "https://pcad.lib.washington.edu/building/1687/",
+      "quote": "This section continues to an elevation of 224 ft. 2 in. above ground, where the crowning pyramid begins."
+    },
+    {
+      "what": "Number of floors above ground",
+      "value": 10,
+      "unit": "floors",
+      "source_url": "https://pcad.lib.washington.edu/building/1687/",
+      "quote": "There are 10 floors above the ground, designed for a live load of 60 lb. per sq. ft., with stairways throughout and elevator to [the] seventh floor."
+    },
+    {
+      "what": "Height of the observation deck above the base",
+      "value": 200,
+      "unit": "ft",
+      "source_url": "https://en.wikipedia.org/wiki/Sather_Tower",
+      "quote": "It includes seven principal floors and an eighth-floor observation deck 200 feet (61 m) above the base."
+    },
+    {
+      "what": "Diameter of each of the four clocks",
+      "value": 17,
+      "unit": "ft",
+      "source_url": "https://visit.berkeley.edu/campus-attractions/campanile-sather-tower/history-campanile/history-timeline",
+      "quote": "The tower’s four 17-foot-diameter clocks remain among the largest and oldest timepieces in Northern California."
+    },
+    {
+      "what": "Clock materials (note: this sentence says '17-foot hands', which conflicts with the 17-foot diameter above)",
+      "value": "hands of Sitka spruce, numerals of bronze",
+      "unit": "",
+      "source_url": "https://www.berkeley.edu/map/campanile/",
+      "quote": "The four clocks, the largest in California, have 17-foot hands made of Sitka spruce and numerals of bronze."
+    },
+    {
+      "what": "Arches per face in the belfry (observation loggia)",
+      "value": 3,
+      "unit": "arches",
+      "source_url": "https://npgallery.nps.gov/GetAsset/757c07a2-b262-4f30-97c8-dc414750ae24",
+      "quote": "The observation loggia above has a Classically detailed balustrade and 3 open arches."
+    },
+    {
+      "what": "Storeys of the shaft, one slit window per floor per face",
+      "value": 7,
+      "unit": "storeys",
+      "source_url": "https://npgallery.nps.gov/GetAsset/757c07a2-b262-4f30-97c8-dc414750ae24",
+      "quote": "The seven-story shaft with an indented central section has a slit window at each floor and a clock at the top."
+    },
+    {
+      "what": "Corner obelisks on the parapet, with bronze flame finials",
+      "value": 4,
+      "unit": "obelisks",
+      "source_url": "https://npgallery.nps.gov/GetAsset/757c07a2-b262-4f30-97c8-dc414750ae24",
+      "quote": "A Classic entablature supports another balustrade with 4 corner posts having pyramidal obelisks capped with bronze flames."
+    },
+    {
+      "what": "Rows of pollarded plane trees on the esplanade",
+      "value": 6,
+      "unit": "rows",
+      "source_url": "https://npgallery.nps.gov/GetAsset/757c07a2-b262-4f30-97c8-dc414750ae24",
+      "quote": "Six rows of pollarded plane trees are set in squares of grass, interspersed with herringbone brick walls."
+    },
+    {
+      "what": "Number of plane trees on the esplanade",
+      "value": 54,
+      "unit": "trees",
+      "source_url": "https://visit.berkeley.edu/campus-attractions/campanile-sather-tower/history-campanile/history-timeline",
+      "quote": "The walkway’s 54 plane trees were recycled from the grounds of the 1915 Panama-Pacific International Exposition in San Francisco."
+    },
+    {
+      "what": "Face that carries the Lincoln bust",
+      "value": "south",
+      "unit": "",
+      "source_url": "https://visit.berkeley.edu/campus-attractions/campanile-sather-tower/history-campanile/history-timeline",
+      "quote": "Feb. 12, 1921: A bronze bust of Abraham Lincoln is put into place at the base of the Campanile’s south façade."
+    },
+    {
+      "what": "Steps from the top of the elevator to the observation platform",
+      "value": 38,
+      "unit": "steps",
+      "source_url": "https://visit.berkeley.edu/campus-attractions/campanile",
+      "quote": "The observation platform is not wheelchair accessible, as there are 38 steps from the top of the elevator to the observation platform."
+    },
+    {
+      "what": "Date the arcade grilles were installed",
+      "value": 1981,
+      "unit": "year",
+      "source_url": "https://visit.berkeley.edu/campus-attractions/campanile-sather-tower/history-campanile/history-timeline",
+      "quote": "1981: Metal bars were installed in the open-air windows on the observation deck to promote safety for visitors."
+    },
+    {
+      "what": "Completion of construction",
+      "value": 1915,
+      "unit": "year",
+      "source_url": "https://visit.berkeley.edu/campus-attractions/campanile-sather-tower/history-campanile/history-timeline",
+      "quote": "Late 1915: Construction of the tower is complete."
+    }
+  ],
+  "estimated": [
+    {
+      "what": "Height of the highest LiDAR return above the podium paving",
+      "value": 92.4,
+      "unit": "m",
+      "basis": "Project LiDAR raster (USGS 3DEP 2021, scripts/.cache/rasters/campus_05m.npz): max surface 190.97 m NAVD88 over the footprint, podium paving 98.6 m. Equals 303 ft, matching the 1914 figure; a thin spike may be under-sampled, so the true tip can be higher (307 ft = 93.6 m)."
+    },
+    {
+      "what": "Height tag in OpenStreetMap",
+      "value": 93.6,
+      "unit": "m",
+      "basis": "Tag height=93.6 on OSM way 24024507 in the project's OSM cache (a tag, not a citable sentence)."
+    },
+    {
+      "what": "Footprint measured from the OSM outline (east-west x north-south)",
+      "value": "10.56 x 10.25",
+      "unit": "m",
+      "basis": "Edge lengths of OSM way 24024507 converted with the project's frame."
+    },
+    {
+      "what": "Tower centre in the campus frame",
+      "value": "x = 178.1, z = -175.6",
+      "unit": "m",
+      "basis": "Mean of the four corners of OSM way 24024507."
+    },
+    {
+      "what": "Rotation of the tower relative to the campus frame",
+      "value": 6.0,
+      "unit": "degrees anticlockwise seen from above (three.js rotation.y = +0.105 rad)",
+      "basis": "Direction of the OSM footprint's south edge: (dx, dz) = (10.50, -1.11) from west to east. LiDAR cross-sections were sampled in this rotated frame and came out symmetric."
+    },
+    {
+      "what": "Top of the main cornice",
+      "value": 70.2,
+      "unit": "m",
+      "basis": "LiDAR: outer ring of roof cells at 5.0-5.5 m from the centre reads 70.2 m above the podium on all four sides."
+    },
+    {
+      "what": "Top of the parapet",
+      "value": 72.7,
+      "unit": "m",
+      "basis": "LiDAR: ring of cells at 4.0-4.5 m from the centre reads 72.7 m."
+    },
+    {
+      "what": "Tips of the corner obelisks (flame finials)",
+      "value": 77.4,
+      "unit": "m",
+      "basis": "LiDAR: the four corner cells at (+-4, +-4) m read 77.2-77.4 m."
+    },
+    {
+      "what": "Top of the square drum / base of the pyramid",
+      "value": 76.0,
+      "unit": "m",
+      "basis": "LiDAR: cells 3.0-3.5 m from the centre read 75.3-76.8 m; references/07 scaled to the LiDAR parapet and cornice levels gives 76.2 m."
+    },
+    {
+      "what": "Top of the stone pyramid / base of the lantern block",
+      "value": 87.6,
+      "unit": "m",
+      "basis": "references/07 (distant telephoto) scaled with the two LiDAR levels visible in it (85 px = 2.5 m); LiDAR centre-line cells (87.1 m at 1 m from the centre, 90.9 at 0.5 m) are consistent."
+    },
+    {
+      "what": "Top of the lantern roof",
+      "value": 91.5,
+      "unit": "m",
+      "basis": "references/07 scaled as above."
+    },
+    {
+      "what": "Height of the crown above the main cornice, as a share of the whole",
+      "value": 24,
+      "unit": "percent",
+      "basis": "(92.4 - 70.2) / 92.4 from the LiDAR levels."
+    },
+    {
+      "what": "Pyramid base width and top width",
+      "value": "6.8 and 1.4",
+      "unit": "m",
+      "basis": "240 px and 45 px in references/07 at 0.0294 m/px; LiDAR puts the 76 m contour 3.0-3.5 m from the centre."
+    },
+    {
+      "what": "Slope of the pyramid faces from the horizontal",
+      "value": 77,
+      "unit": "degrees",
+      "basis": "Rise 11.6 m over a run of 2.7 m from the widths above; LiDAR centre-line profile gives 79 degrees, the photo alone 76."
+    },
+    {
+      "what": "Drum plan size",
+      "value": 7.4,
+      "unit": "m",
+      "basis": "LiDAR: drum-height cells extend to 3.5 m either side of the centre; OSM building part with roof:shape=pyramidal measures 7.4 x 7.1 m; 266 px in references/07."
+    },
+    {
+      "what": "Cornice overhang beyond the belfry wall",
+      "value": 0.65,
+      "unit": "m",
+      "basis": "LiDAR cornice cells reach about 5.3 m from the centre; wall half-width is 4.65 m (30 ft 6 in / 2)."
+    },
+    {
+      "what": "Belfry floor level (foot of the balustrade) and sill of the arches (top of balustrade)",
+      "value": "59.5 and 61.1",
+      "unit": "m",
+      "basis": "references/07 scaled to the LiDAR levels. The sill level equals the '200 feet' observation-deck figure."
+    },
+    {
+      "what": "Arch springing and crown levels; opening height",
+      "value": "66.4 and 67.4; 6.3 tall",
+      "unit": "m",
+      "basis": "references/07 scaled to the LiDAR levels."
+    },
+    {
+      "what": "Width of each arched opening and of the arcade recess",
+      "value": "1.7 and 6.3",
+      "unit": "m",
+      "basis": "Arcade recess is 68 % of the face width in references/06 and 205 px in references/07."
+    },
+    {
+      "what": "Width of the plain corner piers either side of the arcade",
+      "value": 1.5,
+      "unit": "m",
+      "basis": "(9.30 - 6.3) / 2."
+    },
+    {
+      "what": "Clock centre height",
+      "value": 54,
+      "unit": "m",
+      "basis": "references/07 scaled to the LiDAR levels; about 3.8 m below the underside of the string course."
+    },
+    {
+      "what": "Clock diameter measured from photographs",
+      "value": 5.3,
+      "unit": "m",
+      "basis": "180 px in references/07 at 0.0294 m/px; 55 % of the face width in references/01. Agrees with the documented 17 ft (5.18 m)."
+    },
+    {
+      "what": "Slit windows: count per face, size, spacing, lowest centre",
+      "value": "7; 0.3 wide x 1.5 tall; 7.5 apart; lowest at 2.7",
+      "unit": "m",
+      "basis": "Counted on the west face in references/01. Size and the lowest two positions from the base of references/01 (40.8 px per metre there); spacing cross-checked in references/07 (7.1 m between the top two)."
+    },
+    {
+      "what": "Widths of corner piers and recessed centre panel on each shaft face",
+      "value": "about 20 % / 60 % / 20 %",
+      "unit": "share of face width",
+      "basis": "Vertical step lines at 23 % and 78 % of the face width at the base of references/01."
+    },
+    {
+      "what": "Depth of the recessed centre panel",
+      "value": "0.15-0.3",
+      "unit": "m",
+      "basis": "Visual impression only (two close parallel arrises in references/01 and 05); not measurable."
+    },
+    {
+      "what": "Entrance canopy on the north face (width x depth x height)",
+      "value": "6 x 5.5 x 3.0",
+      "unit": "m",
+      "basis": "LiDAR: flat surface at 2.9-3.0 m above the podium from the north wall out to 10.5 m from the tower centre, 6 m wide. OSM maps a roof (way 1562322753) in the same place."
+    },
+    {
+      "what": "Podium size",
+      "value": "about 40 x 40",
+      "unit": "m",
+      "basis": "Extent of the four L-shaped corner walls in OSM (x 158.4-197.9, z -195.8 to -156.2); LiDAR ground is level within 0.3 m across it."
+    },
+    {
+      "what": "West stair: steps, width, rise",
+      "value": "22 steps; 7.7 wide; 3.3 rise",
+      "unit": "m",
+      "basis": "OSM way 224038047 (step_count=22, surface=brick) and its flanking walls; LiDAR ground is 3.3-3.6 m below the podium 22-28 m west of the tower."
+    },
+    {
+      "what": "South side drop",
+      "value": 1.8,
+      "unit": "m",
+      "basis": "LiDAR ground 20-25 m south of the tower; two stair flights mapped in OSM (ways 1318022259 and 1364196419)."
+    },
+    {
+      "what": "Esplanade length north of the tower and tree height",
+      "value": "about 75 long; plane canopy tops 7-8 above ground",
+      "unit": "m",
+      "basis": "LiDAR ground stays level to 75 m north of the tower; surface minus ground at OSM tree nodes."
+    },
+    {
+      "what": "Plane trees mapped on the esplanade",
+      "value": "48 (6 across x 8 rows)",
+      "unit": "trees",
+      "basis": "natural=tree nodes in the project's OSM cache north of the tower; the university says 54."
+    }
+  ],
+  "known_unknowns": [
+    "Which is right for the tip: 303 ft (1914 description, and the LiDAR's highest return above the podium) or 307 ft (current university figure). The two may differ only by datum or by the spike.",
+    "The missing inches in the base dimension ('33 ft. in. square').",
+    "Appearance of the north entrance and its canopy: no downloaded photograph shows it; only its outline and height are known from LiDAR and OSM.",
+    "The east face at ground level was not seen in any photograph.",
+    "Depth of the recessed centre panel on each face, and the exact number of stone courses.",
+    "Material of the pyramid (reads as white stone; a 1913 text mentions 'white granite and marble') and whether its pale green look in older photos is staining or weathering since cleaned.",
+    "Design carved in the three parapet panels per side (palmette-like; not resolved at 1280 px).",
+    "Year of completion: sources give 1914 (National Register form, PCAD), late 1915 (university timeline) and 1916 (public opening).",
+    "Compass direction of references/04: the photographer's title says 'east' but the scene matches the west approach.",
+    "Whether there are 48 or 54 plane trees on the esplanade today."
+  ],
+  "last_updated": "2026-12-06"
+}

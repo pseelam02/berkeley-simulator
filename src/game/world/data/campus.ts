@@ -1,28 +1,60 @@
-import { WORLD } from '../../../../shared/constants';
-import raw from './campus.json?raw';
-import type { CampusBuilding, CampusData } from './types';
+/**
+ * Loads the generated world data. The files are fetched once, in parallel,
+ * when this module is first imported; every module that imports it waits for
+ * them (top-level await), so the rest of the world code can stay synchronous.
+ *
+ * Only the game (which is loaded lazily, after the entry screen has painted)
+ * imports this module.
+ */
+import campusUrl from './campus.json?url';
+import coverUrl from './cover.png?url';
+import terrainUrl from './terrain.bin?url';
+import terrainMetaRaw from './terrain.json?raw';
+import type { CampusBuilding, CampusData, TerrainMeta } from './types';
 
-// Imported as text and parsed once: a 200 KB JSON literal would otherwise be
-// type-inferred by the compiler for no benefit.
-export const campus: CampusData = JSON.parse(raw);
-
-const p = campus.meta.playable;
-if (
-  p.minX !== WORLD.playable.minX ||
-  p.maxX !== WORLD.playable.maxX ||
-  p.minZ !== WORLD.playable.minZ ||
-  p.maxZ !== WORLD.playable.maxZ
-) {
-  console.warn('[campus] campus.json was generated with different world bounds than shared/constants.ts');
+async function loadCover(url: string): Promise<{ width: number; height: number; data: Uint8Array }> {
+  const blob = await (await fetch(url)).blob();
+  const bitmap = await createImageBitmap(blob, { colorSpaceConversion: 'none', premultiplyAlpha: 'none' });
+  const { width, height } = bitmap;
+  const canvas = document.createElement('canvas');
+  canvas.width = width;
+  canvas.height = height;
+  const g = canvas.getContext('2d', { willReadFrequently: true })!;
+  g.drawImage(bitmap, 0, 0);
+  const rgba = g.getImageData(0, 0, width, height).data;
+  const data = new Uint8Array(width * height);
+  for (let i = 0; i < data.length; i++) data[i] = rgba[i * 4];
+  bitmap.close(); // after this the bitmap reports zero size
+  return { width, height, data };
 }
 
-/** The rendered rectangle: the playable area plus the backdrop margin. */
-export const EXTENT = {
-  minX: WORLD.playable.minX - WORLD.margin,
-  maxX: WORLD.playable.maxX + WORLD.margin,
-  minZ: WORLD.playable.minZ - WORLD.margin,
-  maxZ: WORLD.playable.maxZ + WORLD.margin,
-} as const;
+const [campusData, terrainBuffer, coverImage] = await Promise.all([
+  fetch(campusUrl).then((r) => r.json() as Promise<CampusData>),
+  fetch(terrainUrl).then((r) => r.arrayBuffer()),
+  loadCover(coverUrl),
+]);
+
+export const campus: CampusData = campusData;
+
+export const terrainMeta: TerrainMeta = JSON.parse(terrainMetaRaw);
+/** Raw terrain samples, row-major (index = iz * nx + ix), in units of `terrainMeta.unit` metres. */
+export const terrainSamples = new Int16Array(terrainBuffer);
+
+/** Everything that is modelled, including the non-walkable surroundings. */
+export const EXTENT = campus.meta.extent;
+
+/** Ground-cover class per cell; see COVER in types.ts. */
+export const cover = {
+  ...coverImage,
+  /** Metres per cell. */
+  res: (EXTENT.maxX - EXTENT.minX) / coverImage.width,
+  at(x: number, z: number): number {
+    const ix = Math.floor((x - EXTENT.minX) / this.res);
+    const iz = Math.floor((z - EXTENT.minZ) / this.res);
+    if (ix < 0 || iz < 0 || ix >= this.width || iz >= this.height) return 0;
+    return this.data[iz * this.width + ix];
+  },
+};
 
 const buildingsById = new Map<string, CampusBuilding>(campus.buildings.map((b) => [b.id, b]));
 

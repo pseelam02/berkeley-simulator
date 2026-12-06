@@ -57,9 +57,10 @@ export const HIDDEN_BUILDINGS = new Set<string>([
 // Key levels (y, metres above the Sather Gate datum)
 // ---------------------------------------------------------------------------
 export const LEVEL = {
-  sproulPlaza: 0,
-  /** Sproul Hall's entrance terrace, reached by the Savio Steps. */
-  sproulHallTerrace: 2.0,
+  /** Paving at the foot of the Savio Steps (LiDAR: 0.58 m above the Sather Gate datum). */
+  sproulPlaza: 0.58,
+  /** Sproul Hall's entrance terrace at the top of the Savio Steps (LiDAR: 3.93 m). */
+  sproulHallTerrace: 3.93,
 } as const;
 
 // ---------------------------------------------------------------------------
@@ -105,8 +106,13 @@ export const LUDWIGS_FOUNTAIN = { x: -10, z: 74, radius: 5.2 } as const;
 // ---------------------------------------------------------------------------
 // Sather Gate and the bridge over Strawberry Creek behind it
 // ---------------------------------------------------------------------------
-export const SATHER_GATE = { x: 0, z: 0 } as const;
-export const SATHER_BRIDGE = { zSouth: -0.9, zNorth: -28.6, width: 15 } as const;
+/** Centre of the gate line, measured from LiDAR (the map's "Sather Gate" node is the frame origin). */
+export const SATHER_GATE = { x: 0.25, z: -0.75 } as const;
+/**
+ * The bridge behind the gate, as distances north of the gate line: the deck starts just
+ * behind the piers, is about 28 m long, as wide as the gate, and rises 1.5 m (LiDAR).
+ */
+export const SATHER_BRIDGE = { start: 0.7, length: 28.9, width: 17.9, rise: 1.5 } as const;
 
 // ---------------------------------------------------------------------------
 // The Campanile and its esplanade
@@ -132,10 +138,20 @@ export const DOE_FORECOURT_RING = siteRect(DOE_SITE, -DOE_FORECOURT.halfWidth, D
 /** Areas where scattered trees, furniture and generic paths are suppressed (landmark forecourts). */
 export const KEEP_CLEAR: Pt[][] = [
   SPROUL_FORECOURT_RING,
-  rectRing(-9, -32, 9, 6), // Sather Gate and its bridge
+  rectRing(-16, -33, 16.5, 7), // Sather Gate, its balustrades and its bridge
   CAMPANILE_TERRACE_RING,
   DOE_FORECOURT_RING,
 ];
+
+/** Structures the map does not record as buildings; LiDAR "trees" found on them are their own tops. */
+const NO_TREES: Pt[][] = [
+  rectRing(SATHER_GATE.x - 10.5, SATHER_GATE.z - 1.8, SATHER_GATE.x + 10.5, SATHER_GATE.z + 1.8),
+  rectRing(SATHER_GATE.x - 8.6, SATHER_GATE.z - SATHER_BRIDGE.length, SATHER_GATE.x + 8.6, SATHER_GATE.z - 1),
+];
+
+export function isTreeless(x: number, z: number): boolean {
+  return NO_TREES.some((ring) => pointInRing(x, z, ring));
+}
 
 export function isKeptClear(x: number, z: number): boolean {
   return KEEP_CLEAR.some((ring) => pointInRing(x, z, ring));
@@ -145,29 +161,27 @@ export interface GroundPad {
   id: string;
   ring: Pt[];
   /**
-   * Target height: a number, 'auto' for the average natural ground height under
-   * the ring, or `{ like }` to copy the height of another pad or building.
+   * Target height: a number, 'auto' for the mean surveyed ground height inside
+   * the ring, or `{ like }` to copy the height of an earlier pad.
    */
   y: number | 'auto' | { like: string };
+  /** Added to the target height. */
+  offset?: number;
   /** Distance outside the ring that is still completely flat. */
   flat: number;
-  /** Distance over which the pad blends back into natural terrain. */
+  /** Distance over which the pad blends back into the surveyed terrain. */
   falloff: number;
 }
 
-/** Height each building's ground floor sits at, where the natural terrain is not good enough. */
-export const BUILDING_PAD_Y: Record<string, number> = {
-  [BUILDING.sproulHall]: LEVEL.sproulHallTerrace,
-};
-
 /**
- * Applied in order after the automatic per-building pads; later pads win where
- * they overlap earlier ones.
+ * Places where the surveyed ground is levelled so hand-built surfaces meet it
+ * exactly. Applied in order; later pads win where they overlap earlier ones.
+ * Sproul Plaza itself is not a pad: its paving is draped over the real ground,
+ * which rises about 0.6 m towards Sproul Hall and falls again to Bancroft Way.
  */
 export const GROUND_PADS: GroundPad[] = [
-  { id: 'sproul-plaza', ring: SPROUL_PLAZA_RING, y: LEVEL.sproulPlaza, flat: 4.5, falloff: 9 },
-  { id: 'sproul-terrace', ring: SPROUL_TERRACE_RING, y: LEVEL.sproulHallTerrace, flat: 0.4, falloff: 3 },
-  { id: 'ludwigs-fountain', ring: circleRing(LUDWIGS_FOUNTAIN.x, LUDWIGS_FOUNTAIN.z, LUDWIGS_FOUNTAIN.radius + 1.5), y: LEVEL.sproulPlaza, flat: 3, falloff: 5 },
-  { id: 'campanile-terrace', ring: CAMPANILE_TERRACE_RING, y: 'auto', flat: 1, falloff: 7 },
-  { id: 'doe-forecourt', ring: DOE_FORECOURT_RING, y: { like: BUILDING.doeLibrary }, flat: 1, falloff: 7 },
+  { id: 'sproul-terrace', ring: SPROUL_TERRACE_RING, y: 'auto', flat: 0.4, falloff: 3 },
+  { id: 'ludwigs-fountain', ring: circleRing(LUDWIGS_FOUNTAIN.x, LUDWIGS_FOUNTAIN.z, LUDWIGS_FOUNTAIN.radius + 1.5), y: 'auto', flat: 1, falloff: 3 },
+  { id: 'campanile-terrace', ring: CAMPANILE_TERRACE_RING, y: 'auto', flat: 1, falloff: 5 },
+  { id: 'doe-forecourt', ring: DOE_FORECOURT_RING, y: 'auto', flat: 1, falloff: 5 },
 ];

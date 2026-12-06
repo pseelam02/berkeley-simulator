@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { BUILDING, DOE_FORECOURT, DOE_SITE } from '../sites';
+import { DOE_FORECOURT, DOE_SITE } from '../sites';
 import { siteToWorld } from '../site';
 import { heightAt, padHeight } from '../terrain/heightfield';
 import { Inscription } from './Inscription';
@@ -24,7 +24,7 @@ const STAIR_RUN = 7.5;
 
 function build(): ModelBuilder {
   const site = DOE_SITE;
-  const base = padHeight(BUILDING.doeLibrary);
+  const base = padHeight('doe-forecourt');
   const b = new ModelBuilder(site.cx, base, site.cz, site.rotY);
   const front = site.depth / 2; // z of the north wall in the landmark frame
   const half = site.width / 2;
@@ -124,7 +124,7 @@ function build(): ModelBuilder {
 /** Doe Memorial Library's north front: colonnade, entrance stair and tiled reading-room roof. */
 export function DoeLibrary() {
   const inscription = useMemo(() => {
-    const origin = new ModelBuilder(DOE_SITE.cx, padHeight(BUILDING.doeLibrary), DOE_SITE.cz, DOE_SITE.rotY);
+    const origin = new ModelBuilder(DOE_SITE.cx, padHeight('doe-forecourt'), DOE_SITE.cz, DOE_SITE.rotY);
     return origin.toWorld(0, PODIUM + COLUMN_HEIGHT + 1.9, DOE_SITE.depth / 2 + 1.72);
   }, []);
 

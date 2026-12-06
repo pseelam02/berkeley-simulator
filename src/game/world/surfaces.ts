@@ -5,9 +5,10 @@
  */
 import * as THREE from 'three';
 import type { Pt } from './data/types';
-import { densify } from './geo';
+import { densify, ringArea, ringBounds } from './geo';
 import type { MeshBuffer } from './meshBuffer';
-import { heightAt } from './terrain/heightfield';
+import { EXTENT } from './data/campus';
+import { heightAt, TERRAIN_STEP } from './terrain/heightfield';
 
 const WHITE = new THREE.Color(1, 1, 1);
 
@@ -157,4 +158,71 @@ export function addBeam(
   const geometry = new THREE.BoxGeometry(width, thickness, length).applyMatrix4(_m);
   buffer.append(geometry, color);
   geometry.dispose();
+}
+
+/** Keeps the part of a convex-clipped polygon where a * x + b * z <= c. */
+function clipHalfPlane(poly: Pt[], a: number, b: number, c: number): Pt[] {
+  const out: Pt[] = [];
+  for (let i = 0; i < poly.length; i++) {
+    const p = poly[i];
+    const q = poly[(i + 1) % poly.length];
+    const dp = a * p[0] + b * p[1] - c;
+    const dq = a * q[0] + b * q[1] - c;
+    if (dp <= 0) out.push(p);
+    if (dp <= 0 !== dq <= 0) {
+      const t = dp / (dp - dq);
+      out.push([p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t]);
+    }
+  }
+  return out;
+}
+
+/**
+ * A polygon laid over the terrain. It is cut along the terrain's own grid
+ * lines and diagonals, so every piece lies inside one terrain triangle and the
+ * surface follows the ground exactly, however uneven it is.
+ */
+export function addDrapedPolygon(buffer: MeshBuffer, ring: Pt[], holes: Pt[][] | undefined, lift: number, tile: number, color: THREE.Color = WHITE): void {
+  const b = ringBounds(ring);
+  const ix0 = Math.floor((b.minX - EXTENT.minX) / TERRAIN_STEP);
+  const ix1 = Math.floor((b.maxX - EXTENT.minX) / TERRAIN_STEP);
+  const iz0 = Math.floor((b.minZ - EXTENT.minZ) / TERRAIN_STEP);
+  const iz1 = Math.floor((b.maxZ - EXTENT.minZ) / TERRAIN_STEP);
+  // Polygons with holes are first split into hole-free triangles.
+  const sources: Pt[][] = holes?.length
+    ? (() => {
+        const t = triangulate(ring, holes);
+        return t.triangles.map(([i, j, k]) => [t.points[i], t.points[j], t.points[k]] as Pt[]);
+      })()
+    : [ring];
+  const emit = (piece: Pt[]) => {
+    if (piece.length < 3 || Math.abs(ringArea(piece)) < 1e-4) return;
+    const first = buffer.vertexCount;
+    for (const [x, z] of piece) buffer.vertex(x, heightAt(x, z) + lift, z, 0, 1, 0, x / tile, z / tile, color.r, color.g, color.b);
+    const up = ringArea(piece) > 0;
+    // Pieces are convex when the source is; a fan is exact for them and close enough otherwise.
+    for (let k = 1; k < piece.length - 1; k++) {
+      if (up) buffer.triangle(first, first + k + 1, first + k);
+      else buffer.triangle(first, first + k, first + k + 1);
+    }
+  };
+  for (const src of sources) {
+    const sb = ringBounds(src);
+    for (let iz = Math.max(iz0, Math.floor((sb.minZ - EXTENT.minZ) / TERRAIN_STEP)); iz <= Math.min(iz1, Math.floor((sb.maxZ - EXTENT.minZ) / TERRAIN_STEP)); iz++) {
+      const z0 = EXTENT.minZ + iz * TERRAIN_STEP;
+      let row = clipHalfPlane(src, 0, -1, -z0);
+      row = clipHalfPlane(row, 0, 1, z0 + TERRAIN_STEP);
+      if (row.length < 3) continue;
+      for (let ix = Math.max(ix0, Math.floor((sb.minX - EXTENT.minX) / TERRAIN_STEP)); ix <= Math.min(ix1, Math.floor((sb.maxX - EXTENT.minX) / TERRAIN_STEP)); ix++) {
+        const x0 = EXTENT.minX + ix * TERRAIN_STEP;
+        let cell = clipHalfPlane(row, -1, 0, -x0);
+        cell = clipHalfPlane(cell, 1, 0, x0 + TERRAIN_STEP);
+        if (cell.length < 3) continue;
+        // The terrain splits each cell along the diagonal x + z = x0 + z0 + step.
+        const diag = x0 + z0 + TERRAIN_STEP;
+        emit(clipHalfPlane(cell, 1, 1, diag));
+        emit(clipHalfPlane(cell, -1, -1, -diag));
+      }
+    }
+  }
 }

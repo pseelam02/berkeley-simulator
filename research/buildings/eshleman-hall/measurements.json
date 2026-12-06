@@ -1,0 +1,175 @@
+{
+  "name": "Eshleman Hall",
+  "slug": "eshleman-hall",
+  "architect": "Moore Ruble Yudell Architects & Planners (Lower Sproul Redevelopment). The demolished predecessor (1965) was by Hardison and DeMars.",
+  "completed": "2015 (project completion August 2015; first floor open by 1 September 2015; full opening scheduled for late October 2015). Predecessor built 1965, demolished 2013.",
+  "style": "Contemporary: glass curtain-wall boxes, cream terracotta rainscreen, metal louvres, board-formed concrete base",
+  "verified": [
+    {
+      "what": "Storeys above ground in the current building",
+      "value": 5,
+      "unit": "storeys",
+      "source_url": "https://www.architecturalrecord.com/articles/10221-lower-sproul-redevelopment",
+      "quote": "Three stories lower than the old Eshleman and more porous, the new five-story building connects rather than blocks."
+    },
+    {
+      "what": "Storeys and basement (construction report, 2014)",
+      "value": "5 storeys, parking in the basement",
+      "unit": "storeys",
+      "source_url": "https://news.berkeley.edu/?p=43277",
+      "quote": "The new Eshelman rises, and will top out at five stories, with parking in the basement."
+    },
+    {
+      "what": "Storeys above and below ground (plan, 2012); old building's storeys",
+      "value": "5 above, 1 below; old building 7",
+      "unit": "storeys",
+      "source_url": "https://news.berkeley.edu/?p=23905",
+      "quote": "will have one full level of space in the new Eshleman, which will top out at five stories above ground (plus one below ground level) instead of the current seven."
+    },
+    {
+      "what": "Street-level uses and two-storey arcade to the plaza",
+      "value": "2-storey arcade",
+      "unit": "storeys",
+      "source_url": "https://www.architecturalrecord.com/articles/10221-lower-sproul-redevelopment",
+      "quote": "The new Eshleman Hall also reaches out to the city with restaurants on the street level and a two-story arcade ushering pedestrians directly to Lower Sproul Plaza."
+    },
+    {
+      "what": "Top-floor use",
+      "value": "senate chambers on the top floor",
+      "unit": "use",
+      "source_url": "https://www.architecturalrecord.com/articles/10221-lower-sproul-redevelopment",
+      "quote": "Its upper floors provide space for student organizations, including senate chambers on the top with excellent views to the plaza and campus."
+    },
+    {
+      "what": "Bridge to the Student Union",
+      "value": "glazed pedestrian bridge",
+      "unit": "feature",
+      "source_url": "https://news.berkeley.edu/?p=52077",
+      "quote": "A rebuilt, sleek and contemporary Eshleman stands where the drab, seismically poor one used to be. Attached to it by a glassed-in pedestrian bridge is the renovated Martin Luther King Jr. Student Union, or simply MLK, which has increased in size by nearly 30,000 square feet."
+    },
+    {
+      "what": "Passage through the building (construction report, 2014)",
+      "value": "wide passageway from Bancroft Way to Lower Sproul Plaza",
+      "unit": "feature",
+      "source_url": "https://news.berkeley.edu/?p=43277",
+      "quote": "A wide passageway leads from Bancroft Way through Eshleman to Lower Sproul Plaza."
+    },
+    {
+      "what": "Start of structural demolition of the old building",
+      "value": "Thursday 30 May 2013 (article dated 29 May 2013)",
+      "unit": "date",
+      "source_url": "https://news.berkeley.edu/?p=34908",
+      "quote": "Jackhammers are poised to roar into action Thursday to bring down UC Berkeley’s Eshleman Hall, a milestone in the rebuilding of Lower Sproul Plaza."
+    },
+    {
+      "what": "Old building: storeys",
+      "value": 7,
+      "unit": "storeys",
+      "source_url": "https://news.berkeley.edu/?p=34908",
+      "quote": "But anyone interested in watching the seven-story earthquake-challenged building being leveled can have a front row seat at on the Lower Sproul project website , where a webcam is tracking the action."
+    },
+    {
+      "what": "Old building: year built and designers",
+      "value": 1965,
+      "unit": "year",
+      "source_url": "https://en.wikipedia.org/wiki/Campus_of_the_University_of_California,_Berkeley",
+      "quote": "Eshleman Hall, designed by Hardison and DeMars as part of the Sproul Plaza plan, was built in 1965."
+    },
+    {
+      "what": "Old building demolished; replaced by a new building of the same name",
+      "value": "summer 2013",
+      "unit": "date",
+      "source_url": "https://en.wikipedia.org/wiki/Sproul_Plaza",
+      "quote": "Eshleman Hall, a 1960s-era building which housed the ASUC (Associated Students of the University of California) Senate, was demolished in summer 2013, after being rated \"seismically very poor\". It has since been replaced by a new building of the same name."
+    },
+    {
+      "what": "Project completion date (whole redevelopment)",
+      "value": "August 2015",
+      "unit": "date",
+      "source_url": "https://www.architecturalrecord.com/articles/10221-lower-sproul-redevelopment",
+      "quote": "Gross square footage: 266,700 square feet Total project cost: $223,000,000 Completion Date: August 2015"
+    },
+    {
+      "what": "Staged opening",
+      "value": "first floor by 1 September 2015; whole complex end of October 2015",
+      "unit": "date",
+      "source_url": "https://news.berkeley.edu/?p=52077",
+      "quote": "By Sept. 1, the first two floors of MLK will be open, as well as all the restaurants, the first floor of Eshlelman and Lower Sproul Plaza."
+    },
+    {
+      "what": "Cladding products used on the project",
+      "value": "NBK architectural terracotta rainscreen; curtain wall; board-formed concrete",
+      "unit": "materials",
+      "source_url": "https://www.architecturalrecord.com/articles/10221-lower-sproul-redevelopment",
+      "quote": "Rainscreen: NBK Architectural Terracotta Curtain wall: Overgaard Ltd. and C/S Erectors, Inc."
+    },
+    {
+      "what": "Current occupants (official campus map)",
+      "value": "ASUC Student Union, Public Service Center, Graduate Assembly and others",
+      "unit": "use",
+      "source_url": "https://www.berkeley.edu/map/eshleman-hall/",
+      "quote": "Located here: ASUC Student Union, Public Service Center, Graduate Assembly, bridges Multicultural Resource Center, LEAD Center, Queer Alliance and Resource Center"
+    }
+  ],
+  "estimated": [
+    {
+      "what": "Footprint, minimum bounding rectangle",
+      "value": "71 x 21",
+      "unit": "m",
+      "basis": "OpenStreetMap way 417682513 (building:levels=5) as projected in src/game/world/data/campus.json (OSM base 2026-07-28)"
+    },
+    {
+      "what": "Footprint area",
+      "value": 1283,
+      "unit": "m2",
+      "basis": "Shoelace area of the OSM ring in campus.json"
+    },
+    {
+      "what": "South face plan shape",
+      "value": "three saw-tooth offsets of about 2 m; west end notched about 7 m at the north-west corner",
+      "unit": "m",
+      "basis": "OSM ring vertices (-90,160), (-90,158), (-101,159), (-110,160), (-111,158), (-123,160), (-123,158), (-140,158), (-140,151), (-136,152), (-136,142), (-129,142) in campus.json"
+    },
+    {
+      "what": "Bridge to the Student Union, plan length",
+      "value": 20,
+      "unit": "m",
+      "basis": "OSM footway way 417682503 tagged bridge, from (-69,141) to (-49,141) in campus.json"
+    },
+    {
+      "what": "Overall height above Lower Sproul Plaza",
+      "value": "21-24",
+      "unit": "m (low confidence)",
+      "basis": "Five storeys at typical 4.2-4.5 m floor-to-floor plus a taller top floor; in image 03 the roof appears no higher than the Student Union's roof slab (estimated 25 m above Lower Sproul)"
+    },
+    {
+      "what": "Glass boxes on the north face",
+      "value": "3 (top-left at storey 5, about half the facade long; centre at storeys 2-3, about a third; right at storeys 4-5)",
+      "unit": "count",
+      "basis": "Image 01"
+    },
+    {
+      "what": "Louvred window bands on the west third of the north face",
+      "value": 3,
+      "unit": "bands (storeys 2-4)",
+      "basis": "Image 01"
+    },
+    {
+      "what": "Storeys visible on the north face",
+      "value": 5,
+      "unit": "storeys",
+      "basis": "Counted on image 01: glazed plaza level plus four upper levels, the top one taller"
+    }
+  ],
+  "known_unknowns": [
+    "Exact position, width and height of the two-storey portal from Bancroft Way to the plaza.",
+    "Daytime appearance and colours of the Bancroft (south) face; only a night photograph was found under a free licence.",
+    "Height in metres and floor-to-floor heights.",
+    "Text and exact position of the building's name lettering.",
+    "Whether any part of the roof is planted (a yellow-green patch appears in image 04).",
+    "Whether the old building counted seven storeys (Berkeley News) or eight (implied by Architectural Record's 'three stories lower').",
+    "Date of a completed opening ceremony: 27 October 2015 was announced in advance; no after-the-event report was fetched.",
+    "Where the basement parking entrance is."
+  ],
+  "last_updated": "2026-12-06"
+}

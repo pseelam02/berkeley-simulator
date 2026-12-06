@@ -1,0 +1,182 @@
+{
+  "name": "Lower Sproul Plaza",
+  "slug": "lower-sproul-plaza",
+  "architect": "Original plaza: Lawrence Halprin (landscape), within the student centre by Vernon DeMars, Donald Hardison, Don Reay and Richard Komatsu. 2012-2015 redevelopment: Moore Ruble Yudell Architects & Planners with CMG Landscape Architecture.",
+  "completed": "Original plaza designed 1962; rebuilt 2013-2015 (open by 1 September 2015; project completion August 2015)",
+  "style": "Sunken hard-paved modernist plaza enclosed by 1960s concrete buildings; 2015 relandscaping with striped concrete paving, tree planters, stair and switch-back ramp",
+  "verified": [
+    {
+      "what": "Level difference between Upper and Lower Sproul Plaza",
+      "value": 12,
+      "unit": "feet (3.7 m)",
+      "source_url": "https://en.wikipedia.org/wiki/Sproul_Plaza",
+      "quote": "It is divided into two sections: Upper Sproul and Lower Sproul. They are vertically separated by twelve feet (3.7 m) and linked by a set of stairs."
+    },
+    {
+      "what": "Original designer and year",
+      "value": "Lawrence Halprin, 1962",
+      "unit": "text",
+      "source_url": "https://en.wikipedia.org/wiki/Sproul_Plaza",
+      "quote": "The Plaza was designed by landscape architect Lawrence Halprin in 1962."
+    },
+    {
+      "what": "Surrounding buildings",
+      "value": "Zellerbach Hall, Martin Luther King Jr. Student Union, Eshleman Hall, Cesar E. Chavez Student Center",
+      "unit": "names",
+      "source_url": "https://www.berkeley.edu/map/lower-sproul-plaza/",
+      "quote": "Surrounded by Zellerbach Hall, Martin Luther King, Jr. Student Union, Eshleman Hall, and César E. Chávez Student Center."
+    },
+    {
+      "what": "Redevelopment gross area, cost and completion",
+      "value": "266,700 sq ft; $223,000,000; August 2015",
+      "unit": "text",
+      "source_url": "https://www.architecturalrecord.com/articles/10221-lower-sproul-redevelopment",
+      "quote": "Gross square footage: 266,700 square feet Total project cost: $223,000,000 Completion Date: August 2015"
+    },
+    {
+      "what": "Plaza made smaller by the redevelopment",
+      "value": "reduced",
+      "unit": "change",
+      "source_url": "https://www.architecturalrecord.com/articles/10221-lower-sproul-redevelopment",
+      "quote": "By expanding the base of MLK and deepening the footprint of Eshleman, MRY reduced the size of the lower plaza."
+    },
+    {
+      "what": "New connections between lower and upper plaza",
+      "value": "new stairs, zig-zag ramp, more planters",
+      "unit": "features",
+      "source_url": "https://www.architecturalrecord.com/articles/10221-lower-sproul-redevelopment",
+      "quote": "While respecting the spirit of Halprin’s design, MRY added more planters for shade and built a new set of stairs and a zig-zagging ramp to connect the lower plaza to the upper one."
+    },
+    {
+      "what": "Bridge between the Student Union and Eshleman Hall",
+      "value": "glazed pedestrian bridge",
+      "unit": "feature",
+      "source_url": "https://news.berkeley.edu/?p=52077",
+      "quote": "Attached to it by a glassed-in pedestrian bridge is the renovated Martin Luther King Jr. Student Union, or simply MLK, which has increased in size by nearly 30,000 square feet."
+    },
+    {
+      "what": "Bridge level (as planned in 2012)",
+      "value": 2,
+      "unit": "storey",
+      "source_url": "https://news.berkeley.edu/?p=23905",
+      "quote": "And the two buildings will be joined by a glassed-in walkway at the second story, so people will be able to walk into MLK from upper Sproul Plaza and head straight through to Eshleman."
+    },
+    {
+      "what": "Openings to Bancroft Way and ramps (as planned in 2012)",
+      "value": "opening under the walkway; two-storey portal through Eshleman; ramps at both ends of the plaza",
+      "unit": "features",
+      "source_url": "https://news.berkeley.edu/?p=23905",
+      "quote": "A wide, tall opening under the walkway, as well as a wide, two-story portal through Eshleman, will open the plaza to people entering campus from Bancroft Way, including Zellerbach-bound crowds. New ramps at both ends of the plaza will provide full accessibility."
+    },
+    {
+      "what": "Passage through Eshleman (seen under construction, 2014)",
+      "value": "one wide passageway from Bancroft Way to the plaza",
+      "unit": "feature",
+      "source_url": "https://news.berkeley.edu/?p=43277",
+      "quote": "A wide passageway leads from Bancroft Way through Eshleman to Lower Sproul Plaza."
+    },
+    {
+      "what": "Stair between plazas (2014 description)",
+      "value": "sweeping stairs from Upper Sproul down to Lower Sproul",
+      "unit": "feature",
+      "source_url": "https://news.berkeley.edu/?p=43277",
+      "quote": "The Upper Sproul area at the top of the sweeping stairs that lead down to Lower Sproul, currently closed for construction."
+    },
+    {
+      "what": "Rain garden location (as planned in 2012)",
+      "value": "west end of the Chavez Student Center, just off the plaza, with an elevated walkway",
+      "unit": "feature",
+      "source_url": "https://news.berkeley.edu/?p=23905",
+      "quote": "It will replace asphalt at the west end of Cesar Chavez, just off the plaza, with a planted, permeable area where water sheeting off the concrete can be collected.and filtered before it flows into Strawberry Creek."
+    },
+    {
+      "what": "Rain garden boardwalk material",
+      "value": "salvaged old-growth redwood",
+      "unit": "material",
+      "source_url": "https://www.architecturalrecord.com/articles/10221-lower-sproul-redevelopment",
+      "quote": "Salvaged Old Growth Redwood (at Raingarden boardwalk)"
+    },
+    {
+      "what": "Plaza reopening",
+      "value": "by 1 September 2015",
+      "unit": "date",
+      "source_url": "https://news.berkeley.edu/?p=52077",
+      "quote": "By Sept. 1, the first two floors of MLK will be open, as well as all the restaurants, the first floor of Eshlelman and Lower Sproul Plaza."
+    },
+    {
+      "what": "Relief mural",
+      "value": "85 ft long, 5 ft high bas-relief by Emmy Lou Packard",
+      "unit": "feet",
+      "source_url": "https://en.wikipedia.org/wiki/Sproul_Plaza",
+      "quote": "The Chávez Student Center combined forces with artist-activist Emmy Lou Packard to create the 85-foot long, 5-foot high, Modernist, bas-relief mural in the center of the Plaza."
+    }
+  ],
+  "estimated": [
+    {
+      "what": "Plaza area (all arms)",
+      "value": 3750,
+      "unit": "m2",
+      "basis": "Shoelace area of OpenStreetMap way 417682507 ('Lower Sproul Plaza', highway=pedestrian, surface=paving_stones) as projected in src/game/world/data/campus.json"
+    },
+    {
+      "what": "Main floor size",
+      "value": "about 40 (E-W) x 65-75 (N-S)",
+      "unit": "m",
+      "basis": "OSM outline: Zellerbach east front at x=-101, Student Union west side at x=-61, Chavez at z=64-74, Eshleman north face at z=139-141"
+    },
+    {
+      "what": "Main stair to Upper Sproul, plan length and position",
+      "value": "about 16 m run, from (-21,81) down to (-38,81)",
+      "unit": "m (project frame)",
+      "basis": "OSM steps way 26379541 in campus.json; direction of descent inferred from the level difference"
+    },
+    {
+      "what": "Bridge between Eshleman Hall and the Student Union, plan length and position",
+      "value": "about 20 m, from (-69,141) to (-49,141)",
+      "unit": "m (project frame)",
+      "basis": "OSM footway way 417682503 tagged bridge in campus.json"
+    },
+    {
+      "what": "Golden Bear statue position",
+      "value": "(-91.5, 87.4)",
+      "unit": "m (project frame)",
+      "basis": "OSM node 9555462016 (tourism=artwork, name=Golden Bear, start_date=1980) in campus.json"
+    },
+    {
+      "what": "Golden Bear pedestal height (to the platform)",
+      "value": "4.5-5.5",
+      "unit": "m (rough)",
+      "basis": "Compared with the light poles and the Zellerbach lobby floor line in image 06"
+    },
+    {
+      "what": "Tree planter size",
+      "value": "about 3-4 m square, 0.9-1.1 m high",
+      "unit": "m (rough)",
+      "basis": "Image 03, compared with the seated figure and bicycle racks; mapped planters are 6-9 m long and about 5-6 m deep, so some are larger"
+    },
+    {
+      "what": "Zellerbach Hall plaza front",
+      "value": "about 11 glazed bays (plus or minus 2), two storeys of lobby, five flagpoles",
+      "unit": "count",
+      "basis": "Image 08"
+    },
+    {
+      "what": "Ramp runs in the north-east switch-back ramp",
+      "value": "at least 3",
+      "unit": "runs",
+      "basis": "Image 02"
+    }
+  ],
+  "known_unknowns": [
+    "Exact position and width of the two-storey portal through Eshleman Hall.",
+    "Number of risers, width and exact geometry of the main stair to Upper Sproul; no clear free photograph was found, only the mapped line.",
+    "Exact layout of the switch-back ramp beyond what image 02 shows.",
+    "Whether a permanent stage exists (a 2014 report mentions a small stage on a patio by the Bear's Lair pub).",
+    "Appearance of the rain garden and its boardwalk north-west of the plaza.",
+    "Exact paving module (band widths, paver size).",
+    "Whether the white event tent seen in May 2022 is still up.",
+    "Location and present state of the Emmy Lou Packard relief mural; Wikipedia places it 'in the center of the Plaza'.",
+    "Any changes after September 2024 (date of the newest photograph used)."
+  ],
+  "last_updated": "2026-12-06"
+}

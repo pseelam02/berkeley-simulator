@@ -1,28 +1,27 @@
 /**
  * The campus ground as a regular grid of heights.
  *
- * Built once at start-up from the real elevation samples in campus.json:
- *   1. smooth and upsample the 12 m elevation grid to a 3 m grid;
- *   2. flatten the ground under every building and authored plaza ("pads");
- *   3. carve the open stretches of Strawberry Creek.
+ * The grid is the real bare-earth surface: the USGS 1 m LiDAR elevation model
+ * resampled to 2 m (terrain.bin). Three small, deliberate edits are made on top:
+ *
+ *   1. hand-built landmark surfaces (terraces, forecourts) are levelled so
+ *      their modelled steps and paving meet the ground exactly;
+ *   2. the creek bed is cut to the surveyed bed profile, because a 2 m grid
+ *      rounds off a channel that is only a few metres wide;
+ *   3. mapped footpaths are graded slightly, as a real path is level across
+ *      its width even on a side slope.
  *
  * `heightAt` interpolates exactly the same triangles the terrain mesh and its
  * physics collider use, so anything placed with it sits precisely on the ground.
  */
-import { campus, EXTENT } from '../data/campus';
+import { campus, EXTENT, terrainMeta, terrainSamples } from '../data/campus';
 import type { Pt } from '../data/types';
-import { clamp, densify, distToPolyline, distToRing, pointInRing, ringBounds, smoothstep } from '../geo';
-import { BUILDING_PAD_Y, GROUND_PADS, HIDDEN_BUILDINGS, isAuthoredForecourt } from '../sites';
+import { clamp, densify, distToRing, pointInRing, ringBounds, smoothstep } from '../geo';
+import { GROUND_PADS } from '../sites';
 
-export const TERRAIN_STEP = 3;
-export const TERRAIN_NX = Math.round((EXTENT.maxX - EXTENT.minX) / TERRAIN_STEP) + 1;
-export const TERRAIN_NZ = Math.round((EXTENT.maxZ - EXTENT.minZ) / TERRAIN_STEP) + 1;
-
-const CREEK_DEPTH = 2.7;
-const CREEK_INNER = 1.3;
-const CREEK_OUTER = 8.5;
-const BUILDING_PAD_FLAT = 4.5;
-const BUILDING_PAD_FALLOFF = 8;
+export const TERRAIN_STEP = terrainMeta.step;
+export const TERRAIN_NX = terrainMeta.nx;
+export const TERRAIN_NZ = terrainMeta.nz;
 
 export interface CreekProfile {
   name: string;
@@ -31,96 +30,15 @@ export interface CreekProfile {
   waterY: number[];
 }
 
-// ---------------------------------------------------------------------------
-// 1. Natural terrain from the elevation samples
-// ---------------------------------------------------------------------------
-const dem = (() => {
-  const { nx, nz, data } = campus.elevation;
-  const src = Float32Array.from(data);
-  const out = new Float32Array(src.length);
-  // One 3x3 binomial pass removes sample noise without flattening real slopes.
-  for (let iz = 0; iz < nz; iz++) {
-    for (let ix = 0; ix < nx; ix++) {
-      let sum = 0;
-      let weight = 0;
-      for (let dz = -1; dz <= 1; dz++) {
-        for (let dx = -1; dx <= 1; dx++) {
-          const x = clamp(ix + dx, 0, nx - 1);
-          const z = clamp(iz + dz, 0, nz - 1);
-          const w = (dx === 0 ? 2 : 1) * (dz === 0 ? 2 : 1);
-          sum += src[z * nx + x] * w;
-          weight += w;
-        }
-      }
-      out[iz * nx + ix] = sum / weight;
-    }
-  }
-  return out;
-})();
-
-function catmullRom(p0: number, p1: number, p2: number, p3: number, t: number): number {
-  return 0.5 * (2 * p1 + (-p0 + p2) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t * t + (-p0 + 3 * p1 - 3 * p2 + p3) * t * t * t);
-}
-
-/** Natural ground height before any flattening or carving (bicubic over the elevation samples). */
-export function naturalHeightAt(x: number, z: number): number {
-  const { x0, z0, step, nx, nz } = campus.elevation;
-  const gx = clamp((x - x0) / step, 0, nx - 1);
-  const gz = clamp((z - z0) / step, 0, nz - 1);
-  const ix = Math.min(nx - 2, Math.floor(gx));
-  const iz = Math.min(nz - 2, Math.floor(gz));
-  const tx = gx - ix;
-  const tz = gz - iz;
-  const rows: number[] = [];
-  for (let k = -1; k <= 2; k++) {
-    const row = clamp(iz + k, 0, nz - 1) * nx;
-    rows.push(
-      catmullRom(
-        dem[row + clamp(ix - 1, 0, nx - 1)],
-        dem[row + ix],
-        dem[row + ix + 1],
-        dem[row + clamp(ix + 2, 0, nx - 1)],
-        tx,
-      ),
-    );
-  }
-  return catmullRom(rows[0], rows[1], rows[2], rows[3], tz);
-}
-
-// ---------------------------------------------------------------------------
-// 2 + 3. Build the final grid
-// ---------------------------------------------------------------------------
 const heights = new Float32Array(TERRAIN_NX * TERRAIN_NZ);
+for (let i = 0; i < heights.length; i++) heights[i] = terrainSamples[i] * terrainMeta.unit;
+/** The surveyed surface, kept so pads can ask what the ground was before any edit. */
+const natural = heights.slice();
+
 const padHeights = new Map<string, number>();
 const creeks: CreekProfile[] = [];
 
-function averageNaturalHeight(ring: Pt[]): number {
-  let sum = 0;
-  for (const [x, z] of ring) sum += naturalHeightAt(x, z);
-  return sum / ring.length;
-}
-
-function applyPad(ring: Pt[], y: number, flat: number, falloff: number): void {
-  const reach = flat + falloff;
-  const b = ringBounds(ring);
-  const ix0 = Math.max(0, Math.floor((b.minX - reach - EXTENT.minX) / TERRAIN_STEP));
-  const ix1 = Math.min(TERRAIN_NX - 1, Math.ceil((b.maxX + reach - EXTENT.minX) / TERRAIN_STEP));
-  const iz0 = Math.max(0, Math.floor((b.minZ - reach - EXTENT.minZ) / TERRAIN_STEP));
-  const iz1 = Math.min(TERRAIN_NZ - 1, Math.ceil((b.maxZ + reach - EXTENT.minZ) / TERRAIN_STEP));
-  for (let iz = iz0; iz <= iz1; iz++) {
-    const z = EXTENT.minZ + iz * TERRAIN_STEP;
-    for (let ix = ix0; ix <= ix1; ix++) {
-      const x = EXTENT.minX + ix * TERRAIN_STEP;
-      const d = pointInRing(x, z, ring) ? 0 : distToRing(x, z, ring);
-      if (d >= reach) continue;
-      const w = d <= flat ? 1 : 1 - smoothstep(flat, reach, d);
-      const i = iz * TERRAIN_NX + ix;
-      heights[i] += (y - heights[i]) * w;
-    }
-  }
-}
-
-function sampleGrid(x: number, z: number): number {
+function sample(grid: Float32Array, x: number, z: number): number {
   const gx = clamp((x - EXTENT.minX) / TERRAIN_STEP, 0, TERRAIN_NX - 1);
   const gz = clamp((z - EXTENT.minZ) / TERRAIN_STEP, 0, TERRAIN_NZ - 1);
   const ix = Math.min(TERRAIN_NX - 2, Math.floor(gx));
@@ -128,93 +46,156 @@ function sampleGrid(x: number, z: number): number {
   const fx = gx - ix;
   const fz = gz - iz;
   const i = iz * TERRAIN_NX + ix;
-  const a = heights[i];
-  const b = heights[i + 1];
-  const c = heights[i + TERRAIN_NX];
-  const d = heights[i + TERRAIN_NX + 1];
-  // Each cell is split along the b-c diagonal, matching the mesh indices in Terrain.tsx.
+  const a = grid[i];
+  const b = grid[i + 1];
+  const c = grid[i + TERRAIN_NX];
+  const d = grid[i + TERRAIN_NX + 1];
+  // Each cell is split along the b-c diagonal, matching the mesh in Terrain.tsx and the physics heightfield.
   if (fx + fz <= 1) return a + (b - a) * fx + (c - a) * fz;
   return d + (c - d) * (1 - fx) + (b - d) * (1 - fz);
 }
 
-function carveCreeks(): void {
-  for (const way of campus.waterways) {
-    const pts = densify(way.pts, 2.5);
-    const b = ringBounds(pts);
-    const ix0 = Math.max(0, Math.floor((b.minX - CREEK_OUTER - EXTENT.minX) / TERRAIN_STEP));
-    const ix1 = Math.min(TERRAIN_NX - 1, Math.ceil((b.maxX + CREEK_OUTER - EXTENT.minX) / TERRAIN_STEP));
-    const iz0 = Math.max(0, Math.floor((b.minZ - CREEK_OUTER - EXTENT.minZ) / TERRAIN_STEP));
-    const iz1 = Math.min(TERRAIN_NZ - 1, Math.ceil((b.maxZ + CREEK_OUTER - EXTENT.minZ) / TERRAIN_STEP));
-    const nearest = new Float32Array((ix1 - ix0 + 1) * (iz1 - iz0 + 1)).fill(Infinity);
+/** The surveyed ground height at (x, z), before pads, creek and path edits. */
+export function naturalHeightAt(x: number, z: number): number {
+  return sample(natural, x, z);
+}
 
-    for (let iz = iz0; iz <= iz1; iz++) {
-      const z = EXTENT.minZ + iz * TERRAIN_STEP;
-      for (let ix = ix0; ix <= ix1; ix++) {
-        const x = EXTENT.minX + ix * TERRAIN_STEP;
-        const d = distToPolyline(x, z, pts);
-        nearest[(iz - iz0) * (ix1 - ix0 + 1) + (ix - ix0)] = d;
-        if (d < CREEK_OUTER) heights[iz * TERRAIN_NX + ix] -= CREEK_DEPTH * (1 - smoothstep(CREEK_INNER, CREEK_OUTER, d));
-      }
+/** Mean surveyed height over the inside of a ring. */
+export function meanNaturalHeight(ring: Pt[]): number {
+  const b = ringBounds(ring);
+  let sum = 0;
+  let n = 0;
+  const step = Math.max(1, Math.min(b.maxX - b.minX, b.maxZ - b.minZ) / 12);
+  for (let z = b.minZ + step / 2; z < b.maxZ; z += step) {
+    for (let x = b.minX + step / 2; x < b.maxX; x += step) {
+      if (!pointInRing(x, z, ring)) continue;
+      sum += naturalHeightAt(x, z);
+      n++;
     }
+  }
+  if (n === 0) return ring.reduce((s, [x, z]) => s + naturalHeightAt(x, z), 0) / ring.length;
+  return sum / n;
+}
 
-    // Water must never flow uphill: take the running minimum of the bed going downstream.
+function forCells(minX: number, minZ: number, maxX: number, maxZ: number, fn: (i: number, x: number, z: number) => void): void {
+  const ix0 = Math.max(0, Math.floor((minX - EXTENT.minX) / TERRAIN_STEP));
+  const ix1 = Math.min(TERRAIN_NX - 1, Math.ceil((maxX - EXTENT.minX) / TERRAIN_STEP));
+  const iz0 = Math.max(0, Math.floor((minZ - EXTENT.minZ) / TERRAIN_STEP));
+  const iz1 = Math.min(TERRAIN_NZ - 1, Math.ceil((maxZ - EXTENT.minZ) / TERRAIN_STEP));
+  for (let iz = iz0; iz <= iz1; iz++) {
+    const z = EXTENT.minZ + iz * TERRAIN_STEP;
+    for (let ix = ix0; ix <= ix1; ix++) fn(iz * TERRAIN_NX + ix, EXTENT.minX + ix * TERRAIN_STEP, z);
+  }
+}
+
+function applyPad(ring: Pt[], y: number, flat: number, falloff: number): void {
+  const reach = flat + falloff;
+  const b = ringBounds(ring);
+  forCells(b.minX - reach, b.minZ - reach, b.maxX + reach, b.maxZ + reach, (i, x, z) => {
+    const d = pointInRing(x, z, ring) ? 0 : distToRing(x, z, ring);
+    if (d >= reach) return;
+    const w = d <= flat ? 1 : 1 - smoothstep(flat, reach, d);
+    heights[i] += (y - heights[i]) * w;
+  });
+}
+
+/** Distance from (x, z) to a polyline, and the value of `values` interpolated at the nearest point. */
+function nearestOnLine(x: number, z: number, pts: Pt[], values: number[]): [number, number] {
+  let best = Infinity;
+  let value = 0;
+  for (let k = 0; k < pts.length - 1; k++) {
+    const ax = pts[k][0];
+    const az = pts[k][1];
+    const dx = pts[k + 1][0] - ax;
+    const dz = pts[k + 1][1] - az;
+    const t = clamp(((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz || 1), 0, 1);
+    const d = Math.hypot(x - (ax + dx * t), z - (az + dz * t));
+    if (d < best) {
+      best = d;
+      value = values[k] + (values[k + 1] - values[k]) * t;
+    }
+  }
+  return [best, value];
+}
+
+/** Cuts the channel of each open stream down to its surveyed bed. */
+function cutCreeks(): void {
+  const HALF_BED = 1.6;
+  const BANK = 3.6;
+  for (const way of campus.waterways) {
+    if (!way.bed) continue;
+    const pts = way.pts;
+    const bed = way.bed;
+    // Work in 60-point pieces so each cell only looks at nearby segments.
+    for (let s = 0; s < pts.length - 1; s += 60) {
+      const piece = pts.slice(s, s + 61);
+      const pieceBed = bed.slice(s, s + 61);
+      const b = ringBounds(piece);
+      forCells(b.minX - BANK, b.minZ - BANK, b.maxX + BANK, b.maxZ + BANK, (i, x, z) => {
+        const [d, bedY] = nearestOnLine(x, z, piece, pieceBed);
+        if (d >= BANK) return;
+        const w = d <= HALF_BED ? 1 : 1 - smoothstep(HALF_BED, BANK, d);
+        // Only ever lower the ground: the banks keep their surveyed shape.
+        const target = bedY - 0.05;
+        if (heights[i] > target) heights[i] += (target - heights[i]) * w;
+      });
+    }
     const waterY: number[] = [];
     let level = Infinity;
-    for (const [x, z] of pts) {
-      level = Math.min(level, sampleGrid(x, z) + 0.28);
+    for (let k = 0; k < pts.length; k++) {
+      level = Math.min(level, bed[k] + 0.22);
       waterY.push(level);
-    }
-    // Where a pad left the bed above the water line, dig it down to stay submerged.
-    for (let iz = iz0; iz <= iz1; iz++) {
-      const z = EXTENT.minZ + iz * TERRAIN_STEP;
-      for (let ix = ix0; ix <= ix1; ix++) {
-        if (nearest[(iz - iz0) * (ix1 - ix0 + 1) + (ix - ix0)] > 2.6) continue;
-        const x = EXTENT.minX + ix * TERRAIN_STEP;
-        let best = 0;
-        let bestD = Infinity;
-        for (let k = 0; k < pts.length; k++) {
-          const d = (pts[k][0] - x) ** 2 + (pts[k][1] - z) ** 2;
-          if (d < bestD) {
-            bestD = d;
-            best = k;
-          }
-        }
-        const i = iz * TERRAIN_NX + ix;
-        heights[i] = Math.min(heights[i], waterY[best] - 0.3);
-      }
     }
     creeks.push({ name: way.name, pts, waterY });
   }
 }
 
-(function build() {
-  for (let iz = 0; iz < TERRAIN_NZ; iz++) {
-    for (let ix = 0; ix < TERRAIN_NX; ix++) {
-      heights[iz * TERRAIN_NX + ix] = naturalHeightAt(EXTENT.minX + ix * TERRAIN_STEP, EXTENT.minZ + iz * TERRAIN_STEP);
+/** Levels the ground across the width of mapped footpaths and roads (a light touch: 2 m cells). */
+function gradePaths(): void {
+  for (const p of campus.paths) {
+    if (p.kind === 'steps' || p.bridge || p.covered) continue;
+    const half = p.kind === 'footway' || p.kind === 'path' || p.kind === 'cycleway' ? 1.4 : p.kind === 'service' || p.kind === 'pedestrian' ? 2.6 : 4.2;
+    const line = densify(p.pts, 2);
+    if (line.length < 3) continue;
+    // Centreline profile, smoothed along the path.
+    const prof = line.map(([x, z]) => naturalHeightAt(x, z));
+    const smooth = prof.map((_, k) => {
+      let s = 0;
+      let n = 0;
+      for (let j = Math.max(0, k - 2); j <= Math.min(prof.length - 1, k + 2); j++) {
+        s += prof[j];
+        n++;
+      }
+      return s / n;
+    });
+    const reach = half + 1.2;
+    for (let s = 0; s < line.length - 1; s += 40) {
+      const piece = line.slice(s, s + 41);
+      const pieceY = smooth.slice(s, s + 41);
+      const b = ringBounds(piece);
+      forCells(b.minX - reach, b.minZ - reach, b.maxX + reach, b.maxZ + reach, (i, x, z) => {
+        const [d, y] = nearestOnLine(x, z, piece, pieceY);
+        if (d >= reach) return;
+        const w = (d <= half ? 1 : 1 - smoothstep(half, reach, d)) * 0.85;
+        // Never move the ground by more than a step's height: real grading is subtle.
+        heights[i] += clamp(y - heights[i], -0.6, 0.6) * w;
+      });
     }
   }
-  for (const b of campus.buildings) {
-    if (HIDDEN_BUILDINGS.has(b.id)) continue;
-    const y = BUILDING_PAD_Y[b.id] ?? averageNaturalHeight(b.ring);
-    padHeights.set(b.id, y);
-    applyPad(b.ring, y, BUILDING_PAD_FLAT, BUILDING_PAD_FALLOFF);
-  }
-  // Paved squares from the map are made level so a flat polygon can sit on them.
-  for (const area of campus.areas) {
-    if (area.kind !== 'plaza' || isAuthoredForecourt(area)) continue;
-    const y = averageNaturalHeight(area.ring);
-    padHeights.set(area.id, y);
-    applyPad(area.ring, y, 4.5, 6);
-  }
+}
+
+(function build() {
+  gradePaths();
   for (const pad of GROUND_PADS) {
     let y: number;
-    if (pad.y === 'auto') y = averageNaturalHeight(pad.ring);
+    if (pad.y === 'auto') y = meanNaturalHeight(pad.ring);
     else if (typeof pad.y === 'number') y = pad.y;
-    else y = padHeights.get(pad.y.like) ?? averageNaturalHeight(pad.ring);
+    else y = padHeights.get(pad.y.like) ?? meanNaturalHeight(pad.ring);
+    if (pad.offset) y += pad.offset;
     padHeights.set(pad.id, y);
     applyPad(pad.ring, y, pad.flat, pad.falloff);
   }
-  carveCreeks();
+  cutCreeks();
 })();
 
 // ---------------------------------------------------------------------------
@@ -223,13 +204,13 @@ function carveCreeks(): void {
 
 /** Ground height at (x, z). Outside the terrain grid the edge height is returned. */
 export function heightAt(x: number, z: number): number {
-  return sampleGrid(x, z);
+  return sample(heights, x, z);
 }
 
 /** Raw grid access for the mesh and collider builders. */
 export const terrainHeights: Float32Array = heights;
 
-/** Height a building's (or authored pad's) ground was flattened to. */
+/** Height an authored pad was levelled to. */
 export function padHeight(id: string): number {
   const y = padHeights.get(id);
   if (y === undefined) throw new Error(`No ground pad for "${id}"`);
@@ -240,11 +221,19 @@ export const creekProfiles: readonly CreekProfile[] = creeks;
 
 /** Unit ground normal at (x, z), from central differences. */
 export function normalAt(x: number, z: number, out: { x: number; y: number; z: number }): void {
-  const e = 1.5;
-  const dx = (sampleGrid(x + e, z) - sampleGrid(x - e, z)) / (2 * e);
-  const dz = (sampleGrid(x, z + e) - sampleGrid(x, z - e)) / (2 * e);
+  const e = 1.2;
+  const dx = (heightAt(x + e, z) - heightAt(x - e, z)) / (2 * e);
+  const dz = (heightAt(x, z + e) - heightAt(x, z - e)) / (2 * e);
   const len = Math.hypot(dx, 1, dz);
   out.x = -dx / len;
   out.y = 1 / len;
   out.z = -dz / len;
+}
+
+/** Slope of the ground at (x, z) in degrees from horizontal. */
+export function slopeAt(x: number, z: number): number {
+  const e = 1.0;
+  const dx = (heightAt(x + e, z) - heightAt(x - e, z)) / (2 * e);
+  const dz = (heightAt(x, z + e) - heightAt(x, z - e)) / (2 * e);
+  return (Math.atan(Math.hypot(dx, dz)) * 180) / Math.PI;
 }

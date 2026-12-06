@@ -1,9 +1,12 @@
-import { useEffect, useState } from 'react';
-import { Game } from './game/Game';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { net } from './net/NetworkClient';
 import { useSession } from './state/session';
 import { EntryScreen } from './ui/EntryScreen';
-import { Hud } from './ui/Hud';
+
+// The 3D world and its data are a separate download, fetched after the entry
+// screen has painted. Everything that touches world data lives behind these.
+const Game = lazy(() => import('./game/Game').then((m) => ({ default: m.Game })));
+const Hud = lazy(() => import('./ui/Hud').then((m) => ({ default: m.Hud })));
 
 export function App() {
   const phase = useSession((s) => s.phase);
@@ -18,8 +21,16 @@ export function App() {
 
   return (
     <div className="app">
-      <div className="game-layer">{mountGame && <Game />}</div>
-      {phase === 'entry' ? <EntryScreen /> : <Hud />}
+      <div className="game-layer">
+        <Suspense fallback={null}>{mountGame && <Game />}</Suspense>
+      </div>
+      {phase === 'entry' ? (
+        <EntryScreen />
+      ) : (
+        <Suspense fallback={null}>
+          <Hud />
+        </Suspense>
+      )}
     </div>
   );
 }

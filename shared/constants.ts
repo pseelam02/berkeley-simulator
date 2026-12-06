@@ -1,20 +1,50 @@
 /**
  * Constants shared by the client and the server.
  *
- * World coordinates are metres in the campus frame produced by
- * scripts/build-campus-data.mjs: origin = Sather Gate, +x = campus east,
- * -z = campus north, +y = up (0 = ground level at Sather Gate).
+ * World coordinates are metres in the campus frame defined in frame.json:
+ * origin = Sather Gate, +x = campus east, -z = campus north, +y = up
+ * (0 = ground level at Sather Gate).
  */
 
-/** Keep in sync with PLAYABLE / MARGIN in scripts/build-campus-data.mjs. */
+import frame from './frame.json';
+
+/**
+ * Edge of the walkable campus: the far side of the four perimeter streets
+ * (Oxford/Fulton, Hearst, Gayley/Piedmont, Bancroft), traced from the map.
+ */
+const BOUNDARY: [number, number][] = [
+  [-532, -536], [-360, -536], [-320, -552], [340, -552], [346, -520], [362, -480], [394, -440], [408, -400],
+  [423, -360], [440, -320], [454, -280], [487, -240], [536, -200], [560, -168], [604, -120], [619, -70],
+  [627, -20], [615, 30], [623, 80], [636, 130], [636, 186], [-617, 186], [-617, 100], [-600, 60],
+  [-572, 0], [-559, -80], [-558, -160], [-547, -240], [-550, -320], [-536, -400], [-530, -480],
+];
+
 export const WORLD = {
-  /** Area players can walk in. Invisible walls sit on this rectangle. */
-  playable: { minX: -150, maxX: 235, minZ: -385, maxZ: 192 },
-  /** Extra band rendered beyond the playable area so the edge is never bare. */
-  margin: 70,
-  minY: -60,
-  maxY: 250,
+  /** Everything that is modelled, including the non-walkable surroundings. */
+  extent: frame.extent,
+  /** Players are kept inside this polygon. */
+  boundary: BOUNDARY,
+  /** Bounding rectangle of the boundary; the server clamps positions to it. */
+  playable: {
+    minX: Math.min(...BOUNDARY.map((p) => p[0])),
+    maxX: Math.max(...BOUNDARY.map((p) => p[0])),
+    minZ: Math.min(...BOUNDARY.map((p) => p[1])),
+    maxZ: Math.max(...BOUNDARY.map((p) => p[1])),
+  },
+  minY: -80,
+  maxY: 320,
 } as const;
+
+/** True if (x, z) is inside the walkable campus. */
+export function insideBoundary(x: number, z: number): boolean {
+  let inside = false;
+  for (let i = 0, j = BOUNDARY.length - 1; i < BOUNDARY.length; j = i++) {
+    const [xi, zi] = BOUNDARY[i];
+    const [xj, zj] = BOUNDARY[j];
+    if (zi > z !== zj > z && x < ((xj - xi) * (z - zi)) / (zj - zi) + xi) inside = !inside;
+  }
+  return inside;
+}
 
 /** Players appear on Sproul Plaza, a short walk south of Sather Gate, facing it. */
 export const SPAWN = {

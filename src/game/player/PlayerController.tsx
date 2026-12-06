@@ -2,7 +2,7 @@ import type { Collider, KinematicCharacterController } from '@dimforge/rapier3d-
 import { useFrame } from '@react-three/fiber';
 import { useRapier } from '@react-three/rapier';
 import { useEffect, useMemo, useRef } from 'react';
-import { ANIM, MOVE, WORLD } from '../../../shared/constants';
+import { ANIM, insideBoundary, MOVE, WORLD } from '../../../shared/constants';
 import { runtime } from '../../state/runtime';
 import { useSession } from '../../state/session';
 import { useSettings } from '../../state/settings';
@@ -167,10 +167,18 @@ export function PlayerController() {
     const moved = b.controller.computedMovement();
     const grounded = b.controller.computedGrounded();
     const at = b.collider.translation();
-    const bounds = WORLD.playable;
-    let x = clamp(at.x + moved.x, bounds.minX + 0.4, bounds.maxX - 0.4);
+    let x = at.x + moved.x;
     let y = at.y + moved.y;
-    let z = clamp(at.z + moved.z, bounds.minZ + 0.4, bounds.maxZ - 0.4);
+    let z = at.z + moved.z;
+    // The campus ends at the far side of its perimeter streets: slide along that edge, never cross it.
+    if (!insideBoundary(x, z)) {
+      if (insideBoundary(x, at.z)) z = at.z;
+      else if (insideBoundary(at.x, z)) x = at.x;
+      else {
+        x = at.x;
+        z = at.z;
+      }
+    }
 
     // Never end up under the terrain or out of the world, whatever went wrong.
     const ground = heightAt(x, z);

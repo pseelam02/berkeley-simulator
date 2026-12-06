@@ -226,10 +226,10 @@ async function main() {
 
   console.log('\nCollision');
   await a.setCamera(0, 0.2, 6.5);
-  await a.teleport(3.75, 7, Math.PI); // directly south of a Sather Gate pylon
+  await a.teleport(5.25, 7, Math.PI); // directly south of the east inner pier of Sather Gate
   await a.hold(['KeyW'], 1800);
   const blocked = (await a.state()).player;
-  check('a Sather Gate pylon blocks the player', blocked.z > 0.9, `stopped at z=${fmt(blocked.z)}`);
+  check('a Sather Gate pier blocks the player', blocked.z > 0.2, `stopped at z=${fmt(blocked.z)}`);
   await a.shot('03-sather-gate');
   await a.teleport(0, 7, Math.PI); // lined up with the central opening
   await a.hold(['KeyW'], 2600);

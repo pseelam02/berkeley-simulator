@@ -1,0 +1,231 @@
+{
+  "name": "Dwinelle Hall",
+  "slug": "dwinelle-hall",
+  "architect": "Weihe, Frick & Kruse (Ernest E. Weihe, Edward L. Frick, Lawrence A. Kruse); landscape: Eckbo, Royston & Williams. Architect of the 1996-98 expansion not found.",
+  "completed": "1952 (sources also give 1953); office block raised by two floors 1996-1998",
+  "style": "Post-war stripped neoclassical; painted reinforced concrete with red clay tile hip roofs",
+  "verified": [
+    {
+      "what": "Year completed",
+      "value": 1952,
+      "unit": "year",
+      "source_url": "https://en.wikipedia.org/wiki/Dwinelle_Hall",
+      "quote": "Dwinelle Hall is the second largest building on the campus of the University of California, Berkeley. It was completed in 1952."
+    },
+    {
+      "what": "Year completed (conflicting statement in the same article)",
+      "value": 1953,
+      "unit": "year",
+      "source_url": "https://en.wikipedia.org/wiki/Dwinelle_Hall",
+      "quote": "Construction was completed in 1953, with expansion completed in 1998."
+    },
+    {
+      "what": "Year built according to the campus access guide",
+      "value": 1952,
+      "unit": "year",
+      "source_url": "https://dac.berkeley.edu/navigating-berkeley/buildings/dwinelle-hall",
+      "quote": "Dwinelle Hall Built 1952."
+    },
+    {
+      "what": "Architects and landscape architects",
+      "value": "Ernest E. Weihe, Edward L. Frick, Lawrence A. Kruse; Eckbo Royston & Williams",
+      "unit": "names",
+      "source_url": "https://en.wikipedia.org/wiki/Dwinelle_Hall",
+      "quote": "Dwinelle Hall was designed by Ernest E. Weihe, Edward L. Frick, and Lawrence A. Kruse, with landscape artists Eckbo Royston & Williams."
+    },
+    {
+      "what": "Style label",
+      "value": "stripped neoclassical",
+      "unit": "style",
+      "source_url": "https://en.wikipedia.org/wiki/Campus_of_the_University_of_California,_Berkeley",
+      "quote": "and Dwinelle Hall (Weihe, Frick & Kruse), 1952, which were all designed in a stripped neoclassical mode"
+    },
+    {
+      "what": "Storeys in the office (northern) block",
+      "value": 7,
+      "unit": "storeys",
+      "source_url": "https://en.wikipedia.org/wiki/Dwinelle_Hall",
+      "quote": "The office wing consists of seven floors, A (bottom) through G (top). There are exits on levels A and B."
+    },
+    {
+      "what": "Levels in the classroom (southern) block",
+      "value": 5,
+      "unit": "levels",
+      "source_url": "https://en.wikipedia.org/wiki/Dwinelle_Hall",
+      "quote": "The classroom wing consists of five levels, B through F. There are exits on levels C and D; level B is underground."
+    },
+    {
+      "what": "Classroom levels and lecture halls in the southern block; office storeys in the northern block",
+      "value": "3 classroom levels, 4 lecture halls; 7 office storeys",
+      "unit": "count",
+      "source_url": "https://en.wikipedia.org/wiki/Dwinelle_Hall",
+      "quote": "The southern block of Dwinelle Hall contains three levels of classrooms as well as four lecture halls, and the northern block houses seven stories of faculty and department offices."
+    },
+    {
+      "what": "Floors according to the campus access guide (all levels A-G plus attic counted)",
+      "value": 8,
+      "unit": "floors",
+      "source_url": "https://dac.berkeley.edu/navigating-berkeley/buildings/dwinelle-hall",
+      "quote": "Building Details Floors: 8"
+    },
+    {
+      "what": "Entrance levels by side",
+      "value": "north side level B; east side level D; east side level C (office wing and classroom wing); west side level B (Durham Theatre)",
+      "unit": "levels",
+      "source_url": "https://dac.berkeley.edu/navigating-berkeley/buildings/dwinelle-hall",
+      "quote": "Usable entries with automatic doors are located on the north side of the building on level B and the east side of the building on level D. Other entrances not requiring stairs are located in the office wing on the east side of level C (not marked as an usable entry). In the classroom wing on the east side of level C (door is not adjacent to a level surface), and the west side of level B (entrance to the Durham Theatre, does not have an automatic door) usable entries are provided."
+    },
+    {
+      "what": "Floors added to the office block in the 1996-1998 expansion",
+      "value": 2,
+      "unit": "storeys",
+      "source_url": "https://en.wikipedia.org/wiki/Dwinelle_Hall",
+      "quote": "The Dwinelle Expansion Project began in 1996 and was completed in 1998. The project included the addition of two new floors to the office block, cost $10 million, expanded the building about 20%, and required the temporary removal of the roof."
+    },
+    {
+      "what": "Gross floor area",
+      "value": 300000,
+      "unit": "square feet (more than)",
+      "source_url": "https://www.berkeley.edu/map/dwinelle-hall/",
+      "quote": "With more than 300,000 square feet of office and classroom space, an infuriating room-numbering system, and a layout often likened to a maze, Dwinelle is the second largest building on campus."
+    },
+    {
+      "what": "Courtyard",
+      "value": "Ishi Court, in the centre of the office wing, reached from level B",
+      "unit": "feature",
+      "source_url": "https://en.wikipedia.org/wiki/Dwinelle_Hall",
+      "quote": "Level B has access to Ishi Court, a courtyard in the center of the office wing."
+    },
+    {
+      "what": "Two blocks on two different alignments",
+      "value": "north wing and office block on the old campus axis; southern wing on the Sproul Hall / city grid",
+      "unit": "layout",
+      "source_url": "https://en.wikipedia.org/wiki/Dwinelle_Hall",
+      "quote": "The north wing and office block are aligned with Berkeley's older buildings like California Hall, Wheeler Hall, and Doe Memorial Library (which are all aligned along a southwesterly axis pointing towards the Golden Gate), while the southern wing is aligned with the (at the time) newer section of campus containing Sproul Hall as well as the city grid to the south."
+    },
+    {
+      "what": "Structure / wall material",
+      "value": "reinforced concrete",
+      "unit": "material",
+      "source_url": "https://en.wikipedia.org/wiki/Dwinelle_Hall",
+      "quote": "Reinforced concrete was used in construction because \"granite was no longer a viable facing option.\""
+    },
+    {
+      "what": "New neighbour to the west (former car park)",
+      "value": "Undergraduate Academic Building, completed May 2026, five-storey and three-storey wings",
+      "unit": "status",
+      "source_url": "https://capitalstrategies.berkeley.edu/undergraduate-academic-building",
+      "quote": "The Undergraduate Academic Building is an L-shaped structure featuring a five-story wing along Campanile Way and a three-story wing facing Dwinelle Hall, separated by a wide esplanade adorned with shade trees."
+    }
+  ],
+  "estimated": [
+    {
+      "what": "Overall footprint, minimum bounding rectangle",
+      "value": "123 x 84",
+      "unit": "m",
+      "basis": "OpenStreetMap relation 18934 as projected in src/game/world/data/campus.json (OSM base 2026-07-28)"
+    },
+    {
+      "what": "Footprint area (outer ring) and courtyard area",
+      "value": "6670 outer, 910 courtyard",
+      "unit": "m2",
+      "basis": "Shoelace area of the OSM outer ring and inner ring in campus.json"
+    },
+    {
+      "what": "Ishi Court plan size",
+      "value": "about 30 x 30",
+      "unit": "m",
+      "basis": "OSM inner ring, campus.json hole x -121..-88, z -112..-79"
+    },
+    {
+      "what": "Main classroom bar plan size",
+      "value": "about 38 (E-W) x 42 (N-S)",
+      "unit": "m",
+      "basis": "OSM footprint vertices (-103,-68)..(-65,-35)..(-64,-28) in campus.json"
+    },
+    {
+      "what": "South wing plan size",
+      "value": "about 67 (E-W) x 20 (N-S)",
+      "unit": "m",
+      "basis": "OSM footprint vertices x -110..-43, z -28..-8 in campus.json"
+    },
+    {
+      "what": "Office block ring plan size",
+      "value": "about 64 x 56",
+      "unit": "m",
+      "basis": "OSM footprint vertices (-136,-119), (-72,-129), (-129,-63), (-66,-70) in campus.json"
+    },
+    {
+      "what": "Window bays on the east (plaza) facade, upper floors",
+      "value": 11,
+      "unit": "bays",
+      "basis": "Counted on images 04 and 03 (top floor unobstructed from Sather Tower). Images 01 and 02 show 10 and 9 because trees hide the south end."
+    },
+    {
+      "what": "Entrance doors on the east facade",
+      "value": 3,
+      "unit": "doors (bays 5, 6, 7 from the south)",
+      "basis": "Images 01, 02, 04"
+    },
+    {
+      "what": "Bay spacing on the east facade",
+      "value": 3.8,
+      "unit": "m",
+      "basis": "About 42 m facade length from the OSM footprint divided by 11 bays"
+    },
+    {
+      "what": "Eave height of the classroom block above the entrance terrace",
+      "value": 14,
+      "unit": "m (plus or minus 2)",
+      "basis": "Photo proportion: eave-to-terrace height is about 3.7 bay widths in a frontal 2006 Flickr photo and in image 01; bay width from the row above"
+    },
+    {
+      "what": "Storey heights on the east facade, ground / second / third",
+      "value": "5.3 / 4.4 / 4.4",
+      "unit": "m (rough)",
+      "basis": "Same photo proportion, split at the balcony and at window sill lines"
+    },
+    {
+      "what": "Upper window size on the east facade",
+      "value": "1.6 wide x 2.3 high",
+      "unit": "m (rough)",
+      "basis": "Window is about 0.43 of a bay wide and 0.61 of a bay high in image 01"
+    },
+    {
+      "what": "Entrance terrace height above plaza",
+      "value": 1.4,
+      "unit": "m (rough)",
+      "basis": "About nine risers in two flights visible in images 01 and 02, assuming 15 cm risers"
+    },
+    {
+      "what": "Roof pitch of the hips",
+      "value": 20,
+      "unit": "degrees (rough)",
+      "basis": "Appearance in images 03 and 04; not measured"
+    },
+    {
+      "what": "Office block eave relative to classroom block eave",
+      "value": "about 2 office storeys (6-7 m) higher",
+      "unit": "m (low confidence)",
+      "basis": "Relative position in image 03; affected by perspective"
+    },
+    {
+      "what": "Tall window bays on the office block's north-east end and north-west corner",
+      "value": "3 at the north-east end; 5 visible at the north-west corner",
+      "unit": "bays",
+      "basis": "Images 07 and 08"
+    }
+  ],
+  "known_unknowns": [
+    "Architect of the 1996-1998 two-floor addition.",
+    "Whether the original completion year is 1952 or 1953 (sources disagree).",
+    "Appearance, storey count and openings of the west face, the south face (toward Strawberry Creek) and the connector's plaza-facing wall; no free photograph found.",
+    "Whether the second-floor balcony on the east facade extends symmetrically over bays 2-10; its south end is hidden by trees in every photograph.",
+    "True heights of every block; all heights above are scaled from photographs.",
+    "Exact angle between the classroom block and the office block (OSM geometry suggests several degrees; not measured).",
+    "Whether the south wing's eave height is two or two-and-a-half storeys above the plaza.",
+    "Compass direction of the Ishi Court photograph (image 05).",
+    "Current (2026) paint colour: latest ground-level colour photo used is from 2022."
+  ],
+  "last_updated": "2026-12-06"
+}

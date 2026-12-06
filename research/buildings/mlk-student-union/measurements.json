@@ -1,0 +1,197 @@
+{
+  "name": "Martin Luther King Jr. Student Union",
+  "slug": "mlk-student-union",
+  "architect": "Original: De Mars and Hardison, Associated Architects (Vernon DeMars, Donald Hardison), landscape Lawrence Halprin and Associates. 2012-2015 renovation and additions: Moore Ruble Yudell Architects & Planners with CMG Landscape Architecture.",
+  "completed": "Original constructed 1959-1960 (PCAD); renovated and extended 2012-2015 (project completion August 2015, opening ceremony 27 October 2015)",
+  "style": "Mid-century modern concrete pavilion with pier colonnade, wrap-around balcony and projecting roof trellis; 2015 glass, metal-mesh and board-formed-concrete additions",
+  "verified": [
+    {
+      "what": "Original designers, construction dates, storeys, address",
+      "value": "De Mars and Hardison; Lawrence Halprin; constructed 1959-1960; 5 stories; 2495 Bancroft Way",
+      "unit": "text",
+      "source_url": "https://pcad.lib.washington.edu/building/23221",
+      "quote": "Designers: De Mars and Hardison, Associated Architects (firm); Halprin, Lawrence and Associates, Landscape Architects (firm); Vernon Armand DeMars (architect); Lawrence Halprin (landscape architect); Donald Leigh Hardison (architect) Dates: constructed 1959-1960 5 stories 2495 Bancroft Way"
+    },
+    {
+      "what": "Student centre building period",
+      "value": "1960-1964",
+      "unit": "years",
+      "source_url": "https://pcad.lib.washington.edu/building/23221",
+      "quote": "The University of California, Berkeley (UCB) Student Union was one component of a student center composed of four buildings planned in the late 1950s and completed between 1960 and 1964."
+    },
+    {
+      "what": "Year renamed for Martin Luther King Jr.",
+      "value": 1985,
+      "unit": "year",
+      "source_url": "https://pcad.lib.washington.edu/building/23221",
+      "quote": "The Union Building was renamed in honor of the slain civil rights leader, Dr. Martin Luther King, Jr., (1929-1968) in 1985."
+    },
+    {
+      "what": "Year the renovation was completed",
+      "value": 2015,
+      "unit": "year",
+      "source_url": "https://pcad.lib.washington.edu/building/23221",
+      "quote": "The Martin Luther King, Jr. Student Union at the University of California, Berkeley, underwent a large-scale renovation completed in 2015."
+    },
+    {
+      "what": "Original architect (official campus map)",
+      "value": "Vernon DeMars",
+      "unit": "name",
+      "source_url": "https://www.berkeley.edu/map/martin-luther-king-jr-student-union/",
+      "quote": "The orignal building was designed by Vernon DeMars, professor of architecture."
+    },
+    {
+      "what": "Floor area added by the renovation",
+      "value": 30000,
+      "unit": "square feet (nearly)",
+      "source_url": "https://news.berkeley.edu/?p=52077",
+      "quote": "Attached to it by a glassed-in pedestrian bridge is the renovated Martin Luther King Jr. Student Union, or simply MLK, which has increased in size by nearly 30,000 square feet."
+    },
+    {
+      "what": "Construction start of the redevelopment",
+      "value": 2012,
+      "unit": "year",
+      "source_url": "https://news.berkeley.edu/?p=52077",
+      "quote": "Construction began in 2012."
+    },
+    {
+      "what": "Project completion date, whole Lower Sproul Redevelopment",
+      "value": "August 2015",
+      "unit": "date",
+      "source_url": "https://www.architecturalrecord.com/articles/10221-lower-sproul-redevelopment",
+      "quote": "Gross square footage: 266,700 square feet Total project cost: $223,000,000 Completion Date: August 2015"
+    },
+    {
+      "what": "Additions: two, to a building the engineers date to 1958",
+      "value": 2,
+      "unit": "additions",
+      "source_url": "https://www.ruthchek.com/projects/uc-berkeley-lower-sproul-redevelopment-project",
+      "quote": "upgraded and provided two major additions to the MLK Jr. Student Union, a 1958 concrete building"
+    },
+    {
+      "what": "New campus store on the Bancroft (south) edge",
+      "value": "store connects the building directly to Bancroft Way",
+      "unit": "feature",
+      "source_url": "https://www.architecturalrecord.com/articles/10221-lower-sproul-redevelopment",
+      "quote": "In the past, MLK was set back from Bancroft, but now the store connects it directly to the street and the city beyond."
+    },
+    {
+      "what": "New outdoor stair",
+      "value": "one new outdoor stair on the building, linking lower and upper plazas",
+      "unit": "feature",
+      "source_url": "https://www.architecturalrecord.com/articles/10221-lower-sproul-redevelopment",
+      "quote": "A new outdoor stair on MLK also strengthens this link."
+    },
+    {
+      "what": "Floors and entrance levels (access guide)",
+      "value": "6 floors; second floor reached by ramp from Sproul Plaza; first floor and basement open to the garage",
+      "unit": "levels",
+      "source_url": "https://dac.berkeley.edu/navigating-berkeley/buildings/martin-luther-king-jr-student-union",
+      "quote": "Building Details Floors: 6 Accessible entrances: There are usable entrances on the second floor accessed via a ramp from Sproul Plaza. There are usable entrances on first floor and basement floor that opens to MLK Student Union Garage."
+    },
+    {
+      "what": "Level difference between Upper and Lower Sproul Plaza",
+      "value": 12,
+      "unit": "feet (3.7 m)",
+      "source_url": "https://en.wikipedia.org/wiki/Sproul_Plaza",
+      "quote": "They are vertically separated by twelve feet (3.7 m) and linked by a set of stairs."
+    },
+    {
+      "what": "Planned (2012) content of the two additions",
+      "value": "two-level-high glazed living room toward the plaza; two storeys of retail toward Bancroft",
+      "unit": "plan",
+      "source_url": "https://news.berkeley.edu/?p=23905",
+      "quote": "The addition going in over “the pit” will be two stories of retail opening onto Bancroft."
+    }
+  ],
+  "estimated": [
+    {
+      "what": "Overall footprint including 2015 additions, minimum bounding rectangle",
+      "value": "71 x 55",
+      "unit": "m",
+      "basis": "OpenStreetMap way 24025428 as projected in src/game/world/data/campus.json (OSM base 2026-07-28)"
+    },
+    {
+      "what": "Footprint area",
+      "value": 3340,
+      "unit": "m2",
+      "basis": "Shoelace area of the OSM ring in campus.json"
+    },
+    {
+      "what": "Original pier block plan size",
+      "value": "about 52 (E-W) x 60 (N-S)",
+      "unit": "m",
+      "basis": "OSM vertices (-61,87), (-9,89), (-9,149) in campus.json"
+    },
+    {
+      "what": "Bancroft pavilion plan size",
+      "value": "about 31 x 10",
+      "unit": "m",
+      "basis": "OSM vertices (-16,149), (-17,159), (-33,159), (-47,156) in campus.json; shape confirmed in image 05"
+    },
+    {
+      "what": "Pier bays on the east face",
+      "value": 15,
+      "unit": "bays (plus or minus 1)",
+      "basis": "Counted on an enlargement of image 03"
+    },
+    {
+      "what": "Pier bays on the north face",
+      "value": 10,
+      "unit": "bays (plus or minus 1); the two westernmost are open",
+      "basis": "Counted on images 01 and 03"
+    },
+    {
+      "what": "Pier bays on the south face",
+      "value": 10,
+      "unit": "bays (plus or minus 1)",
+      "basis": "Counted on an enlargement of image 05"
+    },
+    {
+      "what": "Bay spacing",
+      "value": "about 4.0 on east/west faces, about 5.2 on north/south faces",
+      "unit": "m (low confidence)",
+      "basis": "Face lengths from the OSM footprint divided by the bay counts above; the difference between the two directions may be a counting error"
+    },
+    {
+      "what": "Balcony floor above Upper Sproul paving",
+      "value": 7,
+      "unit": "m (plus or minus 1.5)",
+      "basis": "Photo proportion in image 01 scaled by bay width"
+    },
+    {
+      "what": "Roof slab above Upper Sproul paving",
+      "value": "21-22",
+      "unit": "m (plus or minus 3)",
+      "basis": "Two independent photo proportions (image 01 scaled by bay width; image 03 scaled by the 60 m east face corrected for viewing angle) agree"
+    },
+    {
+      "what": "Roof slab above Lower Sproul paving",
+      "value": "25-26",
+      "unit": "m (plus or minus 3)",
+      "basis": "Previous value plus the 3.7 m plaza level difference"
+    },
+    {
+      "what": "Trellis projection beyond the piers",
+      "value": "about 4 (one bay)",
+      "unit": "m",
+      "basis": "Images 01 and 03"
+    },
+    {
+      "what": "Steps from Upper Sproul paving up to the east arcade",
+      "value": "about 6 risers (roughly 0.9 m)",
+      "unit": "risers",
+      "basis": "Image 02"
+    }
+  ],
+  "known_unknowns": [
+    "Exact year the original building opened (PCAD: constructed 1959-1960; structural engineers: '1958 concrete building'; a 1961 opening is often quoted but was not confirmed in a fetched source).",
+    "Exact pier bay counts and spacing on each face.",
+    "Every height (no drawing or stated figure found).",
+    "Exact plan extent of the 2015 west addition; the OSM outline shows only small offsets on that side.",
+    "What the metal mesh screen on the west face covers.",
+    "Which floor number the Pauley Ballroom is on (the access guide implies the tall storey above the Upper Sproul level).",
+    "Current (2026) tenant signage, banners and any repainting; newest ground-level photo is from November 2022 and newest aerial from September 2024."
+  ],
+  "last_updated": "2026-12-06"
+}

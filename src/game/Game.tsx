@@ -7,6 +7,7 @@ import { runtime } from '../state/runtime';
 import { useSession } from '../state/session';
 import { useSettings } from '../state/settings';
 import { CameraRig } from './camera/CameraRig';
+import { installDebugApi } from './debugApi';
 import { Backdrop } from './environment/Backdrop';
 import { Lighting } from './environment/Lighting';
 import { Sky } from './environment/Sky';
@@ -16,6 +17,8 @@ import { PlayerController } from './player/PlayerController';
 import { RemotePlayers } from './remote/RemotePlayers';
 import { QUALITY } from './quality';
 import { World } from './world/World';
+
+installDebugApi();
 
 /** Advances the shared clock and records frame statistics. Runs before everything else each frame. */
 function FrameClock() {

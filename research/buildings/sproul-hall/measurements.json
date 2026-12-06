@@ -1,0 +1,120 @@
+{
+  "name": "Sproul Hall",
+  "slug": "sproul-hall",
+  "architect": "Arthur Brown Jr. (Arthur Brown, Jr., and Associates)",
+  "completed": "1941 ('Built 1941'; PCAD: constructed 1940-1942)",
+  "style": "Neoclassical",
+  "frame_note": "Positions use the project's campus frame (shared/frame.json): origin = OSM Sather Gate node, x = campus east, z = campus south (campus north is -z), metres. Heights are above the plaza paving at the foot of the steps (83.2 m NAVD88) unless stated; the portico floor is 3.4 m above that.",
+  "verified": [
+    {
+      "what": "Architect and style",
+      "value": "Arthur Brown, Jr.; neoclassical",
+      "unit": "",
+      "source_url": "https://www.berkeley.edu/map/sproul-hall/",
+      "quote": "The neoclassical building, designed by Arthur Brown, Jr., housed the offices of the chancellor and other top administrators until the 1960s, when they were repeatedly occupied by students from the Free Speech Movement."
+    },
+    {
+      "what": "Year built",
+      "value": 1941,
+      "unit": "year",
+      "source_url": "https://odac.berkeley.edu/node/2019",
+      "quote": "Built 1941."
+    },
+    {
+      "what": "Construction dates (PCAD)",
+      "value": "1940-1942",
+      "unit": "years",
+      "source_url": "https://pcad.lib.washington.edu/building/6782/",
+      "quote": "Dates: constructed 1940-1942"
+    },
+    {
+      "what": "Designer as recorded by PCAD",
+      "value": "Brown, Arthur, Jr., and Associates",
+      "unit": "",
+      "source_url": "https://pcad.lib.washington.edu/building/6782/",
+      "quote": "Designers: Brown, Arthur, Jr., and Associates, Architect (firm); Arthur Brown Jr. (architect)"
+    },
+    {
+      "what": "Number of floors (all levels, per the campus access office)",
+      "value": 6,
+      "unit": "floors",
+      "source_url": "https://odac.berkeley.edu/node/2019",
+      "quote": "Floors: 6"
+    },
+    {
+      "what": "Original use",
+      "value": "administration building",
+      "unit": "",
+      "source_url": "https://pcad.lib.washington.edu/building/6782/",
+      "quote": "Sproul Hall served as the administration building at the University of California, Berkeley."
+    },
+    {
+      "what": "Setting and stair",
+      "value": "on a rise, with a broad terraced stairway",
+      "unit": "",
+      "source_url": "https://en.wikipedia.org/wiki/Sproul_Plaza",
+      "quote": "Sproul Hall is situated on a rise above Upper Sproul Plaza and features a broad, terraced stairway leading to the entrance."
+    },
+    {
+      "what": "Marker naming the steps",
+      "value": "small round brass marker in the concrete",
+      "unit": "",
+      "source_url": "https://en.wikipedia.org/wiki/Sproul_Plaza",
+      "quote": "A small round brass marker, embedded in the concrete, declares them as the \"Mario Savio Steps\"."
+    },
+    {
+      "what": "Position of the Savio Steps plaque at the 1997 dedication",
+      "value": "centre of the top step",
+      "unit": "",
+      "source_url": "https://www.fsm-a.org/steps.html",
+      "quote": "The Mario Savio Steps plaque can be seen in the center of the top step in the above photo."
+    },
+    {
+      "what": "Basement entrance on the south side",
+      "value": "south basement entrance with ramp",
+      "unit": "",
+      "source_url": "https://odac.berkeley.edu/node/2019",
+      "quote": "Accessible entrances: The south basement entrance is usable. It is accessed via a ramp."
+    }
+  ],
+  "estimated": [
+    {"what": "Overall footprint (east-west x north-south)", "value": "40.3 x 83.8", "unit": "m", "basis": "Bounding box of OSM way 24025028 in the project's OSM cache, converted with the project's frame (x 28.6-68.9, z 38.7-122.5)."},
+    {"what": "Plan shape", "value": "H: north-south main block with an east-west wing across each end", "unit": "", "basis": "OSM outline plus LiDAR roof heights: wings are 15-17 m high over x 28.6-68, the tall main block (22-26 m) only over x 38.9-58.5, and a low 8.6 m roof fills x 58.5-68.9 between the wings."},
+    {"what": "Main block (tall part): length x depth", "value": "52-56 x 19.6", "unit": "m", "basis": "OSM z 53.4-109.2 (55.8 m); LiDAR full-height roof from z 55.5 to 107 and from x 38.9 to 58.5."},
+    {"what": "North wing (east-west x north-south)", "value": "39.4 x 14.7", "unit": "m", "basis": "OSM outline x 28.6-68.0, z 38.7-53.4; LiDAR agrees (z 39-53.5)."},
+    {"what": "South wing (east-west x north-south)", "value": "38.6 x 13.3", "unit": "m", "basis": "OSM outline x 29.1-67.8, z 109.2-122.5; LiDAR shows about 14 m (z 109-123), so the two wings are probably the same width."},
+    {"what": "Projection of the wings west of the main block's front wall", "value": 10, "unit": "m", "basis": "OSM: wing fronts at x 28.6-29.4, main wall at x 38.9."},
+    {"what": "Portico projection and width", "value": "2.7 deep; about 17 wide", "unit": "m", "basis": "OSM outline steps out from x 38.8 to 36.0 between z 73.8 and 88.9 (15.1 m); LiDAR pediment roof spans z 72-90 (18 m including cornice overhang)."},
+    {"what": "Portico floor above the plaza paving", "value": 3.4, "unit": "m", "basis": "LiDAR bare-earth profile along z = 81.2: 0 at x <= 12, 3.3-3.5 at x 36-40."},
+    {"what": "Main cornice (base of pediment) above the plaza / above the portico floor", "value": "18.5 / 15.1", "unit": "m", "basis": "LiDAR surface along the portico front (x = 37): 18.5 m at z 72 and z 90."},
+    {"what": "Pediment apex above the plaza / above the portico floor", "value": "21.2 / 17.8", "unit": "m", "basis": "LiDAR surface at (37, 80). Photo check: apex/base ratio above the floor is 1.18 in references/01, same as LiDAR."},
+    {"what": "Pediment pitch", "value": 17, "unit": "degrees", "basis": "2.7 m rise over a 9 m half-span (LiDAR)."},
+    {"what": "Top of attic / eaves of main roof above the plaza", "value": 22.1, "unit": "m", "basis": "LiDAR: constant 22.1-22.2 m along x = 41 from z 58 to 104."},
+    {"what": "Main roof ridge above the plaza / above the portico floor", "value": "25.9 / 22.5", "unit": "m", "basis": "LiDAR surface maximum along the east-west sections at z = 65 and z = 81.2 (x about 49.5)."},
+    {"what": "Main roof pitch", "value": 28, "unit": "degrees", "basis": "LiDAR: 25.9 m at x 49.5 falling to 22.4 m at x 56 and to 21.5 m at x 40."},
+    {"what": "Wing eaves and ridge above the plaza", "value": "15.0 and 17.0-17.3", "unit": "m", "basis": "LiDAR sections across both wings (z = 46 and z = 116): 15.0 m at the edges, flat ridge at 17.3 m (north) and 17.0 m (south) running east-west."},
+    {"what": "Terrace / lawn level in front of the wings above the plaza", "value": 1.5, "unit": "m", "basis": "LiDAR bare earth along x = 27 from z 34 to 126."},
+    {"what": "Roof of the low rear addition above the plaza", "value": 8.6, "unit": "m", "basis": "LiDAR along x = 66 from z 58 to 106; ground there is +3.5 m, so the addition is about 5 m high."},
+    {"what": "Columns: number, order, height, diameter, spacing", "value": "4 Ionic, unfluted; about 11.2 tall on 1.5 plinths; diameter about 1.45; centres about 4.3 apart", "unit": "m", "basis": "Counted in references/01, 02, 03 and 08. Sizes from references/01: floor to capital top is 515/610 of the floor-to-cornice height (15.1 m); shaft is 57 px wide and column centres 158 px apart where the column is 445 px tall."},
+    {"what": "Entablature depth", "value": 2.3, "unit": "m", "basis": "95 px of the 610 px floor-to-cornice height in references/01."},
+    {"what": "Window bays on the west front of the main block", "value": "4 + 3 + 4 = 11", "unit": "bays", "basis": "Four counted north of the portico in references/02 and 08; three behind the columns in references/03; four in the top row south of the portico in references/01 (lower rows hidden by trees)."},
+    {"what": "Window bays on each wing's west face", "value": 2, "unit": "bays", "basis": "references/05 (north wing) and references/06."},
+    {"what": "Attic storey height", "value": 3.6, "unit": "m", "basis": "22.1 m (attic top) minus 18.5 m (main cornice), LiDAR."},
+    {"what": "Stair: horizontal run from plaza edge to portico", "value": 21.8, "unit": "m", "basis": "OSM way 109190998 (highway=steps) from x 14.2 to 36.0 along z = 81.2."},
+    {"what": "Stair flight 1 (width, rise, risers)", "value": "40 wide; 0.75 rise; 5 risers", "unit": "m", "basis": "OSM area 208978819 (z 61.4-101.2); LiDAR ground +0.6 to +0.8 on the lower terrace; 5 risers counted in references/04."},
+    {"what": "Stair flight 2 (width, rise, risers)", "value": "29 wide; 0.7 rise; about 5 risers", "unit": "m", "basis": "OSM area 208978820; LiDAR ground +1.4 to +1.5 on the upper terrace; risers counted in references/04."},
+    {"what": "Stair flight 3 (width, rise, risers)", "value": "24 wide; 1.9 rise; 10-12 risers", "unit": "m", "basis": "OSM area 208978818 (z 69.3-93.5); LiDAR +1.5 to +3.4; 10-11 risers counted in references/04."},
+    {"what": "Terrace depths (lower, upper)", "value": "5.0 and 7.2", "unit": "m", "basis": "OSM areas 188434145 (x 16.3-21.3) and 188434146 'Savio Steps' (x 23.8-31.0)."}
+  ],
+  "known_unknowns": [
+    "Wall material (stone facing or cast concrete): no source found; photographs show a uniform pale surface with fine horizontal joints.",
+    "The north and south ends of the building and the east (rear) elevation at ground level were not seen in any photograph; the rear is known only from a distant view from the Campanile and from LiDAR.",
+    "Exact number of window bays on the east side (about fifteen per row on the main block) and on the wings' long faces.",
+    "Window bays south of the portico on the lower two storeys are hidden by trees in every recent photo; four are assumed by symmetry with the north side and from the visible top row.",
+    "How the six floors quoted by the access office divide (basement, three main storeys, attic and one more level).",
+    "Exact riser counts of the three stair flights (photo count 5 + 5 + 10-11; LiDAR rise implies about 22 in all).",
+    "No published dimensions (height, column size) were found; all sizes are from OSM, LiDAR and photographs.",
+    "Whether the low flat-roofed rear addition is original."
+  ],
+  "last_updated": "2026-12-06"
+}

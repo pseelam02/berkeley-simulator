@@ -2,12 +2,12 @@ import { useMemo } from 'react';
 import * as THREE from 'three';
 import { EXTENT } from '../data/campus';
 import { StaticColliders, type ColliderShape } from '../../physics/StaticColliders';
-import { createGroundCoverTexture, createGroundDetailTexture } from './groundCover';
+import { createCoverWeightsTexture, createGroundDetailTexture, createGroundTile } from './groundCover';
 import { TERRAIN_NX, TERRAIN_NZ, TERRAIN_STEP, terrainHeights } from './heightfield';
 
 /** Cells per chunk side. Chunks let the renderer skip ground that is off screen. */
-const CHUNK = 32;
-const SKIRT_DEPTH = 14;
+const CHUNK = 64;
+const SKIRT_DEPTH = 30;
 
 function heightIndex(ix: number, iz: number): number {
   return Math.min(TERRAIN_NZ - 1, Math.max(0, iz)) * TERRAIN_NX + Math.min(TERRAIN_NX - 1, Math.max(0, ix));
@@ -47,7 +47,7 @@ function buildChunk(cx: number, cz: number): THREE.BufferGeometry {
       uvs[v * 2 + 1] = (z - EXTENT.minZ) / spanZ;
     }
   }
-  const indices = new Uint32Array((w - 1) * (d - 1) * 6);
+  const indices = new Uint16Array((w - 1) * (d - 1) * 6);
   let i = 0;
   for (let z = 0; z < d - 1; z++) {
     for (let x = 0; x < w - 1; x++) {
@@ -55,7 +55,7 @@ function buildChunk(cx: number, cz: number): THREE.BufferGeometry {
       const b = a + 1;
       const c = a + w;
       const e = c + 1;
-      // Split along the b-c diagonal; heightfield.heightAt assumes the same split.
+      // Split along the b-c diagonal; heightfield.heightAt and the physics heightfield use the same split.
       indices[i++] = a;
       indices[i++] = c;
       indices[i++] = b;
@@ -103,47 +103,82 @@ function buildSkirt(): THREE.BufferGeometry {
 }
 
 function buildCollider(): ColliderShape[] {
-  const vertices = new Float32Array(TERRAIN_NX * TERRAIN_NZ * 3);
-  for (let iz = 0; iz < TERRAIN_NZ; iz++) {
-    for (let ix = 0; ix < TERRAIN_NX; ix++) {
-      const v = (iz * TERRAIN_NX + ix) * 3;
-      vertices[v] = EXTENT.minX + ix * TERRAIN_STEP;
-      vertices[v + 1] = terrainHeights[iz * TERRAIN_NX + ix];
-      vertices[v + 2] = EXTENT.minZ + iz * TERRAIN_STEP;
-    }
-  }
-  const indices = new Uint32Array((TERRAIN_NX - 1) * (TERRAIN_NZ - 1) * 6);
-  let i = 0;
-  for (let iz = 0; iz < TERRAIN_NZ - 1; iz++) {
-    for (let ix = 0; ix < TERRAIN_NX - 1; ix++) {
-      const a = iz * TERRAIN_NX + ix;
-      const b = a + 1;
-      const c = a + TERRAIN_NX;
-      const e = c + 1;
-      indices[i++] = a;
-      indices[i++] = c;
-      indices[i++] = b;
-      indices[i++] = b;
-      indices[i++] = c;
-      indices[i++] = e;
-    }
-  }
-  return [{ type: 'trimesh', vertices, indices }];
+  return [
+    {
+      type: 'heightfield',
+      nx: TERRAIN_NX,
+      nz: TERRAIN_NZ,
+      heights: terrainHeights,
+      minX: EXTENT.minX,
+      minZ: EXTENT.minZ,
+      step: TERRAIN_STEP,
+    },
+  ];
 }
 
+/**
+ * The ground shader blends five tiling surfaces by the weights in the cover
+ * map, darkens and tints them with large-scale noise, and turns very steep
+ * ground (retaining walls, cut banks) into bare wall or earth.
+ */
 function createGroundMaterial(): THREE.MeshStandardMaterial {
-  const detail = createGroundDetailTexture();
-  const repeatX = (EXTENT.maxX - EXTENT.minX) / 7;
-  const repeatZ = (EXTENT.maxZ - EXTENT.minZ) / 7;
-  const material = new THREE.MeshStandardMaterial({ map: createGroundCoverTexture(), roughness: 1, metalness: 0 });
+  const uniforms = {
+    uWeights: { value: createCoverWeightsTexture() },
+    uDetail: { value: createGroundDetailTexture() },
+    uLawn: { value: createGroundTile('lawn') },
+    uEarth: { value: createGroundTile('earth') },
+    uAsphalt: { value: createGroundTile('asphalt') },
+    uConcrete: { value: createGroundTile('concrete') },
+    uPlanting: { value: createGroundTile('planting') },
+  };
+  const material = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.96, metalness: 0 });
+  // A map must be set for the shader to carry vMapUv; it is replaced by the blend below.
+  material.map = uniforms.uDetail.value;
+  material.userData.uniforms = uniforms;
   material.onBeforeCompile = (shader) => {
-    shader.uniforms.uDetail = { value: detail };
-    shader.uniforms.uDetailRepeat = { value: new THREE.Vector2(repeatX, repeatZ) };
+    Object.assign(shader.uniforms, uniforms);
+    shader.vertexShader = shader.vertexShader
+      .replace('#include <common>', '#include <common>\nvarying vec3 vGroundPos;\nvarying float vGroundUp;')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\n\tvGroundPos = position;\n\tvGroundUp = normal.y;');
     shader.fragmentShader = shader.fragmentShader
-      .replace('#include <common>', '#include <common>\nuniform sampler2D uDetail;\nuniform vec2 uDetailRepeat;')
+      .replace(
+        '#include <common>',
+        `#include <common>
+varying vec3 vGroundPos;
+varying float vGroundUp;
+uniform sampler2D uWeights;
+uniform sampler2D uDetail;
+uniform sampler2D uLawn;
+uniform sampler2D uEarth;
+uniform sampler2D uAsphalt;
+uniform sampler2D uConcrete;
+uniform sampler2D uPlanting;
+vec3 groundTile( sampler2D tex, vec2 p, float size ) {
+	// Two scales of the same tile hide its repetition.
+	return texture2D( tex, p / size ).rgb * 0.62 + texture2D( tex, p / ( size * 4.7 ) + 0.37 ).rgb * 0.38;
+}`,
+      )
       .replace(
         '#include <map_fragment>',
-        '#include <map_fragment>\n\tdiffuseColor.rgb *= 0.55 + texture2D( uDetail, vMapUv * uDetailRepeat ).r * 0.9;',
+        `
+	vec4 gw = texture2D( uWeights, vMapUv );
+	float gConcrete = clamp( 1.0 - gw.r - gw.g - gw.b - gw.a, 0.0, 1.0 );
+	vec2 gp = vGroundPos.xz;
+	vec3 gLawn = groundTile( uLawn, gp, 2.6 );
+	vec3 gEarth = groundTile( uEarth, gp, 3.4 );
+	vec3 gAsphalt = groundTile( uAsphalt, gp, 3.0 );
+	vec3 gConc = groundTile( uConcrete, gp, 4.2 );
+	vec3 gPlant = groundTile( uPlanting, gp, 2.2 );
+	vec3 gCol = gLawn * gw.r + gEarth * gw.g + gAsphalt * gw.b + gPlant * gw.a + gConc * gConcrete;
+	float gMacro = texture2D( uDetail, gp / 41.0 ).r;
+	float gMeso = texture2D( uDetail, gp / 7.3 ).r;
+	gCol *= 0.74 + gMacro * 0.34 + gMeso * 0.2;
+	// Steep ground: wall where the surroundings are paved, bare earth elsewhere.
+	float gSteep = smoothstep( 0.78, 0.56, vGroundUp );
+	vec3 gWall = mix( gEarth * 0.72, gConc * 0.8, clamp( gConcrete + gw.b, 0.0, 1.0 ) );
+	gCol = mix( gCol, gWall, gSteep );
+	diffuseColor.rgb *= gCol;
+`,
       );
   };
   return material;
@@ -158,7 +193,7 @@ export function Terrain() {
     return { chunks: list, skirt: buildSkirt(), collider: buildCollider() };
   }, []);
   const material = useMemo(createGroundMaterial, []);
-  const skirtMaterial = useMemo(() => new THREE.MeshStandardMaterial({ color: '#6f8550', roughness: 1, side: THREE.DoubleSide }), []);
+  const skirtMaterial = useMemo(() => new THREE.MeshStandardMaterial({ color: '#77705f', roughness: 1, side: THREE.DoubleSide }), []);
 
   return (
     <group name="terrain">

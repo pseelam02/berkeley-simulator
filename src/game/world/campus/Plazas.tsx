@@ -4,9 +4,9 @@ import { campus } from '../data/campus';
 import type { CampusArea } from '../data/types';
 import { ringCentroid } from '../geo';
 import { MeshBuffer, MeshBufferSet } from '../meshBuffer';
-import { isAuthoredForecourt, LEVEL, SPROUL_PLAZA_RING } from '../sites';
-import { addFlatPolygon, addRibbon } from '../surfaces';
-import { creekProfiles, heightAt, padHeight } from '../terrain/heightfield';
+import { isAuthoredForecourt, SPROUL_PLAZA_RING } from '../sites';
+import { addDrapedPolygon, addFlatPolygon, addRibbon } from '../surfaces';
+import { creekProfiles, heightAt } from '../terrain/heightfield';
 import { SURFACE_TILE, surfaceMaterial, type SurfaceKey } from './surfaceTextures';
 
 function plazaSurface(area: CampusArea): SurfaceKey {
@@ -24,8 +24,8 @@ function plazaSurface(area: CampusArea): SurfaceKey {
 }
 
 /**
- * Paved squares (flat polygons on flattened ground), plus open water: the
- * creek, pools and fountain basins.
+ * Paved squares, laid over the real ground, plus open water: the creek, pools
+ * and fountain basins.
  */
 export function Plazas() {
   const { meshes, water } = useMemo(() => {
@@ -33,13 +33,13 @@ export function Plazas() {
     for (const area of campus.areas) {
       if (area.kind !== 'plaza' || isAuthoredForecourt(area)) continue;
       const key = plazaSurface(area);
-      addFlatPolygon(buffers.get(key), area.ring, area.holes, padHeight(area.id) + 0.02, SURFACE_TILE[key]);
+      addDrapedPolygon(buffers.get(key), area.ring, area.holes, 0.03, SURFACE_TILE[key]);
     }
-    addFlatPolygon(buffers.get('plaza'), SPROUL_PLAZA_RING, undefined, LEVEL.sproulPlaza + 0.022, SURFACE_TILE.plaza);
+    addDrapedPolygon(buffers.get('plaza'), SPROUL_PLAZA_RING, undefined, 0.035, SURFACE_TILE.plaza);
 
     const waterBuffer = new MeshBuffer();
     for (const creek of creekProfiles) {
-      addRibbon(waterBuffer, creek.pts, 3.8, { lift: 0, tile: SURFACE_TILE.water, aligned: true, heights: creek.waterY, caps: false });
+      addRibbon(waterBuffer, creek.pts, 3.0, { lift: 0, tile: SURFACE_TILE.water, aligned: true, heights: creek.waterY, caps: false });
     }
     for (const area of campus.areas) {
       if (area.kind !== 'water' && area.kind !== 'pool' && area.kind !== 'fountain') continue;

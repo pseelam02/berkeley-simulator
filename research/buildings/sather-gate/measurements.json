@@ -1,0 +1,126 @@
+{
+  "name": "Sather Gate",
+  "slug": "sather-gate",
+  "architect": "John Galen Howard (builder Giovanni \"John\" Meneghetti; marble panels by Earl Cummings)",
+  "completed": "1910 (National Register form: 1908-1910; the pier inscription reads MDCCCCVIIII = 1909)",
+  "style": "Classical Revival / Beaux-Arts (Wikipedia); 'French baroque style' (UC Berkeley press release); 'Neo-Classic' (National Register form)",
+  "frame_note": "Positions use the project's campus frame (shared/frame.json): origin = OSM Sather Gate node, x = campus east, z = campus south (campus north is -z), metres.",
+  "verified": [
+    {
+      "what": "Year completed",
+      "value": 1910,
+      "unit": "year",
+      "source_url": "https://en.wikipedia.org/wiki/Sather_Gate",
+      "quote": "Designed by John Galen Howard and built by Giovanni \"John\" Meneghetti in the Classical Revival Beaux-Arts style, Sather Gate was completed in 1910."
+    },
+    {
+      "what": "Construction dates on the National Register form",
+      "value": "1908-1910",
+      "unit": "years",
+      "source_url": "https://npgallery.nps.gov/GetAsset/ea812946-da2d-4aba-8a51-9a294ed00b41",
+      "quote": "Specific Dates: 1908-1910"
+    },
+    {
+      "what": "Number of granite piers, each topped by a glass globe",
+      "value": 4,
+      "unit": "piers",
+      "source_url": "https://npgallery.nps.gov/GetAsset/ea812946-da2d-4aba-8a51-9a294ed00b41",
+      "quote": "Sather Gate is composed of a set of four masonry piers sheathed in granite with beveled edges terminating in moldings that serve as bases for glass globes held by bronze bands."
+    },
+    {
+      "what": "Number of bronze spans and their shapes (1 segmental centre arch, 2 flat end spans)",
+      "value": 3,
+      "unit": "spans",
+      "source_url": "https://npgallery.nps.gov/GetAsset/ea812946-da2d-4aba-8a51-9a294ed00b41",
+      "quote": "Bronze ornamental arches span the space between the piers. The central arch is segmental; the ones at either end are flat."
+    },
+    {
+      "what": "Number of marble bas-relief panels (front and back of each pier)",
+      "value": 8,
+      "unit": "panels",
+      "source_url": "https://newsarchive.berkeley.edu/news/media/releases/2008/10/06_sathergate.shtml",
+      "quote": "Inlaid in the gate's columns are eight marble bas-relief panels sculpted by Bay Area artist Melvin Earl Cumming that depict male and female nudes representing the eight fields of learning: letters, mining, medicine, law, electricity, agriculture, architecture and art."
+    },
+    {
+      "what": "Placement of the marble panels",
+      "value": "front and back of each pier",
+      "unit": "",
+      "source_url": "https://npgallery.nps.gov/GetAsset/ea812946-da2d-4aba-8a51-9a294ed00b41",
+      "quote": "Marble plaques on the front and back of each pier portray nude male and female allegorical figures."
+    },
+    {
+      "what": "Construction of the metalwork (bronze cladding on a steel core)",
+      "value": "bronze over steel",
+      "unit": "",
+      "source_url": "https://newsarchive.berkeley.edu/news/media/releases/2008/10/06_sathergate.shtml",
+      "quote": "Over the decades, however, the gate's steel core has corroded and expanded, warping its ornamental bronze cladding."
+    },
+    {
+      "what": "Motto on the crowning star",
+      "value": "FIAT LUX",
+      "unit": "",
+      "source_url": "https://newsarchive.berkeley.edu/news/media/releases/2008/10/06_sathergate.shtml",
+      "quote": "Designed by John Galen Howard in French baroque style, it is topped by a star with the campus motto, Fiat Lux (let there be light)."
+    },
+    {
+      "what": "Bridge construction",
+      "value": "reinforced concrete with classical balustrade",
+      "unit": "",
+      "source_url": "https://npgallery.nps.gov/GetAsset/ea812946-da2d-4aba-8a51-9a294ed00b41",
+      "quote": "The reinforced concrete bridge over Strawberry Creek has a Classical balustrade ."
+    },
+    {
+      "what": "Cost of the gift",
+      "value": 40000,
+      "unit": "USD",
+      "source_url": "https://npgallery.nps.gov/GetAsset/ea812946-da2d-4aba-8a51-9a294ed00b41",
+      "quote": "Sather Gate was built with the help of a $40,000 gift from Jane K. Sather as a memorial to her husband Peder Sather, a San Francisco banker and trustee of the College of California from 1860-1863."
+    },
+    {
+      "what": "Restoration period",
+      "value": "October 2008 - April 2009",
+      "unit": "",
+      "source_url": "https://en.wikipedia.org/wiki/Sather_Gate",
+      "quote": "Between October 2008 and April 2009, Sather Gate underwent restoration that focused on its bronze and steel metal work, which had deteriorated over time."
+    }
+  ],
+  "estimated": [
+    {"what": "Height of each granite pier to the top of its stone cap (lamp excluded)", "value": 5.3, "unit": "m", "basis": "Project LiDAR raster (USGS 3DEP 2021, scripts/.cache/rasters/campus_05m.npz): surface cells on the inner piers read 5.2-5.3 m above the paving at (0, +3). Cross-check: pier is 2.7-3.0 x the height of people standing beside it in references/04 and in Commons 'The Sather Gate.jpg' (Rostad), giving 4.9-5.5 m."},
+    {"what": "Height to the top of the globe-lamp finial on the inner piers", "value": 7.25, "unit": "m", "basis": "LiDAR: highest cells on the west and east inner piers read 7.3 and 7.2 m above the paving. Photo check: lamp height = 0.37 x pier height in references/02."},
+    {"what": "Height to the top of the globe-lamp finial on the east outer pier", "value": 7.0, "unit": "m", "basis": "LiDAR highest cell at x = +9.25. The west outer pier is under tree canopy in the LiDAR; assumed equal."},
+    {"what": "Height to the top of the oval medallion at the arch crown (highest point of the gate)", "value": 7.8, "unit": "m", "basis": "LiDAR cell at the centre of the arch reads 7.8 m above the paving. Photo check: 1.45 x pier height in references/02 = 7.7 m."},
+    {"what": "Height of the top edge of the arch where it meets the inner piers", "value": 5.15, "unit": "m", "basis": "LiDAR cells at x = +-4 m on the gate line read 5.1-5.2 m, rising to 5.7 at +-3 m and 6.4 at +-2 m (top of ring band and wreath)."},
+    {"what": "Height of the top of each side-portal cornice", "value": 4.7, "unit": "m", "basis": "LiDAR cells between the east inner and outer piers read 4.7 m. Photo check: 0.86 x pier height in references/01 = 4.6 m."},
+    {"what": "Centre-to-centre spacing of the two inner piers", "value": 10.0, "unit": "m", "basis": "LiDAR: pier/lamp peaks at x = -4.75 and +5.25 (cell size 0.5-1 m, so +-0.5 m). Photo check: 1.87 x pier height in references/01 and 02."},
+    {"what": "Centre-to-centre spacing of an inner pier and its outer pier", "value": 4.0, "unit": "m", "basis": "LiDAR: east inner peak at x = +5.25, east outer at +9.25. Photo check: 0.79-0.85 x pier height in references/01."},
+    {"what": "Overall width, outer pier centre to outer pier centre", "value": 18.0, "unit": "m", "basis": "Sum of the spacings above (4.0 + 10.0 + 4.0); photo ratio in references/01 gives 3.4-3.5 x pier height = 18.0-18.6 m."},
+    {"what": "Position of the gate line in the campus frame", "value": "z = -0.75, centred on x = +0.25", "unit": "m", "basis": "LiDAR: the row of raised cells lies between z = -1.0 and -0.5; midpoint of the inner pier peaks is x = +0.25."},
+    {"what": "Pier shaft width (square plan with chamfered corners)", "value": 1.27, "unit": "m", "basis": "0.24 x pier height measured in references/02 (shaft 90-92 px wide, pier 380 px tall)."},
+    {"what": "Clear width of the central opening between the bronze uprights", "value": 7.4, "unit": "m", "basis": "533 px between the uprights vs 380 px pier height in references/02."},
+    {"what": "Clear height under the centre of the arch", "value": 5.3, "unit": "m", "basis": "Underside of arch at crown is 0.97-1.0 x pier height in references/02."},
+    {"what": "Clear height at the corners where the arch springs from the uprights", "value": 4.4, "unit": "m", "basis": "0.83 x pier height in references/02."},
+    {"what": "Side portal clear opening (width x height)", "value": "1.7 x 3.0", "unit": "m", "basis": "0.32 x and 0.56 x pier height in references/01."},
+    {"what": "Diameter of the glass globes", "value": 0.95, "unit": "m", "basis": "Globe is about 0.76 x the pier shaft width in references/02."},
+    {"what": "SATHER GATE name panel (length x height) and letter height", "value": "4.5 x 0.4, letters 0.25", "unit": "m", "basis": "322 px x 30 px, letters 17 px, at 0.014 m/px in references/02."},
+    {"what": "Oval medallion (width x height, including its frame); spread of the laurel wreath", "value": "1.2 x 1.4; wreath 3.0 wide", "unit": "m", "basis": "88 x 100 px and 210 px at 0.014 m/px in references/02."},
+    {"what": "Marble relief panel size and height of its centre above ground", "value": "0.6 x 1.0, centre at 4.2", "unit": "m", "basis": "43 x 74 px at 0.014 m/px in references/02; panel spans 3.7-4.7 m above ground."},
+    {"what": "Height of the pier inscriptions above ground", "value": 1.95, "unit": "m", "basis": "Centre of the three-line inscription in references/02."},
+    {"what": "Number of open rings in the band above the name panel", "value": "5 visible each side of the wreath (possibly 6 with one hidden)", "unit": "rings", "basis": "Counted in references/05 and in Commons 'Sather Gate star.JPG'."},
+    {"what": "Length of the bridge north of the gate", "value": 28.1, "unit": "m", "basis": "Length of OSM way 188434142 (bridge=yes) in the project's OSM cache."},
+    {"what": "Rise of the bridge deck from the gate to its north end", "value": 1.3, "unit": "m", "basis": "LiDAR deck surface: +0.3 m at z = -4, +1.5-1.6 m at z = -27, relative to the paving south of the gate."},
+    {"what": "Depth of Strawberry Creek bed below the bridge deck", "value": 3.6, "unit": "m", "basis": "Project raster: bridge layer 83.19 m vs bare-earth 79.56 m at (0, -12)."},
+    {"what": "Height of urn plus drum pedestal at the approaches", "value": 2.5, "unit": "m", "basis": "Rough: about 0.45 x pier height where an urn is seen near the gate plane in references/04; taller than the pedestrians in references/08."}
+  ],
+  "known_unknowns": [
+    "No published dimension of the gate (height, span, pier size) was found; every size is from LiDAR or photographs.",
+    "Which allegorical figure is on which pier and face (eight panels) was not established; file descriptions of the Commons close-ups do not say.",
+    "Exact count of rings in the arch band (5 or 6 per side) and in the side-portal lintels (about 7).",
+    "Whether the inscriptions are repeated on the north faces of the inner piers: none is visible in references/03, but that image does not show the lower courses clearly.",
+    "West outer pier position and lamp height (hidden by tree canopy in the LiDAR); assumed to mirror the east outer pier.",
+    "Number of urns: three were seen (south-west, south-east, north-west); a fourth at the north-east end of the bridge is presumed.",
+    "Width of the bridge deck between balustrades (trees hide the edges in the LiDAR; roughly 11-13 m).",
+    "Date conflict: the pier inscription says 1909, most sources say completed 1910, and one sentence in the National Register form says 1914.",
+    "Sculptor's name appears as 'Professor Earl Cummings' (Wikipedia), 'Melvin Earl Cummings' (Berkeleyan) and 'Melvin Earl Cumming' (press release)."
+  ],
+  "last_updated": "2026-12-06"
+}

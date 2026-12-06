@@ -40,21 +40,33 @@ def local_to_lonlat(x, z):
     return LON0 + e / M_PER_DEG_LON, LAT0 + nn / M_PER_DEG_LAT
 
 
+# USGS data is referenced to NAD83(2011); the frame follows OpenStreetMap (WGS84).
+# Around Berkeley the two differ by about 1.5 m, which matters at building scale.
+NAD83_DX = FRAME["nad83ToFrame"]["dx"]
+NAD83_DZ = FRAME["nad83ToFrame"]["dz"]
+
+
+def nad83_lonlat_to_local(lon, lat):
+    x, z = lonlat_to_local(lon, lat)
+    return x + NAD83_DX, z + NAD83_DZ
+
+
 def local_to_crs(x, z, crs):
-    """Campus frame -> projected coordinates in `crs` (for sampling rasters)."""
+    """Campus frame -> projected coordinates in a NAD83-based `crs` (for sampling rasters)."""
     from pyproj import Transformer
 
-    lon, lat = local_to_lonlat(x, z)
+    lon, lat = local_to_lonlat(np.asarray(x, dtype=np.float64) - NAD83_DX, np.asarray(z, dtype=np.float64) - NAD83_DZ)
     t = Transformer.from_crs("EPSG:4269", crs, always_xy=True)
     return t.transform(lon, lat)
 
 
 def crs_to_local(ex, ny, crs):
+    """Projected coordinates in a NAD83-based `crs` -> campus frame."""
     from pyproj import Transformer
 
     t = Transformer.from_crs(crs, "EPSG:4269", always_xy=True)
     lon, lat = t.transform(ex, ny)
-    return lonlat_to_local(lon, lat)
+    return nad83_lonlat_to_local(lon, lat)
 
 
 def fit_affine_to_local(crs, bounds_crs):

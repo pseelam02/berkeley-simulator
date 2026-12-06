@@ -25,7 +25,17 @@ export type ColliderShape =
       quat?: [number, number, number, number];
     }
   | { type: 'cylinder'; x: number; y: number; z: number; halfHeight: number; radius: number }
-  | { type: 'trimesh'; vertices: Float32Array; indices: Uint32Array };
+  | { type: 'trimesh'; vertices: Float32Array; indices: Uint32Array }
+  | {
+      /** A regular grid of heights: `heights[iz * nx + ix]` at (minX + ix * step, minZ + iz * step). */
+      type: 'heightfield';
+      nx: number;
+      nz: number;
+      heights: Float32Array;
+      minX: number;
+      minZ: number;
+      step: number;
+    };
 
 /** A box whose `y` is its base rather than its centre. */
 export function boxOnGround(x: number, baseY: number, z: number, w: number, h: number, d: number, rotY = 0): ColliderShape {
@@ -76,6 +86,7 @@ export function placeShapes(shapes: ColliderShape[], originX: number, originY: n
   const sin = Math.sin(rotY);
   _qy.setFromAxisAngle(Y_AXIS, rotY);
   return shapes.map((s) => {
+    if (s.type === 'heightfield') return s;
     if (s.type === 'trimesh') {
       const v = new Float32Array(s.vertices.length);
       for (let i = 0; i < v.length; i += 3) {
@@ -117,6 +128,20 @@ export function StaticColliders({ shapes, group = 'world' }: Props) {
         else if (s.rotY) desc.setRotation({ x: 0, y: Math.sin(s.rotY / 2), z: 0, w: Math.cos(s.rotY / 2) });
       } else if (s.type === 'cylinder') {
         desc = rapier.ColliderDesc.cylinder(s.halfHeight, s.radius).setTranslation(s.x, s.y, s.z);
+      } else if (s.type === 'heightfield') {
+        // Rapier wants (rows + 1) x (cols + 1) heights in column-major order, rows along z and
+        // columns along x, on a field centred on the collider's position.
+        const rows = s.nz - 1;
+        const cols = s.nx - 1;
+        const h = new Float32Array(s.nx * s.nz);
+        for (let ix = 0; ix < s.nx; ix++) {
+          for (let iz = 0; iz < s.nz; iz++) h[ix * s.nz + iz] = s.heights[iz * s.nx + ix];
+        }
+        desc = rapier.ColliderDesc.heightfield(rows, cols, h, { x: cols * s.step, y: 1, z: rows * s.step }).setTranslation(
+          s.minX + (cols * s.step) / 2,
+          0,
+          s.minZ + (rows * s.step) / 2,
+        );
       } else {
         desc = rapier.ColliderDesc.trimesh(s.vertices, s.indices);
       }

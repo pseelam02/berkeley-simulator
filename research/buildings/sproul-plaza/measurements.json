@@ -1,0 +1,113 @@
+{
+  "name": "Sproul Plaza (Upper Sproul) and Ludwig's Fountain",
+  "slug": "sproul-plaza",
+  "architect": "Lawrence Halprin (landscape architect)",
+  "completed": "Designed 1962 (fountain named 1961)",
+  "style": "Modern landscape design: a level promenade paved in alternating dark and light bands ('dark-light-dark'), with formal rows of pollarded plane trees",
+  "frame_note": "Positions use the project's campus frame (shared/frame.json): origin = OSM Sather Gate node, x = campus east, z = campus south (campus north is -z), metres. The plaza centre line is at x = 0.5.",
+  "verified": [
+    {
+      "what": "Designer and year",
+      "value": "Lawrence Halprin, 1962",
+      "unit": "",
+      "source_url": "https://en.wikipedia.org/wiki/Sproul_Plaza",
+      "quote": "The Plaza was designed by landscape architect Lawrence Halprin in 1962."
+    },
+    {
+      "what": "Designer and year (university source)",
+      "value": "Lawrence Halprin, 1962",
+      "unit": "",
+      "source_url": "https://newsarchive.berkeley.edu/news/media/releases/2009/10/30_halprin.shtml",
+      "quote": "In 1962, when the southern edge of campus moved out to Bancroft, Halprin created the design for the large area facing Sproul Hall"
+    },
+    {
+      "what": "Height difference between Upper and Lower Sproul",
+      "value": 12,
+      "unit": "ft",
+      "source_url": "https://en.wikipedia.org/wiki/Sproul_Plaza",
+      "quote": "They are vertically separated by twelve feet (3.7 m) and linked by a set of stairs."
+    },
+    {
+      "what": "Tree species and form",
+      "value": "pollarded London plane, double row",
+      "unit": "",
+      "source_url": "https://en.wikipedia.org/wiki/Sproul_Plaza",
+      "quote": "Upper Sproul Plaza also features a double row of the pollarded London plane trees characteristic of the Berkeley campus."
+    },
+    {
+      "what": "Sequence of paving zones from Bancroft northward (brick, dark under trees, brick centre, dark in front of the cafe)",
+      "value": "light - dark - light - dark",
+      "unit": "",
+      "source_url": "https://newsarchive.berkeley.edu/news/media/releases/2009/10/30_halprin.shtml",
+      "quote": "\"As you enter off Bancroft, the light area is the brick forecourt, then you move into the dark asphalt shaded by the plane trees planted in an architectural pattern, then into the light center in front of Sproul Hall, open air and brick, and then again into the dark in front of the café."
+    },
+    {
+      "what": "Dark zones now paved with dark pavers instead of asphalt",
+      "value": "dark pavers",
+      "unit": "",
+      "source_url": "https://newsarchive.berkeley.edu/news/media/releases/2009/10/30_halprin.shtml",
+      "quote": "The space has stayed true to Halprin's \"dark-light-dark concept,\" as Horner describes it, though the original asphalt of has been replaced with dark pavers."
+    },
+    {
+      "what": "Naming of Ludwig's Fountain",
+      "value": 1961,
+      "unit": "year",
+      "source_url": "https://www.berkeley.edu/map/ludwigs-fountain/",
+      "quote": "Named in 1961 by Regental decree; honors a German short-haired pointer named Ludwig von Schwarenberg, who loved to wade in it, awaiting a friendly student to throw a tennis ball or a snack."
+    },
+    {
+      "what": "The plaza occupies the former last block of Telegraph Avenue",
+      "value": 1958,
+      "unit": "year of purchase",
+      "source_url": "https://newsarchive.berkeley.edu/news/media/releases/2008/10/06_sathergate.shtml",
+      "quote": "In 1958, UC Berkeley extended its southern boundary, purchasing the last block of Telegraph Avenue."
+    },
+    {
+      "what": "Use of the plaza and the Savio Steps",
+      "value": "",
+      "unit": "",
+      "source_url": "https://www.berkeley.edu/map/sproul-plaza/",
+      "quote": "Along with the Mario Savio Steps leading to Sproul Hall, this is the prime campus space for rallies, demonstrations, \"tabling,\" and lunchtime speeches."
+    }
+  ],
+  "estimated": [
+    {"what": "Length of Upper Sproul from Sather Gate to the Bancroft Way sidewalk", "value": 160, "unit": "m", "basis": "OSM pedestrian way 428833984 runs 163.4 m from the gate node to (0.9, 163.4); the Bancroft sidewalk is mapped at z = 160.4-161; LiDAR intensity shows brick forecourt ending at z about 163."},
+    {"what": "Bancroft Way centre line", "value": "z = 172.7", "unit": "m", "basis": "OSM ways 749905614 / 195433863."},
+    {"what": "Paving zone boundaries along the axis (gate apron / north grove / brick centre / south grove / brick forecourt)", "value": "-3..5 / 6..65 / 66..95 / 96..151 / 151.5..163", "unit": "m (z)", "basis": "LiDAR return intensity sampled along the plaza (brick and grass bright, dark pavers dark), cross-checked with the tree positions and the bollard row at z = 151.8 in OSM, and with the university's description of the sequence."},
+    {"what": "Paved width in the tree groves", "value": "23.5-26", "unit": "m", "basis": "West edge at the student union wall (x = -9, OSM building 24025428) or the raised cafe terrace (x about -10 to -12, LiDAR ground step); east edge at the lawn kerb (x about 14.5, LiDAR intensity and ground)."},
+    {"what": "Width of the open brick centre", "value": 36, "unit": "m", "basis": "LiDAR intensity: brick from x about -22 (head of the Lower Sproul stairs) to x about +14 (foot of the Sproul Hall steps) at z 66-88."},
+    {"what": "Brick paving grid spacing in the open centre", "value": 7.25, "unit": "m", "basis": "LiDAR intensity: darker band lines at x = -19.0, -11.75, -4.5, +3.0, +10.0 and z = 66.0, 73.25, 80.5, 87.75, 95.0."},
+    {"what": "Orientation of the brick grid", "value": "parallel to the plaza axis", "unit": "", "basis": "Band lines keep constant x and constant z in the LiDAR intensity raster, which is in the campus frame."},
+    {"what": "Longitudinal level change", "value": "+0.1 at the gate, +0.7 at z = 80, 0.0 at z = 150, -0.5 at z = 160", "unit": "m relative to paving at the gate", "basis": "LiDAR bare-earth profile along x = 0.5."},
+    {"what": "Ludwig's Fountain centre", "value": "x = -11.8, z = 73.3", "unit": "m", "basis": "Centre of the ring of raised rim cells and of the no-return water patch in the LiDAR; OSM node 2192297015 is at (-10.0, 74.0)."},
+    {"what": "Ludwig's Fountain outer diameter", "value": 7.2, "unit": "m", "basis": "LiDAR: rim cells from x = -15 to -8.5 and z = 70 to 77. Photo check: basin is 692 px wide in references/04 where a seated person's torso and head (0.8 m) measure 78 px, giving 7.1 m."},
+    {"what": "Ludwig's Fountain pool diameter", "value": "5.5-6.1", "unit": "m", "basis": "LiDAR no-return/low-intensity patch 5.5-6 m across; OSM water polygon (way 188434148) 6.1 m across, area 29 m2."},
+    {"what": "Ludwig's Fountain rim height", "value": 0.42, "unit": "m", "basis": "LiDAR surface minus ground on the rim cells: 0.37-0.47 m."},
+    {"what": "Dark paving ring around the fountain", "value": "about 9.5-10 diameter", "unit": "m", "basis": "LiDAR intensity: darker ring from x = -16.5 to -7.0 at z = 73.5."},
+    {"what": "Number of jets", "value": "5 visible in 2006; a few small bubblers in 2022", "unit": "jets", "basis": "Counted in references/05 (basin partly out of frame) and references/04."},
+    {"what": "Plane trees mapped on Upper Sproul", "value": 38, "unit": "trees", "basis": "natural=tree nodes tagged Platanus x acerifolia in the project's OSM cache: west row 6 + 7, middle row 6 + 7, east row 5 + 5, plus 2 on the cafe side."},
+    {"what": "Tree row positions", "value": "x = -3.6, +6.5, +11.8 (and two trees at -9.5)", "unit": "m", "basis": "Mean x of each row of OSM tree nodes."},
+    {"what": "Tree spacing along the rows", "value": 7.5, "unit": "m", "basis": "Mean gap between consecutive OSM tree nodes in a row (7.1-9.3 m)."},
+    {"what": "Extent of the two groves and of the treeless centre", "value": "north grove z 23-61; south grove z 99-146; gap 38", "unit": "m", "basis": "OSM tree node positions."},
+    {"what": "Height of the pollarded plane canopy", "value": "7-10 (north grove 7-8.3; south grove 7.2-10.1)", "unit": "m", "basis": "LiDAR highest surface within 2.5 m of 14 OSM tree nodes, minus ground."},
+    {"what": "Bollard row at the Bancroft end", "value": "z = 151.8, from x = -8.1 to +14.7 (22.8 long)", "unit": "m", "basis": "OSM way 912619014 (barrier=bollard)."},
+    {"what": "Poster kiosk position", "value": "x = 18.4, z = 158.9", "unit": "m", "basis": "OSM node 9555478770 (advertising=column)."},
+    {"what": "Student union height beside the plaza", "value": "18.5 (east part), about 24.5 (higher part behind)", "unit": "m", "basis": "LiDAR surface minus plaza ground at several points on OSM building 24025428."},
+    {"what": "Golden Bear Cafe canopy height", "value": "5.5-5.9", "unit": "m", "basis": "LiDAR surface minus plaza ground at (-24, 55), (-30, 45), (-40, 45)."},
+    {"what": "Cafe terrace height above the plaza", "value": 0.4, "unit": "m", "basis": "LiDAR ground at z = 40: +0.6-0.7 at x = -12 to -18 against +0.2 on the walk."},
+    {"what": "Lawn level east of the plaza", "value": "1.2-1.6", "unit": "m above the plaza", "basis": "LiDAR ground at x = 16-18 for z = 40 and z = 120."},
+    {"what": "Lamp post height", "value": 4, "unit": "m", "basis": "About 2.5 x the height of the people near it in references/07; rough."}
+  ],
+  "known_unknowns": [
+    "No good photograph looking south toward Bancroft Way from inside the plaza was found on Commons; references/03 looks south from Sather Gate and shows only the northern grove.",
+    "Size of the dark grey unit pavers in the groves and the exact width of the pale bands in the brick centre.",
+    "Position and diameter of the Free Speech Monument disc within the brick centre.",
+    "Whether the fountain currently runs, and how many jets it has in total (five were visible in a 2006 photo with part of the basin out of frame; a hobbyist web page that could not be fetched reportedly says ten spouts and that the fountain was drained in 2012).",
+    "Whether the long folded-plate canopy that linked the student union and the cafe in a 1980 photo still exists.",
+    "Exact number of plane trees today (OSM maps 38 in three rows; Wikipedia speaks of a double row).",
+    "Details of the stairs down to Lower Sproul on the west side (not photographed here).",
+    "Whether the three tall poles at the Bancroft corner are flagpoles.",
+    "The west side of the northern grove between the gate and the cafe (z 0-23) was not photographed from the plaza."
+  ],
+  "last_updated": "2026-12-06"
+}

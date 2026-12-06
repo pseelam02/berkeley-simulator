@@ -1,4 +1,5 @@
 import { io as connect, type Socket } from 'socket.io-client';
+import { WORLD } from '../shared/constants';
 import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
 import { createGameServer, type GameServer } from '../server/app';
 import { CHAT, NET } from '../shared/constants';
@@ -163,7 +164,7 @@ describe('game server', () => {
     const b = await open(url);
     const ackA = await join(a, 'Glitch', [0, 0, 0, 0, 0]);
     // Stand in the far corner, where the clamped position will land, so it is within interest range.
-    await join(b, 'Witness', [230, 0, -380, 0, 0]);
+    await join(b, 'Witness', [WORLD.playable.maxX - 5, 0, WORLD.playable.minZ + 5, 0, 0]);
     await wait(120);
 
     const bad: unknown[] = [null, 'nope', [1, 2], [NaN, 0, 0, 0, 0], [1, 2, 3, Infinity, 0], { x: 1 }];
@@ -171,9 +172,9 @@ describe('game server', () => {
     const seen = snapshotWith(b, ackA.self.id);
     a.emit('state', [99999, 5000, -99999, 0, 7]);
     const entry = (await seen).s.find((e) => e[0] === ackA.self.id)!;
-    expect(entry[1]).toBeLessThan(300);
-    expect(entry[2]).toBeLessThanOrEqual(250);
-    expect(entry[3]).toBeGreaterThan(-400);
+    expect(entry[1]).toBeLessThanOrEqual(WORLD.playable.maxX + 2);
+    expect(entry[2]).toBeLessThanOrEqual(WORLD.maxY);
+    expect(entry[3]).toBeGreaterThanOrEqual(WORLD.playable.minZ - 2);
     expect(entry[5]).toBe(3);
   });
 

@@ -7,7 +7,7 @@
   },
   "rotationDeg": 9.25,
   "rotationMeaning": "+x (campus east) is true east rotated this many degrees counter-clockwise, so the Sproul Plaza / Sather Road axis runs along -z (campus north).",
-  "horizontalDatum": "NAD83(2011), treated as identical to OpenStreetMap's WGS84 coordinates (see docs/GEOGRAPHIC_DATA.md for the measured agreement)",
+  "horizontalDatum": "WGS84 as used by OpenStreetMap (current-epoch ITRF). Data referenced to NAD83(2011), such as USGS LiDAR and elevation models, is moved by nad83ToFrame before use.",
   "verticalDatum": "NAVD88 metres; y = 0 is the ground at the origin",
   "extent": {
     "minX": -700,
@@ -15,5 +15,10 @@
     "minZ": -700,
     "maxZ": 330
   },
-  "extentMeaning": "Everything that is modelled, including the non-walkable surroundings: downtown blocks west of Oxford Street, Northside, Memorial Stadium and the foot of the hills to the east, and the first blocks south of Bancroft Way."
+  "extentMeaning": "Everything that is modelled, including the non-walkable surroundings: downtown blocks west of Oxford Street, Northside, Memorial Stadium and the foot of the hills to the east, and the first blocks south of Bancroft Way.",
+  "nad83ToFrame": {
+    "dx": -1.44,
+    "dz": -0.47,
+    "what": "Position in this frame minus the position obtained by reading NAD83(2011) latitude/longitude as if it were WGS84, in metres. From the ITRF2014 - NAD83(2011) transformation at epoch 2021.5 (PROJ); an independent fit of building footprints to LiDAR roofs gave -1.0, -0.5 at 0.5 m resolution."
+  }
 }

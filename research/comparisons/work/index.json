@@ -1,0 +1,56 @@
+{
+ "capturedAt": "2026-12-06T21:10:52.564Z",
+ "quality": "high",
+ "size": "1280x720",
+ "url": "http://localhost:5173/?debug=1",
+ "shots": [
+  {
+   "id": "sather-gate-from-sproul",
+   "title": "Sather Gate from Sproul Plaza",
+   "file": "research/comparisons/work/sather-gate-from-sproul.jpg",
+   "fps": 60,
+   "drawCalls": 441,
+   "triangles": 1199113
+  },
+  {
+   "id": "upper-sproul",
+   "title": "Upper Sproul Plaza looking north",
+   "file": "research/comparisons/work/upper-sproul.jpg",
+   "fps": 60,
+   "drawCalls": 530,
+   "triangles": 1289315
+  },
+  {
+   "id": "campanile-from-memorial-glade",
+   "title": "The Campanile from Memorial Glade",
+   "file": "research/comparisons/work/campanile-from-memorial-glade.jpg",
+   "fps": 60,
+   "drawCalls": 414,
+   "triangles": 1207233
+  },
+  {
+   "id": "doe-from-memorial-glade",
+   "title": "Doe Library north front from Memorial Glade",
+   "file": "research/comparisons/work/doe-from-memorial-glade.jpg",
+   "fps": 60,
+   "drawCalls": 431,
+   "triangles": 1166636
+  },
+  {
+   "id": "strawberry-creek",
+   "title": "Strawberry Creek from the Sather Gate bridge, looking east",
+   "file": "research/comparisons/work/strawberry-creek.jpg",
+   "fps": 60,
+   "drawCalls": 462,
+   "triangles": 1315955
+  },
+  {
+   "id": "campus-aerial",
+   "title": "Aerial overview of the campus core, looking north-east",
+   "file": "research/comparisons/work/campus-aerial.jpg",
+   "fps": 60,
+   "drawCalls": 465,
+   "triangles": 1190584
+  }
+ ]
+}

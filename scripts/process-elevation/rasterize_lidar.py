@@ -53,7 +53,7 @@ def process(path):
     if len(las.points) == 0:
         return None
     lon, lat = _T.transform(np.asarray(las.x), np.asarray(las.y))
-    x, z = F.lonlat_to_local(lon, lat)
+    x, z = F.nad83_lonlat_to_local(lon, lat)
     ix = np.floor((x - E["minX"]) / RES).astype(np.int32)
     iz = np.floor((z - E["minZ"]) / RES).astype(np.int32)
     cls = np.asarray(las.classification)
