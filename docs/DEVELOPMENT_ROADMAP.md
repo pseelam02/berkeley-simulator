@@ -8,7 +8,7 @@ Done to a high standard: Sather Gate and its bridge, Upper Sproul Plaza, Sproul 
 
 ## Next: finish the iconic core
 
-1. **Pollarded plane trees.** A sixth tree form: thick pale mottled trunk 3–4 m tall, a few knuckled limbs, a low flat canopy. Use it for mapped *Platanus* on Sproul Plaza and the Campanile esplanade. This is the single most visible error on the acceptance route. (`src/game/world/props/treeModels.ts`)
+1. **Plane bark and a winter state.** The pollarded form is in (`pollardTree` in `src/game/world/props/treeModels.ts`); it still needs mottled bark and, ideally, a bare winter version.
 2. **Lower Sproul and the Student Union.** The research is finished (`research/buildings/mlk-student-union`, `lower-sproul-plaza`, `eshleman-hall`). Needed: the Union's balcony and roof trellis, the glass pavilion on Bancroft Way, the main stair and ramp at (−21, 81)→(−38, 81), striped paving, planters and benches, the Golden Bear column at (−91.5, 87.4), Eshleman's three glass boxes and the bridge at (−69, 141)–(−49, 141), the Golden Bear Café's folded canopy. Take levels from LiDAR first: the plaza is 3.7 m below Upper Sproul.
 3. **Memorial Glade.** The Memorial Pool's hedged circle, the brick terrace with the round skylight, the three seal plaques at their mapped positions, curved edge paths as paving.
 4. **Dwinelle's east entrance front** and its plaza; Durant and California Hall fronts on the way to Doe.

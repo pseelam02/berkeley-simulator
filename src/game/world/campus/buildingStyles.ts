@@ -129,6 +129,8 @@ const BY_NAME: Record<string, { style: StyleKey; height?: number }> = {
 export interface AuthoredFacade {
   storey: BaySpec;
   ground?: BaySpec;
+  /** Colour of walls too short to carry a bay (returns, plant rooms), where it is not the storey's wall colour. */
+  plain?: string;
 }
 
 const GRANITE = '#d9d5ca';
@@ -137,6 +139,7 @@ export const AUTHORED: Record<string, AuthoredFacade> = {
   'Martin Luther King Jr. Student Union': {
     storey: { width: 4.5, height: 4.7, wall: '#a9614b', pier: 0.5, pierColor: '#d6d1c4', frame: '#4b5053', openings: [{ sill: 1.45, width: 3.7, height: 2.75, panes: [3, 1] }], bands: [{ y: 0, height: 0.4, color: '#cfc9bb' }] },
     ground: { width: 4.5, height: 4.2, wall: '#cfc9bb', curtain: true, pier: 0.5, pierColor: '#d6d1c4', openings: [], bands: [{ y: 3.85, height: 0.35, color: '#cfc9bb' }, { y: 2.3, height: 0.07, color: '#8d9396' }] },
+    plain: '#d0cabd',
   },
   // Arthur Brown Jr., 1949: a flat granite wall with a plain grid of tall windows; no columns or arches.
   'Bancroft Library': {

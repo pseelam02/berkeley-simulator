@@ -13,12 +13,14 @@ import { creekProfiles, heightAt } from '../terrain/heightfield';
 import { InstancedProps, type PropInstance } from './InstancedProps';
 import { shrubModel, treeMaterials, treeModels, treeWind, type TreeHabit } from './treeModels';
 
-const HABITS: TreeHabit[] = ['broadleaf', 'oak', 'plane', 'redwood', 'eucalyptus'];
+const HABITS: TreeHabit[] = ['broadleaf', 'oak', 'plane', 'pollard', 'redwood', 'eucalyptus'];
 
 /** Which model a surveyed tree gets: its recorded kind where known, otherwise its shape. */
 function habitOf(kind: number, height: number, radius: number): TreeHabit {
   if (kind === TREE.conifer) return 'redwood';
-  if (kind === TREE.plane) return 'plane';
+  // The campus's formal plane trees (Sproul Plaza, the Campanile esplanade) are pollarded and kept
+  // under about 11 m; a plane left to grow is twice that.
+  if (kind === TREE.plane) return height <= 11.5 ? 'pollard' : 'plane';
   if (kind === TREE.eucalyptus) return 'eucalyptus';
   if (kind === TREE.oak) return 'oak';
   // Broad and low crowns have the habit of the campus's coast live oaks.
@@ -48,7 +50,7 @@ export function Vegetation() {
       const hsh = hash2(x * 1.7, z * 2.3);
       const warm = hash2(z * 0.9, x * 1.3);
       // Individual trees differ a little in tone; oaks are darker, planes brighter.
-      const tone = (habit === 'oak' ? 0.78 : habit === 'plane' ? 1.08 : 0.94) * (0.9 + hsh * 0.22);
+      const tone = (habit === 'oak' ? 0.78 : habit === 'plane' || habit === 'pollard' ? 1.08 : 0.94) * (0.9 + hsh * 0.22);
       const wide = Math.max(habit === 'redwood' ? 1.6 : 1.4, r) / model.radius;
       const y = heightAt(x, z);
       groups[habit].push({

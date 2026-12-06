@@ -176,19 +176,19 @@
   },
   {
    "id": "strawberry-creek",
-   "title": "Strawberry Creek from the Sather Gate bridge, looking upstream",
+   "title": "Strawberry Creek upstream of the Sather Gate bridge, from the bridge parapet",
    "camera": {
-    "x": 7.4,
+    "x": 9.6,
     "z": -15,
-    "eye": 2.4
+    "eye": 4.2
    },
    "lookAt": {
-    "x": 45,
-    "z": -22,
-    "h": -2.5
+    "x": 60,
+    "z": -12,
+    "h": -3
    },
-   "fov": 60,
-   "note": "Camera stands on the bridge deck, about 0.8 m above the ground the terrain reports here."
+   "fov": 62,
+   "note": "The camera is at the height of someone leaning on the bridge balustrade: the terrain under it is the creek bank, well below the deck."
   },
   {
    "id": "faculty-glade",

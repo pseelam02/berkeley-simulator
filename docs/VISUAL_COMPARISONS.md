@@ -53,7 +53,9 @@ This matters, so it is exact. During the work the following were opened and insp
 - **Pairs** (`research/comparisons/references`): Doe and Sproul Hall.
 - **Aerial photograph and LiDAR crops** of Sproul Plaza, the Campanile podium and esplanade, and Doe's terrace.
 
-Not looked at: the other eight reference pairs as composed images (their halves were seen separately, except the Wheeler, Bancroft and far Campanile photographs, which were read only through the research notes); the final `sheet-after.jpg` and `sheet-before-after.jpg`; the `before` set since it was first captured.
+- **The final contact sheet** of all 18 presets (`sheet-after.jpg`), after which the creek preset and the Student Union's plain walls were corrected and those views looked at again.
+
+Not looked at: the other eight reference pairs as composed images (their halves were seen separately, except the Wheeler, Bancroft and far Campanile photographs, which were read only through the research notes); `sheet-before-after.jpg`; the `before` set since it was first captured.
 
 ## What the comparisons showed, and what was changed
 

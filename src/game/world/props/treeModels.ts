@@ -10,7 +10,7 @@
 import * as THREE from 'three';
 import { mulberry32 } from '../geo';
 
-export type TreeHabit = 'broadleaf' | 'oak' | 'plane' | 'redwood' | 'eucalyptus';
+export type TreeHabit = 'broadleaf' | 'oak' | 'plane' | 'pollard' | 'redwood' | 'eucalyptus';
 
 export interface TreeModel {
   near: THREE.BufferGeometry;
@@ -257,6 +257,53 @@ function domeTree(spec: CrownSpec, detail: 'near' | 'far'): THREE.BufferGeometry
   return t.build();
 }
 
+/**
+ * A pollarded London plane, as on Sproul Plaza and the Campanile esplanade: a stout pale trunk
+ * that ends at about two fifths of the tree's height in a few thick limbs with swollen
+ * knuckles, from which each year's shoots make a low, dense, flat-topped canopy.
+ */
+function pollardTree(detail: 'near' | 'far'): THREE.BufferGeometry {
+  const t = new TreeBuilder();
+  const rng = mulberry32(57);
+  const bark: [number, number, number] = [1.12, 1.1, 0.98];
+  const radius = 0.44;
+  const head = 0.42;
+  t.limb(new THREE.Vector3(0, -0.01, 0), new THREE.Vector3(0, head, 0), 0.037, 0.032, detail === 'near' ? 8 : 5, bark);
+  const crown = new THREE.Vector3(0, 0.74, 0);
+  const limbs = detail === 'near' ? 6 : 4;
+  const knuckles: THREE.Vector3[] = [];
+  for (let k = 0; k < limbs; k++) {
+    const a = (k / limbs) * Math.PI * 2 + 0.4;
+    const reach = 0.17 + rng() * 0.07;
+    const end = new THREE.Vector3(Math.cos(a) * reach, 0.6 + rng() * 0.07, Math.sin(a) * reach);
+    const elbow = new THREE.Vector3(Math.cos(a) * reach * 0.55, head + 0.07, Math.sin(a) * reach * 0.55);
+    t.limb(new THREE.Vector3(0, head - 0.03, 0), elbow, 0.027, 0.023, 6, bark);
+    t.limb(elbow, end, 0.023, 0.02, 6, bark);
+    // The knuckle: a club where the shoots are cut back to every winter.
+    t.limb(end, end.clone().add(new THREE.Vector3(0, 0.035, 0)), 0.031, 0.027, 6, bark);
+    knuckles.push(end);
+    if (detail === 'near') {
+      for (let j = 0; j < 3; j++) {
+        const b = a + (j - 1) * 0.9;
+        t.limb(end, end.clone().add(new THREE.Vector3(Math.cos(b) * 0.1, 0.16 + rng() * 0.05, Math.sin(b) * 0.1)), 0.009, 0.003, 4, bark);
+      }
+    }
+  }
+  // Foliage: a broad shallow dome above the knuckles, densest at its rim.
+  const cards = detail === 'near' ? 34 : 10;
+  const size = detail === 'near' ? 0.2 : 0.33;
+  for (let k = 0; k < cards; k++) {
+    const y = 1 - (k + 0.5) / cards; // 1 = top of the dome, 0 = its rim
+    const ring = Math.sqrt(1 - y * y * 0.8);
+    const a = k * 2.39996 + rng() * 0.5;
+    const c = new THREE.Vector3(Math.cos(a) * ring * radius * 0.86, 0.66 + y * 0.27 + (rng() - 0.5) * 0.04, Math.sin(a) * ring * radius * 0.86);
+    const facing = new THREE.Vector3(Math.cos(a) * ring, 0.45 + y, Math.sin(a) * ring).normalize();
+    t.card(c, facing, size * (0.85 + rng() * 0.35), rng() * Math.PI * 2, LEAF_CELLS[k % 3], crown, 0.62 + 0.36 * y);
+  }
+  void knuckles;
+  return t.build();
+}
+
 function coneTree(radius: number, bark: [number, number, number], detail: 'near' | 'far'): THREE.BufferGeometry {
   const t = new TreeBuilder();
   const rng = mulberry32(31);
@@ -298,6 +345,7 @@ export function treeModels(): Record<TreeHabit, TreeModel> {
     oak: { ...dome({ radius: 0.5, trunk: 0.26, trunkRadius: 0.034, centre: 0.6, half: 0.4, cards: 34, cardSize: 0.25, bark: [0.36, 0.33, 0.3], limbs: 5, seed: 8, fill: 0.55 }), foliage: 'leaf' },
     // London plane as kept on campus: stout pale trunk, compact dense head.
     plane: { ...dome({ radius: 0.4, trunk: 0.44, trunkRadius: 0.032, centre: 0.72, half: 0.29, cards: 28, cardSize: 0.22, bark: [1.12, 1.1, 0.98], limbs: 5, seed: 12, fill: 0.4 }), foliage: 'leaf' },
+    pollard: { near: pollardTree('near'), far: pollardTree('far'), radius: 0.44, foliage: 'leaf' },
     // Coast redwood: straight red-brown trunk, narrow cone of hanging sprays.
     redwood: { near: coneTree(0.17, [0.5, 0.3, 0.22], 'near'), far: coneTree(0.17, [0.5, 0.3, 0.22], 'far'), radius: 0.17, foliage: 'needle' },
     // Blue gum: very tall pale trunk bare for more than half its height, open grey-green crown.

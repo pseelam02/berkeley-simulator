@@ -15,7 +15,7 @@ Spawn on Sproul Plaza, walk through Sather Gate, north to the Campanile, on to M
 
 | Stretch | Grade | What a student would notice is right | What they would notice is wrong |
 |---|---|---|---|
-| Upper Sproul Plaza | A− | Brick and dark bands in the right places; the brick square's grid; Ludwig's Fountain low and off-centre; three straight rows of planes with the gap in the middle; raised lawns behind a kerb; Free Speech Monument; the fall to Bancroft Way | Planes are in leaf, not pollarded knuckles; no café canopy on the north-west; the Student Union has the right walls but no balcony or trellis; no crowds |
+| Upper Sproul Plaza | A− | Brick and dark bands in the right places; the brick square's grid; Ludwig's Fountain low and off-centre; three straight rows of pollarded planes with the gap in the middle; raised lawns behind a kerb; Free Speech Monument; the fall to Bancroft Way | No café canopy on the north-west; the Student Union has the right walls but no balcony or trellis; plane bark is striped rather than mottled; no crowds |
 | Sproul Hall | A− | H plan, portico of four columns between piers, attic, tile roofs, three flights of steps at surveyed levels, lettering | Rear and ends plain; window sizes estimated; no aerials; the big live oaks in front are generic broadleaf trees |
 | Sather Gate and bridge | A | Four piers, basket arch, lettering, wreath and star, globes, side portals; bridge rising to the north; creek below | Ornament is drawn, not surveyed; the pier reliefs are missing |
 | Sather Road to Wheeler | B | Wheeler's south front: arcade, six columns, urns, pavilions, steps running into the slope | Heights of the front are photo estimates; east and west sides lack their recesses; Dwinelle opposite has the right colour and windows but not its entrance front |
@@ -44,7 +44,7 @@ Spawn on Sproul Plaza, walk through Sather Gate, north to the Campanile, on to M
 
 ## Known wrong
 
-1. **Pollarded planes.** On Sproul Plaza and the Campanile esplanade the real trees are pollarded: thick pale trunks ending in knuckles, with a low flat canopy. The game draws ordinary round crowns of the right height.
+1. **Plane trees are always in leaf.** The pollarded form (stout trunk, knuckled limbs, low flat canopy) is modelled, but the bare winter silhouette is not, and the bark is striped rather than mottled.
 2. **South Hall's roof** is not a mansard.
 3. **Golden Bear Café canopy, Student Union balcony and trellis, the stairs and ramp to Lower Sproul**: absent.
 4. **Buildings newer than 2021** have plausible but unmeasured heights.

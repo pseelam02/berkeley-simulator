@@ -257,7 +257,7 @@ function addBuilding(b: CampusBuilding, rs: ResolvedStyle, buffers: MeshBufferSe
   const shopTop = groundSpec ? plinthTop + groundSpec.height : shop ? plinthTop + 3.6 : plinthTop;
   const floorH = Math.max(2.6, (mainTop - shopTop) / Math.max(1, Math.round((mainTop - shopTop) / style.floor)));
 
-  const wall = authored ? new THREE.Color(authored.storey.wall) : new THREE.Color(rs.wall).multiplyScalar(0.95 + rs.seed * 0.08);
+  const wall = authored ? new THREE.Color(authored.plain ?? authored.storey.wall) : new THREE.Color(rs.wall).multiplyScalar(0.95 + rs.seed * 0.08);
   const wallLow = wall.clone().multiplyScalar(0.84); // darker towards the ground: cheap ambient occlusion
   const trim = new THREE.Color(style.trim);
   const plinth = trim.clone().multiplyScalar(0.78);
