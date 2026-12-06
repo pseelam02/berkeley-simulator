@@ -1,0 +1,97 @@
+import { Canvas, useFrame, useThree } from '@react-three/fiber';
+import { Physics } from '@react-three/rapier';
+import { Suspense, useEffect } from 'react';
+import * as THREE from 'three';
+import { runtime } from '../state/runtime';
+import { useSession } from '../state/session';
+import { useSettings } from '../state/settings';
+import { CameraRig } from './camera/CameraRig';
+import { Backdrop } from './environment/Backdrop';
+import { Lighting } from './environment/Lighting';
+import { Sky } from './environment/Sky';
+import { attachKeyboard } from './input/keyboard';
+import { attachMouse } from './input/mouse';
+import { PlayerController } from './player/PlayerController';
+import { RemotePlayers } from './remote/RemotePlayers';
+import { QUALITY } from './quality';
+import { World } from './world/World';
+
+/** Advances the shared clock and records frame statistics. Runs before everything else each frame. */
+function FrameClock() {
+  const gl = useThree((s) => s.gl);
+  useFrame((_, dt) => {
+    runtime.time += Math.min(dt, 0.1);
+    const perf = runtime.perf;
+    perf.frameMs += (dt * 1000 - perf.frameMs) * 0.05;
+    perf.fps = 1000 / Math.max(0.001, perf.frameMs);
+    perf.drawCalls = gl.info.render.calls;
+    perf.triangles = gl.info.render.triangles;
+  }, -100);
+  return null;
+}
+
+/** Hooks keyboard and mouse up to the canvas for as long as the game is mounted. */
+function InputBindings() {
+  const canvas = useThree((s) => s.gl.domElement);
+  useEffect(() => {
+    const detachKeyboard = attachKeyboard();
+    const detachMouse = attachMouse(canvas);
+    return () => {
+      detachKeyboard();
+      detachMouse();
+    };
+  }, [canvas]);
+  return null;
+}
+
+/** Flags the world as ready once it has actually been drawn. */
+function ReadySignal() {
+  useEffect(() => {
+    let frames = 0;
+    let id = requestAnimationFrame(function tick() {
+      if (++frames >= 3) useSession.getState().set({ worldReady: true });
+      else id = requestAnimationFrame(tick);
+    });
+    return () => cancelAnimationFrame(id);
+  }, []);
+  return null;
+}
+
+/**
+ * The 3D scene. Frame callbacks run in a fixed order each frame, set by
+ * priority: clock (-100), physics (-50), player (-40), remote players (-35),
+ * camera (-30), lighting (-20), everything else, then the render.
+ */
+export function Game() {
+  const maxDpr = useSettings((s) => QUALITY[s.quality].maxDpr);
+  const playing = useSession((s) => s.phase === 'playing');
+
+  return (
+    <Canvas
+      className="game-canvas"
+      shadows="percentage"
+      dpr={[1, maxDpr]}
+      gl={{ antialias: true, powerPreference: 'high-performance' }}
+      camera={{ fov: 46, near: 0.5, far: 6000, position: [0.6, 3, 44] }}
+      onCreated={({ gl }) => {
+        gl.toneMapping = THREE.ACESFilmicToneMapping;
+        gl.toneMappingExposure = 1.0;
+      }}
+    >
+      <FrameClock />
+      <InputBindings />
+      <Sky />
+      <Lighting />
+      <Backdrop />
+      <Suspense fallback={null}>
+        <Physics timeStep="vary" updatePriority={-50} gravity={[0, -9.81, 0]}>
+          <World />
+          {playing && <PlayerController />}
+          <RemotePlayers />
+          <CameraRig />
+        </Physics>
+        <ReadySignal />
+      </Suspense>
+    </Canvas>
+  );
+}
