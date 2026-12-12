@@ -1,0 +1,15 @@
+# Render Blueprint for the multiplayer game server (free plan).
+# The client is hosted separately on Vercel; set CORS_ORIGIN to its URL.
+services:
+  - type: web
+    name: berkeley-simulator-server
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run build:server
+    startCommand: node dist/server/index.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: CORS_ORIGIN
+        sync: false
