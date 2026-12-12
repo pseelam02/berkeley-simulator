@@ -2,6 +2,6 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "vite",
   "installCommand": "npm ci",
-  "buildCommand": "npm run build:client",
+  "buildCommand": "VITE_SERVER_URL=https://berkeley-simulator-server.onrender.com npm run build:client",
   "outputDirectory": "dist/client"
 }
