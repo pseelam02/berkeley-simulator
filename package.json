@@ -29,7 +29,8 @@
     "data:terrain": "scripts/.cache/venv/bin/python scripts/generate-terrain/terrain.py && scripts/.cache/venv/bin/python scripts/generate-terrain/cover.py && scripts/.cache/venv/bin/python scripts/generate-terrain/creek.py",
     "data:textures": "scripts/.cache/venv/bin/python scripts/optimize-assets/fetch_textures.py",
     "data:campus": "node scripts/generate-buildings/build-campus-data.mjs && node scripts/generate-buildings/building-metadata.mjs",
-    "data:all": "npm run data:osm && npm run data:aerial && npm run data:lidar && npm run data:massing && npm run data:terrain && npm run data:campus"
+    "data:all": "npm run data:osm && npm run data:aerial && npm run data:lidar && npm run data:massing && npm run data:terrain && npm run data:campus",
+    "videos": "node scripts/capture-screenshots/record-videos.mjs"
   },
   "dependencies": {
     "@fontsource/barlow-condensed": "^5.3.1",

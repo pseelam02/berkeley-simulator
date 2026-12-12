@@ -4,6 +4,12 @@ An unofficial, browser-based multiplayer recreation of the heart of the UC Berke
 
 > Unofficial fan project. Not affiliated with, sponsored by or endorsed by the University of California, Berkeley.
 
+| Walk through Sather Gate | Ride a bike to the Campanile | Play and chat together |
+|---|---|---|
+| ![Walking up Sproul Plaza and through Sather Gate](docs/media/walk-sather-gate.gif) | ![Riding a bicycle along Campanile Way to the Campanile](docs/media/bike-campanile.gif) | ![A second player rides up and the two chat](docs/media/two-players.gif) |
+
+Full-quality clips: [walk](docs/media/walk-sather-gate.mp4) · [bike](docs/media/bike-campanile.mp4) · [multiplayer](docs/media/two-players.mp4). Recorded from the game with `npm run videos`.
+
 ## What is in it
 
 - **The real campus, from survey data.** 1.6 × 1.0 km: the whole campus and a block around it. The ground is the 2021 USGS LiDAR survey; 610 building footprints, the paths, lawns and Strawberry Creek come from OpenStreetMap; 590 buildings have their measured height and roof shape; 6,358 trees stand where the LiDAR found them, at their measured height.
@@ -59,6 +65,7 @@ If the browser refuses to capture the mouse, dragging on the world rotates the c
 | Command | What it does |
 |---|---|
 | `npm run dev` | Game server and client with hot reload |
+| `npm run videos` | Re-record the README clips into `docs/media/` (needs a running server and ffmpeg; set `SIM_URL`) |
 | `npm run build` | Production client into `dist/client`, bundled server into `dist/server` |
 | `npm start` | Runs the built server, which serves the client and the WebSocket endpoint on one port |
 | `npm run typecheck` | Type-checks client, server and tests |
