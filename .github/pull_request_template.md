@@ -8,7 +8,7 @@
 
 ## Tests
 - [ ] `npm run typecheck && npm test && npm run test:e2e` (output below)
-- [ ] New place checks under `tests/e2e/places/`
+- [ ] New place checks under `tests/e2e/places/` (`npm run test:places`)
 - [ ] `npm run walk` for every new walkable surface
 - [ ] `npm run perf` before / after (within 10% of 60 fps on High)
 - [ ] Live MCP check on the Vercel preview: no console errors, walk + bike, two tabs see each other, GIF attached

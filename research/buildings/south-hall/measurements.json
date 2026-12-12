@@ -318,7 +318,129 @@
     "The National Register form (1981) calls the east porch 'now glazed'; photographs from 2006 to 2018 show it open. The porch was rebuilt in 1997.",
     "Date of references/03: its Flickr page returned HTTP 404 on 2026-12-06; licence and author are as recorded by Openverse.",
     "Riser count of the east stair (not countable in the photographs).",
-    "HABS/HAER material at the Library of Congress could not be consulted."
+    "HABS/HAER material at the Library of Congress could not be consulted.",
+    "West face today: no free-licence photograph of the central block's west wall found (only 08 and the 1901 postcard 13); window and door layout there is assumed to mirror the east without the stair.",
+    "No HABS record (HABS CA-...) for South Hall was found in Library of Congress search results; loc.gov blocked automated catalogue queries.",
+    "The National Register nomination text consulted earlier gives no dimensions.",
+    "Exact dormer and slope dimensions are photo/LiDAR estimates; no drawings found."
   ],
-  "last_updated": "2026-12-06"
+  "last_updated": "2026-12-12",
+  "mansard_accuracy_sprint": [
+    {
+      "what": "Ground level beside the building (game height)",
+      "value": "10.0 m (east lawn and west side both 9.9-10.1)",
+      "status": "verified",
+      "method": "LiDAR 0.5 m DSM",
+      "command": "scripts/.cache/venv/bin/python <script> : loads scripts/.cache/rasters/campus_05m.npz (dsm, dsm_last), subtracts datum 82.62, samples cross-sections perpendicular to the long axis (axis vector (5.43,45.18) normalised, centre (104.445,-106.79) = midpoint of ring corners [109.79,-130.33] and [99.1,-83.25] from campus.json 'South Hall'), offsets t=-19..+19 m along, u=-13..+13 m across at 0.5 m step; row=(z+700)/0.5, col=(x+700)/0.5",
+      "note": "dtm and dsm off the walls at u=+-12"
+    },
+    {
+      "what": "Eave / top of cornice, all faces",
+      "value": "24.7 m game = 14.7 m above ground",
+      "status": "verified",
+      "method": "LiDAR 0.5 m DSM",
+      "command": "scripts/.cache/venv/bin/python <script> : loads scripts/.cache/rasters/campus_05m.npz (dsm, dsm_last), subtracts datum 82.62, samples cross-sections perpendicular to the long axis (axis vector (5.43,45.18) normalised, centre (104.445,-106.79) = midpoint of ring corners [109.79,-130.33] and [99.1,-83.25] from campus.json 'South Hall'), offsets t=-19..+19 m along, u=-13..+13 m across at 0.5 m step; row=(z+700)/0.5, col=(x+700)/0.5",
+      "note": "step from ~10 to 24.6-24.8 at the wall line in every section"
+    },
+    {
+      "what": "Central block curb (top of steep slope)",
+      "value": "28.2-28.5 m game = 18.3 m above ground",
+      "status": "verified",
+      "method": "LiDAR 0.5 m DSM",
+      "command": "scripts/.cache/venv/bin/python <script> : loads scripts/.cache/rasters/campus_05m.npz (dsm, dsm_last), subtracts datum 82.62, samples cross-sections perpendicular to the long axis (axis vector (5.43,45.18) normalised, centre (104.445,-106.79) = midpoint of ring corners [109.79,-130.33] and [99.1,-83.25] from campus.json 'South Hall'), offsets t=-19..+19 m along, u=-13..+13 m across at 0.5 m step; row=(z+700)/0.5, col=(x+700)/0.5",
+      "note": "t=-11..+11 sections; slope rises from 24.7 to ~28.0 within 1.0-1.5 m horizontally"
+    },
+    {
+      "what": "Central block upper roof: low-pitched ridge along the long axis",
+      "value": "30.2-30.6 m game = 20.4 m above ground (ridge), rising ~2.3 m over ~8 m from the curb",
+      "status": "verified",
+      "method": "LiDAR 0.5 m DSM",
+      "command": "scripts/.cache/venv/bin/python <script> : loads scripts/.cache/rasters/campus_05m.npz (dsm, dsm_last), subtracts datum 82.62, samples cross-sections perpendicular to the long axis (axis vector (5.43,45.18) normalised, centre (104.445,-106.79) = midpoint of ring corners [109.79,-130.33] and [99.1,-83.25] from campus.json 'South Hall'), offsets t=-19..+19 m along, u=-13..+13 m across at 0.5 m step; row=(z+700)/0.5, col=(x+700)/0.5",
+      "note": "t=0 section is a symmetric gable-like profile peaking at u=-1.5..-1.0; along-axis values 30.1-30.4 for t=-7..+7"
+    },
+    {
+      "what": "Central upper slope angle",
+      "value": "about 16 deg",
+      "status": "estimated",
+      "method": "atan(2.3/8.0) from the t=0 LiDAR section"
+    },
+    {
+      "what": "Central lower (steep) slope angle and height",
+      "value": "about 70 deg (65-75), 3.5 m high, ~1.3 m horizontal run",
+      "status": "estimated",
+      "method": "LiDAR: 3.5 m rise across 1-1.5 m at 0.5 m resolution; photos 09/10 show a slightly bell-cast near-vertical slate face"
+    },
+    {
+      "what": "Wing roof: curb / flat deck",
+      "value": "27.5-27.8 m game = 17.6 m above ground (about 0.8 m below the central curb)",
+      "status": "verified",
+      "method": "LiDAR 0.5 m DSM",
+      "command": "scripts/.cache/venv/bin/python <script> : loads scripts/.cache/rasters/campus_05m.npz (dsm, dsm_last), subtracts datum 82.62, samples cross-sections perpendicular to the long axis (axis vector (5.43,45.18) normalised, centre (104.445,-106.79) = midpoint of ring corners [109.79,-130.33] and [99.1,-83.25] from campus.json 'South Hall'), offsets t=-19..+19 m along, u=-13..+13 m across at 0.5 m step; row=(z+700)/0.5, col=(x+700)/0.5",
+      "note": "t=+-15 and +-19 sections: flat deck 27.5-27.8, edge band 26.5 at 1-1.5 m in from the eave"
+    },
+    {
+      "what": "Wing steep slope",
+      "value": "rises 24.7 -> 26.5 in ~1 m then ~27.5 by 2.5-3 m: steep ~60-70 deg lower part, about 2.9 m high",
+      "status": "estimated",
+      "method": "LiDAR t=+-15 sections"
+    },
+    {
+      "what": "Highest returns (stacks, cresting)",
+      "value": "32.3 m game (stacks on central roof at t=-5,+5) = 22.3 m above ground",
+      "status": "verified",
+      "method": "LiDAR 0.5 m DSM",
+      "command": "scripts/.cache/venv/bin/python <script> : loads scripts/.cache/rasters/campus_05m.npz (dsm, dsm_last), subtracts datum 82.62, samples cross-sections perpendicular to the long axis (axis vector (5.43,45.18) normalised, centre (104.445,-106.79) = midpoint of ring corners [109.79,-130.33] and [99.1,-83.25] from campus.json 'South Hall'), offsets t=-19..+19 m along, u=-13..+13 m across at 0.5 m step; row=(z+700)/0.5, col=(x+700)/0.5",
+      "note": "isolated maxima in t=-5 and t=+5 sections"
+    },
+    {
+      "what": "Storeys under the mansard",
+      "value": "1 (attic, the fourth storey)",
+      "status": "verified",
+      "method": "LiDAR 0.5 m DSM",
+      "command": "scripts/.cache/venv/bin/python <script> : loads scripts/.cache/rasters/campus_05m.npz (dsm, dsm_last), subtracts datum 82.62, samples cross-sections perpendicular to the long axis (axis vector (5.43,45.18) normalised, centre (104.445,-106.79) = midpoint of ring corners [109.79,-130.33] and [99.1,-83.25] from campus.json 'South Hall'), offsets t=-19..+19 m along, u=-13..+13 m across at 0.5 m step; row=(z+700)/0.5, col=(x+700)/0.5",
+      "note": "School of Information: 'Its four stories'; the mansard dormer row is the 4th level in photos 01/09"
+    },
+    {
+      "what": "Dormers, central block east face",
+      "value": "8, grouped 3+2+3; arched, ~1.2 m wide x ~2.4 m tall incl. hood, centres ~2.95 m apart (same as the windows below)",
+      "status": "estimated",
+      "method": "counted in 09/10; sizes scaled from window width 1.2 m"
+    },
+    {
+      "what": "Dormers, central block west face",
+      "value": "assume 8 as on the east",
+      "status": "estimated",
+      "method": "1901 postcard (13) shows a matching dormer row; not countable"
+    },
+    {
+      "what": "Dormers, each wing",
+      "value": "1 oeil-de-boeuf (round, ~0.9 m diameter) each side of the chimney stack on east and west faces; 3 round dormers between the 4 end stacks on north and south ends",
+      "status": "estimated",
+      "method": "photos 03, 08, 09, 10"
+    },
+    {
+      "what": "Roof material",
+      "value": "slate, laid in horizontal bands alternating blue-grey and weathered red-brown/purple slate (about 4-6 bands per slope); decks pale grey metal; copper-coloured flashing along the cornice top",
+      "status": "estimated",
+      "method": "photos 09, 10, 11"
+    },
+    {
+      "what": "Cresting",
+      "value": "black cast iron, linked diamond-and-circle pattern ~0.9-1.0 m high, along the central curb and each wing curb, finials/spikes at corners; a weathervane on the central roof",
+      "status": "estimated",
+      "method": "photos 09, 11, 12"
+    },
+    {
+      "what": "Chimneys",
+      "value": "~19: 4 in a row on each end (N and S); 1 large stack on east and west face of each wing (4, crenellated/corbelled tops ~2 m above wing curb); 3 stacks visible on the central east slope behind the cresting (at the 3/2 and 2/3 dormer group gaps and near the north end), presumably mirrored on the west; others on decks",
+      "status": "estimated",
+      "method": "photos 04, 09, 11, 12; LiDAR peaks to 22.3 m above ground"
+    },
+    {
+      "what": "West face (present)",
+      "value": "Same bay system as east: wings with chimney breasts + 2 windows each per storey, central block 1.2 m forward of the wings (OSM). Since Wheeler Hall (1917) there is no grand entrance stair on the west; the 1901 postcard shows a long one-storey porch across the central block, since removed. Present-day window count and doors not verified",
+      "status": "estimated",
+      "method": "OSM footprint, references 08, 13, National Register text"
+    }
+  ]
 }
