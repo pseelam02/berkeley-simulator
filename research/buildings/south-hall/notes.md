@@ -185,3 +185,45 @@ Porch and stair ([05], [06], [01]):
 7. Colour. Three materials must read separately: red brick, stone-coloured trim, grey stone basement, with
    a grey slate roof. An all-brick box looks wrong.
 8. Giving the wings the same roof height as the centre. They are about a metre lower.
+
+## Mansard and west face (accuracy sprint)
+
+Session of 2026-12-12. New photographs [09] to [13] (see `references/sources.json`). LiDAR figures come from the
+0.5 m DSM (`scripts/.cache/rasters/campus_05m.npz`, datum 82.62); the exact command is in `measurements.json`
+under `mansard_accuracy_sprint`. Ground beside the building is game height 10.0 m.
+
+Profile across the central block (LiDAR, heights above ground):
+
+- Eave / cornice top 14.7 m, on every face and both wings.
+- Steep lower slope: rises 3.5 m over only 1.0 to 1.5 m horizontally (about 70 degrees, slightly bell-cast in
+  [09]) to the curb at 18.3 m. This is the dormer storey, the fourth storey of the building.
+- Upper roof: NOT flat. A low-pitched (about 16 degrees) double slope rising to a ridge along the long axis at
+  20.4 m above ground, 2.3 m above the curb. Pale grey metal. Cresting runs along the curb.
+- Wings: eave 14.7 m, a steep slope to about 16.5 m within 1 m, curb/flat deck at 17.6 m (0.8 m below the
+  central curb).
+- Highest returns 22.3 m: the chimney stacks on the central roof.
+
+The current low hip roof (pitch 18.8 from 24.97 to 30.63) gets the ridge height roughly right but misses the
+near-vertical 3.5 m slate face with its dormers. Model: wall to 24.7, 70-degree mansard to 28.3 (inset ~1.3 m),
+then 16-degree hip/gable to 30.5; wings to 27.6 flat.
+
+Mansard details ([09], [10], [11]):
+
+- Central east slope: 8 arched dormers 3 + 2 + 3, centred over the upper windows, about 1.2 m wide and 2.4 m tall
+  with scrolled hoods and finials. Assume the same on the west.
+- Slate in horizontal bands of blue-grey and weathered red-brown/purple; copper-coloured flashing on the cornice top.
+- Black iron cresting (diamonds and circles, about 1 m) on every curb; a weathervane on the central roof ([12]).
+- Wings: one round dormer each side of the big chimney stack, on both long faces; stack tops corbelled and
+  crenellated ([11]).
+- Chimney count about 19 (see the earlier Roof section); three stacks are visible on the central east slope.
+
+West face:
+
+- No usable modern free-licence photograph of the central west wall exists on Commons; Wheeler Hall is 12.6 m away.
+- The 1901 postcard [13] shows the west front before Wheeler: same wings and roofs, and a long one-storey porch
+  across the central block (the original entrance; "The entry stair originally faced west", National Register).
+  That porch and stair are gone.
+- Model the west as the east bay system (wing chimney breasts, segmental lower and round-arched upper windows,
+  3+2+3 dormers) with the central block 1.2 m forward of the wings and no stair; a plain basement door at
+  centre is a guess. Mark as estimated.
+- No HABS record for South Hall turned up; the National Register text has no dimensions.
