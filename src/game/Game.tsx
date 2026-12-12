@@ -23,6 +23,8 @@ installDebugApi();
 /** Advances the shared clock and records frame statistics. Runs before everything else each frame. */
 function FrameClock() {
   const gl = useThree((s) => s.gl);
+  const scene = useThree((s) => s.scene);
+  runtime.scene = scene;
   useFrame((_, dt) => {
     runtime.time += Math.min(dt, 0.1);
     const perf = runtime.perf;

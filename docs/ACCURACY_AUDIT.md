@@ -9,6 +9,11 @@ The scale used here:
 - **C**: surveyed massing with a generic facade for its type; right in plan and height only.
 - **D**: wrong, missing or not attempted.
 
+
+## Measured accuracy
+
+The grades below are judgements. Alongside them, `npm run accuracy` measures the game against the 2021 LiDAR survey and the reference photographs, and writes [`research/accuracy/SCOREBOARD.md`](../research/accuracy/SCOREBOARD.md). Baseline (December 2026): roof height median error 0.11 m, 95th percentile 1.51 m; walkable ground median 0.04 m, 95th percentile 0.37 m, 83% within 0.15 m; photo-match mean 0.67. Every change in the accuracy sprint reports its before/after scoreboard.
+
 ## The route in the acceptance test
 
 Spawn on Sproul Plaza, walk through Sather Gate, north to the Campanile, on to Memorial Glade.

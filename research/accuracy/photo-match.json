@@ -1,0 +1,76 @@
+{
+ "set": "after",
+ "presets": [
+  {
+   "id": "sather-gate-from-sproul",
+   "colour": 0.768,
+   "edges": 0.904,
+   "skyline": 0.606,
+   "score": 0.76
+  },
+  {
+   "id": "upper-sproul",
+   "colour": 0.556,
+   "edges": 0.952,
+   "skyline": 0.697,
+   "score": 0.735
+  },
+  {
+   "id": "sproul-hall",
+   "colour": 0.18,
+   "edges": 0.921,
+   "skyline": 0.433,
+   "score": 0.511
+  },
+  {
+   "id": "campanile-from-campanile-way",
+   "colour": 0.253,
+   "edges": 0.825,
+   "skyline": 0.99,
+   "score": 0.689
+  },
+  {
+   "id": "campanile-from-memorial-glade",
+   "colour": 0.453,
+   "edges": 0.898,
+   "skyline": 0.0,
+   "score": 0.45
+  },
+  {
+   "id": "doe-from-memorial-glade",
+   "colour": 0.569,
+   "edges": 0.927,
+   "skyline": 0.48,
+   "score": 0.659
+  },
+  {
+   "id": "wheeler-hall",
+   "colour": 0.353,
+   "edges": 0.827,
+   "skyline": 0.921,
+   "score": 0.7
+  },
+  {
+   "id": "south-hall",
+   "colour": 0.655,
+   "edges": 0.893,
+   "skyline": 0.691,
+   "score": 0.746
+  },
+  {
+   "id": "sproul-plaza-fountain",
+   "colour": 0.416,
+   "edges": 0.862,
+   "skyline": 1.0,
+   "score": 0.759
+  },
+  {
+   "id": "bancroft-library",
+   "colour": 0.513,
+   "edges": 0.903,
+   "skyline": 0.646,
+   "score": 0.688
+  }
+ ],
+ "meanScore": 0.67
+}
