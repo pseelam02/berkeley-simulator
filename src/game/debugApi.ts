@@ -3,6 +3,7 @@
  * development builds or when the page is opened with `?debug`. The automated
  * end-to-end test drives and inspects the game through it.
  */
+import * as THREE from 'three';
 import { WORLD } from '../../shared/constants';
 import { net } from '../net/NetworkClient';
 import { useChat } from '../state/chat';
@@ -95,6 +96,31 @@ export function installDebugApi(): void {
       useSettings.getState().setQuality(quality);
     },
     heightAt,
+    /**
+     * Top of what is drawn at each (x, z): casts a ray straight down through the rendered
+     * meshes of the named scene groups (e.g. 'buildings', 'campanile') and returns the
+     * highest hit height, or null. Used by scripts/accuracy to compare the model with LiDAR.
+     */
+    raycastDown(points: Array<[number, number]>, groups: string[], fromY = 400) {
+      const scene = runtime.scene;
+      if (!scene) return points.map(() => null);
+      scene.updateMatrixWorld(true);
+      const targets = groups.map((g) => scene.getObjectByName(g)).filter((o): o is THREE.Object3D => !!o);
+      const ray = new THREE.Raycaster();
+      const down = new THREE.Vector3(0, -1, 0);
+      const origin = new THREE.Vector3();
+      return points.map(([x, z]) => {
+        origin.set(x, fromY, z);
+        ray.set(origin, down);
+        const hit = ray.intersectObjects(targets, true).find((h) => (h.object as THREE.Mesh).isMesh && h.object.visible);
+        return hit ? Math.round(hit.point.y * 1000) / 1000 : null;
+      });
+    },
+    /** Names of the top-level groups under the world, for choosing raycast targets. */
+    worldGroups() {
+      const world = runtime.scene?.getObjectByName('world');
+      return world ? world.children.map((c) => c.name).filter(Boolean) : [];
+    },
   };
   (window as unknown as { __berkeleySim: typeof api }).__berkeleySim = api;
 }

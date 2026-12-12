@@ -1,0 +1,417 @@
+{
+ "measuredAt": "2026-12-12T23:52:53.097Z",
+ "url": "http://localhost:5173",
+ "seconds": 22,
+ "roofs": {
+  "buildings": 561,
+  "points": 4485,
+  "notDrawn": 12,
+  "medianAbsErrorM": 0.11,
+  "p95AbsErrorM": 1.51,
+  "within05m": 0.8,
+  "within1m": 0.92,
+  "worst": [
+   {
+    "id": "w311941949",
+    "name": "Doc Hudson Field House",
+    "median": -6.62,
+    "n": 8
+   },
+   {
+    "id": "w470796262",
+    "name": null,
+    "median": -6.01,
+    "n": 8
+   },
+   {
+    "id": "w1371942534",
+    "name": "Earl F. Cheit Hall",
+    "median": -5.24,
+    "n": 8
+   },
+   {
+    "id": "w309025792",
+    "name": null,
+    "median": 4.43,
+    "n": 8
+   },
+   {
+    "id": "w1024370045",
+    "name": "Anchor House",
+    "median": 4.38,
+    "n": 8
+   },
+   {
+    "id": "w431330556",
+    "name": null,
+    "median": -3.75,
+    "n": 8
+   },
+   {
+    "id": "w315996252",
+    "name": null,
+    "median": -3.6,
+    "n": 8
+   },
+   {
+    "id": "w396383943",
+    "name": "Berkeley Art Museum - Pacific Film Archive",
+    "median": -3.29,
+    "n": 8
+   },
+   {
+    "id": "w431330555",
+    "name": null,
+    "median": -3.29,
+    "n": 8
+   },
+   {
+    "id": "w431122982",
+    "name": null,
+    "median": -3.1,
+    "n": 8
+   },
+   {
+    "id": "w473598407",
+    "name": null,
+    "median": -3.06,
+    "n": 8
+   },
+   {
+    "id": "w24025438",
+    "name": "Hesse Hall",
+    "median": 2.96,
+    "n": 8
+   },
+   {
+    "id": "w431330069",
+    "name": "The Standard",
+    "median": -2.81,
+    "n": 8
+   },
+   {
+    "id": "w24024499",
+    "name": "Campbell Hall",
+    "median": 2.79,
+    "n": 8
+   },
+   {
+    "id": "w24024509",
+    "name": "South Hall",
+    "median": -2.63,
+    "n": 8
+   },
+   {
+    "id": "w32224838",
+    "name": "Student Services Building",
+    "median": -2.6,
+    "n": 8
+   },
+   {
+    "id": "w24024670",
+    "name": "Morrison Hall",
+    "median": -2.53,
+    "n": 8
+   },
+   {
+    "id": "w109193724",
+    "name": "Ida Louise Jackson Graduate House",
+    "median": -2.33,
+    "n": 8
+   },
+   {
+    "id": "w24025038",
+    "name": "Haviland Hall",
+    "median": -2.32,
+    "n": 8
+   },
+   {
+    "id": "w32224854",
+    "name": "Gerson Bakar Faculty Building",
+    "median": -2.22,
+    "n": 8
+   }
+  ]
+ },
+ "ground": {
+  "points": 4000,
+  "medianAbsErrorM": 0.04,
+  "p95AbsErrorM": 0.37,
+  "within015m": 0.83,
+  "worst": [
+   {
+    "x": 655.4,
+    "z": 12.62,
+    "err": 4.78
+   },
+   {
+    "x": 19.25,
+    "z": -388.59,
+    "err": 4.65
+   },
+   {
+    "x": 655.49,
+    "z": -339.7,
+    "err": 3.27
+   },
+   {
+    "x": 679.82,
+    "z": -322.17,
+    "err": 3.15
+   },
+   {
+    "x": 705.17,
+    "z": -307.54,
+    "err": 2.64
+   },
+   {
+    "x": 654.35,
+    "z": -334.47,
+    "err": 2.52
+   },
+   {
+    "x": 664.47,
+    "z": -581.54,
+    "err": -2.23
+   },
+   {
+    "x": -575.09,
+    "z": -470.59,
+    "err": 2.14
+   },
+   {
+    "x": 848.27,
+    "z": -627.81,
+    "err": -2
+   },
+   {
+    "x": 670.01,
+    "z": 96.59,
+    "err": 1.94
+   },
+   {
+    "x": 645.89,
+    "z": -343.72,
+    "err": 1.94
+   },
+   {
+    "x": 35.65,
+    "z": 68.01,
+    "err": 1.76
+   },
+   {
+    "x": 647.53,
+    "z": -599.76,
+    "err": 1.76
+   },
+   {
+    "x": 847.95,
+    "z": -628.72,
+    "err": -1.71
+   },
+   {
+    "x": 665.2,
+    "z": -576.34,
+    "err": -1.68
+   },
+   {
+    "x": 676.08,
+    "z": 102.66,
+    "err": 1.62
+   },
+   {
+    "x": 853.15,
+    "z": -622.93,
+    "err": -1.57
+   },
+   {
+    "x": 520.27,
+    "z": -264.87,
+    "err": 1.53
+   },
+   {
+    "x": 657.33,
+    "z": 71.95,
+    "err": -1.52
+   },
+   {
+    "x": 663.21,
+    "z": -329.49,
+    "err": 1.47
+   }
+  ]
+ },
+ "footprints": {
+  "buildings": 587,
+  "medianRaised": 0.99,
+  "likelyWrongOrGone": 18,
+  "worst": [
+   {
+    "id": "w1013182108",
+    "name": null,
+    "raised": 0.03
+   },
+   {
+    "id": "w24025050",
+    "name": "Hearst Greek Theatre",
+    "raised": 0.067
+   },
+   {
+    "id": "w418454544",
+    "name": null,
+    "raised": 0.102
+   },
+   {
+    "id": "w1460048471",
+    "name": "The Gateway",
+    "raised": 0.117
+   },
+   {
+    "id": "w1545606703",
+    "name": null,
+    "raised": 0.163
+   },
+   {
+    "id": "w109189907",
+    "name": null,
+    "raised": 0.168
+   },
+   {
+    "id": "w826209392",
+    "name": null,
+    "raised": 0.231
+   },
+   {
+    "id": "w1460053154",
+    "name": "Undergraduate Academic Building",
+    "raised": 0.237
+   },
+   {
+    "id": "w431330592",
+    "name": null,
+    "raised": 0.333
+   },
+   {
+    "id": "w473598451",
+    "name": null,
+    "raised": 0.333
+   },
+   {
+    "id": "r21240821",
+    "name": "2176 Kittredge Street",
+    "raised": 0.371
+   },
+   {
+    "id": "r1734952",
+    "name": "Spieker Aquatics Complex",
+    "raised": 0.388
+   },
+   {
+    "id": "w833744695",
+    "name": "50F",
+    "raised": 0.437
+   },
+   {
+    "id": "w109193446",
+    "name": "50E",
+    "raised": 0.457
+   },
+   {
+    "id": "w42638911",
+    "name": null,
+    "raised": 0.459
+   },
+   {
+    "id": "w314724579",
+    "name": "The Law Building South",
+    "raised": 0.485
+   },
+   {
+    "id": "w431328517",
+    "name": null,
+    "raised": 0.495
+   },
+   {
+    "id": "w1531752525",
+    "name": "Bancroft Fulton Student Housing",
+    "raised": 0.496
+   }
+  ]
+ },
+ "photo": {
+  "set": "after",
+  "presets": [
+   {
+    "id": "sather-gate-from-sproul",
+    "colour": 0.768,
+    "edges": 0.904,
+    "skyline": 0.606,
+    "score": 0.76
+   },
+   {
+    "id": "upper-sproul",
+    "colour": 0.556,
+    "edges": 0.952,
+    "skyline": 0.697,
+    "score": 0.735
+   },
+   {
+    "id": "sproul-hall",
+    "colour": 0.18,
+    "edges": 0.921,
+    "skyline": 0.433,
+    "score": 0.511
+   },
+   {
+    "id": "campanile-from-campanile-way",
+    "colour": 0.253,
+    "edges": 0.825,
+    "skyline": 0.99,
+    "score": 0.689
+   },
+   {
+    "id": "campanile-from-memorial-glade",
+    "colour": 0.453,
+    "edges": 0.898,
+    "skyline": 0,
+    "score": 0.45
+   },
+   {
+    "id": "doe-from-memorial-glade",
+    "colour": 0.569,
+    "edges": 0.927,
+    "skyline": 0.48,
+    "score": 0.659
+   },
+   {
+    "id": "wheeler-hall",
+    "colour": 0.353,
+    "edges": 0.827,
+    "skyline": 0.921,
+    "score": 0.7
+   },
+   {
+    "id": "south-hall",
+    "colour": 0.655,
+    "edges": 0.893,
+    "skyline": 0.691,
+    "score": 0.746
+   },
+   {
+    "id": "sproul-plaza-fountain",
+    "colour": 0.416,
+    "edges": 0.862,
+    "skyline": 1,
+    "score": 0.759
+   },
+   {
+    "id": "bancroft-library",
+    "colour": 0.513,
+    "edges": 0.903,
+    "skyline": 0.646,
+    "score": 0.688
+   }
+  ],
+  "meanScore": 0.67
+ }
+}
