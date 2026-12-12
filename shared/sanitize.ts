@@ -1,4 +1,4 @@
-import { CHAT, NAME, WORLD } from './constants';
+import { ANIM, CHAT, NAME, WORLD } from './constants';
 import type { StateTuple } from './protocol';
 
 // Unicode property classes are used instead of literal code points so this
@@ -56,7 +56,7 @@ export function parseState(raw: unknown): StateTuple | null {
   let yaw = raw[3] % (Math.PI * 2);
   if (yaw > Math.PI) yaw -= Math.PI * 2;
   if (yaw < -Math.PI) yaw += Math.PI * 2;
-  const anim = Math.min(3, Math.max(0, Math.round(raw[4])));
+  const anim = Math.min(ANIM.bike, Math.max(0, Math.round(raw[4])));
   return [round2(x), round2(y), round2(z), round3(yaw), anim];
 }
 

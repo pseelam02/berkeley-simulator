@@ -70,7 +70,11 @@ describe('parseState', () => {
     expect(s[1]).toBe(WORLD.maxY);
     expect(s[2]).toBeGreaterThanOrEqual(WORLD.playable.minZ - 2);
     expect(Math.abs(s[3])).toBeLessThanOrEqual(Math.PI + 0.001);
-    expect(s[4]).toBe(3);
+    expect(s[4]).toBe(4);
+  });
+  it('accepts the bike animation state', () => {
+    expect(parseState([0, 0, 0, 0, 4])![4]).toBe(4);
+    expect(parseState([0, 0, 0, 0, -2])![4]).toBe(0);
   });
 });
 

@@ -2,7 +2,7 @@ import { io as connect, type Socket } from 'socket.io-client';
 import { WORLD } from '../shared/constants';
 import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
 import { createGameServer, type GameServer } from '../server/app';
-import { CHAT, NET } from '../shared/constants';
+import { ANIM, CHAT, NET } from '../shared/constants';
 import type { ChatAck, ChatMessage, ClientToServerEvents, JoinAck, PlayerInfo, Presence, ServerToClientEvents, Snapshot, StateTuple } from '../shared/protocol';
 
 type Client = Socket<ServerToClientEvents, ClientToServerEvents>;
@@ -175,7 +175,19 @@ describe('game server', () => {
     expect(entry[1]).toBeLessThanOrEqual(WORLD.playable.maxX + 2);
     expect(entry[2]).toBeLessThanOrEqual(WORLD.maxY);
     expect(entry[3]).toBeGreaterThanOrEqual(WORLD.playable.minZ - 2);
-    expect(entry[5]).toBe(3);
+    expect(entry[5]).toBe(4);
+  });
+
+  it('relays the bike animation state to other players', async () => {
+    const a = await open(url);
+    const b = await open(url);
+    const ackA = await join(a, 'Rider', [0, 0, 0, 0, 0]);
+    await join(b, 'Watcher', [3, 0, 3, 0, 0]);
+    await wait(120);
+    const seen = snapshotWith(b, ackA.self.id);
+    a.emit('state', [1, 0, 1, 0, ANIM.bike]);
+    const entry = (await seen).s.find((e) => e[0] === ackA.self.id)!;
+    expect(entry[5]).toBe(ANIM.bike);
   });
 
   it('delivers chat to everyone, cleaned up, and rate limits it', async () => {

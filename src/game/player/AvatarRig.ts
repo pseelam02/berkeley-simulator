@@ -97,6 +97,60 @@ export interface AvatarPose {
   grounded: boolean;
   /** Vertical speed, metres per second (positive = rising). */
   verticalSpeed: number;
+  /** Riding a bicycle. */
+  bike?: boolean;
+}
+
+const WHEEL_RADIUS = 0.34;
+const WHEEL_BASE = 0.52;
+const wheelGeometry = new THREE.TorusGeometry(WHEEL_RADIUS, 0.035, 6, 20).rotateY(Math.PI / 2);
+const spokeGeometry = new THREE.BoxGeometry(0.012, WHEEL_RADIUS * 2, 0.012);
+
+/** Low-poly bicycle in model space (facing +z, ground at y = 0). Returns the group and its two wheels. */
+function buildBicycle(frameColor: string): { group: THREE.Group; wheels: THREE.Group[]; meshes: THREE.Mesh[] } {
+  const group = new THREE.Group();
+  const meshes: THREE.Mesh[] = [];
+  const frame = material(frameColor, 0.45);
+  const tyre = material('#18181b', 0.9);
+  const steel = material('#b8bcc4', 0.35);
+  const part = (geometry: THREE.BufferGeometry, mat: THREE.Material, parent: THREE.Object3D = group) => {
+    const mesh = new THREE.Mesh(geometry, mat);
+    mesh.castShadow = true;
+    parent.add(mesh);
+    meshes.push(mesh);
+    return mesh;
+  };
+  /** A thin tube between two points. */
+  const tube = (a: [number, number, number], b: [number, number, number], mat = frame, thick = 0.045) => {
+    const from = new THREE.Vector3(...a);
+    const to = new THREE.Vector3(...b);
+    const length = from.distanceTo(to);
+    const mesh = part(boxGeometry(thick, length, thick, 0.01), mat);
+    mesh.position.copy(from).add(to).multiplyScalar(0.5);
+    mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), to.sub(from).normalize());
+  };
+  const wheels: THREE.Group[] = [];
+  for (const z of [-WHEEL_BASE, WHEEL_BASE]) {
+    const wheel = new THREE.Group();
+    wheel.position.set(0, WHEEL_RADIUS, z);
+    part(wheelGeometry, tyre, wheel);
+    for (let i = 0; i < 3; i++) part(spokeGeometry, steel, wheel).rotation.x = (i * Math.PI) / 3;
+    group.add(wheel);
+    wheels.push(wheel);
+  }
+  const bottom: [number, number, number] = [0, 0.3, -0.02];
+  const seat: [number, number, number] = [0, 0.86, -0.2];
+  const head: [number, number, number] = [0, 0.86, 0.38];
+  tube(bottom, seat);
+  tube(bottom, head);
+  tube(seat, head);
+  tube(bottom, [0, WHEEL_RADIUS, -WHEEL_BASE]);
+  tube(seat, [0, WHEEL_RADIUS, -WHEEL_BASE]);
+  tube(head, [0, WHEEL_RADIUS, WHEEL_BASE], steel, 0.035);
+  tube(head, [0, 1.02, 0.34], steel, 0.035);
+  tube([-0.25, 1.02, 0.34], [0.25, 1.02, 0.34], steel, 0.03);
+  part(boxGeometry(0.14, 0.05, 0.24, 0.02), material('#1c1c22', 0.7)).position.set(0, 0.9, -0.22);
+  return { group, wheels, meshes };
 }
 
 const HIP_HEIGHT = 0.93;
@@ -125,6 +179,8 @@ export class AvatarRig {
   private landing = 0;
   private wasGrounded = true;
   private lastVerticalSpeed = 0;
+  private readonly bicycle: THREE.Group;
+  private readonly wheels: THREE.Group[];
 
   constructor(look: number) {
     // Each trait reads a different slice of the seed so they vary independently.
@@ -196,6 +252,13 @@ export class AvatarRig {
     buildLeg(this.hipL, this.kneeL, 1);
     buildLeg(this.hipR, this.kneeR, -1);
 
+    const bicycle = buildBicycle(pick(['#003262', '#FDB515', '#a8372c', '#1f6f54', '#e9e2d0'], 24));
+    this.bicycle = bicycle.group;
+    this.wheels = bicycle.wheels;
+    this.meshes.push(...bicycle.meshes);
+    this.bicycle.visible = false;
+    this.root.add(this.bicycle);
+
     this.blob = new THREE.Mesh(blobGeometry, getBlobMaterial());
     this.blob.position.y = 0.07;
     this.blob.visible = false;
@@ -238,7 +301,7 @@ export class AvatarRig {
     const a = this.air;
 
     // One full phase = two steps. Stride lengthens with speed so feet do not slide.
-    const stride = lerp(2.25, 3.35, r);
+    const stride = pose.bike ? 5.5 : lerp(2.25, 3.35, r);
     this.phase += (speed / stride) * Math.PI * 2 * dt * (pose.grounded ? 1 : 0.3);
     const s = Math.sin(this.phase);
     const c = Math.cos(this.phase);
@@ -290,8 +353,28 @@ export class AvatarRig {
     kneeR += land * 0.7;
     lean += land * 0.12;
 
-    this.hips.position.y = HIP_HEIGHT + bob - land * 0.1;
-    this.spine.rotation.set(lean, twist, 0);
+    // Riding: seated, hands on the bars, feet turning the cranks.
+    const riding = !!pose.bike;
+    this.bicycle.visible = riding;
+    let hipsZ = 0;
+    if (riding) {
+      for (const wheel of this.wheels) wheel.rotation.x += (speed / WHEEL_RADIUS) * dt;
+      const crank = this.phase;
+      thighL = -1.05 + 0.4 * Math.sin(crank);
+      thighR = -1.05 - 0.4 * Math.sin(crank);
+      kneeL = 1.3 + 0.35 * Math.cos(crank);
+      kneeR = 1.3 - 0.35 * Math.cos(crank);
+      armL = armR = -1.05;
+      elbowL = elbowR = -0.25;
+      armSpreadL = 0.12;
+      armSpreadR = -0.12;
+      lean = 0.38;
+      bob = 0.07;
+      hipsZ = -0.2;
+    }
+
+    this.hips.position.set(0, HIP_HEIGHT + bob - land * 0.1, hipsZ);
+    this.spine.rotation.set(lean, riding ? 0 : twist, 0);
     this.head.rotation.set(-lean * 0.6, -twist * 0.7 + 0.2 * Math.sin(this.clock * 0.37) * idle * (1 - a), 0);
     this.hipL.rotation.x = thighL;
     this.hipR.rotation.x = thighR;

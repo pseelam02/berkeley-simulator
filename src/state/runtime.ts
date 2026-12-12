@@ -22,6 +22,8 @@ export const runtime = {
     speed: 0,
     verticalSpeed: 0,
     grounded: true,
+    /** Riding a bicycle. */
+    mounted: false,
   },
   camera: {
     /** Orbit angle around the player. 0 puts the camera south of the player, looking north. */

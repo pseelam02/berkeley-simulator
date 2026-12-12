@@ -224,6 +224,36 @@ async function main() {
   const yawAfter = (await a.state()).camera.yaw;
   check('mouse rotates the camera', Math.abs(yawAfter - yawBefore) > 0.15, `${fmt(Math.abs(yawAfter - yawBefore))} rad`);
 
+  console.log('\nBicycle');
+  await a.setCamera(0, 0.2, 6.5);
+  await a.teleport(0.5, 70, Math.PI);
+  before = (await a.state()).player;
+  await a.hold(['KeyW'], 3000);
+  after = (await a.state()).player;
+  const walked3 = before.z - after.z;
+  check('B is off by default', !before.mounted);
+  await a.page.keyboard.press('KeyB');
+  await sleep(200);
+  check('B gets on the bike', (await a.state()).player.mounted === true);
+  check('"On bike" badge is shown', (await a.page.locator('[data-testid=bike-badge]').count()) === 1);
+  await a.teleport(0.5, 70, Math.PI);
+  before = (await a.state()).player;
+  await a.hold(['KeyW'], 3000);
+  after = (await a.state()).player;
+  const rode = before.z - after.z;
+  check('riding covers much more ground than walking', rode > walked3 * 1.8, `${fmt(rode)} m vs ${fmt(walked3)} m walking in 3 s`);
+  check('riding publishes the bike animation', after.anim === 4);
+  await a.shot('03a-bike');
+  await a.setCamera(-Math.PI / 2, 0.2, 6.5);
+  await a.teleport(33, 62, -Math.PI / 2);
+  await a.hold(['KeyW'], 2500);
+  const bikeWall = (await a.state()).player;
+  check('Sproul Hall wall still blocks a bike', bikeWall.x > 35.5 && bikeWall.x < 38.9, `stopped at x=${fmt(bikeWall.x)}`);
+  await a.page.keyboard.press('KeyB');
+  await sleep(200);
+  const off = (await a.state()).player;
+  check('B again gets off the bike', off.mounted === false && (await a.page.locator('[data-testid=bike-badge]').count()) === 0);
+
   console.log('\nCollision');
   await a.setCamera(0, 0.2, 6.5);
   await a.teleport(5.25, 7, Math.PI); // directly south of the east inner pier of Sather Gate
@@ -323,6 +353,18 @@ async function main() {
   const idle = (await b.remotes()).find((p) => p.name === 'Oski');
   check('remote avatar stays visible while standing still', !!idle && idle.visible);
 
+  // A rides a bike; B should see the bike state.
+  await a.page.keyboard.press('KeyB');
+  await a.teleport(2, 30, Math.PI);
+  const riding = a.hold(['KeyW'], 1500);
+  const bikeSeen = await until(async () => (await b.remotes()).find((p) => p.name === 'Oski' && p.anim === 4), 3000);
+  await riding;
+  check('other players see the rider on a bike', !!bikeSeen);
+  await b.shot('05b-remote-bike');
+  await a.page.keyboard.press('KeyB');
+  const walkingAgain = await until(async () => (await b.remotes()).find((p) => p.name === 'Oski' && p.anim !== 4), 3000);
+  check('other players see the rider get off', !!walkingAgain);
+
   console.log('\nChat');
   await a.page.keyboard.press('Enter');
   await a.page.waitForSelector('[data-testid=chat-input]');
@@ -339,6 +381,7 @@ async function main() {
   check('reply comes back', !!reply);
   const typed = (await a.state()).player;
   await sleep(200);
+  check('typing "B" in chat does not toggle the bike', (await a.state()).player.mounted === false);
   check('typing in chat does not move the player', Math.hypot((await a.state()).player.x - typed.x, (await a.state()).player.z - typed.z) < 0.05);
   await b.shot('06-chat');
 

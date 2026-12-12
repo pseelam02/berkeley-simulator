@@ -5,6 +5,7 @@
  */
 const pressed = new Set<string>();
 let jumpPressedAt = -Infinity;
+let bikeToggles = 0;
 
 const MOVEMENT_CODES = new Set([
   'KeyW', 'KeyA', 'KeyS', 'KeyD',
@@ -40,6 +41,12 @@ export const keyboard = {
     jumpPressedAt = -Infinity;
     return true;
   },
+  /** True once for each press of B since the last call. */
+  consumeBikeToggle(): boolean {
+    if (bikeToggles === 0) return false;
+    bikeToggles = 0;
+    return true;
+  },
   releaseAll(): void {
     pressed.clear();
     jumpPressedAt = -Infinity;
@@ -49,6 +56,7 @@ export const keyboard = {
 /** Starts listening for movement keys. Returns a function that stops listening. */
 export function attachKeyboard(): () => void {
   const onDown = (e: KeyboardEvent) => {
+    if (e.code === 'KeyB' && !e.repeat && !isTyping() && !e.metaKey && !e.ctrlKey && !e.altKey) bikeToggles++;
     if (!MOVEMENT_CODES.has(e.code) || isTyping() || e.metaKey || e.ctrlKey || e.altKey) return;
     if (e.code === 'Space' || e.code.startsWith('Arrow')) e.preventDefault();
     if (e.code === 'Space' && !e.repeat) jumpPressedAt = performance.now();

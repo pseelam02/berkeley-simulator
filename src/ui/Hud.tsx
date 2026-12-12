@@ -62,6 +62,21 @@ function useLocationTracker(): void {
   }, []);
 }
 
+/** Shows "On bike" while the player is riding. Polls the runtime, which is not React state. */
+function BikeBadge() {
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => {
+    const id = window.setInterval(() => setMounted(runtime.player.mounted), 150);
+    return () => window.clearInterval(id);
+  }, []);
+  if (!mounted) return null;
+  return (
+    <div className="hud-pill bike-badge" data-testid="bike-badge">
+      <kbd>B</kbd> On bike
+    </div>
+  );
+}
+
 function LocationBadge() {
   const location = useHud((s) => s.location);
   return (
@@ -146,6 +161,7 @@ const CONTROLS: Array<[string, string]> = [
   ['Mouse', 'Look around'],
   ['Shift', 'Sprint'],
   ['Space', 'Jump'],
+  ['B', 'Bike on / off'],
   ['Enter', 'Chat'],
   ['M', 'Campus map'],
   ['Esc', 'Release mouse'],
@@ -196,6 +212,7 @@ export function Hud() {
     <div className="hud">
       <div className="hud-top">
         <LocationBadge />
+        <BikeBadge />
         <div className="hud-top-right">
           <OnlineCount />
           <button

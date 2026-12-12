@@ -86,6 +86,18 @@ export const MOVE = {
   capsuleHeight: 1.75,
 } as const;
 
+/** Bicycle mode: faster, with softer acceleration and wider turns. */
+export const BIKE = {
+  speed: 11,
+  boostSpeed: 14,
+  accel: 10,
+  brake: 14,
+  /** Heading follows input this fast (walking uses 14). */
+  turnRate: 4.5,
+  /** A small hop. */
+  jumpSpeed: 5,
+} as const;
+
 export const CHAT = {
   maxLength: 200,
   /** At most `burst` messages per `windowMs`. */
@@ -101,5 +113,5 @@ export const NAME = {
 } as const;
 
 /** Animation state carried in every network update. */
-export const ANIM = { idle: 0, walk: 1, run: 2, air: 3 } as const;
+export const ANIM = { idle: 0, walk: 1, run: 2, air: 3, bike: 4 } as const;
 export type AnimState = (typeof ANIM)[keyof typeof ANIM];

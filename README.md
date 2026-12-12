@@ -8,7 +8,7 @@ An unofficial, browser-based multiplayer recreation of the heart of the UC Berke
 
 - **The real campus, from survey data.** 1.6 × 1.0 km: the whole campus and a block around it. The ground is the 2021 USGS LiDAR survey; 610 building footprints, the paths, lawns and Strawberry Creek come from OpenStreetMap; 590 buildings have their measured height and roof shape; 6,358 trees stand where the LiDAR found them, at their measured height.
 - **Landmarks built from measurements:** Sather Gate and its bridge, Upper Sproul Plaza (banded paving, Ludwig's Fountain, the plane-tree rows, the Free Speech Monument), Sproul Hall and the Mario Savio Steps, the Campanile with its podium and esplanade, Doe Library's north front and terrace, Wheeler Hall's south front, South Hall's entrance front. Twelve more buildings have their own facades.
-- **Third-person character controller:** walk, sprint, jump, slopes, stairs and collision with buildings, trees and furniture.
+- **Third-person character controller:** walk, sprint, ride a bicycle, jump, slopes, stairs and collision with buildings, trees and furniture.
 - **Real multiplayer:** a Node + Socket.IO server, live avatars with usernames, interpolated movement, join/leave notices, global text chat and a live player count.
 - **Interface:** title screen over the live campus, minimap and full campus map, location name, chat, controls guide, graphics settings and fullscreen.
 - **A research record:** sources, measurements, reference photographs and an accuracy audit for everything above, in [`docs/`](docs) and [`research/`](research).
@@ -35,6 +35,7 @@ Open http://localhost:5173, enter a username and press **Enter Campus**.
 | Mouse wheel | Zoom |
 | Shift | Sprint |
 | Space | Jump |
+| B | Get on or off a bicycle (about 2.5× walking speed; Shift for more) |
 | Enter, T or / | Open chat. Enter sends, Esc cancels |
 | M | Campus map |
 | H | Show or hide the controls card |

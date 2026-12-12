@@ -54,7 +54,7 @@ function RemoteAvatar({ entry }: { entry: RosterEntry }) {
     pending.current += Math.min(rawDt, 0.1);
     const every = distance > ANIMATION_LOD_DISTANCE * 2 ? 4 : distance > ANIMATION_LOD_DISTANCE ? 2 : 1;
     if (++frame.current % every === 0) {
-      rig.update(pending.current, { speed: view.speed, grounded: view.anim !== ANIM.air, verticalSpeed: view.verticalSpeed });
+      rig.update(pending.current, { speed: view.speed, grounded: view.anim !== ANIM.air, verticalSpeed: view.verticalSpeed, bike: view.anim === ANIM.bike });
       pending.current = 0;
     }
     rig.setHeightAboveGround(view.y - heightAt(view.x, view.z));

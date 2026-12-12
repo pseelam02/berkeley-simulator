@@ -686,3 +686,10 @@ kbd {
 .photo-mode .entry {
   display: none !important;
 }
+
+.bike-badge {
+  margin-left: 8px;
+  color: var(--gold);
+  font-weight: 600;
+  gap: 6px;
+}

@@ -2,7 +2,7 @@ import type { Collider, KinematicCharacterController } from '@dimforge/rapier3d-
 import { useFrame } from '@react-three/fiber';
 import { useRapier } from '@react-three/rapier';
 import { useEffect, useMemo, useRef } from 'react';
-import { ANIM, insideBoundary, MOVE, WORLD } from '../../../shared/constants';
+import { ANIM, BIKE, insideBoundary, MOVE, WORLD } from '../../../shared/constants';
 import { runtime } from '../../state/runtime';
 import { useSession } from '../../state/session';
 import { useSettings } from '../../state/settings';
@@ -31,7 +31,7 @@ const HALF_HEIGHT = MOVE.capsuleHeight / 2;
 const AIR_GRACE = 0.09;
 
 /** Programmatic moves (debug API, respawn) are queued here and applied inside the frame loop. */
-export const playerCommands: { teleport: { x: number; z: number; yaw?: number } | null } = { teleport: null };
+export const playerCommands: { teleport: { x: number; z: number; yaw?: number } | null; bike: boolean | null } = { teleport: null, bike: null };
 
 /**
  * The local player: third-person character controller built on Rapier's
@@ -133,6 +133,14 @@ export function PlayerController() {
       if (t.yaw !== undefined) mo.yaw = t.yaw;
     }
 
+    // --- bicycle on/off
+    if (keyboard.consumeBikeToggle()) p.mounted = !p.mounted;
+    if (playerCommands.bike !== null) {
+      p.mounted = playerCommands.bike;
+      playerCommands.bike = null;
+    }
+    const bike = p.mounted;
+
     // --- desired horizontal velocity, relative to where the camera is looking
     const strafe = keyboard.strafe();
     const forward = keyboard.forward();
@@ -145,10 +153,14 @@ export function PlayerController() {
       wishZ /= wishLength;
     }
     const moving = wishLength > 0.01;
-    const topSpeed = keyboard.sprint() ? MOVE.sprintSpeed : MOVE.walkSpeed;
+    const topSpeed = bike
+      ? keyboard.sprint() ? BIKE.boostSpeed : BIKE.speed
+      : keyboard.sprint() ? MOVE.sprintSpeed : MOVE.walkSpeed;
     const targetX = wishX * topSpeed;
     const targetZ = wishZ * topSpeed;
-    const accel = p.grounded ? (moving ? GROUND_ACCEL : GROUND_BRAKE) : moving ? AIR_ACCEL : AIR_DRAG;
+    const accel = p.grounded
+      ? bike ? (moving ? BIKE.accel : BIKE.brake) : moving ? GROUND_ACCEL : GROUND_BRAKE
+      : moving ? AIR_ACCEL : AIR_DRAG;
     const dvx = targetX - mo.vx;
     const dvz = targetZ - mo.vz;
     const dv = Math.hypot(dvx, dvz);
@@ -170,7 +182,7 @@ export function PlayerController() {
       mo.vy = Math.max(-55, mo.vy - GRAVITY * dt);
     }
     if (mo.coyote > 0 && keyboard.consumeJump(JUMP_BUFFER_MS)) {
-      mo.vy = JUMP_SPEED;
+      mo.vy = bike ? BIKE.jumpSpeed : JUMP_SPEED;
       mo.coyote = 0;
     }
 
@@ -215,7 +227,7 @@ export function PlayerController() {
     mo.airTime = grounded ? 0 : mo.airTime + dt;
 
     // --- publish state
-    if (moving) mo.yaw = dampAngle(mo.yaw, Math.atan2(wishX, wishZ), TURN_RATE, dt);
+    if (moving) mo.yaw = dampAngle(mo.yaw, Math.atan2(wishX, wishZ), bike ? BIKE.turnRate : TURN_RATE, dt);
     const airborne = mo.airTime > AIR_GRACE;
     p.x = x;
     p.y = y - HALF_HEIGHT - SKIN;
@@ -224,13 +236,13 @@ export function PlayerController() {
     p.grounded = grounded;
     p.verticalSpeed = mo.vy;
     p.speed = damp(p.speed, dt > 0 ? movedHorizontal / dt : 0, 16, dt);
-    p.anim = airborne ? ANIM.air : p.speed > MOVE.runThreshold ? ANIM.run : p.speed > 0.4 ? ANIM.walk : ANIM.idle;
+    p.anim = bike ? ANIM.bike : airborne ? ANIM.air : p.speed > MOVE.runThreshold ? ANIM.run : p.speed > 0.4 ? ANIM.walk : ANIM.idle;
 
     // --- pose the avatar
     rig.root.visible = !runtime.photo.active;
     rig.root.position.set(p.x, p.y, p.z);
     rig.root.rotation.y = p.yaw;
-    rig.update(dt, { speed: p.speed, grounded: !airborne, verticalSpeed: mo.vy });
+    rig.update(dt, { speed: p.speed, grounded: !airborne, verticalSpeed: mo.vy, bike });
     rig.setHeightAboveGround(p.y - ground);
     updateNameTag(tag, state.camera.position.distanceTo(rig.root.position));
   }, -40);

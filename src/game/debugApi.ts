@@ -47,6 +47,10 @@ export function installDebugApi(): void {
     chat() {
       return useChat.getState().lines.map((l) => ({ kind: l.kind, name: l.name, text: l.text }));
     },
+    /** Gets on (true) or off (false) the bicycle. */
+    setBike(on: boolean) {
+      playerCommands.bike = on;
+    },
     teleport(x: number, z: number, yaw?: number) {
       playerCommands.teleport = { x, z, yaw };
     },
