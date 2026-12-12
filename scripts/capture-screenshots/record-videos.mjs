@@ -7,7 +7,7 @@
  *
  * Each clip is recorded with Playwright's video recorder, trimmed to the
  * scripted action, and converted with ffmpeg into docs/media/<name>.mp4 and
- * docs/media/<name>.gif (the GIF plays inline on GitHub). Requires ffmpeg.
+ * docs/media/<name>.gif (the GIF plays inline on GitHub). Requires ffmpeg; gifsicle is used when installed.
  */
 import { spawnSync } from 'node:child_process';
 import { mkdir, mkdtemp, rm } from 'node:fs/promises';
@@ -81,7 +81,12 @@ async function finish(name, s, from, to) {
     if (r.status !== 0) throw new Error(`ffmpeg failed for ${name}`);
   };
   run([...span, '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '24', '-movflags', '+faststart', '-an', mp4]);
-  run([...span, '-vf', 'fps=10,scale=600:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=128:stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=4:diff_mode=rectangle', gif]);
+  const palette = `${gif}.tmp.gif`;
+  run([...span, '-vf', 'fps=8,scale=640:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=128:stats_mode=diff[p];[b][p]paletteuse=dither=none:diff_mode=rectangle', palette]);
+  // gifsicle's lossy compression roughly halves the size; fall back to the plain GIF without it.
+  const g = spawnSync('gifsicle', ['-O3', '--lossy=120', palette, '-o', gif], { stdio: 'inherit' });
+  if (g.status !== 0) spawnSync('mv', [palette, gif]);
+  else spawnSync('rm', [palette]);
   console.log(`  ${name}: ${(to - from).toFixed(1)} s -> ${path.relative(ROOT, mp4)}, ${path.relative(ROOT, gif)}`);
 }
 

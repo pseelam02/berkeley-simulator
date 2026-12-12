@@ -4,11 +4,19 @@ An unofficial, browser-based multiplayer recreation of the heart of the UC Berke
 
 > Unofficial fan project. Not affiliated with, sponsored by or endorsed by the University of California, Berkeley.
 
-| Walk through Sather Gate | Ride a bike to the Campanile | Play and chat together |
-|---|---|---|
-| ![Walking up Sproul Plaza and through Sather Gate](docs/media/walk-sather-gate.gif) | ![Riding a bicycle along Campanile Way to the Campanile](docs/media/bike-campanile.gif) | ![A second player rides up and the two chat](docs/media/two-players.gif) |
+### Ride a bike to the Campanile
 
-Full-quality clips: [walk](docs/media/walk-sather-gate.mp4) · [bike](docs/media/bike-campanile.mp4) · [multiplayer](docs/media/two-players.mp4). Recorded from the game with `npm run videos`.
+![Riding a bicycle along Campanile Way to the Campanile](docs/media/bike-campanile.gif)
+
+### Walk up Sproul Plaza and through Sather Gate
+
+![Walking up Sproul Plaza and through Sather Gate](docs/media/walk-sather-gate.gif)
+
+### Play together: a second player rides up and you chat
+
+![A second player rides up and the two chat](docs/media/two-players.gif)
+
+Higher-quality MP4s: [bike](docs/media/bike-campanile.mp4) · [walk](docs/media/walk-sather-gate.mp4) · [multiplayer](docs/media/two-players.mp4). Recorded from the game with `npm run videos`. If the clips sit still, click one to play it (GitHub pauses animations when *Settings → Accessibility → Autoplay animated images* is off).
 
 ## What is in it
 
