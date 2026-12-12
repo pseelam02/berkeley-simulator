@@ -263,3 +263,7 @@ The campus is built from survey data, not drawn by eye. The documents in [`docs/
 - **One time of day**, a clear summer afternoon. No ambient occlusion.
 - **Large first load.** About 8 MB uncompressed: 3.6 MB of JavaScript (1.2 MB gzipped, mostly the physics engine and three.js), 1.9 MB of textures, 2.4 MB of campus data.
 - **Tested in one environment.** Google Chrome on an Apple-silicon Mac, where every graphics preset holds 60 frames per second. Other browsers, operating systems and slower hardware have not been checked.
+
+## License
+
+Code: [MIT](LICENSE). Data, textures and reference photographs keep their own licences; see [docs/ASSET_ATTRIBUTION.md](docs/ASSET_ATTRIBUTION.md). Map data © OpenStreetMap contributors.
