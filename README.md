@@ -2,6 +2,8 @@
 
 An unofficial, browser-based multiplayer recreation of the heart of the UC Berkeley campus. Pick a username, spawn on Sproul Plaza, walk through Sather Gate, climb to the Campanile, cross Memorial Glade, and see everyone else who is online doing the same.
 
+**Play it now: https://berkeley-simulator-mu.vercel.app** (free hosting: the first visit after a quiet spell can take up to a minute for multiplayer to wake up; you can explore alone meanwhile).
+
 > Unofficial fan project. Not affiliated with, sponsored by or endorsed by the University of California, Berkeley.
 
 ### Ride a bike to the Campanile
@@ -271,6 +273,12 @@ The campus is built from survey data, not drawn by eye. The documents in [`docs/
 - **One time of day**, a clear summer afternoon. No ambient occlusion.
 - **Large first load.** About 8 MB uncompressed: 3.6 MB of JavaScript (1.2 MB gzipped, mostly the physics engine and three.js), 1.9 MB of textures, 2.4 MB of campus data.
 - **Tested in one environment.** Google Chrome on an Apple-silicon Mac, where every graphics preset holds 60 frames per second. Other browsers, operating systems and slower hardware have not been checked.
+
+## Hosting (free)
+
+- **Game page:** Vercel Hobby plan, configured by `vercel.json`. Its build sets `VITE_SERVER_URL` to the multiplayer server.
+- **Multiplayer server:** Render free plan, configured by `render.yaml`. `CORS_ORIGIN` is set in Render to the Vercel address. Free instances sleep after about 15 minutes without visitors and take up to a minute to wake.
+- Both redeploy automatically on every push to `main`. To check the live site: `npm run test:e2e -- --url https://berkeley-simulator-mu.vercel.app`.
 
 ## License
 
