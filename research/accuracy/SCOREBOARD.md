@@ -1,6 +1,6 @@
 # Accuracy scoreboard
 
-Measured 2026-12-13T03:51:40.157Z against http://localhost:5173 by `npm run accuracy`. Ground truth: USGS 3DEP 2021 LiDAR (0.5 m), see `scripts/accuracy/truth.py`.
+Measured 2026-12-13T06:29:44.649Z against http://localhost:5173 by `npm run accuracy`. Ground truth: USGS 3DEP 2021 LiDAR (0.5 m), see `scripts/accuracy/truth.py`.
 
 | Metric | Value |
 |---|---|
@@ -15,7 +15,7 @@ Measured 2026-12-13T03:51:40.157Z against http://localhost:5173 by `npm run accu
 | Footpaths, 95th percentile error / within 0.15 m | 0.27 m / 88% |
 | Footprints the LiDAR shows as built (median share) | 99% |
 | Footprints likely misplaced or demolished (<50% raised) | 17 |
-| Photo match, mean score (0–1, higher is closer) | 0.669 |
+| Photo match, mean score (0–1, higher is closer) | 0.721 |
 
 ## Worst roofs (model minus LiDAR, median per building)
 
@@ -118,14 +118,14 @@ Measured 2026-12-13T03:51:40.157Z against http://localhost:5173 by `npm run accu
 
 | Preset | Score | Colour | Edges | Skyline |
 |---|---|---|---|---|
-| sather-gate-from-sproul | 0.76 | 0.768 | 0.904 | 0.606 |
-| upper-sproul | 0.735 | 0.556 | 0.952 | 0.697 |
-| sproul-hall | 0.511 | 0.18 | 0.921 | 0.433 |
-| campanile-from-campanile-way | 0.689 | 0.253 | 0.825 | 0.99 |
-| campanile-from-memorial-glade | 0.45 | 0.453 | 0.898 | 0 |
-| doe-from-memorial-glade | 0.659 | 0.569 | 0.927 | 0.48 |
-| wheeler-hall | 0.7 | 0.353 | 0.827 | 0.921 |
-| south-hall | 0.74 | 0.64 | 0.873 | 0.707 |
-| sproul-plaza-fountain | 0.759 | 0.416 | 0.862 | 1 |
-| bancroft-library | 0.688 | 0.513 | 0.903 | 0.646 |
-| greek-theatre | 0.673 | 0.618 | 0.821 | 0.581 |
+| sather-gate-from-sproul | 0.861 | 0.774 | 0.927 | 0.88 |
+| upper-sproul | 0.742 | 0.565 | 0.955 | 0.705 |
+| sproul-hall | 0.656 | 0.225 | 0.913 | 0.829 |
+| campanile-from-campanile-way | 0.714 | 0.456 | 0.954 | 0.731 |
+| campanile-from-memorial-glade | 0.753 | 0.643 | 0.849 | 0.765 |
+| doe-from-memorial-glade | 0.786 | 0.617 | 0.836 | 0.904 |
+| wheeler-hall | 0.797 | 0.59 | 0.914 | 0.888 |
+| south-hall | 0.668 | 0.482 | 0.936 | 0.588 |
+| sproul-plaza-fountain | 0.64 | 0.416 | 0.865 | 0.639 |
+| bancroft-library | 0.482 | 0.394 | 0.751 | 0.301 |
+| greek-theatre | 0.835 | 0.671 | 0.836 | 0.999 |

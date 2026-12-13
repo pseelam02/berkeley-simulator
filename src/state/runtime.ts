@@ -58,6 +58,8 @@ export const runtime = {
     ty: 0,
     tz: 0,
     fov: 50,
+    /** Camera roll, radians (positive turns the picture anticlockwise). */
+    roll: 0,
   },
   /** Seconds since the render loop started. */
   time: 0,
@@ -67,6 +69,8 @@ export const runtime = {
    */
   /** The rendered scene, for debug measurements (raycasts against what is drawn). */
   scene: null as null | import('three').Scene,
+  /** The rendering camera, for debug picks (what is under a pixel). */
+  view: null as null | import('three').Camera,
   probe: null as null | ((x: number, y: number, z: number, dx: number, dy: number, dz: number, max: number) => { distance: number; shape: string; at: [number, number, number]; size: number[] } | null),
 };
 

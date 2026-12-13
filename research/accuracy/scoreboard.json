@@ -1,7 +1,7 @@
 {
- "measuredAt": "2026-12-13T03:51:40.157Z",
+ "measuredAt": "2026-12-13T06:29:44.649Z",
  "url": "http://localhost:5173",
- "seconds": 73,
+ "seconds": 74,
  "roofs": {
   "buildings": 557,
   "points": 24876,
@@ -505,82 +505,82 @@
   "presets": [
    {
     "id": "sather-gate-from-sproul",
-    "colour": 0.768,
-    "edges": 0.904,
-    "skyline": 0.606,
-    "score": 0.76
+    "colour": 0.774,
+    "edges": 0.927,
+    "skyline": 0.88,
+    "score": 0.861
    },
    {
     "id": "upper-sproul",
-    "colour": 0.556,
-    "edges": 0.952,
-    "skyline": 0.697,
-    "score": 0.735
+    "colour": 0.565,
+    "edges": 0.955,
+    "skyline": 0.705,
+    "score": 0.742
    },
    {
     "id": "sproul-hall",
-    "colour": 0.18,
-    "edges": 0.921,
-    "skyline": 0.433,
-    "score": 0.511
+    "colour": 0.225,
+    "edges": 0.913,
+    "skyline": 0.829,
+    "score": 0.656
    },
    {
     "id": "campanile-from-campanile-way",
-    "colour": 0.253,
-    "edges": 0.825,
-    "skyline": 0.99,
-    "score": 0.689
+    "colour": 0.456,
+    "edges": 0.954,
+    "skyline": 0.731,
+    "score": 0.714
    },
    {
     "id": "campanile-from-memorial-glade",
-    "colour": 0.453,
-    "edges": 0.898,
-    "skyline": 0,
-    "score": 0.45
+    "colour": 0.643,
+    "edges": 0.849,
+    "skyline": 0.765,
+    "score": 0.753
    },
    {
     "id": "doe-from-memorial-glade",
-    "colour": 0.569,
-    "edges": 0.927,
-    "skyline": 0.48,
-    "score": 0.659
+    "colour": 0.617,
+    "edges": 0.836,
+    "skyline": 0.904,
+    "score": 0.786
    },
    {
     "id": "wheeler-hall",
-    "colour": 0.353,
-    "edges": 0.827,
-    "skyline": 0.921,
-    "score": 0.7
+    "colour": 0.59,
+    "edges": 0.914,
+    "skyline": 0.888,
+    "score": 0.797
    },
    {
     "id": "south-hall",
-    "colour": 0.64,
-    "edges": 0.873,
-    "skyline": 0.707,
-    "score": 0.74
+    "colour": 0.482,
+    "edges": 0.936,
+    "skyline": 0.588,
+    "score": 0.668
    },
    {
     "id": "sproul-plaza-fountain",
     "colour": 0.416,
-    "edges": 0.862,
-    "skyline": 1,
-    "score": 0.759
+    "edges": 0.865,
+    "skyline": 0.639,
+    "score": 0.64
    },
    {
     "id": "bancroft-library",
-    "colour": 0.513,
-    "edges": 0.903,
-    "skyline": 0.646,
-    "score": 0.688
+    "colour": 0.394,
+    "edges": 0.751,
+    "skyline": 0.301,
+    "score": 0.482
    },
    {
     "id": "greek-theatre",
-    "colour": 0.618,
-    "edges": 0.821,
-    "skyline": 0.581,
-    "score": 0.673
+    "colour": 0.671,
+    "edges": 0.836,
+    "skyline": 0.999,
+    "score": 0.835
    }
   ],
-  "meanScore": 0.669
+  "meanScore": 0.721
  }
 }

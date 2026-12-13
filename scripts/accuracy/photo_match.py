@@ -26,20 +26,28 @@ from scipy import ndimage
 
 ROOT = Path(__file__).resolve().parents[2]
 SET = sys.argv[1] if len(sys.argv) > 1 else "after"
-W, H = 480, 270
+W, H = 480, 270  # 16:9 framing; a preset with an `aspect` keeps the same number of pixels
 
 
-def load(path: Path) -> np.ndarray:
+def size_for(aspect=None):
+    """Comparison size for a frame shape (width/height); 480 x 270 for 16:9."""
+    a = aspect[0] / aspect[1] if aspect else W / H
+    w = round((W * H * a) ** 0.5)
+    return w, round(w / a)
+
+
+def load(path: Path, aspect=None) -> np.ndarray:
     im = Image.open(path).convert("RGB")
-    # Same framing for both: centre-crop to 16:9, then resize.
+    # Same framing for both: centre-crop to the preset's shape (16:9 unless it gives an `aspect`), then resize.
+    tw, th = size_for(aspect)
     w, h = im.size
-    if w / h > W / H:
-        nw = int(h * W / H)
+    if w / h > tw / th:
+        nw = int(h * tw / th)
         im = im.crop(((w - nw) // 2, 0, (w - nw) // 2 + nw, h))
     else:
-        nh = int(w * H / W)
+        nh = int(w * th / tw)
         im = im.crop((0, (h - nh) // 2, w, (h - nh) // 2 + nh))
-    return np.asarray(im.resize((W, H), Image.LANCZOS), dtype=np.float64) / 255.0
+    return np.asarray(im.resize((tw, th), Image.LANCZOS), dtype=np.float64) / 255.0
 
 
 def to_lab(rgb: np.ndarray) -> np.ndarray:
@@ -52,6 +60,7 @@ def to_lab(rgb: np.ndarray) -> np.ndarray:
 
 def colour_score(a, b):
     la, lb = to_lab(a), to_lab(b)
+    H, W = a.shape[:2]
     de = []
     for i in range(4):
         for j in range(4):
@@ -77,8 +86,10 @@ def edges_score(a, b):
 
 def skyline(rgb):
     lab = to_lab(rgb)
-    # Sky: bright and blue-ish or very bright and grey (overcast), connected to the top edge.
-    sky = (lab[..., 0] > 60) & ((lab[..., 2] < -8) | (lab[..., 0] > 85))
+    H, W = rgb.shape[:2]
+    # Sky: blue (down to the deep blue overhead when the view looks up) or very bright and grey
+    # (overcast), connected to the top edge.
+    sky = ((lab[..., 0] > 35) & (lab[..., 2] < -8)) | (lab[..., 0] > 85)
     lbl, _ = ndimage.label(sky)
     top = set(np.unique(lbl[0])) - {0}
     sky = np.isin(lbl, list(top))
@@ -99,7 +110,7 @@ def main():
         shot = ROOT / "research/comparisons" / SET / f"{p['id']}.jpg"
         if not ref or not (ROOT / ref).exists() or not shot.exists():
             continue
-        a, b = load(ROOT / ref), load(shot)
+        a, b = load(ROOT / ref, p.get("aspect")), load(shot, p.get("aspect"))
         c, e, s = colour_score(a, b), edges_score(a, b), skyline_score(a, b)
         rows.append({"id": p["id"], "colour": round(c, 3), "edges": round(e, 3), "skyline": round(s, 3), "score": round((c + e + s) / 3, 3)})
     out = {"set": SET, "presets": rows, "meanScore": round(float(np.mean([r["score"] for r in rows])), 3) if rows else None}
