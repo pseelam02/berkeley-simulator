@@ -48,6 +48,21 @@ export function installDebugApi(): void {
     chat() {
       return useChat.getState().lines.map((l) => ({ kind: l.kind, name: l.name, text: l.text }));
     },
+    /**
+     * Holds keys (event codes such as 'KeyW', 'ShiftLeft') for `ms` milliseconds by sending real
+     * keydown/keyup events through the normal keyboard listener. Browser-automation tools that can
+     * only tap keys use this to walk and ride. Resolves with where the player started and ended.
+     */
+    async hold(codes: string[], ms: number) {
+      const start = { x: runtime.player.x, y: runtime.player.y, z: runtime.player.z };
+      const fire = (type: 'keydown' | 'keyup') =>
+        codes.forEach((code) => document.body.dispatchEvent(new KeyboardEvent(type, { code, key: code, bubbles: true })));
+      fire('keydown');
+      await new Promise((r) => setTimeout(r, ms));
+      fire('keyup');
+      const end = { x: runtime.player.x, y: runtime.player.y, z: runtime.player.z };
+      return { start, end, moved: Math.hypot(end.x - start.x, end.z - start.z) };
+    },
     /** Gets on (true) or off (false) the bicycle. */
     setBike(on: boolean) {
       playerCommands.bike = on;

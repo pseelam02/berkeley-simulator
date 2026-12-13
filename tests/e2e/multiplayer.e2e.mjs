@@ -23,6 +23,10 @@ async function main() {
   const baseUrl = external ?? (await startServers());
   console.log(`Berkeley Simulator end-to-end test against ${baseUrl}\n`);
 
+  // Unique names per run, so the suite can run against the live site while other people are playing.
+  const RUN = Math.random().toString(36).slice(2, 6);
+  const A_NAME = `Oski ${RUN}`;
+  const B_NAME = `Bear ${RUN}`;
   const a = await openSession(baseUrl, 'A');
   console.log('Entry screen');
   check('website loads and the 3D world becomes ready', true);
@@ -33,17 +37,19 @@ async function main() {
     const s = await a.state();
     return s.connection === 'online' && s.online !== null ? s : null;
   }, 8000);
+  const BASE = lobby?.online ?? 0;
+  if (BASE) console.log(`  info  ${BASE} other player(s) already online; counts are checked relative to them`);
   check('entry screen shows the live player count', !!lobby && /on campus|first on campus/i.test(await a.page.locator('.entry-status').innerText()), lobby ? `online=${lobby.online}` : 'no presence');
   await a.shot('01-entry-screen');
 
   console.log('\nJoining and spawning');
-  await enter(a, 'Oski');
+  await enter(a, A_NAME);
   let s = await a.state();
-  check('player joins the world with their username', s.joined && s.username === 'Oski', `joined=${s.joined} name=${s.username}`);
+  check('player joins the world with their username', s.joined && s.username === A_NAME, `joined=${s.joined} name=${s.username}`);
   const spawnDistance = Math.hypot(s.player.x, s.player.z);
   check('spawns on Sproul Plaza near Sather Gate', spawnDistance < 60 && Math.abs(s.player.x) < 15 && s.player.z > 1, `${fmt(spawnDistance)} m from the gate`);
   check('location badge names the place', /sproul/i.test(await a.page.locator('[data-testid=location]').innerText()));
-  check('player counter shows 1 online', /1 online/i.test(await a.page.locator('[data-testid=online-count]').innerText()));
+  check('player counter counts the new player', new RegExp(`\\b${BASE + 1} online`, 'i').test(await a.page.locator('[data-testid=online-count]').innerText()));
   console.log(`  info  mouse capture (pointer lock) ${s.pointerLocked ? 'engaged on entering' : 'not granted by this browser; drag-to-look is used instead'}`);
   await a.shot('02-spawn');
 
@@ -163,14 +169,14 @@ async function main() {
 
   console.log('\nSecond player');
   const b = await openSession(baseUrl, 'B');
-  await enter(b, 'Bear Two');
+  await enter(b, B_NAME);
   const rosterB = await until(async () => {
     const r = await b.roster();
-    return r.some((p) => p.name === 'Oski') ? r : null;
+    return r.some((p) => p.name === A_NAME) ? r : null;
   });
   const rosterA = await until(async () => {
     const r = await a.roster();
-    return r.some((p) => p.name === 'Bear Two') ? r : null;
+    return r.some((p) => p.name === B_NAME) ? r : null;
   });
   check('second session sees the first player', !!rosterB);
   check('first session is told the second player joined', !!rosterA);
@@ -179,9 +185,10 @@ async function main() {
       a.page.locator('[data-testid=online-count]').innerText(),
       b.page.locator('[data-testid=online-count]').innerText(),
     ]);
-    return /2 online/i.test(ta) && /2 online/i.test(tb);
+    const two = new RegExp(`\\b${BASE + 2} online`, 'i');
+    return two.test(ta) && two.test(tb);
   });
-  check('both player counters show 2 online', !!counts);
+  check('both player counters show both players online', !!counts);
 
   console.log('\nLive movement sync');
   await a.setCamera(0, 0.2, 6.5);
@@ -189,7 +196,7 @@ async function main() {
   await b.setCamera(0, 0.25, 9);
   await b.teleport(2, 40, Math.PI);
   const placed = await until(async () => {
-    const r = (await b.remotes()).find((p) => p.name === 'Oski');
+    const r = (await b.remotes()).find((p) => p.name === A_NAME);
     return r && r.visible && Math.hypot(r.x - 2, r.z - 30) < 0.6 ? r : null;
   }, 4000);
   check('remote avatar appears where the other player is', !!placed, placed ? `at ${fmt(placed.x)}, ${fmt(placed.z)}` : 'not found');
@@ -199,14 +206,14 @@ async function main() {
   const samples = [];
   const walking = a.hold(['KeyW'], 2000);
   for (let i = 0; i < 22; i++) {
-    const r = (await b.remotes()).find((p) => p.name === 'Oski');
+    const r = (await b.remotes()).find((p) => p.name === A_NAME);
     if (r) samples.push({ z: r.z, anim: r.anim, speed: r.speed });
     await sleep(90);
   }
   await walking;
   await sleep(700);
   const finalA = (await a.state()).player;
-  const finalB = (await b.remotes()).find((p) => p.name === 'Oski');
+  const finalB = (await b.remotes()).find((p) => p.name === A_NAME);
   const travelled = samples.length ? samples[0].z - samples[samples.length - 1].z : 0;
   let largestStep = 0;
   let backwards = 0;
@@ -221,19 +228,19 @@ async function main() {
   check('remote avatar ends where the player stopped', !!finalB && Math.hypot(finalB.x - finalA.x, finalB.z - finalA.z) < 0.3, finalB ? `${fmt(Math.hypot(finalB.x - finalA.x, finalB.z - finalA.z))} m apart` : 'missing');
   check('rotation is synchronised', !!finalB && Math.abs(Math.atan2(Math.sin(finalB.yaw - finalA.yaw), Math.cos(finalB.yaw - finalA.yaw))) < 0.1);
   await sleep(1300);
-  const idle = (await b.remotes()).find((p) => p.name === 'Oski');
+  const idle = (await b.remotes()).find((p) => p.name === A_NAME);
   check('remote avatar stays visible while standing still', !!idle && idle.visible);
 
   // A rides a bike; B should see the bike state.
   await a.page.keyboard.press('KeyB');
   await a.teleport(2, 30, Math.PI);
   const riding = a.hold(['KeyW'], 1500);
-  const bikeSeen = await until(async () => (await b.remotes()).find((p) => p.name === 'Oski' && p.anim === 4), 3000);
+  const bikeSeen = await until(async () => (await b.remotes()).find((p) => p.name === A_NAME && p.anim === 4), 3000);
   await riding;
   check('other players see the rider on a bike', !!bikeSeen);
   await b.shot('05b-remote-bike');
   await a.page.keyboard.press('KeyB');
-  const walkingAgain = await until(async () => (await b.remotes()).find((p) => p.name === 'Oski' && p.anim !== 4), 3000);
+  const walkingAgain = await until(async () => (await b.remotes()).find((p) => p.name === A_NAME && p.anim !== 4), 3000);
   check('other players see the rider get off', !!walkingAgain);
 
   console.log('\nChat');
@@ -241,14 +248,14 @@ async function main() {
   await a.page.waitForSelector('[data-testid=chat-input]');
   await a.page.keyboard.type('Go Bears!');
   await a.page.keyboard.press('Enter');
-  const heard = await until(async () => (await b.chat()).find((l) => l.kind === 'user' && l.name === 'Oski' && l.text === 'Go Bears!'));
+  const heard = await until(async () => (await b.chat()).find((l) => l.kind === 'user' && l.name === A_NAME && l.text === 'Go Bears!'));
   check('chat message reaches the other player', !!heard);
   check('message is shown on screen', await until(async () => /Go Bears!/.test(await b.page.locator('.chat-lines').innerText())));
   await b.page.keyboard.press('Enter');
   await b.page.waitForSelector('[data-testid=chat-input]');
   await b.page.keyboard.type('Fiat Lux');
   await b.page.keyboard.press('Enter');
-  const reply = await until(async () => (await a.chat()).find((l) => l.kind === 'user' && l.name === 'Bear Two' && l.text === 'Fiat Lux'));
+  const reply = await until(async () => (await a.chat()).find((l) => l.kind === 'user' && l.name === B_NAME && l.text === 'Fiat Lux'));
   check('reply comes back', !!reply);
   const typed = (await a.state()).player;
   await sleep(200);
@@ -283,10 +290,10 @@ async function main() {
 
   console.log('\nLeaving');
   await a.browser.close();
-  const gone = await until(async () => ((await b.roster()).length === 0 ? true : null), 6000);
+  const gone = await until(async () => ((await b.roster()).some((p) => p.name === A_NAME) ? null : true), 6000);
   check('other players see a player leave', !!gone);
-  check('player counter drops back to 1', await until(async () => /1 online/i.test(await b.page.locator('[data-testid=online-count]').innerText()), 4000));
-  check('a leave notice appears in chat', (await b.chat()).some((l) => l.kind === 'system' && /Oski left/.test(l.text)));
+  check('player counter drops back by one', await until(async () => new RegExp(`\\b${BASE + 1} online`, 'i').test(await b.page.locator('[data-testid=online-count]').innerText()), 4000));
+  check('a leave notice appears in chat', (await b.chat()).some((l) => l.kind === 'system' && l.text.includes(`${A_NAME} left`)));
 
   console.log('\nHealth');
   const perf = (await b.state()).perf;

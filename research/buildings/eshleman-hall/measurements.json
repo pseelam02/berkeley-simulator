@@ -109,6 +109,27 @@
       "unit": "use",
       "source_url": "https://www.berkeley.edu/map/eshleman-hall/",
       "quote": "Located here: ASUC Student Union, Public Service Center, Graduate Assembly, bridges Multicultural Resource Center, LEAD Center, Queer Alliance and Resource Center"
+    },
+    {
+      "what": "Roof level",
+      "value": "+17.0 to +19.2 (19.9-22.0 m above Lower Sproul); low point x -103, rising 2.2 m to the east end at x -70",
+      "unit": "m game y",
+      "source_url": "USGS 3DEP CA_AlamedaCounty_2021_B21 LiDAR, scripts/.cache/rasters/campus_05m.npz (0.5 m), game y = value - 82.62",
+      "method": "dsm grid (m5) (scripts in research/buildings/lower-sproul-plaza/lidar/)"
+    },
+    {
+      "what": "Bridge roof and plan",
+      "value": "roof +5.78 with +6.0 upstands; x -68.8..-50.8, z 139.0..143.3 (4.3 m wide)",
+      "unit": "m",
+      "source_url": "USGS 3DEP CA_AlamedaCounty_2021_B21 LiDAR, scripts/.cache/rasters/campus_05m.npz (0.5 m), game y = value - 82.62",
+      "method": "dsm lines z 141.3, x -65, x -55 (m4) (scripts in research/buildings/lower-sproul-plaza/lidar/)"
+    },
+    {
+      "what": "Passage floor under the bridge",
+      "value": "-2.85 at z 143 to -2.20 at z 154",
+      "unit": "m game y",
+      "source_url": "USGS 3DEP CA_AlamedaCounty_2021_B21 LiDAR, scripts/.cache/rasters/campus_05m.npz (0.5 m), game y = value - 82.62",
+      "method": "dtm line x -65 (m4) (scripts in research/buildings/lower-sproul-plaza/lidar/)"
     }
   ],
   "estimated": [
@@ -140,7 +161,7 @@
       "what": "Overall height above Lower Sproul Plaza",
       "value": "21-24",
       "unit": "m (low confidence)",
-      "basis": "Five storeys at typical 4.2-4.5 m floor-to-floor plus a taller top floor; in image 03 the roof appears no higher than the Student Union's roof slab (estimated 25 m above Lower Sproul)"
+      "basis": "Five storeys at typical 4.2-4.5 m floor-to-floor plus a taller top floor; in image 03 the roof appears no higher than the Student Union's roof slab (estimated 25 m above Lower Sproul). Superseded 2026-12-12 by the LiDAR roof level: 19.9-22.0 m."
     },
     {
       "what": "Glass boxes on the north face",
@@ -159,6 +180,24 @@
       "value": 5,
       "unit": "storeys",
       "basis": "Counted on image 01: glazed plaza level plus four upper levels, the top one taller"
+    },
+    {
+      "what": "Floor levels",
+      "value": "L1 -2.85, L2 +0.95, L3 +4.95, L4 +8.95, L5 +12.95",
+      "unit": "m game y",
+      "basis": "~4.0 m storeys between the plaza and the roof; L2 matches the bridge and the Union's second floor"
+    },
+    {
+      "what": "Bridge deck level and clearance",
+      "value": "deck +0.95 +/-0.3; soffit ~+0.35; 3.2 m headroom",
+      "unit": "m",
+      "basis": "no LiDAR return under the bridge"
+    },
+    {
+      "what": "Glass boxes",
+      "value": "G1 x -97..-69 at L5; G2 x -106..-86 at L3-L4; G3 x -124..-108 at L4-L5; 1.5 m panes",
+      "unit": "m",
+      "basis": "image 01, +/-2 m"
     }
   ],
   "known_unknowns": [
@@ -172,5 +211,6 @@
     "Where the basement parking entrance is.",
     "Year the old building was finished: Wikipedia says built 1965; PCAD's summary of the student centre lists its 'Office Building' as 1963 (https://pcad.lib.washington.edu/building/23220)."
   ],
-  "last_updated": "2026-12-06"
+  "last_updated": "2026-12-12",
+  "see_also": "research/buildings/lower-sproul-plaza/BUILD_SPEC.md"
 }

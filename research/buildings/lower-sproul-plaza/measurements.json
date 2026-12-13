@@ -109,6 +109,69 @@
       "unit": "feet",
       "source_url": "https://en.wikipedia.org/wiki/Sproul_Plaza",
       "quote": "The Chávez Student Center combined forces with artist-activist Emmy Lou Packard to create the 85-foot long, 5-foot high, Modernist, bas-relief mural in the center of the Plaza."
+    },
+    {
+      "what": "Upper Sproul level at the head of the stairs",
+      "value": "+0.64 to +0.70",
+      "unit": "m game y",
+      "source_url": "USGS 3DEP CA_AlamedaCounty_2021_B21 LiDAR, scripts/.cache/rasters/campus_05m.npz (0.5 m), game y = value - 82.62",
+      "method": "dsm_last/dtm x -24..-20, z 67-82 (m6, m7) (scripts in research/buildings/lower-sproul-plaza/lidar/)"
+    },
+    {
+      "what": "Lower Sproul main floor",
+      "value": "-2.75 to -2.95 (mean -2.85)",
+      "unit": "m game y",
+      "source_url": "USGS 3DEP CA_AlamedaCounty_2021_B21 LiDAR, scripts/.cache/rasters/campus_05m.npz (0.5 m), game y = value - 82.62",
+      "method": "dtm/dsm_last samples (m3) (scripts in research/buildings/lower-sproul-plaza/lidar/)"
+    },
+    {
+      "what": "Level difference Upper to Lower Sproul",
+      "value": "3.45-3.55",
+      "unit": "m",
+      "source_url": "USGS 3DEP CA_AlamedaCounty_2021_B21 LiDAR, scripts/.cache/rasters/campus_05m.npz (0.5 m), game y = value - 82.62",
+      "method": "difference of the two above; Wikipedia's 3.7 m is rounded (scripts in research/buildings/lower-sproul-plaza/lidar/)"
+    },
+    {
+      "what": "North stair along the Chavez wall (z 66.6-69.4)",
+      "value": "3 flights: 3 + 12 + 6 = 21 risers; landings +0.18 (x -24.6..-28.7) and -1.66 (x -32.3..-36.6); top +0.64, foot -2.61",
+      "unit": "risers / m",
+      "source_url": "USGS 3DEP CA_AlamedaCounty_2021_B21 LiDAR, scripts/.cache/rasters/campus_05m.npz (0.5 m), game y = value - 82.62",
+      "method": "dsm_last lines z 67.5, 68.5 (m6) (scripts in research/buildings/lower-sproul-plaza/lidar/)"
+    },
+    {
+      "what": "Cross stair, OSM w26379541 (z 79.0-82.0, 3.0 m wide)",
+      "value": "4 flights: 8 + 3 + 9 + 3 = 23 risers of ~0.151; landings -0.49, -0.97, -2.33; top +0.69 (x -25.8), foot -2.78 (x -38.8)",
+      "unit": "risers / m",
+      "source_url": "USGS 3DEP CA_AlamedaCounty_2021_B21 LiDAR, scripts/.cache/rasters/campus_05m.npz (0.5 m), game y = value - 82.62",
+      "method": "dsm_last lines z 79-82 (m7) (scripts in research/buildings/lower-sproul-plaza/lidar/)"
+    },
+    {
+      "what": "Switch-back ramp levels",
+      "value": "R1 +0.18 to +0.75; R2 +0.18 to turn -0.71 (z 86.8) to -1.65; R3 -1.60 to -2.48",
+      "unit": "m game y",
+      "source_url": "USGS 3DEP CA_AlamedaCounty_2021_B21 LiDAR, scripts/.cache/rasters/campus_05m.npz (0.5 m), game y = value - 82.62",
+      "method": "dsm_last z-lines x -26.5, -30, -36.5 (m7) (scripts in research/buildings/lower-sproul-plaza/lidar/)"
+    },
+    {
+      "what": "Golden Bear column",
+      "value": "centre (-92.3, 88.0); base 3.0 x 3.0 m, +0.35 m; cap top 5.35 m and bear top 6.65 m above the floor",
+      "unit": "m",
+      "source_url": "USGS 3DEP CA_AlamedaCounty_2021_B21 LiDAR, scripts/.cache/rasters/campus_05m.npz (0.5 m), game y = value - 82.62",
+      "method": "dsm grid (m4) (scripts in research/buildings/lower-sproul-plaza/lidar/)"
+    },
+    {
+      "what": "North-row planters N1-N3 heights",
+      "value": "0.71 / 0.69-0.99 / 1.00",
+      "unit": "m above the floor",
+      "source_url": "USGS 3DEP CA_AlamedaCounty_2021_B21 LiDAR, scripts/.cache/rasters/campus_05m.npz (0.5 m), game y = value - 82.62",
+      "method": "dsm_last - dtm components (m8) (scripts in research/buildings/lower-sproul-plaza/lidar/)"
+    },
+    {
+      "what": "Passage stair to Bancroft (x -58..-50)",
+      "value": "-2.98 to -2.02 over z 153.5-157.5, 6 risers",
+      "unit": "m",
+      "source_url": "USGS 3DEP CA_AlamedaCounty_2021_B21 LiDAR, scripts/.cache/rasters/campus_05m.npz (0.5 m), game y = value - 82.62",
+      "method": "dtm line x -55 (m4) (scripts in research/buildings/lower-sproul-plaza/lidar/)"
     }
   ],
   "estimated": [
@@ -165,6 +228,30 @@
       "value": "at least 3",
       "unit": "runs",
       "basis": "Image 02"
+    },
+    {
+      "what": "Stair tread depths",
+      "value": "0.32-0.36",
+      "unit": "m",
+      "basis": "measured run / (risers - 1); LiDAR 0.5 m cells"
+    },
+    {
+      "what": "Ramp run widths",
+      "value": "1.8",
+      "unit": "m",
+      "basis": "OSM centreline spacing and LiDAR strip widths"
+    },
+    {
+      "what": "Paving bands",
+      "value": "N-S bands 0.6-3.0 m wide; #C9C7C1 / #A8A6A0 / #B79E6B",
+      "unit": "m",
+      "basis": "eshleman-hall image 01"
+    },
+    {
+      "what": "Golden Bear base steps / shaft / cap",
+      "value": "2 steps of 0.17 m; shaft 0.9 m square; cap 1.5 m square",
+      "unit": "m",
+      "basis": "image 06 proportions fitted to the LiDAR totals"
     }
   ],
   "known_unknowns": [
@@ -178,5 +265,6 @@
     "Location and present state of the Emmy Lou Packard relief mural; Wikipedia places it 'in the center of the Plaza'.",
     "Any changes after September 2024 (date of the newest photograph used)."
   ],
-  "last_updated": "2026-12-06"
+  "last_updated": "2026-12-12",
+  "see_also": "research/buildings/lower-sproul-plaza/BUILD_SPEC.md"
 }

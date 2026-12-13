@@ -4,8 +4,13 @@ Reads the 0.5 m LiDAR rasters (scripts/.cache/rasters/campus_05m.npz, made by
 scripts/process-elevation/rasterize_lidar.py) and the campus data, and writes
 research/accuracy/truth.json:
 
-  buildings   for every building, up to 8 interior roof points with the LiDAR
-              roof height (last-return surface, so trees over roofs are ignored)
+  buildings   for every building, interior roof points on a 2 m grid (at most
+              ROOF_CAP, evenly thinned) with the LiDAR roof height (last-return
+              surface, so trees over roofs are ignored). A grid, not a few
+              random points, so the scoreboard sees the roof's shape (RMS),
+              not just its typical height
+  ground      also includes points every 4 m along footpaths and pedestrian
+              ways, where players actually walk
   ground      walkable ground points (paths, plazas, lawns: no building, no
               canopy) with the bare-earth height
   footprints  for every building, the share of its footprint that the LiDAR
@@ -30,6 +35,9 @@ TERRAIN = ROOT / "src/game/world/data/terrain.json"
 OUT = ROOT / "research/accuracy/truth.json"
 
 rng = np.random.default_rng(1868)  # fixed seed: the same samples every run
+ROOF_STEP = 2.0  # metres between roof samples
+ROOF_CAP = 64  # most roof samples per building (keeps the in-game raycast quick)
+WALK_KINDS = {"footway", "pedestrian", "path", "cycleway", "living_street", "service"}
 
 
 def main() -> None:
@@ -71,18 +79,19 @@ def main() -> None:
         minx, minz, maxx, maxz = inner.bounds
         p = prep(inner)
         pts = []
-        tries = 0
-        while len(pts) < 8 and tries < 400:
-            tries += 1
-            x, z = rng.uniform(minx, maxx), rng.uniform(minz, maxz)
-            if not p.contains(Point(x, z)):
-                continue
-            first, last = at(dsm, x, z), at(dsm_last, x, z)
-            if first is None or last is None or not np.isfinite(first) or not np.isfinite(last):
-                continue
-            if first - last > 1.0:  # foliage over the roof: the laser did not see the roof cleanly
-                continue
-            pts.append([round(x, 2), round(z, 2), round(last - datum, 2)])
+        for x in np.arange(minx + ROOF_STEP / 2, maxx, ROOF_STEP):
+            for z in np.arange(minz + ROOF_STEP / 2, maxz, ROOF_STEP):
+                if not p.contains(Point(x, z)):
+                    continue
+                first, last = at(dsm, x, z), at(dsm_last, x, z)
+                if first is None or last is None or not np.isfinite(first) or not np.isfinite(last):
+                    continue
+                if first - last > 1.0:  # foliage over the roof: the laser did not see the roof cleanly
+                    continue
+                pts.append([round(float(x), 2), round(float(z), 2), round(last - datum, 2)])
+        if len(pts) > ROOF_CAP:
+            keep = np.sort(rng.choice(len(pts), ROOF_CAP, replace=False))
+            pts = [pts[i] for i in keep]
         if pts:
             out["buildings"].append({"id": b["id"], "name": b.get("name"), "pts": pts})
 
@@ -122,6 +131,25 @@ def main() -> None:
         if built.contains(Point(x, z)):
             continue
         out["ground"].append([round(x, 2), round(z, 2), round(g - datum, 2)])
+
+    # Ground where players walk: every 4 m along footpaths, skipping covered or built points.
+    walk = 0
+    for path in campus["paths"]:
+        if path.get("kind") not in WALK_KINDS:
+            continue
+        pts = path["pts"]
+        for (ax, az), (bx, bz) in zip(pts, pts[1:]):
+            n = max(1, int(np.hypot(bx - ax, bz - az) / 4.0))
+            for i in range(n):
+                x, z = ax + (bx - ax) * i / n, az + (bz - az) * i / n
+                g, first = at(dtm, x, z), at(dsm, x, z)
+                if g is None or first is None or not np.isfinite(g) or not np.isfinite(first):
+                    continue
+                if first - g > 0.4 or built.contains(Point(x, z)):
+                    continue
+                out["ground"].append([round(x, 2), round(z, 2), round(g - datum, 2), 1])  # 1: on a footpath
+                walk += 1
+    print(f"  {walk} ground points along footpaths")
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(out))
