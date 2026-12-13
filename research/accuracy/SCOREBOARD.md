@@ -1,69 +1,96 @@
 # Accuracy scoreboard
 
-Measured 2026-12-13T00:04:59.729Z against http://localhost:5173 by `npm run accuracy`. Ground truth: USGS 3DEP 2021 LiDAR (0.5 m), see `scripts/accuracy/truth.py`.
+Measured 2026-12-13T00:36:00.557Z against http://localhost:5173 by `npm run accuracy`. Ground truth: USGS 3DEP 2021 LiDAR (0.5 m), see `scripts/accuracy/truth.py`.
 
 | Metric | Value |
 |---|---|
-| Roof height, median building error | 0.11 m |
-| Roof height, 95th percentile building error | 1.49 m |
-| Buildings within 0.5 m / 1 m | 81% / 92% |
-| Roof sample points with nothing drawn | 12 of 4485 |
-| Walkable ground, median error | 0.04 m |
-| Walkable ground, 95th percentile error | 0.37 m |
-| Ground points within 0.15 m | 83% |
+| Roof height, median building error | 0.07 m |
+| Roof height, 95th percentile building error | 1.35 m |
+| Buildings within 0.5 m / 1 m | 84% / 92% |
+| Roof shape (RMS over the roof), median / 95th percentile building | 0.82 m / 3.41 m |
+| Roof sample points with nothing drawn | 82 of 24876 |
+| Walkable ground, median error | 0.05 m |
+| Walkable ground, 95th percentile error | 0.31 m |
+| Ground points within 0.15 m | 86% |
+| Footpaths, 95th percentile error / within 0.15 m | 0.27 m / 88% |
 | Footprints the LiDAR shows as built (median share) | 99% |
 | Footprints likely misplaced or demolished (<50% raised) | 18 |
-| Photo match, mean score (0–1, higher is closer) | 0.67 |
+| Photo match, mean score (0–1, higher is closer) | 0.669 |
 
 ## Worst roofs (model minus LiDAR, median per building)
 
 | Building | Error |
 |---|---|
-| Doc Hudson Field House | -6.62 m |
+| Doc Hudson Field House | -7.96 m |
 | w470796262 | -6.01 m |
-| Earl F. Cheit Hall | -5.24 m |
-| w309025792 | +4.43 m |
-| Anchor House | +4.38 m |
-| w431330556 | -3.75 m |
-| w315996252 | -3.6 m |
-| Berkeley Art Museum - Pacific Film Archive | -3.29 m |
-| w431330555 | -3.29 m |
-| w431122982 | -3.1 m |
-| w473598407 | -3.06 m |
-| Hesse Hall | +2.96 m |
-| The Standard | -2.81 m |
-| Campbell Hall | +2.79 m |
-| Student Services Building | -2.6 m |
-| Morrison Hall | -2.53 m |
-| Ida Louise Jackson Graduate House | -2.33 m |
-| Haviland Hall | -2.32 m |
-| Gerson Bakar Faculty Building | -2.22 m |
-| South Gate Apartments | +2.11 m |
+| Earl F. Cheit Hall | -5.12 m |
+| w309025792 | +4.41 m |
+| w431330556 | -3.68 m |
+| The Standard | -3.56 m |
+| Hesse Hall | +3.14 m |
+| w473598407 | -3.04 m |
+| International House | -2.75 m |
+| Morrison Hall | -2.63 m |
+| w315996252 | -2.58 m |
+| Stadium Place | -2.43 m |
+| Gerson Bakar Faculty Building | -2.42 m |
+| Student Services Building | -2.23 m |
+| w473598460 | -2.12 m |
+| w826209414 | -2.08 m |
+| w826209416 | -2.06 m |
+| w431330555 | -2.02 m |
+| w826209378 | -1.97 m |
+| Ida Louise Jackson Graduate House | -1.91 m |
+
+## Worst roof shapes (RMS of model minus LiDAR over the roof)
+
+| Building | RMS | Median |
+|---|---|---|
+| Residence Inn by Marriott Berkeley | 19.21 m | -0.61 m |
+| Anchor House | 10.37 m | +0.59 m |
+| Acheson Commons Walnut Building | 8.34 m | -1.44 m |
+| w431122964 | 7.98 m | -1.08 m |
+| Doc Hudson Field House | 7.56 m | -7.96 m |
+| w470796262 | 6.48 m | -6.01 m |
+| w1410826283 | 6.09 m | 0 m |
+| w826209275 | 6.07 m | -0.33 m |
+| r1734979 | 5.87 m | +1.25 m |
+| w431122982 | 5.03 m | -0.12 m |
+| International House | 5 m | -2.75 m |
+| Earl F. Cheit Hall | 4.78 m | -5.12 m |
+| Foothill Hillside 5 | 4.74 m | +0.18 m |
+| The Standard | 4.53 m | -3.56 m |
+| w309025792 | 4.41 m | +4.41 m |
+| The Metropolitan | 4.34 m | +0.15 m |
+| w124123320 | 4.26 m | +0.07 m |
+| Minor Hall Addition | 4.21 m | 0 m |
+| w826209373 | 4.08 m | -0.07 m |
+| Simon Hall | 4.06 m | +0.01 m |
 
 ## Worst ground points
 
 | x, z | Error |
 |---|---|
-| 655.4, 12.62 | +4.78 m |
-| 19.25, -388.59 | +4.65 m |
-| 655.49, -339.7 | +3.27 m |
-| 679.82, -322.17 | +3.15 m |
-| 705.17, -307.54 | +2.64 m |
-| 654.35, -334.47 | +2.52 m |
-| 664.47, -581.54 | -2.23 m |
-| -575.09, -470.59 | +2.14 m |
-| 848.27, -627.81 | -2 m |
-| 670.01, 96.59 | +1.94 m |
-| 645.89, -343.72 | +1.94 m |
-| 35.65, 68.01 | +1.76 m |
-| 647.53, -599.76 | +1.76 m |
-| 847.95, -628.72 | -1.71 m |
-| 665.2, -576.34 | -1.68 m |
-| 676.08, 102.66 | +1.62 m |
-| 853.15, -622.93 | -1.57 m |
-| 520.27, -264.87 | +1.53 m |
-| 657.33, 71.95 | -1.52 m |
-| 663.21, -329.49 | +1.47 m |
+| 655.46, 13.78 | +4.81 m |
+| 296.15, -475.17 | +4.68 m |
+| 296.93, -470.63 | +3.78 m |
+| 294.88, -471.15 | +3.28 m |
+| 649.08, -342.68 | +2.95 m |
+| 641.39, 55.19 | +2.59 m |
+| 655.97, -582.92 | +2.57 m |
+| -438.33, -436.16 | +2.38 m |
+| 654.8, -587.27 | +2.35 m |
+| 385.12, -545.24 | +2.32 m |
+| -574.71, -471.28 | +2.23 m |
+| 486.41, -326.46 | +2.23 m |
+| 741.25, -446.87 | +2.21 m |
+| 101.58, -51.58 | +2.14 m |
+| 678.66, -572.24 | -2.06 m |
+| 670.96, -89.81 | +2.04 m |
+| 297.71, -466.09 | +1.98 m |
+| 636.81, 15.12 | +1.98 m |
+| 656.47, 84.38 | +1.94 m |
+| 658.94, 88.1 | +1.89 m |
 
 ## Footprints the LiDAR does not support
 
@@ -99,6 +126,6 @@ Measured 2026-12-13T00:04:59.729Z against http://localhost:5173 by `npm run accu
 | campanile-from-memorial-glade | 0.45 | 0.453 | 0.898 | 0 |
 | doe-from-memorial-glade | 0.659 | 0.569 | 0.927 | 0.48 |
 | wheeler-hall | 0.7 | 0.353 | 0.827 | 0.921 |
-| south-hall | 0.746 | 0.655 | 0.893 | 0.691 |
+| south-hall | 0.74 | 0.64 | 0.873 | 0.707 |
 | sproul-plaza-fountain | 0.759 | 0.416 | 0.862 | 1 |
 | bancroft-library | 0.688 | 0.513 | 0.903 | 0.646 |

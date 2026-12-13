@@ -1,243 +1,410 @@
 {
- "measuredAt": "2026-12-13T00:04:59.729Z",
+ "measuredAt": "2026-12-13T00:36:00.557Z",
  "url": "http://localhost:5173",
- "seconds": 22,
+ "seconds": 75,
  "roofs": {
-  "buildings": 561,
-  "points": 4485,
-  "notDrawn": 12,
-  "medianAbsErrorM": 0.11,
-  "p95AbsErrorM": 1.49,
-  "within05m": 0.81,
+  "buildings": 557,
+  "points": 24876,
+  "notDrawn": 82,
+  "medianAbsErrorM": 0.07,
+  "p95AbsErrorM": 1.35,
+  "within05m": 0.84,
   "within1m": 0.92,
+  "rmsMedianM": 0.82,
+  "rmsP95M": 3.41,
   "worst": [
    {
     "id": "w311941949",
     "name": "Doc Hudson Field House",
-    "median": -6.62,
-    "n": 8
+    "median": -7.96,
+    "rms": 7.56,
+    "n": 7
    },
    {
     "id": "w470796262",
     "name": null,
     "median": -6.01,
-    "n": 8
+    "rms": 6.48,
+    "n": 64
    },
    {
     "id": "w1371942534",
     "name": "Earl F. Cheit Hall",
-    "median": -5.24,
-    "n": 8
+    "median": -5.12,
+    "rms": 4.78,
+    "n": 64
    },
    {
     "id": "w309025792",
     "name": null,
-    "median": 4.43,
-    "n": 8
-   },
-   {
-    "id": "w1024370045",
-    "name": "Anchor House",
-    "median": 4.38,
-    "n": 8
+    "median": 4.41,
+    "rms": 4.41,
+    "n": 25
    },
    {
     "id": "w431330556",
     "name": null,
-    "median": -3.75,
-    "n": 8
+    "median": -3.68,
+    "rms": 3.67,
+    "n": 5
+   },
+   {
+    "id": "w431330069",
+    "name": "The Standard",
+    "median": -3.56,
+    "rms": 4.53,
+    "n": 64
+   },
+   {
+    "id": "w24025438",
+    "name": "Hesse Hall",
+    "median": 3.14,
+    "rms": 3.28,
+    "n": 64
+   },
+   {
+    "id": "w473598407",
+    "name": null,
+    "median": -3.04,
+    "rms": 3.13,
+    "n": 9
+   },
+   {
+    "id": "r945393",
+    "name": "International House",
+    "median": -2.75,
+    "rms": 5,
+    "n": 64
+   },
+   {
+    "id": "w24024670",
+    "name": "Morrison Hall",
+    "median": -2.63,
+    "rms": 3.18,
+    "n": 64
    },
    {
     "id": "w315996252",
     "name": null,
-    "median": -3.6,
-    "n": 8
+    "median": -2.58,
+    "rms": 3.35,
+    "n": 20
    },
    {
-    "id": "w396383943",
-    "name": "Berkeley Art Museum - Pacific Film Archive",
-    "median": -3.29,
+    "id": "w43155322",
+    "name": "Stadium Place",
+    "median": -2.43,
+    "rms": 2.56,
+    "n": 64
+   },
+   {
+    "id": "w32224854",
+    "name": "Gerson Bakar Faculty Building",
+    "median": -2.42,
+    "rms": 2.51,
+    "n": 64
+   },
+   {
+    "id": "w32224838",
+    "name": "Student Services Building",
+    "median": -2.23,
+    "rms": 3.57,
+    "n": 64
+   },
+   {
+    "id": "w473598460",
+    "name": null,
+    "median": -2.12,
+    "rms": 2.18,
+    "n": 21
+   },
+   {
+    "id": "w826209414",
+    "name": null,
+    "median": -2.08,
+    "rms": 1.93,
+    "n": 9
+   },
+   {
+    "id": "w826209416",
+    "name": null,
+    "median": -2.06,
+    "rms": 1.98,
     "n": 8
    },
    {
     "id": "w431330555",
     "name": null,
-    "median": -3.29,
-    "n": 8
+    "median": -2.02,
+    "rms": 2.51,
+    "n": 64
    },
    {
-    "id": "w431122982",
+    "id": "w826209378",
     "name": null,
-    "median": -3.1,
-    "n": 8
-   },
-   {
-    "id": "w473598407",
-    "name": null,
-    "median": -3.06,
-    "n": 8
-   },
-   {
-    "id": "w24025438",
-    "name": "Hesse Hall",
-    "median": 2.96,
-    "n": 8
-   },
-   {
-    "id": "w431330069",
-    "name": "The Standard",
-    "median": -2.81,
-    "n": 8
-   },
-   {
-    "id": "w24024499",
-    "name": "Campbell Hall",
-    "median": 2.79,
-    "n": 8
-   },
-   {
-    "id": "w32224838",
-    "name": "Student Services Building",
-    "median": -2.6,
-    "n": 8
-   },
-   {
-    "id": "w24024670",
-    "name": "Morrison Hall",
-    "median": -2.53,
-    "n": 8
+    "median": -1.97,
+    "rms": 1.91,
+    "n": 7
    },
    {
     "id": "w109193724",
     "name": "Ida Louise Jackson Graduate House",
-    "median": -2.33,
-    "n": 8
+    "median": -1.91,
+    "rms": 2.39,
+    "n": 64
+   }
+  ],
+  "worstShape": [
+   {
+    "id": "w1009168349",
+    "name": "Residence Inn by Marriott Berkeley",
+    "median": -0.61,
+    "rms": 19.21,
+    "n": 64
    },
    {
-    "id": "w24025038",
-    "name": "Haviland Hall",
-    "median": -2.32,
-    "n": 8
+    "id": "w1024370045",
+    "name": "Anchor House",
+    "median": 0.59,
+    "rms": 10.37,
+    "n": 64
    },
    {
-    "id": "w32224854",
-    "name": "Gerson Bakar Faculty Building",
-    "median": -2.22,
-    "n": 8
+    "id": "w1009175701",
+    "name": "Acheson Commons Walnut Building",
+    "median": -1.44,
+    "rms": 8.34,
+    "n": 64
    },
    {
-    "id": "w410353252",
-    "name": "South Gate Apartments",
-    "median": 2.11,
-    "n": 8
+    "id": "w431122964",
+    "name": null,
+    "median": -1.08,
+    "rms": 7.98,
+    "n": 5
+   },
+   {
+    "id": "w311941949",
+    "name": "Doc Hudson Field House",
+    "median": -7.96,
+    "rms": 7.56,
+    "n": 7
+   },
+   {
+    "id": "w470796262",
+    "name": null,
+    "median": -6.01,
+    "rms": 6.48,
+    "n": 64
+   },
+   {
+    "id": "w1410826283",
+    "name": null,
+    "median": 0,
+    "rms": 6.09,
+    "n": 64
+   },
+   {
+    "id": "w826209275",
+    "name": null,
+    "median": -0.33,
+    "rms": 6.07,
+    "n": 16
+   },
+   {
+    "id": "r1734979",
+    "name": null,
+    "median": 1.25,
+    "rms": 5.87,
+    "n": 64
+   },
+   {
+    "id": "w431122982",
+    "name": null,
+    "median": -0.12,
+    "rms": 5.03,
+    "n": 5
+   },
+   {
+    "id": "r945393",
+    "name": "International House",
+    "median": -2.75,
+    "rms": 5,
+    "n": 64
+   },
+   {
+    "id": "w1371942534",
+    "name": "Earl F. Cheit Hall",
+    "median": -5.12,
+    "rms": 4.78,
+    "n": 64
+   },
+   {
+    "id": "w35894521",
+    "name": "Foothill Hillside 5",
+    "median": 0.18,
+    "rms": 4.74,
+    "n": 36
+   },
+   {
+    "id": "w431330069",
+    "name": "The Standard",
+    "median": -3.56,
+    "rms": 4.53,
+    "n": 64
+   },
+   {
+    "id": "w309025792",
+    "name": null,
+    "median": 4.41,
+    "rms": 4.41,
+    "n": 25
+   },
+   {
+    "id": "w672628675",
+    "name": "The Metropolitan",
+    "median": 0.15,
+    "rms": 4.34,
+    "n": 64
+   },
+   {
+    "id": "w124123320",
+    "name": null,
+    "median": 0.07,
+    "rms": 4.26,
+    "n": 58
+   },
+   {
+    "id": "r14526854",
+    "name": "Minor Hall Addition",
+    "median": 0,
+    "rms": 4.21,
+    "n": 64
+   },
+   {
+    "id": "w826209373",
+    "name": null,
+    "median": -0.07,
+    "rms": 4.08,
+    "n": 7
+   },
+   {
+    "id": "w27293997",
+    "name": "Simon Hall",
+    "median": 0.01,
+    "rms": 4.06,
+    "n": 64
    }
   ]
  },
  "ground": {
-  "points": 4000,
-  "medianAbsErrorM": 0.04,
-  "p95AbsErrorM": 0.37,
-  "within015m": 0.83,
+  "points": 12874,
+  "medianAbsErrorM": 0.05,
+  "p95AbsErrorM": 0.31,
+  "within015m": 0.86,
+  "pathPoints": 8874,
+  "pathP95AbsErrorM": 0.27,
+  "pathWithin015m": 0.88,
   "worst": [
    {
-    "x": 655.4,
-    "z": 12.62,
-    "err": 4.78
+    "x": 655.46,
+    "z": 13.78,
+    "err": 4.81
    },
    {
-    "x": 19.25,
-    "z": -388.59,
-    "err": 4.65
+    "x": 296.15,
+    "z": -475.17,
+    "err": 4.68
    },
    {
-    "x": 655.49,
-    "z": -339.7,
-    "err": 3.27
+    "x": 296.93,
+    "z": -470.63,
+    "err": 3.78
    },
    {
-    "x": 679.82,
-    "z": -322.17,
-    "err": 3.15
+    "x": 294.88,
+    "z": -471.15,
+    "err": 3.28
    },
    {
-    "x": 705.17,
-    "z": -307.54,
-    "err": 2.64
+    "x": 649.08,
+    "z": -342.68,
+    "err": 2.95
    },
    {
-    "x": 654.35,
-    "z": -334.47,
-    "err": 2.52
+    "x": 641.39,
+    "z": 55.19,
+    "err": 2.59
    },
    {
-    "x": 664.47,
-    "z": -581.54,
-    "err": -2.23
+    "x": 655.97,
+    "z": -582.92,
+    "err": 2.57
    },
    {
-    "x": -575.09,
-    "z": -470.59,
+    "x": -438.33,
+    "z": -436.16,
+    "err": 2.38
+   },
+   {
+    "x": 654.8,
+    "z": -587.27,
+    "err": 2.35
+   },
+   {
+    "x": 385.12,
+    "z": -545.24,
+    "err": 2.32
+   },
+   {
+    "x": -574.71,
+    "z": -471.28,
+    "err": 2.23
+   },
+   {
+    "x": 486.41,
+    "z": -326.46,
+    "err": 2.23
+   },
+   {
+    "x": 741.25,
+    "z": -446.87,
+    "err": 2.21
+   },
+   {
+    "x": 101.58,
+    "z": -51.58,
     "err": 2.14
    },
    {
-    "x": 848.27,
-    "z": -627.81,
-    "err": -2
+    "x": 678.66,
+    "z": -572.24,
+    "err": -2.06
    },
    {
-    "x": 670.01,
-    "z": 96.59,
+    "x": 670.96,
+    "z": -89.81,
+    "err": 2.04
+   },
+   {
+    "x": 297.71,
+    "z": -466.09,
+    "err": 1.98
+   },
+   {
+    "x": 636.81,
+    "z": 15.12,
+    "err": 1.98
+   },
+   {
+    "x": 656.47,
+    "z": 84.38,
     "err": 1.94
    },
    {
-    "x": 645.89,
-    "z": -343.72,
-    "err": 1.94
-   },
-   {
-    "x": 35.65,
-    "z": 68.01,
-    "err": 1.76
-   },
-   {
-    "x": 647.53,
-    "z": -599.76,
-    "err": 1.76
-   },
-   {
-    "x": 847.95,
-    "z": -628.72,
-    "err": -1.71
-   },
-   {
-    "x": 665.2,
-    "z": -576.34,
-    "err": -1.68
-   },
-   {
-    "x": 676.08,
-    "z": 102.66,
-    "err": 1.62
-   },
-   {
-    "x": 853.15,
-    "z": -622.93,
-    "err": -1.57
-   },
-   {
-    "x": 520.27,
-    "z": -264.87,
-    "err": 1.53
-   },
-   {
-    "x": 657.33,
-    "z": 71.95,
-    "err": -1.52
-   },
-   {
-    "x": 663.21,
-    "z": -329.49,
-    "err": 1.47
+    "x": 658.94,
+    "z": 88.1,
+    "err": 1.89
    }
   ]
  },
@@ -392,10 +559,10 @@
    },
    {
     "id": "south-hall",
-    "colour": 0.655,
-    "edges": 0.893,
-    "skyline": 0.691,
-    "score": 0.746
+    "colour": 0.64,
+    "edges": 0.873,
+    "skyline": 0.707,
+    "score": 0.74
    },
    {
     "id": "sproul-plaza-fountain",
@@ -412,6 +579,6 @@
     "score": 0.688
    }
   ],
-  "meanScore": 0.67
+  "meanScore": 0.669
  }
 }

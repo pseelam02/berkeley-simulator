@@ -34,7 +34,8 @@
     "accuracy": "node scripts/accuracy/measure.mjs",
     "accuracy:truth": "scripts/.cache/venv/bin/python scripts/accuracy/truth.py",
     "accuracy:photo": "scripts/.cache/venv/bin/python scripts/accuracy/photo_match.py",
-    "test:places": "node tests/e2e/places.e2e.mjs"
+    "test:places": "node tests/e2e/places.e2e.mjs",
+    "accuracy:compare": "node scripts/accuracy/compare.mjs"
   },
   "dependencies": {
     "@fontsource/barlow-condensed": "^5.3.1",

@@ -65,18 +65,22 @@ roofPts.forEach(({ b, p }, i) => {
   if (!perBuilding.has(b.id)) perBuilding.set(b.id, { id: b.id, name: b.name, errs: [] });
   perBuilding.get(b.id).errs.push(h - p[2]);
 });
-const buildingRows = [...perBuilding.values()].map((r) => ({ id: r.id, name: r.name, median: quantile(r.errs, 0.5), n: r.errs.length }));
+const rms = (errs) => Math.sqrt(errs.reduce((a, e) => a + e * e, 0) / errs.length);
+const buildingRows = [...perBuilding.values()].map((r) => ({ id: r.id, name: r.name, median: quantile(r.errs, 0.5), rms: rms(r.errs), n: r.errs.length }));
+const rmsAll = buildingRows.map((r) => r.rms);
 const absMed = buildingRows.map((r) => Math.abs(r.median));
 
 // Ground
 const groundHits = await cast(truth.ground, groundGroups);
 const gErr = [];
+const pathErr = [];
 const groundWorst = [];
 truth.ground.forEach((p, i) => {
   const h = groundHits[i];
   if (h === null) return;
   const e = h - p[2];
   gErr.push(Math.abs(e));
+  if (p[3] === 1) pathErr.push(Math.abs(e));
   if (Math.abs(e) > 0.5) groundWorst.push({ x: p[0], z: p[1], err: r2(e) });
 });
 groundWorst.sort((a, b) => Math.abs(b.err) - Math.abs(a.err));
@@ -99,13 +103,19 @@ const board = {
     p95AbsErrorM: r2(quantile(absMed, 0.95)),
     within05m: r2(absMed.filter((e) => e <= 0.5).length / absMed.length),
     within1m: r2(absMed.filter((e) => e <= 1).length / absMed.length),
-    worst: buildingRows.sort((a, b) => Math.abs(b.median) - Math.abs(a.median)).slice(0, 20).map((r) => ({ ...r, median: r2(r.median) })),
+    rmsMedianM: r2(quantile(rmsAll, 0.5)),
+    rmsP95M: r2(quantile(rmsAll, 0.95)),
+    worst: [...buildingRows].sort((a, b) => Math.abs(b.median) - Math.abs(a.median)).slice(0, 20).map((r) => ({ ...r, median: r2(r.median), rms: r2(r.rms) })),
+    worstShape: [...buildingRows].sort((a, b) => b.rms - a.rms).slice(0, 20).map((r) => ({ ...r, median: r2(r.median), rms: r2(r.rms) })),
   },
   ground: {
     points: gErr.length,
     medianAbsErrorM: r2(quantile(gErr, 0.5)),
     p95AbsErrorM: r2(quantile(gErr, 0.95)),
     within015m: r2(gErr.filter((e) => e <= 0.15).length / gErr.length),
+    pathPoints: pathErr.length,
+    pathP95AbsErrorM: r2(quantile(pathErr, 0.95)),
+    pathWithin015m: r2(pathErr.filter((e) => e <= 0.15).length / (pathErr.length || 1)),
     worst: groundWorst.slice(0, 20),
   },
   footprints: {
@@ -128,10 +138,12 @@ const md = [
   `| Roof height, median building error | ${board.roofs.medianAbsErrorM} m |`,
   `| Roof height, 95th percentile building error | ${board.roofs.p95AbsErrorM} m |`,
   `| Buildings within 0.5 m / 1 m | ${Math.round(board.roofs.within05m * 100)}% / ${Math.round(board.roofs.within1m * 100)}% |`,
+  `| Roof shape (RMS over the roof), median / 95th percentile building | ${board.roofs.rmsMedianM} m / ${board.roofs.rmsP95M} m |`,
   `| Roof sample points with nothing drawn | ${board.roofs.notDrawn} of ${board.roofs.points} |`,
   `| Walkable ground, median error | ${board.ground.medianAbsErrorM} m |`,
   `| Walkable ground, 95th percentile error | ${board.ground.p95AbsErrorM} m |`,
   `| Ground points within 0.15 m | ${Math.round(board.ground.within015m * 100)}% |`,
+  `| Footpaths, 95th percentile error / within 0.15 m | ${board.ground.pathP95AbsErrorM} m / ${Math.round(board.ground.pathWithin015m * 100)}% |`,
   `| Footprints the LiDAR shows as built (median share) | ${Math.round(board.footprints.medianRaised * 100)}% |`,
   `| Footprints likely misplaced or demolished (<50% raised) | ${board.footprints.likelyWrongOrGone} |`,
   ...(photo ? [`| Photo match, mean score (0–1, higher is closer) | ${photo.meanScore} |`] : []),
@@ -141,6 +153,12 @@ const md = [
   '| Building | Error |',
   '|---|---|',
   ...board.roofs.worst.map((r) => `| ${r.name ?? r.id} | ${r.median > 0 ? '+' : ''}${r.median} m |`),
+  '',
+  '## Worst roof shapes (RMS of model minus LiDAR over the roof)',
+  '',
+  '| Building | RMS | Median |',
+  '|---|---|---|',
+  ...board.roofs.worstShape.map((r) => `| ${r.name ?? r.id} | ${r.rms} m | ${r.median > 0 ? '+' : ''}${r.median} m |`),
   '',
   '## Worst ground points',
   '',
@@ -159,6 +177,6 @@ const md = [
   '',
 ].join('\n');
 await writeFile(path.join(DIR, 'SCOREBOARD.md'), md);
-console.log(md.split('\n').slice(4, 17).join('\n'));
+console.log(md.split('\n').slice(4, 20).join('\n'));
 console.log(`\n(${board.seconds} s) -> research/accuracy/scoreboard.json, SCOREBOARD.md`);
 await browser.close();
