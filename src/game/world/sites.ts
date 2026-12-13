@@ -46,6 +46,16 @@ export const BUILDING_NAME_OVERRIDES: Record<string, string> = {
  */
 export const LANDMARK_BUILDINGS = new Set<string>([BUILDING.campanile, BUILDING.sproulHall]);
 
+/**
+ * Buildings whose generic LiDAR roof is replaced by an authored one: the generator stops the
+ * walls at `wallTop` (metres above the datum) under a flat roof with no parapet, and the
+ * landmark module draws the real roof on top.
+ */
+export const ROOF_OVERRIDES = new Map<string, { wallTop: number }>([
+  // South Hall: cornice at 24.7 (LiDAR, research/buildings/south-hall/measurements.json); SouthHall.tsx draws the mansard.
+  [BUILDING.southHall, { wallTop: 24.7 }],
+]);
+
 /** Buildings that exist in the data but should not be drawn (underground or replaced). */
 export const HIDDEN_BUILDINGS = new Set<string>([
   'r21101300', // Main Stacks: underground library beneath the lawn north of Doe

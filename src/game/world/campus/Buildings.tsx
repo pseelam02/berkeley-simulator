@@ -5,7 +5,7 @@ import { campus } from '../data/campus';
 import type { CampusBuilding, Pt } from '../data/types';
 import { clamp, distToSegment, orientedBox, pointInPolygon, ringArea, ringBounds, ringCentroid, type Bounds } from '../geo';
 import { MeshBuffer, MeshBufferSet } from '../meshBuffer';
-import { HIDDEN_BUILDINGS, LANDMARK_BUILDINGS } from '../sites';
+import { HIDDEN_BUILDINGS, LANDMARK_BUILDINGS, ROOF_OVERRIDES } from '../sites';
 import { triangulate } from '../surfaces';
 import { heightAt } from '../terrain/heightfield';
 import { AUTHORED, resolveStyle, type BuildingStyle, type ResolvedStyle } from './buildingStyles';
@@ -228,8 +228,10 @@ function addBuilding(b: CampusBuilding, rs: ResolvedStyle, buffers: MeshBufferSe
   const base = g0 - FOUNDATION;
 
   // ---- roof parts: measured, or one flat roof at a height guessed from tags ------
-  const parapetH = Math.min(style.parapet, 0.9);
-  const parts: Part[] = (b.parts?.length ? b.parts : [{ ring: b.ring, holes, top: g1 + rs.height }]).map((p) => {
+  const override = ROOF_OVERRIDES.get(b.id);
+  const parapetH = override ? 0 : Math.min(style.parapet, 0.9);
+  const measured = override ? [{ ring: b.ring, holes, top: override.wallTop }] : b.parts?.length ? b.parts : [{ ring: b.ring, holes, top: g1 + rs.height }];
+  const parts: Part[] = measured.map((p: { ring: Pt[]; holes?: Pt[][]; top: number; eave?: number; ridge?: number; pitch?: number }) => {
     const pitched = p.eave !== undefined && p.ridge !== undefined;
     const level = pitched ? p.eave! : p.top;
     return {
@@ -243,7 +245,7 @@ function addBuilding(b: CampusBuilding, rs: ResolvedStyle, buffers: MeshBufferSe
       pitch: p.pitch ?? 0,
     };
   });
-  const mainTop = b.eave !== undefined ? b.eave + (parts.some((p) => !p.pitched && Math.abs(p.level - b.eave!) < 0.3) ? parapetH : 0) : parts[0].wallTop;
+  const mainTop = override ? override.wallTop : b.eave !== undefined ? b.eave + (parts.some((p) => !p.pitched && Math.abs(p.level - b.eave!) < 0.3) ? parapetH : 0) : parts[0].wallTop;
 
   // ---- vertical layout of the facade -------------------------------------------------
   const tall = mainTop - g0;

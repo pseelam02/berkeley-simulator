@@ -24,7 +24,7 @@ Spawn on Sproul Plaza, walk through Sather Gate, north to the Campanile, on to M
 | Sproul Hall | A− | H plan, portico of four columns between piers, attic, tile roofs, three flights of steps at surveyed levels, lettering | Rear and ends plain; window sizes estimated; no aerials; the big live oaks in front are generic broadleaf trees |
 | Sather Gate and bridge | A | Four piers, basket arch, lettering, wreath and star, globes, side portals; bridge rising to the north; creek below | Ornament is drawn, not surveyed; the pier reliefs are missing |
 | Sather Road to Wheeler | B | Wheeler's south front: arcade, six columns, urns, pavilions, steps running into the slope | Heights of the front are photo estimates; east and west sides lack their recesses; Dwinelle opposite has the right colour and windows but not its entrance front |
-| South Hall | B | Brick, arched windows, stone basement, door a storey up with the double stair, chimneys, dormers, cresting | The roof is a low hip at the LiDAR pitch, not a true mansard; west side generic |
+| South Hall | B+ | Brick, arched windows, stone basement, door a storey up with the double stair; a 70° slate mansard to the LiDAR curb (28.3 m), a pale metal roof to the 30.5 m ridge, flat wing decks at 27.6 m, eight tall arched dormers a side, iron cresting on every curb, the four roof stacks where the LiDAR finds them (roof error vs LiDAR: median 2.91 m → 0.24 m) | Wing chimney breasts drawn as plain full-height pillars, not the projecting stone-trimmed pavilions; west face assumed to mirror the east (no free modern photograph) |
 | Campanile and esplanade | A | Proportions, taper, panels, slits, clocks, belfry, crown, podium, brick stair, balustrades, plane grid, 4.0 Ball | Entrance canopy is a guess at an unphotographed object; belfry levels are within about 0.5 m, not exact |
 | Bancroft Library | B− | Plain grid of tall windows, attic, tile roof, roof box | No entrance steps or door; attic windows do not follow the 3-per-2-bay rhythm |
 | Doe Library | A− | Basement storey, sixteen columns in rhythm, giant windows, lettering, tile gable with skylights and cresting, terrace, four glass pyramids, curved steps | Columns are less prominent than in life (no ambient occlusion); south block generic; no lamp standards of the real pattern; balustrades simplified |
@@ -50,7 +50,7 @@ Spawn on Sproul Plaza, walk through Sather Gate, north to the Campanile, on to M
 ## Known wrong
 
 1. **Plane trees are always in leaf.** The pollarded form (stout trunk, knuckled limbs, low flat canopy) is modelled, but the bare winter silhouette is not, and the bark is striped rather than mottled.
-2. **South Hall's roof** is not a mansard.
+2. **South Hall's wing pavilions** are plain brick pillars, not stone-trimmed projecting pavilions.
 3. **Golden Bear Café canopy, Student Union balcony and trellis, the stairs and ramp to Lower Sproul**: absent.
 4. **Buildings newer than 2021** have plausible but unmeasured heights.
 5. **Philosophy Hall** is drawn from a footprint still tagged Moses Hall (the name shown is corrected).

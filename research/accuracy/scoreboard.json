@@ -1,5 +1,5 @@
 {
- "measuredAt": "2026-12-12T23:52:53.097Z",
+ "measuredAt": "2026-12-13T00:04:59.729Z",
  "url": "http://localhost:5173",
  "seconds": 22,
  "roofs": {
@@ -7,8 +7,8 @@
   "points": 4485,
   "notDrawn": 12,
   "medianAbsErrorM": 0.11,
-  "p95AbsErrorM": 1.51,
-  "within05m": 0.8,
+  "p95AbsErrorM": 1.49,
+  "within05m": 0.81,
   "within1m": 0.92,
   "worst": [
    {
@@ -96,12 +96,6 @@
     "n": 8
    },
    {
-    "id": "w24024509",
-    "name": "South Hall",
-    "median": -2.63,
-    "n": 8
-   },
-   {
     "id": "w32224838",
     "name": "Student Services Building",
     "median": -2.6,
@@ -129,6 +123,12 @@
     "id": "w32224854",
     "name": "Gerson Bakar Faculty Building",
     "median": -2.22,
+    "n": 8
+   },
+   {
+    "id": "w410353252",
+    "name": "South Gate Apartments",
+    "median": 2.11,
     "n": 8
    }
   ]

@@ -1,12 +1,12 @@
 # Accuracy scoreboard
 
-Measured 2026-12-12T23:52:53.097Z against http://localhost:5173 by `npm run accuracy`. Ground truth: USGS 3DEP 2021 LiDAR (0.5 m), see `scripts/accuracy/truth.py`.
+Measured 2026-12-13T00:04:59.729Z against http://localhost:5173 by `npm run accuracy`. Ground truth: USGS 3DEP 2021 LiDAR (0.5 m), see `scripts/accuracy/truth.py`.
 
 | Metric | Value |
 |---|---|
 | Roof height, median building error | 0.11 m |
-| Roof height, 95th percentile building error | 1.51 m |
-| Buildings within 0.5 m / 1 m | 80% / 92% |
+| Roof height, 95th percentile building error | 1.49 m |
+| Buildings within 0.5 m / 1 m | 81% / 92% |
 | Roof sample points with nothing drawn | 12 of 4485 |
 | Walkable ground, median error | 0.04 m |
 | Walkable ground, 95th percentile error | 0.37 m |
@@ -33,12 +33,12 @@ Measured 2026-12-12T23:52:53.097Z against http://localhost:5173 by `npm run accu
 | Hesse Hall | +2.96 m |
 | The Standard | -2.81 m |
 | Campbell Hall | +2.79 m |
-| South Hall | -2.63 m |
 | Student Services Building | -2.6 m |
 | Morrison Hall | -2.53 m |
 | Ida Louise Jackson Graduate House | -2.33 m |
 | Haviland Hall | -2.32 m |
 | Gerson Bakar Faculty Building | -2.22 m |
+| South Gate Apartments | +2.11 m |
 
 ## Worst ground points
 
