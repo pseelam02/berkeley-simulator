@@ -56,7 +56,7 @@ export function installDebugApi(): void {
     async hold(codes: string[], ms: number) {
       const start = { x: runtime.player.x, y: runtime.player.y, z: runtime.player.z };
       const fire = (type: 'keydown' | 'keyup') =>
-        codes.forEach((code) => window.dispatchEvent(new KeyboardEvent(type, { code, key: code, bubbles: true })));
+        codes.forEach((code) => document.body.dispatchEvent(new KeyboardEvent(type, { code, key: code, bubbles: true })));
       fire('keydown');
       await new Promise((r) => setTimeout(r, ms));
       fire('keyup');

@@ -109,6 +109,55 @@
       "unit": "plan",
       "source_url": "https://news.berkeley.edu/?p=23905",
       "quote": "The addition going in over “the pit” will be two stories of retail opening onto Bancroft."
+    },
+    {
+      "what": "Balcony deck level",
+      "value": "+6.37 (5.7-5.8 m above Upper Sproul, 9.2 m above Lower Sproul)",
+      "unit": "m game y",
+      "source_url": "USGS 3DEP CA_AlamedaCounty_2021_B21 LiDAR, scripts/.cache/rasters/campus_05m.npz (0.5 m), game y = value - 82.62",
+      "method": "dsm_last at (-30, 90), (-40, 90.5), (-10.5, 110), (-49.5, 100) (m3, m4) (scripts in research/buildings/lower-sproul-plaza/lidar/)"
+    },
+    {
+      "what": "Balcony depth",
+      "value": "north 2.0 (z 89.25-91.25); east 2.5 (x -11.5..-9.0); west ~2.0 (x -51..-49)",
+      "unit": "m",
+      "source_url": "USGS 3DEP CA_AlamedaCounty_2021_B21 LiDAR, scripts/.cache/rasters/campus_05m.npz (0.5 m), game y = value - 82.62",
+      "method": "profiles across the faces (m4) (scripts in research/buildings/lower-sproul-plaza/lidar/)"
+    },
+    {
+      "what": "Roof trellis top and plan",
+      "value": "+18.45 to +18.55; 2.0-2.3 m band over the balcony; outer edges x -51.25, x -8.75, z 89.0, z 149.3; 0.5 m slot to the parapet (+18.6..+19.0)",
+      "unit": "m",
+      "source_url": "USGS 3DEP CA_AlamedaCounty_2021_B21 LiDAR, scripts/.cache/rasters/campus_05m.npz (0.5 m), game y = value - 82.62",
+      "method": "dsm lines x -10, z 89.75 (m4) (scripts in research/buildings/lower-sproul-plaza/lidar/)"
+    },
+    {
+      "what": "Penthouse top",
+      "value": "+24.4 to +24.7, x -41..-13, z 119..131",
+      "unit": "m game y",
+      "source_url": "USGS 3DEP CA_AlamedaCounty_2021_B21 LiDAR, scripts/.cache/rasters/campus_05m.npz (0.5 m), game y = value - 82.62",
+      "method": "dsm lines (m3) (scripts in research/buildings/lower-sproul-plaza/lidar/)"
+    },
+    {
+      "what": "West outdoor stair",
+      "value": "x -66..-61.5; flight 1 z 104.6-111.3 (-2.85 to +1.13, 24 risers); landing +1.13; flight 2 z 115.7-121.0 (to +4.18, 18 risers)",
+      "unit": "m",
+      "source_url": "USGS 3DEP CA_AlamedaCounty_2021_B21 LiDAR, scripts/.cache/rasters/campus_05m.npz (0.5 m), game y = value - 82.62",
+      "method": "dsm_last lines x -65..-63 (m6) (scripts in research/buildings/lower-sproul-plaza/lidar/)"
+    },
+    {
+      "what": "Bancroft pavilion roof",
+      "value": "plan x -46.5..-16.5, z 149.5..158.7; +5.1-5.5 rising to +7.1 at the SE corner; 7-8 m above the sidewalk",
+      "unit": "m",
+      "source_url": "USGS 3DEP CA_AlamedaCounty_2021_B21 LiDAR, scripts/.cache/rasters/campus_05m.npz (0.5 m), game y = value - 82.62",
+      "method": "dsm grid (m5) (scripts in research/buildings/lower-sproul-plaza/lidar/)"
+    },
+    {
+      "what": "West addition flat roof",
+      "value": "+6.5, x -63.5..-51.5, z 124..140",
+      "unit": "m game y",
+      "source_url": "USGS 3DEP CA_AlamedaCounty_2021_B21 LiDAR, scripts/.cache/rasters/campus_05m.npz (0.5 m), game y = value - 82.62",
+      "method": "dsm line z 128 (m4) (scripts in research/buildings/lower-sproul-plaza/lidar/)"
     }
   ],
   "estimated": [
@@ -189,6 +238,18 @@
       "value": "about 6 risers (roughly 0.9 m)",
       "unit": "risers",
       "basis": "Image 02"
+    },
+    {
+      "what": "Trellis members",
+      "value": "fins at every pier (15 bays E, 10 N); about 8 slats per bay",
+      "unit": "count",
+      "basis": "photos 01, 03; below the LiDAR resolution"
+    },
+    {
+      "what": "Pavilion mullions",
+      "value": "1.5 m spacing: 20 bays south, 6 east",
+      "unit": "count",
+      "basis": "image 06"
     }
   ],
   "known_unknowns": [
@@ -200,5 +261,6 @@
     "Which floor number the Pauley Ballroom is on (the access guide implies the tall storey above the Upper Sproul level).",
     "Current (2026) tenant signage, banners and any repainting; newest ground-level photo is from November 2022 and newest aerial from September 2024."
   ],
-  "last_updated": "2026-12-06"
+  "last_updated": "2026-12-12",
+  "see_also": "research/buildings/lower-sproul-plaza/BUILD_SPEC.md"
 }

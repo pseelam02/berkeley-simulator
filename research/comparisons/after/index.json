@@ -1,40 +1,16 @@
 {
- "capturedAt": "2026-12-06T22:56:38.701Z",
+ "capturedAt": "2026-12-13T00:07:22.271Z",
  "quality": "high",
  "size": "1280x720",
  "url": "http://localhost:5173/?debug=1",
  "shots": [
   {
-   "id": "lower-sproul",
-   "title": "Lower Sproul Plaza looking east to the Student Union",
-   "file": "research/comparisons/after/lower-sproul.jpg",
+   "id": "south-hall",
+   "title": "South Hall, east (entrance) front",
+   "file": "research/comparisons/after/south-hall.jpg",
    "fps": 60,
-   "drawCalls": 590,
-   "triangles": 1098804
-  },
-  {
-   "id": "strawberry-creek",
-   "title": "Strawberry Creek upstream of the Sather Gate bridge, from the bridge parapet",
-   "file": "research/comparisons/after/strawberry-creek.jpg",
-   "fps": 60,
-   "drawCalls": 507,
-   "triangles": 1136918
-  },
-  {
-   "id": "telegraph-entrance",
-   "title": "Campus entrance at Telegraph and Bancroft",
-   "file": "research/comparisons/after/telegraph-entrance.jpg",
-   "fps": 60,
-   "drawCalls": 632,
-   "triangles": 1191560
-  },
-  {
-   "id": "sproul-plaza-fountain",
-   "title": "Sproul Plaza's brick square and Ludwig's Fountain from the Student Union side",
-   "file": "research/comparisons/after/sproul-plaza-fountain.jpg",
-   "fps": 60,
-   "drawCalls": 336,
-   "triangles": 835721
+   "drawCalls": 548,
+   "triangles": 1157612
   }
  ]
 }

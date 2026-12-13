@@ -488,5 +488,640 @@
     "The names 'Campanile Glade' (2004 plan) for the rougher lawn east of the glade's east road, and the identity of the tile-roofed hall north-east of the lawn as McLaughlin Hall, rest on the OSM layout matched to the photographs, not on a caption.",
     "No Wikipedia article exists for Memorial Glade; berkeleyheritage.com and lib.berkeley.edu yielded nothing specific on it in this session."
   ],
-  "last_updated": "2026-12-06"
+  "last_updated": "2026-12-12",
+  "accuracy_sprint_2026_12_12": {
+    "frame": "campus frame: origin Sather Gate, +x campus east, -z campus north, metres; heights above datum 82.62 m NAVD88 unless stated",
+    "items": [
+      {
+        "what": "Memorial Pool water: centre (campus frame x, z)",
+        "value": [
+          -10.95,
+          -319.7
+        ],
+        "unit": "m",
+        "status": "verified",
+        "source": "OpenStreetMap (ODbL) via research/geographic/*.geojson and src/game/world/data/campus.json, converted with scripts/lib/frame.py (way 128463532 'Memorial Pool'); LiDAR water dropout centred at (-11.0,-320.0)",
+        "note": ""
+      },
+      {
+        "what": "Memorial Pool water diameter",
+        "value": 6.1,
+        "unit": "m",
+        "status": "verified",
+        "source": "OpenStreetMap (ODbL) via research/geographic/*.geojson and src/game/world/data/campus.json, converted with scripts/lib/frame.py; LiDAR: no returns (water) within r = 2.5-3.0 m of centre",
+        "note": ""
+      },
+      {
+        "what": "Pool coping ring: width x height above plaza paving",
+        "value": [
+          0.8,
+          0.3
+        ],
+        "unit": "m",
+        "status": "estimated",
+        "source": "photo references/06; LiDAR cannot resolve (0.5 m cells); returns at r 1-2.5 m are ~0.2 m above plaza, probably the water surface/coping",
+        "note": "water still and nearly black; coping pale grey granite, flat top"
+      },
+      {
+        "what": "Pool plaza (granite setts, rings) outer diameter",
+        "value": 13.5,
+        "unit": "m",
+        "status": "verified",
+        "source": "LiDAR intensity disc and DSM open clearing: bare ground to r = 6.5-7 m in all directions; aerial photo research/aerial/campus-orthophoto.jpg shows the pale disc ~13 m across",
+        "note": ""
+      },
+      {
+        "what": "Pool plaza ground level above datum",
+        "value": 3.1,
+        "unit": "m",
+        "status": "verified",
+        "source": "LiDAR: USGS 3DEP CA_AlamedaCounty_2021_B21, project raster scripts/.cache/rasters/campus_05m.npz (0.5 m; heights minus datum 82.62) (dtm at centre 3.10)",
+        "note": ""
+      },
+      {
+        "what": "Curved granite seat walls round back of plaza: height, radius",
+        "value": "~0.45 m high, on the plaza rim r ~6.5 m, two arcs with a gap on the west (stair) axis",
+        "unit": "",
+        "status": "estimated",
+        "source": "photo references/06",
+        "note": ""
+      },
+      {
+        "what": "Two rectangular granite bench blocks flanking the east entrance",
+        "value": "~1.8 x 0.7 x 0.45",
+        "unit": "m",
+        "status": "estimated",
+        "source": "photo references/06",
+        "note": ""
+      },
+      {
+        "what": "Pool plaque (bronze, rectangular, flush in setts) position",
+        "value": "on the east edge of the plaza, about (-5, -318), facing the path from the east",
+        "unit": "m",
+        "status": "estimated",
+        "source": "photo references/06 + OSM spur path way 319201336 entering from the east",
+        "note": ""
+      },
+      {
+        "what": "Planting round the pool ('hedged circle')",
+        "value": "ring of dense evergreen shrubs and trees from r ~7 m to ~13 m; LiDAR first-return height above plaza: median 3.6 m at r 7.5, 4.8-6.0 m at r 8-11, 25th percentile 1.9-4.5 m",
+        "unit": "m",
+        "status": "verified",
+        "source": "LiDAR: USGS 3DEP CA_AlamedaCounty_2021_B21, project raster scripts/.cache/rasters/campus_05m.npz (0.5 m; heights minus datum 82.62) radial profile about the pool centre (36 bearings, 0.5 m steps)",
+        "note": "It is NOT a low clipped hedge: model as a 2.5-3 m high clipped evergreen hedge ring (inner radius 7, thickness ~1.5) with taller conifers/trees 5-10 m behind; gaps at east (path from glade) and west (13-step stair)."
+      },
+      {
+        "what": "Stair to the pool plaza from the west",
+        "value": {
+          "steps": 13,
+          "line": [
+            [
+              -29.7,
+              -322.6
+            ],
+            [
+              -24.6,
+              -324.6
+            ],
+            [
+              -16.5,
+              -321.4
+            ]
+          ],
+          "handrail": true,
+          "surface": "concrete"
+        },
+        "unit": "",
+        "status": "verified",
+        "source": "OpenStreetMap (ODbL) via research/geographic/*.geojson and src/game/world/data/campus.json, converted with scripts/lib/frame.py (way 128463535: highway=steps, step_count=13)",
+        "note": ""
+      },
+      {
+        "what": "Path into the pool plaza from the east (from Sather Road junction)",
+        "value": {
+          "line": [
+            [
+              4.4,
+              -313.9
+            ],
+            [
+              -4.9,
+              -318.7
+            ]
+          ],
+          "surface": "asphalt"
+        },
+        "unit": "",
+        "status": "verified",
+        "source": "OpenStreetMap (ODbL) via research/geographic/*.geojson and src/game/world/data/campus.json, converted with scripts/lib/frame.py (way 319201336); paths round the plaza way 319201338",
+        "note": ""
+      },
+      {
+        "what": "Main Stacks terrace (the one with the round skylight): outline",
+        "value": [
+          [
+            105.63,
+            -281.76
+          ],
+          [
+            108.34,
+            -282.1
+          ],
+          [
+            112.94,
+            -244.73
+          ],
+          [
+            82.35,
+            -241.03
+          ],
+          [
+            81.97,
+            -244.13
+          ],
+          [
+            79.67,
+            -243.85
+          ],
+          [
+            80.04,
+            -240.78
+          ],
+          [
+            67.27,
+            -239.14
+          ],
+          [
+            66.09,
+            -249.89
+          ],
+          [
+            68.12,
+            -250.07
+          ],
+          [
+            67.77,
+            -252.85
+          ],
+          [
+            78.23,
+            -254.12
+          ],
+          [
+            77.44,
+            -260.57
+          ],
+          [
+            79.79,
+            -260.86
+          ],
+          [
+            79.31,
+            -264.81
+          ],
+          [
+            78.25,
+            -264.68
+          ],
+          [
+            76.61,
+            -277.91
+          ],
+          [
+            100.97,
+            -280.86
+          ],
+          [
+            100.69,
+            -283.14
+          ],
+          [
+            105.39,
+            -283.71
+          ]
+        ],
+        "unit": "m (x,z)",
+        "status": "verified",
+        "source": "OpenStreetMap (ODbL) via research/geographic/*.geojson and src/game/world/data/campus.json, converted with scripts/lib/frame.py (relation 21101300 'Main Stacks'); LiDAR plateau at 12.55 m spans x 76.5-110, north edge z -280 to -283.5, east edge x 108 (z -280) to 112 (z -252): grid turned ~7 deg like Doe",
+        "note": ""
+      },
+      {
+        "what": "Main Stacks terrace surface level above datum",
+        "value": 12.55,
+        "unit": "m",
+        "status": "verified",
+        "source": "LiDAR: USGS 3DEP CA_AlamedaCounty_2021_B21, project raster scripts/.cache/rasters/campus_05m.npz (0.5 m; heights minus datum 82.62) (dsm_last plateau 12.5-12.6)",
+        "note": ""
+      },
+      {
+        "what": "Terrace edge wall height: north (to lawn-side walk)",
+        "value": "~3.0 (ground 9.3-9.9 at x 95-108)",
+        "unit": "m",
+        "status": "verified",
+        "source": "LiDAR: USGS 3DEP CA_AlamedaCounty_2021_B21, project raster scripts/.cache/rasters/campus_05m.npz (0.5 m; heights minus datum 82.62)",
+        "note": ""
+      },
+      {
+        "what": "Terrace edge wall height: east (to University Drive)",
+        "value": "~1.5-1.8 (road 10.4-11.3)",
+        "unit": "m",
+        "status": "verified",
+        "source": "LiDAR: USGS 3DEP CA_AlamedaCounty_2021_B21, project raster scripts/.cache/rasters/campus_05m.npz (0.5 m; heights minus datum 82.62)",
+        "note": ""
+      },
+      {
+        "what": "Terrace edge wall height: west (to the walk between Doe's terrace and this one, ground 7.7)",
+        "value": "~4.9",
+        "unit": "m",
+        "status": "verified",
+        "source": "LiDAR: USGS 3DEP CA_AlamedaCounty_2021_B21, project raster scripts/.cache/rasters/campus_05m.npz (0.5 m; heights minus datum 82.62) section z = -265",
+        "note": ""
+      },
+      {
+        "what": "Balustrade on the terrace edges",
+        "value": "top ~1.4-1.5 m above terrace (LiDAR returns 14.0-14.1 along the east and north edges); turned balusters between solid piers, pale cast stone",
+        "unit": "m",
+        "status": "estimated",
+        "source": "LiDAR + photos references/03, 08, 12",
+        "note": ""
+      },
+      {
+        "what": "Round skylight: centre (x, z)",
+        "value": [
+          84.1,
+          -272.6
+        ],
+        "unit": "m",
+        "status": "verified",
+        "source": "LiDAR: USGS 3DEP CA_AlamedaCounty_2021_B21, project raster scripts/.cache/rasters/campus_05m.npz (0.5 m; heights minus datum 82.62) (centroid of cells >13.6 m within 7 m)",
+        "note": ""
+      },
+      {
+        "what": "Round skylight: drum outer diameter",
+        "value": 8.7,
+        "unit": "m",
+        "status": "verified",
+        "source": "LiDAR: USGS 3DEP CA_AlamedaCounty_2021_B21, project raster scripts/.cache/rasters/campus_05m.npz (0.5 m; heights minus datum 82.62) (area of raised cells 58 m2 -> 8.6 m; E-W section 80.0-88.5, N-S -276.5 to -268.5). Earlier 11-12 m estimate is superseded",
+        "note": ""
+      },
+      {
+        "what": "Round skylight: glass cone diameter (dark in LiDAR intensity)",
+        "value": 7.2,
+        "unit": "m",
+        "status": "estimated",
+        "source": "LiDAR: USGS 3DEP CA_AlamedaCounty_2021_B21, project raster scripts/.cache/rasters/campus_05m.npz (0.5 m; heights minus datum 82.62) intensity",
+        "note": ""
+      },
+      {
+        "what": "Round skylight: rim (top of drum + glazing band) above terrace",
+        "value": 1.65,
+        "unit": "m",
+        "status": "verified",
+        "source": "LiDAR: USGS 3DEP CA_AlamedaCounty_2021_B21, project raster scripts/.cache/rasters/campus_05m.npz (0.5 m; heights minus datum 82.62) (median 14.2 at r 4.0 vs terrace 12.55)",
+        "note": ""
+      },
+      {
+        "what": "Round skylight: apex of glass cone above terrace",
+        "value": 3.45,
+        "unit": "m",
+        "status": "verified",
+        "source": "LiDAR: USGS 3DEP CA_AlamedaCounty_2021_B21, project raster scripts/.cache/rasters/campus_05m.npz (0.5 m; heights minus datum 82.62) (max 16.0)",
+        "note": ""
+      },
+      {
+        "what": "Round skylight: make-up",
+        "value": "pale rendered drum ~1.0 m, band of ~16 square-framed frosted glazed panes ~0.65 m, low glass cone of ~24 radial segments with two rings",
+        "unit": "",
+        "status": "estimated",
+        "source": "photos references/09, 10, 08",
+        "note": ""
+      },
+      {
+        "what": "Terrace surface pattern",
+        "value": "pale concrete squares in a grid of red brick bands (~0.6-0.9 m wide); a square of brick bands (~15 m) frames the skylight in the terrace's north-west part; the rest of the terrace is a lawn panel inside brick bands (bright in LiDAR intensity, green in references/12-14 and the orthophoto)",
+        "unit": "",
+        "status": "verified (layout) / estimated (widths)",
+        "source": "LiDAR intensity crop; references/08, 09, 12-14",
+        "note": ""
+      },
+      {
+        "what": "Terrace stair at the east end (to the plaque at the foot)",
+        "value": {
+          "lines": [
+            [
+              [
+                110.2,
+                -287.4
+              ],
+              [
+                111.1,
+                -280.2
+              ]
+            ],
+            [
+              [
+                113.9,
+                -280.5
+              ],
+              [
+                111.1,
+                -280.2
+              ],
+              [
+                106.2,
+                -279.7
+              ]
+            ]
+          ],
+          "handrail": true,
+          "rise": "~2.4 m (10.2 -> 12.55)"
+        },
+        "unit": "",
+        "status": "verified",
+        "source": "OpenStreetMap (ODbL) via research/geographic/*.geojson and src/game/world/data/campus.json, converted with scripts/lib/frame.py (ways 910274557, 910274556); LiDAR levels",
+        "note": ""
+      },
+      {
+        "what": "Seal plaques (bronze, 1997): positions",
+        "value": {
+          "SW (Sather Road, south-west of lawn)": [
+            -7.5,
+            -287.4
+          ],
+          "N (Sather Road / north path junction)": [
+            15.4,
+            -335.1
+          ],
+          "E (foot of stacks-terrace stair)": [
+            110.2,
+            -287.4
+          ]
+        },
+        "unit": "m (x,z)",
+        "status": "verified",
+        "source": "OpenStreetMap (ODbL) via research/geographic/*.geojson and src/game/world/data/campus.json, converted with scripts/lib/frame.py nodes 234653487, 9999005100, 260544559; each visible as a pale ring in LiDAR intensity",
+        "note": ""
+      },
+      {
+        "what": "Seal plaque ground levels above datum",
+        "value": {
+          "SW": 4.37,
+          "N": 4.51,
+          "E": 10.17
+        },
+        "unit": "m",
+        "status": "verified",
+        "source": "LiDAR: USGS 3DEP CA_AlamedaCounty_2021_B21, project raster scripts/.cache/rasters/campus_05m.npz (0.5 m; heights minus datum 82.62)",
+        "note": ""
+      },
+      {
+        "what": "Seal plaque: bronze disc diameter",
+        "value": 0.9,
+        "unit": "m",
+        "status": "estimated",
+        "source": "photos references/07, 11 (disc about half the granite ring; path panels ~1.5 m)",
+        "note": ""
+      },
+      {
+        "what": "Seal plaque: granite surround ring diameter",
+        "value": 2.0,
+        "unit": "m",
+        "status": "estimated",
+        "source": "photo references/11 + LiDAR intensity ring ~2-2.5 m",
+        "note": ""
+      },
+      {
+        "what": "Curved glade footpaths (asphalt) width",
+        "value": "~3.0 (diagonal path way 319201337 2.8; south path way 224038025 west part 3.0; path beside Doe's lawn way 263159509 3.5)",
+        "unit": "m",
+        "status": "estimated",
+        "source": "LiDAR: USGS 3DEP CA_AlamedaCounty_2021_B21, project raster scripts/.cache/rasters/campus_05m.npz (0.5 m; heights minus datum 82.62) intensity cross-sections; OSM surface=asphalt",
+        "note": ""
+      },
+      {
+        "what": "Sather Road (pedestrian, asphalt) width along the glade's west side",
+        "value": "~5",
+        "unit": "m",
+        "status": "estimated",
+        "source": "LiDAR intensity image (about 30 px at 6 px/m)",
+        "note": ""
+      },
+      {
+        "what": "University Drive (asphalt) width round the north and east",
+        "value": "~5-6",
+        "unit": "m",
+        "status": "estimated",
+        "source": "LiDAR intensity image",
+        "note": ""
+      },
+      {
+        "what": "Path centrelines",
+        "value": {
+          "Sather Road (way 6347096)": [
+            [
+              21.6,
+              -348.0
+            ],
+            [
+              20.5,
+              -344.0
+            ],
+            [
+              19.9,
+              -343.0
+            ],
+            [
+              15.4,
+              -335.1
+            ],
+            [
+              12.6,
+              -330.5
+            ],
+            [
+              8.3,
+              -322.1
+            ],
+            [
+              4.4,
+              -313.9
+            ],
+            [
+              -0.3,
+              -301.3
+            ],
+            [
+              -7.5,
+              -287.4
+            ],
+            [
+              -12.3,
+              -278.5
+            ],
+            [
+              -15.6,
+              -272.3
+            ],
+            [
+              -16.3,
+              -270.7
+            ],
+            [
+              -18.5,
+              -258.5
+            ],
+            [
+              -19.0,
+              -250.7
+            ]
+          ],
+          "diagonal (way 319201337)": [
+            [
+              4.4,
+              -313.9
+            ],
+            [
+              38.2,
+              -292.5
+            ]
+          ],
+          "south curved path (way 224038025)": [
+            [
+              -7.5,
+              -287.4
+            ],
+            [
+              -0.2,
+              -289.8
+            ],
+            [
+              17.0,
+              -293.5
+            ],
+            [
+              38.2,
+              -292.5
+            ],
+            [
+              55.5,
+              -285.6
+            ],
+            [
+              69.3,
+              -283.9
+            ],
+            [
+              94.9,
+              -287.6
+            ],
+            [
+              110.2,
+              -287.4
+            ],
+            [
+              113.0,
+              -287.6
+            ]
+          ],
+          "Doe-side path (ways 263159509, 6326283)": [
+            [
+              -7.5,
+              -287.4
+            ],
+            [
+              1.4,
+              -278.4
+            ],
+            [
+              7.8,
+              -274.5
+            ],
+            [
+              14.1,
+              -272.7
+            ],
+            [
+              16.9,
+              -272.9
+            ],
+            [
+              23.3,
+              -276.8
+            ],
+            [
+              28.2,
+              -277.9
+            ],
+            [
+              33.9,
+              -277.5
+            ],
+            [
+              38.5,
+              -276.8
+            ],
+            [
+              40.1,
+              -276.6
+            ]
+          ],
+          "link (way 38897045)": [
+            [
+              40.1,
+              -276.6
+            ],
+            [
+              49.1,
+              -279.9
+            ],
+            [
+              55.5,
+              -285.6
+            ]
+          ],
+          "walk west of stacks terrace (way 263159511)": [
+            [
+              71.4,
+              -261.9
+            ],
+            [
+              69.3,
+              -283.9
+            ]
+          ],
+          "University Drive E side (way 223940287)": [
+            [
+              127.6,
+              -288.9
+            ],
+            [
+              122.7,
+              -321.5
+            ],
+            [
+              115.6,
+              -339.6
+            ],
+            [
+              104.8,
+              -352.4
+            ]
+          ],
+          "north path (way 24054422)": "x 48.6-165.4, z -363.7 to -351.9"
+        },
+        "unit": "m (x,z)",
+        "status": "verified",
+        "source": "OpenStreetMap (ODbL) via research/geographic/*.geojson and src/game/world/data/campus.json, converted with scripts/lib/frame.py",
+        "note": ""
+      },
+      {
+        "what": "Lawn (Memorial Glade, way 24026037) outline in campus frame",
+        "value": "see campus.json areas id w24026037 (34 points; x 9.5-113.8, z -356.8 to -286.4)",
+        "unit": "m",
+        "status": "verified",
+        "source": "OpenStreetMap (ODbL) via research/geographic/*.geojson and src/game/world/data/campus.json, converted with scripts/lib/frame.py",
+        "note": ""
+      }
+    ]
+  }
 }

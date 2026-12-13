@@ -1,82 +1,160 @@
 [
-  {
-    "file": "01-glade-and-doe-from-north.jpg",
-    "title": "File:Memorial Glade, July 2018.jpg",
-    "page_url": "https://commons.wikimedia.org/wiki/File:Memorial_Glade,_July_2018.jpg",
-    "original_url": "https://upload.wikimedia.org/wikipedia/commons/a/a3/Memorial_Glade%2C_July_2018.jpg",
-    "author": "Louis H. G.",
-    "licence": "CC BY-SA 4.0",
-    "date": "2018-07-13",
-    "shows": "SOUTH border of the glade seen from the high ground at its north edge, facing south: lawn and the diagonal asphalt path in the foreground; Doe Library's north front with its terrace, balustrades and four glass pyramids; Bancroft Library's north side and Sather Tower at left. No geotag on Commons; position judged from the picture."
-  },
-  {
-    "file": "02-glade-from-sather-tower-wide.jpg",
-    "title": "Memorial Glade from Sather Tower (wide) (Flickr)",
-    "page_url": "https://www.flickr.com/photos/192649360@N02/52080983846",
-    "original_url": "https://live.staticflickr.com/65535/52080983846_f8f609e53b_b.jpg",
-    "author": "Gabe Classon (Flickr user \"gabeclassonarchive3\")",
-    "licence": "CC BY 2.0",
-    "date": "2022-05-14",
-    "shows": "Whole glade from Sather Tower, facing north-north-west. Lawn in the centre; circular skylight terrace and Doe's east gable at bottom left; East Asian Library with Haviland Hall's roof behind (upper left = north-west); conifers, McCone Hall (tall cream slab) and tile-roofed McLaughlin Hall (upper right = north); grove of small trees and the road on the east edge; a second, rougher lawn (east of the road) at right."
-  },
-  {
-    "file": "03-lawn-from-sather-tower-close.jpg",
-    "title": "Memorial Glade (close) from Sather Tower (Flickr)",
-    "page_url": "https://www.flickr.com/photos/192649360@N02/52079942602",
-    "original_url": "https://live.staticflickr.com/65535/52079942602_81b29c6325_b.jpg",
-    "author": "Gabe Classon (Flickr user \"gabeclassonarchive3\")",
-    "licence": "CC BY 2.0",
-    "date": "2022-05-11",
-    "shows": "Lawn in detail from Sather Tower, facing north-north-west: its outline, edge paths, the brick terrace with the circular skylight and balustrade on the south edge, the stair and round paving plaque at the south-east corner, the grove of small trees on the east edge, conifers and the East Asian Library terraces on the north side."
-  },
-  {
-    "file": "04-view-west-from-evans-hall.jpg",
-    "title": "File:View from evans hall.jpg",
-    "page_url": "https://commons.wikimedia.org/wiki/File:View_from_evans_hall.jpg",
-    "original_url": "https://upload.wikimedia.org/wikipedia/commons/e/e3/View_from_evans_hall.jpg",
-    "author": "Mizzlbrd",
-    "licence": "CC BY-SA 4.0",
-    "date": "2022-11-19",
-    "shows": "From an upper floor of Evans Hall (east of the glade), facing west: the lawn falling away to the west; Doe Library's north front and terrace at left; Moffitt Library beyond the west end; East Asian Library at centre right; tall conifers and a corner of McCone Hall at right; the road and autumn-coloured trees of the east edge in the foreground; San Francisco Bay and the Golden Gate on the horizon."
-  },
-  {
-    "file": "05-view-east-from-west-end-at-ground-level.jpg",
-    "title": "File:Memorial glade at UC Berkeley in the morning.jpg",
-    "page_url": "https://commons.wikimedia.org/wiki/File:Memorial_glade_at_UC_Berkeley_in_the_morning.jpg",
-    "original_url": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Memorial_glade_at_UC_Berkeley_in_the_morning.jpg",
-    "author": "Gabriel Classon (Flickr; file transferred to Wikimedia Commons)",
-    "licence": "CC BY 2.0",
-    "date": "2022-02-04",
-    "shows": "Ground level at the WEST end of the glade, facing east (early morning): forked asphalt path with two boulders, lawn rising gently eastward; Doe's north-west corner columns and a terrace pavilion at right with Bancroft and Sather Tower behind; Evans Hall (tall slab) at far left; glass roof of the circular skylight in the middle distance."
-  },
-  {
-    "file": "06-memorial-pool.jpg",
-    "title": "Memorial Glade Reflecting Pool (Flickr)",
-    "page_url": "https://www.flickr.com/photos/63544355@N04/6010593187",
-    "original_url": "https://live.staticflickr.com/6006/6010593187_cf157fe9ab_b.jpg",
-    "author": "Flickr user \"K.Oliver\"",
-    "licence": "CC BY 2.0",
-    "date": "2011-07-26",
-    "shows": "MEMORIAL POOL at the north-west corner of the glade, photographer on the asphalt path on its east side, facing west: circular pool with a broad flat granite coping, plaza of small granite setts, two curved seat walls with a gap on the far side, two granite bench blocks, bronze plaque flush with the paving in the foreground, evergreen hedge backdrop."
-  },
-  {
-    "file": "07-dedication-seal-plaque.jpg",
-    "title": "File:Cal Memorial Glade plaque.JPG",
-    "page_url": "https://commons.wikimedia.org/wiki/File:Cal_Memorial_Glade_plaque.JPG",
-    "original_url": "https://upload.wikimedia.org/wikipedia/commons/8/8b/Cal_Memorial_Glade_plaque.JPG",
-    "author": "BrokenSphere",
-    "licence": "CC BY-SA 3.0",
-    "date": "2010-04-17",
-    "shows": "One of the round bronze University-seal plaques set in pale granite paving at an entrance to the glade, seen obliquely from standing height. The inscription is fully legible. The file page does not say which of the entrances this is."
-  },
-  {
-    "file": "08-stacks-skylight-on-doe-terrace.jpg",
-    "title": "Gardner Main Stacks skylight off of Memorial Glade (Flickr)",
-    "page_url": "https://www.flickr.com/photos/192649360@N02/52080988883",
-    "original_url": "https://live.staticflickr.com/65535/52080988883_0c11a45451_b.jpg",
-    "author": "Gabe Classon (Flickr user \"gabeclassonarchive3\")",
-    "licence": "CC BY 2.0",
-    "date": "2022-05-11",
-    "shows": "The circular glass-roofed skylight drum (Gardner Main Stacks) on the brick-paved terrace at the glade's SOUTH edge, from Sather Tower looking down to the north-west: drum with glazed band and shallow glass cone, balustrade with a person for scale, lamp standards, bench; edge of the glade lawn at top right."
-  }
+ {
+  "file": "01-glade-and-doe-from-north.jpg",
+  "title": "File:Memorial Glade, July 2018.jpg",
+  "page_url": "https://commons.wikimedia.org/wiki/File:Memorial_Glade,_July_2018.jpg",
+  "original_url": "https://upload.wikimedia.org/wikipedia/commons/a/a3/Memorial_Glade%2C_July_2018.jpg",
+  "author": "Louis H. G.",
+  "licence": "CC BY-SA 4.0",
+  "date": "2018-07-13",
+  "shows": "SOUTH border of the glade seen from the high ground at its north edge, facing south: lawn and the diagonal asphalt path in the foreground; Doe Library's north front with its terrace, balustrades and four glass pyramids; Bancroft Library's north side and Sather Tower at left. No geotag on Commons; position judged from the picture."
+ },
+ {
+  "file": "02-glade-from-sather-tower-wide.jpg",
+  "title": "Memorial Glade from Sather Tower (wide) (Flickr)",
+  "page_url": "https://www.flickr.com/photos/192649360@N02/52080983846",
+  "original_url": "https://live.staticflickr.com/65535/52080983846_f8f609e53b_b.jpg",
+  "author": "Gabe Classon (Flickr user \"gabeclassonarchive3\")",
+  "licence": "CC BY 2.0",
+  "date": "2022-05-14",
+  "shows": "Whole glade from Sather Tower, facing north-north-west. Lawn in the centre; circular skylight terrace and Doe's east gable at bottom left; East Asian Library with Haviland Hall's roof behind (upper left = north-west); conifers, McCone Hall (tall cream slab) and tile-roofed McLaughlin Hall (upper right = north); grove of small trees and the road on the east edge; a second, rougher lawn (east of the road) at right."
+ },
+ {
+  "file": "03-lawn-from-sather-tower-close.jpg",
+  "title": "Memorial Glade (close) from Sather Tower (Flickr)",
+  "page_url": "https://www.flickr.com/photos/192649360@N02/52079942602",
+  "original_url": "https://live.staticflickr.com/65535/52079942602_81b29c6325_b.jpg",
+  "author": "Gabe Classon (Flickr user \"gabeclassonarchive3\")",
+  "licence": "CC BY 2.0",
+  "date": "2022-05-11",
+  "shows": "Lawn in detail from Sather Tower, facing north-north-west: its outline, edge paths, the brick terrace with the circular skylight and balustrade on the south edge, the stair and round paving plaque at the south-east corner, the grove of small trees on the east edge, conifers and the East Asian Library terraces on the north side."
+ },
+ {
+  "file": "04-view-west-from-evans-hall.jpg",
+  "title": "File:View from evans hall.jpg",
+  "page_url": "https://commons.wikimedia.org/wiki/File:View_from_evans_hall.jpg",
+  "original_url": "https://upload.wikimedia.org/wikipedia/commons/e/e3/View_from_evans_hall.jpg",
+  "author": "Mizzlbrd",
+  "licence": "CC BY-SA 4.0",
+  "date": "2022-11-19",
+  "shows": "From an upper floor of Evans Hall (east of the glade), facing west: the lawn falling away to the west; Doe Library's north front and terrace at left; Moffitt Library beyond the west end; East Asian Library at centre right; tall conifers and a corner of McCone Hall at right; the road and autumn-coloured trees of the east edge in the foreground; San Francisco Bay and the Golden Gate on the horizon."
+ },
+ {
+  "file": "05-view-east-from-west-end-at-ground-level.jpg",
+  "title": "File:Memorial glade at UC Berkeley in the morning.jpg",
+  "page_url": "https://commons.wikimedia.org/wiki/File:Memorial_glade_at_UC_Berkeley_in_the_morning.jpg",
+  "original_url": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Memorial_glade_at_UC_Berkeley_in_the_morning.jpg",
+  "author": "Gabriel Classon (Flickr; file transferred to Wikimedia Commons)",
+  "licence": "CC BY 2.0",
+  "date": "2022-02-04",
+  "shows": "Ground level at the WEST end of the glade, facing east (early morning): forked asphalt path with two boulders, lawn rising gently eastward; Doe's north-west corner columns and a terrace pavilion at right with Bancroft and Sather Tower behind; Evans Hall (tall slab) at far left; glass roof of the circular skylight in the middle distance."
+ },
+ {
+  "file": "06-memorial-pool.jpg",
+  "title": "Memorial Glade Reflecting Pool (Flickr)",
+  "page_url": "https://www.flickr.com/photos/63544355@N04/6010593187",
+  "original_url": "https://live.staticflickr.com/6006/6010593187_cf157fe9ab_b.jpg",
+  "author": "Flickr user \"K.Oliver\"",
+  "licence": "CC BY 2.0",
+  "date": "2011-07-26",
+  "shows": "MEMORIAL POOL at the north-west corner of the glade, photographer on the asphalt path on its east side, facing west: circular pool with a broad flat granite coping, plaza of small granite setts, two curved seat walls with a gap on the far side, two granite bench blocks, bronze plaque flush with the paving in the foreground, evergreen hedge backdrop."
+ },
+ {
+  "file": "07-dedication-seal-plaque.jpg",
+  "title": "File:Cal Memorial Glade plaque.JPG",
+  "page_url": "https://commons.wikimedia.org/wiki/File:Cal_Memorial_Glade_plaque.JPG",
+  "original_url": "https://upload.wikimedia.org/wikipedia/commons/8/8b/Cal_Memorial_Glade_plaque.JPG",
+  "author": "BrokenSphere",
+  "licence": "CC BY-SA 3.0",
+  "date": "2010-04-17",
+  "shows": "One of the round bronze University-seal plaques set in pale granite paving at an entrance to the glade, seen obliquely from standing height. The inscription is fully legible. The file page does not say which of the entrances this is."
+ },
+ {
+  "file": "08-stacks-skylight-on-doe-terrace.jpg",
+  "title": "Gardner Main Stacks skylight off of Memorial Glade (Flickr)",
+  "page_url": "https://www.flickr.com/photos/192649360@N02/52080988883",
+  "original_url": "https://live.staticflickr.com/65535/52080988883_0c11a45451_b.jpg",
+  "author": "Gabe Classon (Flickr user \"gabeclassonarchive3\")",
+  "licence": "CC BY 2.0",
+  "date": "2022-05-11",
+  "shows": "The circular glass-roofed skylight drum (Gardner Main Stacks) on the brick-paved terrace at the glade's SOUTH edge, from Sather Tower looking down to the north-west: drum with glazed band and shallow glass cone, balustrade with a person for scale, lamp standards, bench; edge of the glade lawn at top right."
+ },
+ {
+  "file": "09-stacks-skylight-drum-exterior.jpg",
+  "title": "File:Gardner (MAIN) Stacks skylight exterior.JPG",
+  "page_url": "https://commons.wikimedia.org/wiki/File:Gardner_(MAIN)_Stacks_skylight_exterior.JPG",
+  "original_url": null,
+  "downloaded_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Gardner_%28MAIN%29_Stacks_skylight_exterior.JPG/1280px-Gardner_%28MAIN%29_Stacks_skylight_exterior.JPG",
+  "author": "BrokenSphere",
+  "licence": "CC BY-SA 3.0",
+  "date": "2009-04-18",
+  "shows": "Close view of the round skylight on the Main (Gardner) Stacks terrace: plain pale rendered drum with a small louvred grille and two small vents, a band of frosted/pale green glazing in square-framed panes, and a low glass cone in metal-framed segments above; red brick herringbone/stretcher bands crossing pale concrete paving at the foot; a lamp standard behind.",
+  "retrieved": "2026-12-12",
+  "accessed_via": "Wikimedia Commons API (imageinfo/extmetadata), 1280 px thumbnail"
+ },
+ {
+  "file": "10-stacks-skylight-from-below.jpg",
+  "title": "File:Gardner (MAIN) Stacks skylight.JPG",
+  "page_url": "https://commons.wikimedia.org/wiki/File:Gardner_(MAIN)_Stacks_skylight.JPG",
+  "original_url": null,
+  "downloaded_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Gardner_%28MAIN%29_Stacks_skylight.JPG/1280px-Gardner_%28MAIN%29_Stacks_skylight.JPG",
+  "author": "BrokenSphere",
+  "licence": "CC BY-SA 3.0",
+  "date": "2009-04-18",
+  "shows": "The same skylight from inside the stacks, looking straight up the light well: a circular glass roof divided by about 24 radial ribs and two concentric rings, inside a white cylindrical shaft. Gives the segment count of the glass cone.",
+  "retrieved": "2026-12-12",
+  "accessed_via": "Wikimedia Commons API (imageinfo/extmetadata), 1280 px thumbnail"
+ },
+ {
+  "file": "11-seal-plaque-in-granite-ring.jpg",
+  "title": "File:Tien around Memorial Glade.jpg",
+  "page_url": "https://commons.wikimedia.org/wiki/File:Tien_around_Memorial_Glade.jpg",
+  "original_url": null,
+  "downloaded_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Tien_around_Memorial_Glade.jpg/1280px-Tien_around_Memorial_Glade.jpg",
+  "author": "mliu92",
+  "licence": "CC BY-SA 2.0",
+  "date": "2023-03-30",
+  "shows": "One of the three 1997 bronze seal plaques flush in a path, with Doe Library behind: round bronze disc set in a wider circle of pale grey granite cut in radial segments, the circle let into concrete path panels (not asphalt) beside the lawn. Scale: the plaque is about half the granite ring's diameter.",
+  "retrieved": "2026-12-12",
+  "accessed_via": "Wikimedia Commons API (imageinfo/extmetadata), 1280 px thumbnail"
+ },
+ {
+  "file": "12-glade-pool-terrace-from-sather-tower-2006.jpg",
+  "title": "File:Memorial Glade.jpg",
+  "page_url": "https://commons.wikimedia.org/wiki/File:Memorial_Glade.jpg",
+  "original_url": null,
+  "downloaded_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Memorial_Glade.jpg/1280px-Memorial_Glade.jpg",
+  "author": "John Martinez Pavliga",
+  "licence": "CC BY 2.0",
+  "date": "2006-10-28",
+  "shows": "Glade from Sather Tower looking north-west: the stacks terrace in the foreground with the round skylight, red brick bands and a lawn panel filling the rest of the terrace, balustraded edges; the lawn beyond; the pale circular pool plaza in its ring of dark shrubs and trees at top left of the lawn.",
+  "retrieved": "2026-12-12",
+  "accessed_via": "Wikimedia Commons API (imageinfo/extmetadata), 1280 px thumbnail"
+ },
+ {
+  "file": "13-glade-pool-terrace-from-sather-tower-2015-a.jpg",
+  "title": "File:UC-Berkeley-022-memorial-glade.jpg",
+  "page_url": "https://commons.wikimedia.org/wiki/File:UC-Berkeley-022-memorial-glade.jpg",
+  "original_url": null,
+  "downloaded_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/UC-Berkeley-022-memorial-glade.jpg/1280px-UC-Berkeley-022-memorial-glade.jpg",
+  "author": "Firstcultural",
+  "licence": "CC0",
+  "date": "2015-03-12",
+  "shows": "From Sather Tower, north-west: the stacks terrace and skylight (lower centre), Doe's terrace with glass pyramids (lower left), the lawn, curved paths, East Asian Library and McCone Hall behind.",
+  "retrieved": "2026-12-12",
+  "accessed_via": "Wikimedia Commons API (imageinfo/extmetadata), 1280 px thumbnail"
+ },
+ {
+  "file": "14-glade-pool-terrace-from-sather-tower-2015-b.jpg",
+  "title": "File:UC-Berkeley-023-memorial-glade.jpg",
+  "page_url": "https://commons.wikimedia.org/wiki/File:UC-Berkeley-023-memorial-glade.jpg",
+  "original_url": null,
+  "downloaded_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/UC-Berkeley-023-memorial-glade.jpg/1280px-UC-Berkeley-023-memorial-glade.jpg",
+  "author": "Firstcultural",
+  "licence": "CC0",
+  "date": "2015-03-12",
+  "shows": "Companion of 13, framed slightly further left: whole lawn, paths and terrace layout from above.",
+  "retrieved": "2026-12-12",
+  "accessed_via": "Wikimedia Commons API (imageinfo/extmetadata), 1280 px thumbnail"
+ }
 ]
