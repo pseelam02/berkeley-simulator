@@ -1,16 +1,160 @@
 {
- "capturedAt": "2026-12-13T03:43:40.011Z",
+ "capturedAt": "2026-12-13T06:27:04.486Z",
  "quality": "high",
  "size": "1280x720",
  "url": "http://localhost:5173/?debug=1",
  "shots": [
   {
+   "id": "sather-gate-from-sproul",
+   "title": "Sather Gate from Sproul Plaza",
+   "file": "research/comparisons/after/sather-gate-from-sproul.jpg",
+   "fps": 60,
+   "drawCalls": 539,
+   "triangles": 1162368
+  },
+  {
+   "id": "sather-gate-facing-sproul",
+   "title": "Sather Gate from the bridge, looking south to Sproul Plaza",
+   "file": "research/comparisons/after/sather-gate-facing-sproul.jpg",
+   "fps": 60,
+   "drawCalls": 352,
+   "triangles": 866867
+  },
+  {
+   "id": "upper-sproul",
+   "title": "Upper Sproul Plaza looking north",
+   "file": "research/comparisons/after/upper-sproul.jpg",
+   "fps": 60,
+   "drawCalls": 576,
+   "triangles": 1088998
+  },
+  {
+   "id": "sproul-hall",
+   "title": "Sproul Hall and the Mario Savio Steps from the plaza",
+   "file": "research/comparisons/after/sproul-hall.jpg",
+   "fps": 60,
+   "drawCalls": 447,
+   "triangles": 1097419
+  },
+  {
+   "id": "lower-sproul",
+   "title": "Lower Sproul Plaza looking east to the Student Union",
+   "file": "research/comparisons/after/lower-sproul.jpg",
+   "fps": 60,
+   "drawCalls": 591,
+   "triangles": 1203872
+  },
+  {
+   "id": "campanile-from-campanile-way",
+   "title": "The Campanile from the foot of its west stair (the classic view)",
+   "file": "research/comparisons/after/campanile-from-campanile-way.jpg",
+   "fps": 60,
+   "drawCalls": 326,
+   "triangles": 1086078
+  },
+  {
+   "id": "campanile-from-esplanade",
+   "title": "The Campanile from the central walk of its esplanade",
+   "file": "research/comparisons/after/campanile-from-esplanade.jpg",
+   "fps": 60,
+   "drawCalls": 529,
+   "triangles": 1180255
+  },
+  {
+   "id": "campanile-from-memorial-glade",
+   "title": "The Campanile from Memorial Glade",
+   "file": "research/comparisons/after/campanile-from-memorial-glade.jpg",
+   "fps": 60,
+   "drawCalls": 370,
+   "triangles": 933735
+  },
+  {
+   "id": "doe-from-memorial-glade",
+   "title": "Doe Library north front from Memorial Glade",
+   "file": "research/comparisons/after/doe-from-memorial-glade.jpg",
+   "fps": 60,
+   "drawCalls": 384,
+   "triangles": 917229
+  },
+  {
+   "id": "wheeler-hall",
+   "title": "Wheeler Hall, south (main) front",
+   "file": "research/comparisons/after/wheeler-hall.jpg",
+   "fps": 60,
+   "drawCalls": 421,
+   "triangles": 1061373
+  },
+  {
+   "id": "dwinelle-hall",
+   "title": "Dwinelle Hall from Dwinelle Plaza",
+   "file": "research/comparisons/after/dwinelle-hall.jpg",
+   "fps": 60,
+   "drawCalls": 438,
+   "triangles": 1023423
+  },
+  {
+   "id": "strawberry-creek",
+   "title": "Strawberry Creek upstream of the Sather Gate bridge, from the bridge parapet",
+   "file": "research/comparisons/after/strawberry-creek.jpg",
+   "fps": 60,
+   "drawCalls": 508,
+   "triangles": 1246968
+  },
+  {
+   "id": "faculty-glade",
+   "title": "Faculty Glade",
+   "file": "research/comparisons/after/faculty-glade.jpg",
+   "fps": 60,
+   "drawCalls": 299,
+   "triangles": 1015906
+  },
+  {
+   "id": "telegraph-entrance",
+   "title": "Campus entrance at Telegraph and Bancroft",
+   "file": "research/comparisons/after/telegraph-entrance.jpg",
+   "fps": 60,
+   "drawCalls": 632,
+   "triangles": 1180926
+  },
+  {
+   "id": "south-hall",
+   "title": "South Hall, east (entrance) front",
+   "file": "research/comparisons/after/south-hall.jpg",
+   "fps": 60,
+   "drawCalls": 442,
+   "triangles": 1020645
+  },
+  {
+   "id": "sproul-plaza-fountain",
+   "title": "Sproul Plaza's brick square and Ludwig's Fountain from the Student Union side",
+   "file": "research/comparisons/after/sproul-plaza-fountain.jpg",
+   "fps": 60,
+   "drawCalls": 337,
+   "triangles": 826540
+  },
+  {
+   "id": "bancroft-library",
+   "title": "Bancroft Library, east front",
+   "file": "research/comparisons/after/bancroft-library.jpg",
+   "fps": 60,
+   "drawCalls": 446,
+   "triangles": 1039429
+  },
+  {
+   "id": "campus-aerial",
+   "title": "Aerial overview of the campus core, looking north-east",
+   "file": "research/comparisons/after/campus-aerial.jpg",
+   "fps": 60,
+   "drawCalls": 604,
+   "triangles": 1125517
+  },
+  {
    "id": "greek-theatre",
    "title": "Hearst Greek Theatre from the upper rows on the axis",
    "file": "research/comparisons/after/greek-theatre.jpg",
-   "fps": 60,
-   "drawCalls": 540,
-   "triangles": 1256921
+   "fps": 57,
+   "drawCalls": 364,
+   "triangles": 1151985
   }
  ]
 }

@@ -67,7 +67,9 @@ for (const p of presets) {
     index.push({ id: p.id, title: p.title, skipped: 'camera position is outside the world of this build' });
     continue;
   }
-  await page.evaluate((v) => window.__berkeleySim.photo({ x: v.camera.x, z: v.camera.z, eye: v.camera.eye, lookAt: v.lookAt, fov: v.fov, standAt: v.standAt }), p);
+  // A preset matched to an upright photograph gives its `aspect` [w, h]: same height, narrower frame.
+  await page.setViewportSize(p.aspect ? { width: Math.round((H * p.aspect[0]) / p.aspect[1]), height: H } : { width: W, height: H });
+  await page.evaluate((v) => window.__berkeleySim.photo({ x: v.camera.x, z: v.camera.z, eye: v.camera.eye, lookAt: v.lookAt, fov: v.fov, roll: v.roll, standAt: v.standAt }), p);
   await page.waitForTimeout(settle);
   await page.screenshot(file.endsWith('.png') ? { path: file } : { path: file, type: 'jpeg', quality: 90 });
   const perf = await page.evaluate(() => window.__berkeleySim.state().perf);

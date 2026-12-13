@@ -94,15 +94,16 @@ export function installDebugApi(): void {
      * `h` metres above the ground at (lookAt.x, lookAt.z), hides the interface and the local
      * avatar, and moves the player underneath so detail levels and shadows follow the view.
      */
-    photo(view: { x: number; z: number; eye?: number; lookAt: { x: number; z: number; h?: number }; fov?: number; standAt?: { x: number; z: number } }) {
+    photo(view: { x: number; z: number; eye?: number; lookAt: { x: number; z: number; h?: number; y?: number }; fov?: number; roll?: number; standAt?: { x: number; z: number } }) {
       const p = runtime.photo;
       p.x = view.x;
       p.z = view.z;
       p.y = standingHeight(view.x, view.z) + (view.eye ?? 1.65);
       p.tx = view.lookAt.x;
       p.tz = view.lookAt.z;
-      p.ty = standingHeight(view.lookAt.x, view.lookAt.z) + (view.lookAt.h ?? 1.65);
+      p.ty = view.lookAt.y ?? standingHeight(view.lookAt.x, view.lookAt.z) + (view.lookAt.h ?? 1.65);
       p.fov = view.fov ?? 50;
+      p.roll = ((view.roll ?? 0) * Math.PI) / 180;
       p.active = true;
       document.body.classList.add('photo-mode');
       const stand = view.standAt ?? view;
@@ -130,6 +131,36 @@ export function installDebugApi(): void {
      * meshes of the named scene groups (e.g. 'buildings', 'campanile') and returns the
      * highest hit height, or null. Used by scripts/accuracy to compare the model with LiDAR.
      */
+    /**
+     * What is drawn under a point of the picture: u, v in 0-1 from the top left. Returns the world
+     * point and the name of the group it belongs to, or null (sky). For matching photographs.
+     */
+    pick(u: number, v: number) {
+      const scene = runtime.scene;
+      const cam = runtime.view;
+      if (!scene || !cam) return null;
+      scene.updateMatrixWorld(true);
+      const ray = new THREE.Raycaster();
+      ray.setFromCamera(new THREE.Vector2(u * 2 - 1, 1 - v * 2), cam);
+      const shown = (o: THREE.Object3D | null): boolean => !o || (o.visible && shown(o.parent));
+      const opaque = (h: THREE.Intersection) => {
+        const m = (h.object as THREE.Mesh).material as THREE.Material | THREE.Material[] | undefined;
+        const mats = Array.isArray(m) ? m : m ? [m] : [];
+        return mats.some((x) => x.visible && x.opacity > 0.05 && x.colorWrite !== false);
+      };
+      // Skip the insides of enclosing domes (sky, haze): faces that point away from the camera.
+      const facing = (h: THREE.Intersection) => !h.face || h.face.normal.clone().transformDirection(h.object.matrixWorld).dot(ray.ray.direction) < 0;
+      const hits = ray.intersectObjects(scene.children, true).filter((h) => (h.object as THREE.Mesh).isMesh && shown(h.object) && opaque(h) && facing(h));
+      const hit = hits[0];
+      if (!hit) return null;
+      let o: THREE.Object3D | null = hit.object;
+      while (o && o.parent && o.parent !== scene) o = o.parent;
+      return { x: +hit.point.x.toFixed(2), y: +hit.point.y.toFixed(2), z: +hit.point.z.toFixed(2), group: o?.name ?? '', object: hit.object.name || hit.object.type, distance: +hit.distance.toFixed(1) };
+    },
+    /** Height a photographer stands at (x, z): the ground, or a built surface inside a modelled site. */
+    standingHeight(x: number, z: number) {
+      return standingHeight(x, z);
+    },
     raycastDown(points: Array<[number, number]>, groups: string[], fromY = 400) {
       const scene = runtime.scene;
       if (!scene) return points.map(() => null);

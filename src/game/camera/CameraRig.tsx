@@ -57,6 +57,7 @@ export function CameraRig() {
     if (photo.active) {
       camera.position.set(photo.x, photo.y, photo.z);
       camera.lookAt(photo.tx, photo.ty, photo.tz);
+      if (photo.roll) camera.rotateZ(photo.roll);
       if (Math.abs(camera.fov - photo.fov) > 0.01) {
         camera.fov = photo.fov;
         camera.updateProjectionMatrix();

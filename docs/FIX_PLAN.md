@@ -56,15 +56,25 @@ Starting point (2026-12-12):
 - the player can climb the rows;
 - the stage wall blocks the player.
 
-### 2. Camera presets that don't match where the photo was taken
-| Preset | Current state | Fix |
-|---|---|---|
-| `campanile-from-memorial-glade` | skyline score 0; camera is 37 m off | Move to the fitted position (6.5, −314), eye 1.7 m, field of view 37° |
-| `south-hall` | camera too far back | Fit it the same way, by solving for the camera from known points |
-| `sproul-hall` | score 0.51 | Fit it the same way |
-| `doe-from-memorial-glade` | skyline score 0.48 | Fit it the same way |
+### 2. Camera presets that don't match where the photo was taken: done
+**Done (accuracy/camera-fit):** `scripts/accuracy/fit_camera.mjs` solves each preset's camera from 5–11 points matched between its photograph and the campus (site constants, or `__berkeleySim.pick` on a render), by least squares (`solve_camera.py`). Nine presets are fitted; residuals are in `research/accuracy/camera-fits.json`. Photo match, mean: 0.669 → 0.721.
 
-Add `scripts/accuracy/fit_camera.py` so any preset can be re-fitted from 4–6 marked points.
+| Preset | Fit | Residual (RMS) |
+|---|---|---|
+| `campanile-from-memorial-glade` | (7.7, −314.6), fov 30.7 (the earlier estimate was (6.5, −314), 37) | 9.6 px |
+| `campanile-from-campanile-way` | now matched to photograph 04, framed 3:4 (the old reference was a 1280 × 3060 elevation) | 3.9 px |
+| `greek-theatre` | on the lawn above the top walk, 26° lens | 8.1 px |
+| `sather-gate-from-sproul` | 0.7° roll | 6.6 px |
+| `south-hall` | square on to the east front | 7.4 px |
+| `bancroft-library` | level, about 4.5 m up across Bancroft Way | 8.7 px |
+| `doe-from-memorial-glade` | lens held at 34° (all points in one wall) | 16.6 px |
+| `sproul-hall` | | 9.3 px |
+| `wheeler-hall` | | 15.1 px |
+| `upper-sproul` | from the plane trees | 12.9 px |
+
+**Still open:** `sproul-plaza-fountain`. The photograph is from the Student Union looking north-east; its near points could not be matched with confidence.
+
+**Model errors the fits exposed:** these are listed in section B, item 12.
 
 ### 3. Worst roofs (error above 2 m)
 Buildings:
@@ -144,6 +154,18 @@ Examples:
    - Retune the materials to them.
    - Target: photo-match colour score up on every preset.
 10. **Philosophy Hall.** Retag or replace the footprint that is still tagged Moses Hall. Check it against the LiDAR and OSM.
+12. **Found by fitting the cameras** (accuracy/camera-fit; see each preset's `fit.note`):
+    - **Sproul Hall:** the roof is a hipped red-tile roof behind the parapet; the model is flat. The pediment apex and the main cornice miss by 15–20 px.
+    - **Doe Library:**
+      - the north front has free-standing fluted Corinthian columns; the model has pilasters;
+      - the north door is too short (its sill misses by about 30 px);
+      - the terrace skylight pavilions are not where the photograph shows them;
+      - the roof has no red tile or copper skylights.
+    - **Wheeler Hall:** the colonnade's columns stand about 0.7 m off the piers between the arched doors.
+    - **Bancroft Library:**
+      - the roof eave is at the wrong height (about 90 px);
+      - the rooftop box is drawn as a windowed storey, but it is a plain grey penthouse;
+      - a tree stands where the photograph was taken from.
 11. **Seasons and time of day.** *Optional, after the accuracy work.*
     - Sun position from date and time (Berkeley latitude).
     - Leaf-off plane trees in winter.

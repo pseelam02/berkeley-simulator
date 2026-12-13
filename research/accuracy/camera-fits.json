@@ -1,0 +1,218 @@
+{
+ "campanile-from-memorial-glade": {
+  "points": 6,
+  "rmsPx": 9.63,
+  "residualsPx": [
+   1.4,
+   1.9,
+   1.7,
+   12.3,
+   5.3,
+   19.1
+  ],
+  "labels": [
+   "Campanile lantern tip",
+   "Campanile shaft top, +x-z corner (left outline)",
+   "Campanile shaft top, -x+z corner (right outline)",
+   "Campanile shaft top, -x-z corner (near edge)",
+   "Doe Library north-west cornice corner",
+   "Doe annex eave, west end"
+  ]
+ },
+ "sproul-hall": {
+  "points": 8,
+  "rmsPx": 9.33,
+  "residualsPx": [
+   5.2,
+   4,
+   2.7,
+   2.8,
+   4.3,
+   1.6,
+   14.8,
+   19.9
+  ],
+  "labels": [
+   "portico column 1, capital top",
+   "portico column 2, capital top",
+   "portico column 3, capital top",
+   "portico column 4, capital top",
+   "portico column 1, shaft foot",
+   "portico column 4, shaft foot",
+   "pediment apex",
+   "main cornice, north-west end"
+  ]
+ },
+ "doe-from-memorial-glade": {
+  "points": 5,
+  "rmsPx": 16.61,
+  "residualsPx": [
+   4.3,
+   7.2,
+   14.3,
+   8.7,
+   32.1
+  ],
+  "labels": [
+   "main cornice, east end",
+   "main cornice, west end",
+   "inscription, centre",
+   "north door, head",
+   "north door, sill"
+  ]
+ },
+ "greek-theatre": {
+  "points": 8,
+  "rmsPx": 8.09,
+  "residualsPx": [
+   1.8,
+   12.6,
+   13.5,
+   8,
+   2.3,
+   2.9,
+   3.6,
+   9.3
+  ],
+  "labels": [
+   "royal door, sill",
+   "left side door, sill",
+   "right side door, sill",
+   "stage front edge, on the axis",
+   "6 ft wall, left side of the central aisle, far edge of the top",
+   "6 ft wall, right side of the central aisle, far edge of the top",
+   "back wall meets the left side wall, stage level",
+   "back wall meets the right side wall, stage level"
+  ]
+ },
+ "south-hall": {
+  "points": 5,
+  "rmsPx": 7.41,
+  "residualsPx": [
+   3.2,
+   2.5,
+   4.5,
+   2.7,
+   15.2
+  ],
+  "labels": [
+   "end pavilion cornice, north-east (left) corner",
+   "end pavilion cornice, south-east (right) corner (mirror of the left)",
+   "centre block chimney, left, top",
+   "centre block chimney, right, top",
+   "east door, sill"
+  ]
+ },
+ "wheeler-hall": {
+  "points": 7,
+  "rmsPx": 15.09,
+  "residualsPx": [
+   32.9,
+   5.3,
+   20.5,
+   3.8,
+   3.2,
+   5.5,
+   2.4
+  ],
+  "labels": [
+   "capital over the pier between doors 1 and 2",
+   "capital over the pier between doors 3 and 4",
+   "capital over the pier between doors 5 and 6",
+   "arched door 1 (west), sill",
+   "arched door 3, sill",
+   "arched door 5, sill",
+   "arched door 6, sill"
+  ]
+ },
+ "sather-gate-from-sproul": {
+  "points": 8,
+  "rmsPx": 6.58,
+  "residualsPx": [
+   6.6,
+   8.5,
+   9.9,
+   1.4,
+   1.8,
+   9.2,
+   4.8,
+   4.3
+  ],
+  "labels": [
+   "west outer pillar, lamp globe",
+   "west inner pillar, lamp globe",
+   "east inner pillar, lamp globe",
+   "east outer pillar, lamp globe",
+   "west outer pillar, foot",
+   "west inner pillar, foot",
+   "east inner pillar, foot",
+   "east outer pillar, foot"
+  ]
+ },
+ "bancroft-library": {
+  "points": 11,
+  "rmsPx": 8.74,
+  "residualsPx": [
+   4.2,
+   2.6,
+   13.1,
+   3.8,
+   4.8,
+   17.3,
+   2.2,
+   3.2,
+   16.4,
+   0.9,
+   4.7
+  ],
+  "labels": [
+   "main-floor window 9 (south end), top right",
+   "main-floor window 9, bottom right",
+   "main-floor window 5, top left",
+   "main-floor window 1 of the nine, top left",
+   "main-floor window 1, bottom left (same plane, 2.9 m lower)",
+   "Bancroft Way, far edge of the road (height in the picture only)",
+   "Bancroft Way, near edge of the road (height in the picture only)",
+   "edge of the lawn beyond the sidewalk (height in the picture only)",
+   "Bancroft Way, far edge of the road (height in the picture only)",
+   "Bancroft Way, near edge of the road (height in the picture only)",
+   "edge of the lawn beyond the sidewalk (height in the picture only)"
+  ]
+ },
+ "campanile-from-campanile-way": {
+  "points": 5,
+  "rmsPx": 3.85,
+  "residualsPx": [
+   0.6,
+   6.1,
+   4.9,
+   2.8,
+   2.2
+  ],
+  "labels": [
+   "lantern tip",
+   "shaft top, west face, north corner",
+   "shaft top, west face, south corner",
+   "shaft foot outline, west face, north corner (across only)",
+   "shaft foot outline, west face, south corner (across only)"
+  ]
+ },
+ "upper-sproul": {
+  "points": 5,
+  "rmsPx": 12.91,
+  "residualsPx": [
+   8.9,
+   10.4,
+   10.2,
+   9.3,
+   21.3
+  ],
+  "labels": [
+   "Sather Gate, top of the arch",
+   "nearest plane tree on the west row, trunk foot",
+   "nearest plane tree on the east row, trunk foot",
+   "second plane tree, west row, trunk foot",
+   "second plane tree, east row, trunk foot"
+  ]
+ }
+}

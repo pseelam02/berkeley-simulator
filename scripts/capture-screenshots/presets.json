@@ -5,17 +5,88 @@
    "id": "sather-gate-from-sproul",
    "title": "Sather Gate from Sproul Plaza",
    "camera": {
-    "x": 1.2,
-    "z": 24,
-    "eye": 1.65
+    "x": 0.69,
+    "z": 12.37,
+    "eye": 1.7
    },
    "lookAt": {
-    "x": 0.25,
-    "z": -0.75,
-    "h": 4.4
+    "x": -9.87,
+    "z": -187.16,
+    "y": 10.61
    },
-   "fov": 50,
-   "reference": "research/buildings/sather-gate/references/01-south-face-full-four-pillars.jpg"
+   "fov": 59.6,
+   "reference": "research/buildings/sather-gate/references/01-south-face-full-four-pillars.jpg",
+   "fit": {
+    "note": "Photograph pixels (1280x720 crop) <-> campus-frame points picked on the model (__berkeleySim.pick): the lamp globes and the feet of the four pillars (south faces).",
+    "points": [
+     [
+      229,
+      172,
+      -8.62,
+      6.34,
+      -0.3,
+      "west outer pillar, lamp globe"
+     ],
+     [
+      427,
+      170,
+      -4.66,
+      6.34,
+      -0.3,
+      "west inner pillar, lamp globe"
+     ],
+     [
+      890,
+      170,
+      5.18,
+      6.27,
+      -0.26,
+      "east inner pillar, lamp globe"
+     ],
+     [
+      1103,
+      172,
+      9.1,
+      6.21,
+      -0.31,
+      "east outer pillar, lamp globe"
+     ],
+     [
+      228,
+      462,
+      -8.31,
+      0.24,
+      -0.04,
+      "west outer pillar, foot"
+     ],
+     [
+      422,
+      468,
+      -4.5,
+      0.19,
+      -0.04,
+      "west inner pillar, foot"
+     ],
+     [
+      893,
+      478,
+      5.02,
+      0.21,
+      -0.04,
+      "east inner pillar, foot"
+     ],
+     [
+      1105,
+      478,
+      8.79,
+      0.28,
+      -0.04,
+      "east outer pillar, foot"
+     ]
+    ],
+    "fixRoll": false
+   },
+   "roll": 0.66
   },
   {
    "id": "sather-gate-facing-sproul",
@@ -37,33 +108,147 @@
    "id": "upper-sproul",
    "title": "Upper Sproul Plaza looking north",
    "camera": {
-    "x": 1,
-    "z": 132,
-    "eye": 1.65
+    "x": 1.97,
+    "z": 131.92,
+    "eye": 1.7
    },
    "lookAt": {
-    "x": 3,
-    "z": 40,
-    "h": 3
+    "x": -3.18,
+    "z": -67.96,
+    "y": 6.12
    },
-   "fov": 55,
-   "reference": "research/buildings/sproul-plaza/references/01-looking-north-south-grove-empty.jpg"
+   "fov": 46.9,
+   "reference": "research/buildings/sproul-plaza/references/01-looking-north-south-grove-empty.jpg",
+   "fit": {
+    "note": "Photograph pixels (1280x720 crop) <-> campus-frame points picked on the model (__berkeleySim.pick): the top of Sather Gate's arch (far: fixes the aim) and the trunk feet of the two nearest plane trees in each row (near: fix the position; tree positions are from the map and LiDAR).",
+    "points": [
+     [
+      648,
+      352,
+      0.43,
+      7.23,
+      -0.68,
+      "Sather Gate, top of the arch"
+     ],
+     [
+      265,
+      478,
+      -3.24,
+      0.33,
+      120.9,
+      "nearest plane tree on the west row, trunk foot"
+     ],
+     [
+      1037,
+      488,
+      6.59,
+      0.31,
+      121.65,
+      "nearest plane tree on the east row, trunk foot"
+     ],
+     [
+      410,
+      440,
+      -3.63,
+      0.55,
+      114.06,
+      "second plane tree, west row, trunk foot"
+     ],
+     [
+      890,
+      445,
+      5.56,
+      0.63,
+      117.43,
+      "second plane tree, east row, trunk foot"
+     ]
+    ]
+   }
   },
   {
    "id": "sproul-hall",
    "title": "Sproul Hall and the Mario Savio Steps from the plaza",
    "camera": {
-    "x": -6,
-    "z": 80,
-    "eye": 1.65
+    "x": 5.92,
+    "z": 74.92,
+    "eye": 1.7
    },
    "lookAt": {
-    "x": 40,
-    "z": 80,
-    "h": 9
+    "x": 200.09,
+    "z": 109.44,
+    "y": 35.45
    },
-   "fov": 60,
-   "reference": "research/buildings/sproul-hall/references/01-west-front-full-width.jpg"
+   "fov": 60.4,
+   "reference": "research/buildings/sproul-hall/references/01-west-front-full-width.jpg",
+   "fit": {
+    "note": "Photograph pixels (1280x720 crop) <-> campus-frame points picked on the model (__berkeleySim.pick): the four portico columns at the top of the capitals, two column bases, the pediment apex and the north-west end of the main cornice.",
+    "points": [
+     [
+      537,
+      186,
+      35.63,
+      16.29,
+      75.09,
+      "portico column 1, capital top"
+     ],
+     [
+      620,
+      191,
+      35.59,
+      16.28,
+      79.3,
+      "portico column 2, capital top"
+     ],
+     [
+      702,
+      197,
+      35.56,
+      16.27,
+      83.5,
+      "portico column 3, capital top"
+     ],
+     [
+      778,
+      203,
+      35.55,
+      16.26,
+      87.7,
+      "portico column 4, capital top"
+     ],
+     [
+      537,
+      422,
+      35.25,
+      4.25,
+      75.44,
+      "portico column 1, shaft foot"
+     ],
+     [
+      778,
+      425,
+      35.25,
+      4.25,
+      87.17,
+      "portico column 4, shaft foot"
+     ],
+     [
+      660,
+      82,
+      35,
+      21.3,
+      80.85,
+      "pediment apex"
+     ],
+     [
+      108,
+      113,
+      38.84,
+      18.65,
+      53.4,
+      "main cornice, north-west end"
+     ]
+    ]
+   }
   },
   {
    "id": "lower-sproul",
@@ -84,23 +269,80 @@
    "id": "campanile-from-campanile-way",
    "title": "The Campanile from the foot of its west stair (the classic view)",
    "camera": {
-    "x": 146,
-    "z": -171,
-    "eye": 1.65
+    "x": 25.08,
+    "z": -155.86,
+    "eye": 1.87
    },
    "lookAt": {
-    "x": 178.1,
-    "z": -175.6,
-    "h": 30
+    "x": 216.64,
+    "z": -177.88,
+    "y": 59.24
    },
-   "fov": 80,
-   "reference": "research/buildings/campanile/references/01-west-face-full-height.jpg"
+   "fov": 39.8,
+   "reference": "research/buildings/campanile/references/04-west-face-from-campanile-way-with-people.jpg",
+   "aspect": [
+    3,
+    4
+   ],
+   "fit": {
+    "note": "Photograph 04 (taken square-on to the west face from Campanile Way; upright, so the preset is framed 3:4) in pixels of its 540x720 frame <-> points from the CAMPANILE constants: the lantern tip (render pick), the west face's corners at the top of the shaft (9.3 m square, 73.84 m) and its outline low down behind the shrubs (10.06 m square; across only, since the foot is hidden).",
+    "points": [
+     [
+      256,
+      46,
+      177.87,
+      105.97,
+      -175.94,
+      "lantern tip"
+     ],
+     [
+      222,
+      203,
+      172.99,
+      73.84,
+      -179.74,
+      "shaft top, west face, north corner"
+     ],
+     [
+      290,
+      203,
+      173.96,
+      73.84,
+      -170.49,
+      "shaft top, west face, south corner"
+     ],
+     [
+      224,
+      600,
+      172.57,
+      19,
+      -180.08,
+      "shaft foot outline, west face, north corner (across only)",
+      [
+       1,
+       0
+      ]
+     ],
+     [
+      287,
+      600,
+      173.62,
+      19,
+      -170.07,
+      "shaft foot outline, west face, south corner (across only)",
+      [
+       1,
+       0
+      ]
+     ]
+    ]
+   }
   },
   {
    "id": "campanile-from-esplanade",
    "title": "The Campanile from the central walk of its esplanade",
    "camera": {
-    "x": 172.0,
+    "x": 172,
     "z": -230.2,
     "eye": 1.65
    },
@@ -115,49 +357,213 @@
    "id": "campanile-from-memorial-glade",
    "title": "The Campanile from Memorial Glade",
    "camera": {
-    "x": 40,
-    "z": -335,
-    "eye": 1.65
+    "x": 7.7,
+    "z": -314.57,
+    "eye": 1.76
    },
    "lookAt": {
-    "x": 180,
-    "z": -178,
-    "h": 45
+    "x": 158.71,
+    "z": -190.85,
+    "y": 48.86
    },
-   "fov": 50,
-   "reference": "research/buildings/campanile/references/08-far-view-from-memorial-glade.jpg"
+   "fov": 30.7,
+   "reference": "research/buildings/campanile/references/08-far-view-from-memorial-glade.jpg",
+   "fit": {
+    "note": "Photograph pixels (1280x720 crop) <-> campus-frame points. Campanile: tip (render pick), shaft-top corners from CAMPANILE (9.3 m square, rotY 0.105, 73.84 m). Doe NW cornice corner and the Doe annex eave end: render picks.",
+    "points": [
+     [
+      636,
+      78,
+      177.87,
+      105.97,
+      -175.94,
+      "Campanile lantern tip"
+     ],
+     [
+      598,
+      250,
+      182.24,
+      73.84,
+      -180.71,
+      "Campanile shaft top, +x-z corner (left outline)"
+     ],
+     [
+      676,
+      250,
+      173.96,
+      73.84,
+      -170.49,
+      "Campanile shaft top, -x+z corner (right outline)"
+     ],
+     [
+      644,
+      250,
+      172.99,
+      73.84,
+      -179.74,
+      "Campanile shaft top, -x-z corner (near edge)"
+     ],
+     [
+      750,
+      348,
+      65.72,
+      24.34,
+      -258.38,
+      "Doe Library north-west cornice corner"
+     ],
+     [
+      577,
+      442,
+      103.91,
+      23.56,
+      -241.34,
+      "Doe annex eave, west end"
+     ]
+    ]
+   }
   },
   {
    "id": "doe-from-memorial-glade",
    "title": "Doe Library north front from Memorial Glade",
    "camera": {
-    "x": 23.3,
-    "z": -314,
-    "eye": 2.2
+    "x": 23.26,
+    "z": -318.63,
+    "eye": 1.7
    },
    "lookAt": {
-    "x": 30.95,
-    "z": -252.5,
-    "h": 9
+    "x": 45.87,
+    "z": -123.74,
+    "y": 44.64
    },
-   "fov": 52,
-   "reference": "research/buildings/doe-library/references/01-north-front-full-from-memorial-glade.jpg"
+   "fov": 34,
+   "reference": "research/buildings/doe-library/references/01-north-front-full-from-memorial-glade.jpg",
+   "fit": {
+    "note": "Photograph pixels (1280x720 crop) <-> campus-frame points picked on the model (__berkeleySim.pick): both ends of the main cornice, the inscription, and the head and sill of the north door. All lie in one wall, so distance and lens trade off; the lens is held at 34 deg (vertical), from the facade's height/width (323/1228 px at the middle and ends, against 16/69 m: about 66 m away). The model's door sill misses by about 30 px (the drawn door is too short) and its terrace pavilions are not where the photograph shows them.",
+    "points": [
+     [
+      24,
+      262,
+      65.6,
+      24.08,
+      -258.36,
+      "main cornice, east end"
+     ],
+     [
+      1250,
+      262,
+      -4.11,
+      24.09,
+      -249.63,
+      "main cornice, west end"
+     ],
+     [
+      640,
+      304,
+      30.84,
+      22.94,
+      -253.41,
+      "inscription, centre"
+     ],
+     [
+      640,
+      483,
+      30.88,
+      11.38,
+      -253.1,
+      "north door, head"
+     ],
+     [
+      640,
+      585,
+      30.88,
+      8,
+      -253.1,
+      "north door, sill"
+     ]
+    ],
+    "weights": [
+     1,
+     1
+    ],
+    "fov": 34
+   }
   },
   {
    "id": "wheeler-hall",
    "title": "Wheeler Hall, south (main) front",
    "camera": {
-    "x": 56,
-    "z": -48,
+    "x": 54.42,
+    "z": -60.64,
     "eye": 1.7
    },
    "lookAt": {
-    "x": 53,
-    "z": -84,
-    "h": 8
+    "x": 37.63,
+    "z": -251.13,
+    "y": 65.98
    },
-   "fov": 62,
-   "reference": "research/buildings/wheeler-hall/references/01-south-front-frontal.jpg"
+   "fov": 45.3,
+   "reference": "research/buildings/wheeler-hall/references/01-south-front-frontal.jpg",
+   "fit": {
+    "note": "Photograph pixels (16:9 crop scaled to 1280x720) <-> campus-frame points: four arched-door sills picked on the model (__berkeleySim.pick), and three capitals placed over the piers between the doors, where the photograph shows them (20.4 m, the model's capital height). The model's columns stand about 0.7 m off those piers.",
+    "points": [
+     [
+      340,
+      175,
+      44.42,
+      20.4,
+      -82.86,
+      "capital over the pier between doors 1 and 2"
+     ],
+     [
+      600,
+      176,
+      51.31,
+      20.4,
+      -83.69,
+      "capital over the pier between doors 3 and 4"
+     ],
+     [
+      856,
+      182,
+      58.3,
+      20.4,
+      -84.52,
+      "capital over the pier between doors 5 and 6"
+     ],
+     [
+      256,
+      619,
+      42.7,
+      7.43,
+      -82.66,
+      "arched door 1 (west), sill"
+     ],
+     [
+      531,
+      619,
+      49.57,
+      7.44,
+      -83.48,
+      "arched door 3, sill"
+     ],
+     [
+      806,
+      619,
+      56.53,
+      7.45,
+      -84.31,
+      "arched door 5, sill"
+     ],
+     [
+      938,
+      619,
+      60.08,
+      7.46,
+      -84.73,
+      "arched door 6, sill"
+     ]
+    ]
+   }
   },
   {
    "id": "dwinelle-hall",
@@ -224,17 +630,62 @@
    "id": "south-hall",
    "title": "South Hall, east (entrance) front",
    "camera": {
-    "x": 150,
-    "z": -104,
+    "x": 147.96,
+    "z": -111.86,
     "eye": 1.7
    },
    "lookAt": {
-    "x": 112.5,
-    "z": -107.7,
-    "h": 8
+    "x": -45.82,
+    "z": -88.16,
+    "y": 55.93
    },
-   "fov": 58,
-   "reference": "research/buildings/south-hall/references/01-east-front-full.jpg"
+   "fov": 40,
+   "reference": "research/buildings/south-hall/references/01-east-front-full.jpg",
+   "fit": {
+    "note": "Photograph pixels (16:9 crop scaled to 1280x720) <-> campus-frame points picked on the model (__berkeleySim.pick): the end pavilions' cornice corners (the right one mirrored about the building's axis), the two chimneys of the centre block, and the east door sill.",
+    "points": [
+     [
+      38,
+      251,
+      115.51,
+      24.43,
+      -85.06,
+      "end pavilion cornice, north-east (left) corner"
+     ],
+     [
+      1255,
+      251,
+      110.06,
+      24.43,
+      -130.51,
+      "end pavilion cornice, south-east (right) corner (mirror of the left)"
+     ],
+     [
+      504,
+      134,
+      107.67,
+      32.06,
+      -100.56,
+      "centre block chimney, left, top"
+     ],
+     [
+      788,
+      134,
+      106.01,
+      32.05,
+      -113.56,
+      "centre block chimney, right, top"
+     ],
+     [
+      642,
+      542,
+      112.78,
+      14.3,
+      -107.67,
+      "east door, sill"
+     ]
+    ]
+   }
   },
   {
    "id": "sproul-plaza-fountain",
@@ -256,17 +707,136 @@
    "id": "bancroft-library",
    "title": "Bancroft Library, east front",
    "camera": {
-    "x": 150,
-    "z": -215,
-    "eye": 3
+    "x": 160.39,
+    "z": -211.22,
+    "eye": 4.47
    },
    "lookAt": {
-    "x": 92,
-    "z": -213,
-    "h": 8
+    "x": -39.6,
+    "z": -212.38,
+    "y": 20.1
    },
-   "fov": 60,
-   "reference": "research/buildings/bancroft-library/references/01-east-front-full.jpg"
+   "fov": 44.1,
+   "reference": "research/buildings/bancroft-library/references/01-east-front-full.jpg",
+   "fit": {
+    "note": "Photograph pixels (1280x720 crop) <-> campus-frame points picked on the model (__berkeleySim.pick): corners of the nine southern windows of the main floor (counted from the south end, as both show nine). These lie in one wall, so distance and lens trade off; the edges of Bancroft Way and of the lawn in front (picked on the model) fix it through their heights in the picture. The model's roof eave misses the photograph by about 90 px (drawn at the wrong height), so it is left out. The photograph's verticals are parallel: held level with the height solved, it fits at 8.7 px (12.2 px standing at 1.7 m and tilted up), about 4.5 m up across the road.",
+    "points": [
+     [
+      1143,
+      330,
+      108.58,
+      21.61,
+      -240.98,
+      "main-floor window 9 (south end), top right"
+     ],
+     [
+      1143,
+      381,
+      108.6,
+      18.72,
+      -240.87,
+      "main-floor window 9, bottom right"
+     ],
+     [
+      882,
+      330,
+      110.54,
+      21.65,
+      -225.82,
+      "main-floor window 5, top left"
+     ],
+     [
+      654,
+      330,
+      112.32,
+      21.69,
+      -212.05,
+      "main-floor window 1 of the nine, top left"
+     ],
+     [
+      654,
+      381,
+      112.32,
+      18.8,
+      -212.05,
+      "main-floor window 1, bottom left (same plane, 2.9 m lower)"
+     ],
+     [
+      1143,
+      579,
+      122,
+      11.35,
+      -240.9,
+      "Bancroft Way, far edge of the road (height in the picture only)",
+      [
+       0,
+       1
+      ]
+     ],
+     [
+      1143,
+      604,
+      128.4,
+      11.35,
+      -240.9,
+      "Bancroft Way, near edge of the road (height in the picture only)",
+      [
+       0,
+       1
+      ]
+     ],
+     [
+      1143,
+      619,
+      130.9,
+      11.35,
+      -240.9,
+      "edge of the lawn beyond the sidewalk (height in the picture only)",
+      [
+       0,
+       1
+      ]
+     ],
+     [
+      654,
+      579,
+      122,
+      11.35,
+      -212.05,
+      "Bancroft Way, far edge of the road (height in the picture only)",
+      [
+       0,
+       1
+      ]
+     ],
+     [
+      654,
+      604,
+      128.4,
+      11.35,
+      -212.05,
+      "Bancroft Way, near edge of the road (height in the picture only)",
+      [
+       0,
+       1
+      ]
+     ],
+     [
+      654,
+      619,
+      130.9,
+      11.35,
+      -212.05,
+      "edge of the lawn beyond the sidewalk (height in the picture only)",
+      [
+       0,
+       1
+      ]
+     ]
+    ],
+    "level": true,
+    "freeEye": true
+   }
   },
   {
    "id": "campus-aerial",
@@ -291,17 +861,87 @@
    "id": "greek-theatre",
    "title": "Hearst Greek Theatre from the upper rows on the axis",
    "camera": {
-    "x": 541.0,
-    "z": -318.1,
-    "eye": 1.85
+    "x": 549.47,
+    "z": -323.24,
+    "eye": 3.85
    },
    "lookAt": {
-    "x": 497.3,
-    "z": -293.8,
-    "h": 3.8
+    "x": 384.32,
+    "z": -230.68,
+    "y": -9.35
    },
-   "fov": 40,
-   "reference": "research/buildings/greek-theatre/references/01-cavea-and-stage-2009.jpg"
+   "fov": 26.1,
+   "reference": "research/buildings/greek-theatre/references/01-cavea-and-stage-2009.jpg",
+   "fit": {
+    "note": "Photograph pixels (1280x720 crop) <-> points from the measured GREEK constants (src/game/world/sites.ts): door sills on the stage, the inner corners of the back wall, the stage front on the axis, and the 6 ft wall either side of the central aisle. Points near and far fix the height well, so it is solved too: the photographer stood on the lawn just above the top walk, with a long lens.",
+    "points": [
+     [
+      638,
+      212,
+      494.46,
+      40.18,
+      -292.25,
+      "royal door, sill"
+     ],
+     [
+      383,
+      205,
+      499.36,
+      40.18,
+      -283.42,
+      "left side door, sill"
+     ],
+     [
+      893,
+      212,
+      489.56,
+      40.18,
+      -301.09,
+      "right side door, sill"
+     ],
+     [
+      640,
+      254,
+      501.37,
+      40.18,
+      -296.09,
+      "stage front edge, on the axis"
+     ],
+     [
+      587,
+      668,
+      530.34,
+      42.15,
+      -311.48,
+      "6 ft wall, left side of the central aisle, far edge of the top"
+     ],
+     [
+      655,
+      668,
+      529.76,
+      42.15,
+      -312.53,
+      "6 ft wall, right side of the central aisle, far edge of the top"
+     ],
+     [
+      160,
+      214,
+      504.12,
+      40.18,
+      -274.85,
+      "back wall meets the left side wall, stage level"
+     ],
+     [
+      1107,
+      216,
+      484.8,
+      40.18,
+      -309.65,
+      "back wall meets the right side wall, stage level"
+     ]
+    ],
+    "freeEye": true
+   }
   }
  ]
 }
