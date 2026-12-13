@@ -10,11 +10,13 @@ import frame from './frame.json';
 
 /**
  * Edge of the walkable campus: the far side of the four perimeter streets
- * (Oxford/Fulton, Hearst, Gayley/Piedmont, Bancroft), traced from the map.
+ * (Oxford/Fulton, Hearst, Gayley/Piedmont, Bancroft), traced from the map, plus the Greek Theatre
+ * across Gayley Road.
  */
 const BOUNDARY: [number, number][] = [
   [-532, -536], [-360, -536], [-320, -552], [340, -552], [346, -520], [362, -480], [394, -440], [408, -400],
-  [423, -360], [440, -320], [454, -280], [487, -240], [536, -200], [560, -168], [604, -120], [619, -70],
+  // East of Gayley Road the boundary takes in the Hearst Greek Theatre, its lawn and its entrances.
+  [423, -360], [440, -320], [455, -352], [495, -366], [535, -364], [568, -338], [572, -296], [560, -258], [536, -236], [536, -200], [560, -168], [604, -120], [619, -70],
   [627, -20], [615, 30], [623, 80], [636, 130], [636, 186], [-617, 186], [-617, 100], [-600, 60],
   [-572, 0], [-559, -80], [-558, -160], [-547, -240], [-550, -320], [-536, -400], [-530, -480],
 ];

@@ -128,7 +128,14 @@ export function PlayerController() {
       playerCommands.teleport = null;
       const x = clamp(t.x, WORLD.playable.minX + 1, WORLD.playable.maxX - 1);
       const z = clamp(t.z, WORLD.playable.minZ + 1, WORLD.playable.maxZ - 1);
-      b.collider.setTranslation({ x, y: heightAt(x, z) + HALF_HEIGHT + SKIN + 0.05, z });
+      // Land on whatever is built here (a stair, a terrace, a stepped seating bank), not on the
+      // ground beneath it: the highest collision surface up to 4 m above the terrain. Starting
+      // inside something taller (a wall) leaves the player on the ground as before.
+      const ground = heightAt(x, z);
+      const reach = 4;
+      const hit = world.castRay(new rapier.Ray({ x, y: ground + reach, z }, { x: 0, y: -1, z: 0 }), reach + 0.5, true, undefined, undefined, b.collider);
+      const floor = hit && hit.timeOfImpact > 0.01 ? Math.max(ground, ground + reach - hit.timeOfImpact) : ground;
+      b.collider.setTranslation({ x, y: floor + HALF_HEIGHT + SKIN + 0.05, z });
       mo.vx = mo.vy = mo.vz = 0;
       if (t.yaw !== undefined) mo.yaw = t.yaw;
     }

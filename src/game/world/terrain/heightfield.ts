@@ -89,14 +89,15 @@ function forCells(minX: number, minZ: number, maxX: number, maxZ: number, fn: (i
   }
 }
 
-function applyPad(ring: Pt[], y: number, flat: number, falloff: number): void {
+function applyPad(ring: Pt[], y: number | ((x: number, z: number) => number), flat: number, falloff: number): void {
   const reach = flat + falloff;
   const b = ringBounds(ring);
   forCells(b.minX - reach, b.minZ - reach, b.maxX + reach, b.maxZ + reach, (i, x, z) => {
     const d = pointInRing(x, z, ring) ? 0 : distToRing(x, z, ring);
     if (d >= reach) return;
     const w = d <= flat ? 1 : 1 - smoothstep(flat, reach, d);
-    heights[i] += (y - heights[i]) * w;
+    const target = typeof y === 'function' ? y(x, z) : y;
+    heights[i] += (target - heights[i]) * w;
   });
 }
 
@@ -208,6 +209,10 @@ function gradePaths(): void {
 (function build() {
   gradePaths();
   for (const pad of GROUND_PADS) {
+    if (typeof pad.y === 'function') {
+      applyPad(pad.ring, pad.y, pad.flat, pad.falloff);
+      continue;
+    }
     let y: number;
     if (pad.y === 'auto') y = meanNaturalHeight(pad.ring);
     else if (typeof pad.y === 'number') y = pad.y;

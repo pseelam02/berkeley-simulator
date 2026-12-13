@@ -1,19 +1,19 @@
 {
- "from": "2026-12-13T00:36:00.557Z",
+ "from": "2026-12-13T03:51:40.157Z",
  "metrics": {
   "roof median error (m)": 0.07,
-  "roof 95th percentile error (m)": 1.35,
+  "roof 95th percentile error (m)": 1.43,
   "buildings within 0.5 m": 0.84,
-  "buildings within 1 m": 0.92,
-  "roof shape RMS, median (m)": 0.82,
-  "roof shape RMS, 95th percentile (m)": 3.41,
-  "roof points with nothing drawn": 82,
+  "buildings within 1 m": 0.91,
+  "roof shape RMS, median (m)": 0.85,
+  "roof shape RMS, 95th percentile (m)": 3.37,
+  "roof points with nothing drawn": 80,
   "ground median error (m)": 0.05,
   "ground 95th percentile error (m)": 0.31,
   "ground within 0.15 m": 0.86,
   "footpath 95th percentile error (m)": 0.27,
   "footpath within 0.15 m": 0.88,
-  "footprints likely wrong or gone": 18,
+  "footprints likely wrong or gone": 17,
   "photo match, mean": 0.669
  }
 }

@@ -27,9 +27,9 @@ await page.goto(`${url}/?debug=1`, { waitUntil: 'domcontentloaded' });
 await page.waitForFunction(() => window.__berkeleySim?.state().worldReady, null, { timeout: 120000 });
 
 const groups = await page.evaluate(() => window.__berkeleySim.worldGroups());
-const NOT_BUILT = new Set(['terrain', 'paths', 'plazas', 'vegetation', 'street-furniture', '']);
+const NOT_BUILT = new Set(['terrain', 'paths', 'plazas', 'vegetation', 'street-furniture', 'greek-theatre-chairs', '']);
 const builtGroups = groups.filter((g) => !NOT_BUILT.has(g));
-const groundGroups = groups.filter((g) => g !== 'vegetation' && g !== 'street-furniture');
+const groundGroups = groups.filter((g) => g !== 'vegetation' && g !== 'street-furniture' && g !== 'greek-theatre-chairs');
 
 async function cast(points, groupNames) {
   const out = [];

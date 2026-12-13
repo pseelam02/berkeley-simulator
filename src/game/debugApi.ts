@@ -13,9 +13,23 @@ import { runtime } from '../state/runtime';
 import { useSession } from '../state/session';
 import { useSettings, type Quality } from '../state/settings';
 import { playerCommands } from './player/PlayerController';
+import { isInsideModelledSite } from './world/sites';
 import { heightAt } from './world/terrain/heightfield';
 
 export const DEBUG = import.meta.env.DEV || new URLSearchParams(window.location.search).has('debug');
+
+/**
+ * Where a photographer stands: the ground, or inside a modelled site (the Greek Theatre) the top of
+ * the seat row or stage drawn there, which the terrain under the model does not follow.
+ */
+function standingHeight(x: number, z: number): number {
+  const ground = heightAt(x, z);
+  const site = isInsideModelledSite(x, z) ? runtime.scene?.getObjectByName('greek-theatre') : undefined;
+  if (!site) return ground;
+  site.updateMatrixWorld(true);
+  const hit = new THREE.Raycaster(new THREE.Vector3(x, 400, z), new THREE.Vector3(0, -1, 0)).intersectObject(site, true)[0];
+  return hit ? Math.max(ground, hit.point.y) : ground;
+}
 
 export function installDebugApi(): void {
   if (!DEBUG) return;
@@ -84,10 +98,10 @@ export function installDebugApi(): void {
       const p = runtime.photo;
       p.x = view.x;
       p.z = view.z;
-      p.y = heightAt(view.x, view.z) + (view.eye ?? 1.65);
+      p.y = standingHeight(view.x, view.z) + (view.eye ?? 1.65);
       p.tx = view.lookAt.x;
       p.tz = view.lookAt.z;
-      p.ty = heightAt(view.lookAt.x, view.lookAt.z) + (view.lookAt.h ?? 1.65);
+      p.ty = standingHeight(view.lookAt.x, view.lookAt.z) + (view.lookAt.h ?? 1.65);
       p.fov = view.fov ?? 50;
       p.active = true;
       document.body.classList.add('photo-mode');

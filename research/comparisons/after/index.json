@@ -1,16 +1,16 @@
 {
- "capturedAt": "2026-12-13T00:07:22.271Z",
+ "capturedAt": "2026-12-13T03:43:40.011Z",
  "quality": "high",
  "size": "1280x720",
  "url": "http://localhost:5173/?debug=1",
  "shots": [
   {
-   "id": "south-hall",
-   "title": "South Hall, east (entrance) front",
-   "file": "research/comparisons/after/south-hall.jpg",
+   "id": "greek-theatre",
+   "title": "Hearst Greek Theatre from the upper rows on the axis",
+   "file": "research/comparisons/after/greek-theatre.jpg",
    "fps": 60,
-   "drawCalls": 548,
-   "triangles": 1157612
+   "drawCalls": 540,
+   "triangles": 1256921
   }
  ]
 }

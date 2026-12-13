@@ -1,0 +1,304 @@
+{
+ "name": "Hearst Greek Theatre",
+ "frame_note": "Campus frame metres, x east-ish, z south-ish (as campus.json). Heights are game heights = LiDAR - 82.62. Polar frame: origin O = orchestra centre (509.5, -300.6); axis u = (0.87438, -0.48524) points from the stage into the cavea; n = (0.48524, 0.87438) runs along the stage. t = along u (negative = towards the stage), k = along n.",
+ "lidar_command": "scripts/.cache/venv/bin/python research/buildings/greek-theatre/lidar_measure.py  (run from repo root; also exploratory grids/sections in notes.md)",
+ "primary_text": {
+  "title": "William Dallam Armes, The Greek Theater at Berkeley (San Francisco, 1905), public domain",
+  "url": "https://archive.org/details/greektheateratbe00armerich"
+ },
+ "items": [
+  {
+   "what": "Orchestra centre",
+   "value": {
+    "x": 509.5,
+    "z": -300.6
+   },
+   "status": "verified",
+   "method": "least-squares circle fits to DTM contours 40/42/48/50 m inside the OSM ring all give (508.8-510.0, -299.5 to -301.2); radial profiles are identical in five sectors"
+  },
+  {
+   "what": "Orchestra level",
+   "value": 38.29,
+   "unit": "m game",
+   "status": "verified",
+   "method": "scripts/.cache/venv/bin/python research/buildings/greek-theatre/lidar_measure.py -> 'orchestra level dtm median 38.28655'"
+  },
+  {
+   "what": "Orchestra radius (flat level circle)",
+   "value": 7.6,
+   "unit": "m",
+   "status": "verified",
+   "quote": "a level circle fifty feet in diameter, the orchestra",
+   "source": "https://archive.org/details/greektheateratbe00armerich",
+   "lidar": "ground is flat at 38.3 out to r=9.3 m and first exceeds 38.6 at r=10.1-11.0 (median 10.66); flat apron/lowest step beyond the 50 ft circle"
+  },
+  {
+   "what": "Lower cavea (12 broad steps, 6 in rise each)",
+   "value": {
+    "r_from": 9.5,
+    "r_to": 20.0,
+    "level_from": 38.44,
+    "level_to": 40.18
+   },
+   "status": "verified",
+   "quote": "From this level, rise, each six inches above the other, twelve broad steps on which sixteen hundred chairs can be placed.",
+   "method": "scripts/.cache/venv/bin/python research/buildings/greek-theatre/lidar_measure.py 'band 9.5-20'"
+  },
+  {
+   "what": "Diazoma (cross aisle on stage level)",
+   "value": {
+    "r_from": 20.0,
+    "r_to": 22.5,
+    "level": 40.3
+   },
+   "status": "verified",
+   "quote": "the diazoma, a broad aisle, on a level with the stage ... bounded by a six-foot wall",
+   "method": "scripts/.cache/venv/bin/python research/buildings/greek-theatre/lidar_measure.py 'band 20-22.5: 40.24 -> 40.36'"
+  },
+  {
+   "what": "Upper cavea (19 concrete seat rows, ~30 deg)",
+   "value": {
+    "r_from": 22.5,
+    "r_to": 39.0,
+    "level_from": 40.49,
+    "level_to": 49.81,
+    "rows": 19
+   },
+   "status": "verified",
+   "quote": "nineteen rows of steps ... rise more steeply, the angle approximating thirty degrees ... sixteen inches high and two feet and a half deep",
+   "method": "scripts/.cache/venv/bin/python research/buildings/greek-theatre/lidar_measure.py 'band 22.5-39'; slope 9.3/16.5 = 29.4 deg"
+  },
+  {
+   "what": "Seat row tread/riser",
+   "value": {
+    "tread": 0.76,
+    "riser": 0.41
+   },
+   "status": "verified",
+   "quote": "sixteen inches high and two feet and a half deep",
+   "lidar": "detrended last-return profile has dominant period 0.775 m (residual std 0.18 m)"
+  },
+  {
+   "what": "Cavea outer radius / top level",
+   "value": {
+    "radius": 39.0,
+    "top_level": 50.0
+   },
+   "status": "verified",
+   "quote": "The auditorium forms a great semicircle two hundred and fifty-four feet in diameter (=38.7 m radius)",
+   "method": "scripts/.cache/venv/bin/python research/buildings/greek-theatre/lidar_measure.py: flat top walk r 39-43 at 49.96-50.18; grass slope beyond rises 50.3 -> 53.7 by r=49"
+  },
+  {
+   "what": "Top walk / promenade",
+   "value": {
+    "r_from": 39,
+    "r_to": 43,
+    "level": 50.1
+   },
+   "status": "verified",
+   "method": "LiDAR radial profile"
+  },
+  {
+   "what": "Grass upper section",
+   "value": {
+    "r_from": 43,
+    "level_from": 50.3,
+    "slope": "~0.45 rise/run, to ~53.7 at r=49"
+   },
+   "status": "verified",
+   "quote": "The seating area features a grassy mound at the top of the bowl (Wikipedia)",
+   "method": "LiDAR profile (dtm = dsm, no structure)"
+  },
+  {
+   "what": "Cavea angular span",
+   "value": {
+    "deg_each_side_of_axis": 95.5
+   },
+   "status": "verified",
+   "method": "scripts/.cache/venv/bin/python research/buildings/greek-theatre/lidar_measure.py 'cavea angle span at r30 -95.96 95.29' (slightly more than a semicircle)"
+  },
+  {
+   "what": "Aisles",
+   "value": {
+    "upper_radial_aisles": 11,
+    "upper_wedges": 10,
+    "lower_sections": 6,
+    "diazoma_wall_openings": 11,
+    "aisle_step_riser_m": 0.2
+   },
+   "status": "verified",
+   "quote": "Eleven aisles with steps but eight inches high divide this portion of the auditorium into ten wedges",
+   "lidar": "not resolvable at 0.5 m"
+  },
+  {
+   "what": "Stage floor level",
+   "value": 40.18,
+   "unit": "m game (1.9 m above orchestra)",
+   "status": "verified",
+   "quote": "The stage, which is elevated six feet above the orchestra",
+   "method": "scripts/.cache/venv/bin/python research/buildings/greek-theatre/lidar_measure.py 'stage floor dtm median 40.18'"
+  },
+  {
+   "what": "Stage platform",
+   "value": {
+    "length": 40.5,
+    "depth": 8.5
+   },
+   "status": "verified",
+   "quote": "one hundred and thirty-three feet long and twenty-eight feet deep",
+   "lidar": "floor runs t=-9.3 to -17.5 (8.2 m) between wings at k=-19.2 and +17.2 (~36-40 m)"
+  },
+  {
+   "what": "Stage building overall rectangle",
+   "value": {
+    "centre": {
+     "x": 496.3,
+     "z": -293.4
+    },
+    "length_along_n": 48.8,
+    "depth_along_u": 13.9,
+    "long_axis_direction": {
+     "x": 0.48524,
+     "z": 0.87438
+    },
+    "long_axis_angle_deg_from_+x_towards_+z": 61.0
+   },
+   "status": "verified",
+   "method": "scripts/.cache/venv/bin/python research/buildings/greek-theatre/lidar_measure.py 'wall extent k [-24.39 24.23] t [-22.00 -8.15]'; centre = O + t*u + k*n with t=-15.07, k=-0.08"
+  },
+  {
+   "what": "Back (scaena) wall",
+   "value": {
+    "t_front": -17.2,
+    "t_back": -20.5,
+    "thickness": 3.0,
+    "central_section": {
+     "k": [
+      -5.9,
+      5.9
+     ],
+     "t": [
+      -22.0,
+      -17.2
+     ]
+    }
+   },
+   "status": "verified",
+   "method": "scripts/.cache/venv/bin/python research/buildings/greek-theatre/lidar_measure.py 'main wall t range' and 'centre'; centre bay ~11.7 m wide projects back to 4.8 m thick (royal door aedicule)"
+  },
+  {
+   "what": "Side wings (enclosing walls/pylons)",
+   "value": {
+    "south_k": [
+     -24.6,
+     -19.2
+    ],
+    "north_k": [
+     17.2,
+     24.4
+    ],
+    "t": [
+     -20.4,
+     -8.1
+    ]
+   },
+   "status": "verified",
+   "method": "scripts/.cache/venv/bin/python research/buildings/greek-theatre/lidar_measure.py wing- / wing+ ; walls run forward to the orchestra edge"
+  },
+  {
+   "what": "Wall / cornice top",
+   "value": 53.05,
+   "unit": "m game (14.8 m above orchestra, 12.9 m above stage)",
+   "status": "verified",
+   "quote": "enclosed on the back and sides by a paneled wall forty-two feet high (12.8 m)",
+   "method": "scripts/.cache/venv/bin/python research/buildings/greek-theatre/lidar_measure.py 'wall/wings top pct 50/90/99 [53.02 53.09 53.52]'"
+  },
+  {
+   "what": "Doric columns",
+   "value": {
+    "count": 14,
+    "order": "Doric, engaged (attached) to the wall, entablature with triglyphs and metopes"
+   },
+   "status": "verified",
+   "quote": "The enclosing wall is enriched by fourteen majestic Doric columns that support a classic cornice with triglyphs and metopes, ornamented by bosses.",
+   "lidar": "columns are engaged; no separate colonnade top resolvable - colonnade/entablature top = wall top"
+  },
+  {
+   "what": "Column spacing / diameter",
+   "value": null,
+   "status": "estimated",
+   "method": "not measured; suggest 14 columns distributed over back wall and side walls (e.g. 10 on back wall, 2 per side), ~1.1 m diameter, ~10 m shaft, from photos 02/07. Check against photos before modelling."
+  },
+  {
+   "what": "Materials and colour",
+   "value": "concrete faced with hand-finished Portland cement render; pale buff/grey",
+   "status": "verified",
+   "quote": "The walls, columns, cornices, and all the ornamental details are covered with a thick layer of the best Portland cement, carefully finished by hand.",
+   "colour_status": "estimated from photos; campus.json roofRgb [182,171,162]"
+  },
+  {
+   "what": "Capacity",
+   "value": 8500,
+   "status": "verified",
+   "quote": "is an 8,500-seat Greek Theatre (Wikipedia)"
+  },
+  {
+   "what": "Entrances",
+   "value": "paradoi between stage and auditorium at stage/diazoma level; 9 entrances at top, 11 at bottom; central royal door + 2 side doors in back wall, one door in each side wall",
+   "status": "verified",
+   "quote": "The configuration includes 11 aisles, with 9 entrances at the top and 11 at the bottom. (Wikipedia, flagged as possibly LLM-written); In the middle of the back wall is a large opening, the 'royal door' ... flanked on each side by a smaller and plainer doorway. Each side wall is pierced by a similar smaller doorway (Armes)"
+  },
+  {
+   "what": "Upper tier rows (as modelled)",
+   "value": {
+    "r0": 24.18,
+    "rows": 19,
+    "depth": 0.778,
+    "rise": 0.4585,
+    "firstTop": 41.9
+   },
+   "unit": "m",
+   "status": "verified",
+   "method": "least-squares step fit to 1,165 last-return points between the aisles (r 24.2-38.2); median error 0.04 m. Armes: 16 in x 30 in (0.41 x 0.76 m)."
+  },
+  {
+   "what": "Back parapet and top walk (as modelled)",
+   "value": {
+    "wall": [
+     38.6,
+     39.4
+    ],
+    "wallTop": 50.9,
+    "walk": 50.15
+   },
+   "unit": "m",
+   "status": "verified",
+   "method": "median last-return radial profile over 69 bearings between the aisles: last row 50.05-50.11 to r 38.6, wall 50.84-50.93 r 38.75-39.25, walk 50.14-50.15 from r 39.75"
+  },
+  {
+   "what": "Stage pylons inner edge",
+   "value": 19.9,
+   "unit": "m from the axis",
+   "status": "verified",
+   "method": "LiDAR plan of cells above 52 m: pylons at |x| 19.5-25 from lz -7.5 to -17; stage floor (40.0-40.2) measured to |x| 19.9"
+  },
+  {
+   "what": "Chairs in the 2021 survey",
+   "value": "rows of folding chairs on the orchestra (lz -2.5 to 10) and the lower tier",
+   "status": "verified",
+   "method": "last return 0.25-0.5 m above bare earth in a regular pattern with a central aisle; the dense surface truth uses bare earth there"
+  },
+  {
+   "what": "Model vs LiDAR, whole surface",
+   "value": {
+    "median": 0.05,
+    "p90": 0.55,
+    "within03": 0.82,
+    "points": 3816
+   },
+   "unit": "m",
+   "status": "measured",
+   "method": "tests/e2e/places/greek-theatre.mjs against surface-truth.json (1 m grid inside the outline); main before this change: median 20.89, p90 25.97, 0%"
+  }
+ ]
+}

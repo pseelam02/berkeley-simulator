@@ -5,7 +5,7 @@ import { campus } from '../data/campus';
 import type { CampusPath, Pt } from '../data/types';
 import { polylineLength } from '../geo';
 import { MeshBuffer, MeshBufferSet } from '../meshBuffer';
-import { isKeptClear } from '../sites';
+import { isInsideModelledSite, isKeptClear } from '../sites';
 import { addBeam, addRibbon } from '../surfaces';
 import { heightAt } from '../terrain/heightfield';
 import { pathLift, pathSurface, pathWidth, type Surface } from './pathStyle';
@@ -157,6 +157,8 @@ export function Paths() {
       const first = p.pts[0];
       const last = p.pts[p.pts.length - 1];
       if (isKeptClear((first[0] + last[0]) / 2, (first[1] + last[1]) / 2) || (p.kind === 'steps' && isKeptClear(mid[0], mid[1]))) continue;
+      // Inside a fully modelled site (the Greek Theatre's bowl) every walk and step is part of the model.
+      if (p.pts.some(([x, z]) => isInsideModelledSite(x, z))) continue;
       if (p.kind === 'steps' && buildSteps(p, treadList, shapes)) continue;
       const surface = p.kind === 'steps' ? 'concrete' : pathSurface(p);
       addRibbon(buffers.get(surface), p.pts, width, {

@@ -1,0 +1,14 @@
+{
+ "name": "Hearst Greek Theatre",
+ "slug": "greek-theatre",
+ "osmId": "way/24025050",
+ "campusJsonId": "w24025050",
+ "centre": {"campusFrame": {"orchestraCentre": {"x": 509.5, "z": -300.6}, "stageBuildingCentre": {"x": 496.3, "z": -293.4}}, "wgs84": null},
+ "footprint": "OSM ring in src/game/world/data/campus.json (42 points, bbox x 480.9..555.3, z -343.5..-263.5); tagged as a building, which is wrong for the bowl",
+ "lidar": "scripts/.cache/rasters/campus_05m.npz (USGS 3DEP CA_AlamedaCounty_2021_B21), game height = raster - 82.62",
+ "model": {"level": "landmark (proposed)", "component": null,
+  "measured": ["orchestra centre/level/radius", "cavea radial profile and angular span", "stage floor, scaena wall and wings extents and top height"],
+  "estimated": ["seat step size (from 1905 text + LiDAR periodicity)", "column positions", "entrance gate details"]},
+ "research": {"notes": "notes.md", "measurements": "measurements.json", "referenceImages": 8, "imageSources": "references/sources.json"},
+ "updated": "2026-12-12"
+}

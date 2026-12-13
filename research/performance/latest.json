@@ -1,5 +1,5 @@
 {
- "measuredAt": "2026-12-13T00:05:46.604Z",
+ "measuredAt": "2026-12-13T03:55:24.268Z",
  "url": "http://localhost:5173",
  "machine": {
   "cpu": "Apple M5 Pro",
@@ -10,17 +10,17 @@
   "browser": "Google Chrome (headless, Playwright), 1280x720, device pixel ratio 1"
  },
  "load": {
-  "entryScreenMs": 48,
-  "worldReadyMs": 1875,
-  "requests": 128,
-  "transferredKB": 34408,
+  "entryScreenMs": 50,
+  "worldReadyMs": 1924,
+  "requests": 129,
+  "transferredKB": 34535,
   "byExtensionKB": {
    "http:": 336,
-   "tsx": 818,
+   "tsx": 916,
    "css": 18,
    "js": 28028,
    "mjs": 3,
-   "ts": 677,
+   "ts": 706,
    "json": 1312,
    "woff2": 93,
    "png": 376,
@@ -28,7 +28,7 @@
    "jpg": 1930
   }
  },
- "jsHeapMB": 171,
+ "jsHeapMB": 197,
  "distClient": "8740 KB",
  "drawing": [
   {
@@ -36,7 +36,7 @@
    "view": "sather-gate-from-sproul",
    "fps": 60,
    "drawCalls": 510,
-   "triangles": 1138447,
+   "triangles": 1124013,
    "geometries": 316,
    "textures": 59
   },
@@ -45,7 +45,7 @@
    "view": "upper-sproul",
    "fps": 60,
    "drawCalls": 613,
-   "triangles": 1125887,
+   "triangles": 1110977,
    "geometries": 363,
    "textures": 81
   },
@@ -53,9 +53,9 @@
    "quality": "high",
    "view": "campanile-from-campanile-way",
    "fps": 60,
-   "drawCalls": 428,
-   "triangles": 1073823,
-   "geometries": 470,
+   "drawCalls": 429,
+   "triangles": 1174579,
+   "geometries": 471,
    "textures": 82
   },
   {
@@ -63,17 +63,17 @@
    "view": "doe-from-memorial-glade",
    "fps": 60,
    "drawCalls": 470,
-   "triangles": 1060106,
-   "geometries": 527,
+   "triangles": 1045672,
+   "geometries": 528,
    "textures": 87
   },
   {
    "quality": "high",
    "view": "campus-aerial",
    "fps": 60,
-   "drawCalls": 584,
-   "triangles": 977123,
-   "geometries": 561,
+   "drawCalls": 585,
+   "triangles": 1077915,
+   "geometries": 562,
    "textures": 87
   },
   {
@@ -81,8 +81,8 @@
    "view": "sather-gate-from-sproul",
    "fps": 60,
    "drawCalls": 446,
-   "triangles": 930092,
-   "geometries": 580,
+   "triangles": 915658,
+   "geometries": 581,
    "textures": 87
   },
   {
@@ -90,17 +90,17 @@
    "view": "upper-sproul",
    "fps": 60,
    "drawCalls": 545,
-   "triangles": 973071,
-   "geometries": 582,
+   "triangles": 958161,
+   "geometries": 583,
    "textures": 87
   },
   {
    "quality": "medium",
    "view": "campanile-from-campanile-way",
    "fps": 60,
-   "drawCalls": 388,
-   "triangles": 914763,
-   "geometries": 585,
+   "drawCalls": 389,
+   "triangles": 1015555,
+   "geometries": 586,
    "textures": 87
   },
   {
@@ -108,17 +108,17 @@
    "view": "doe-from-memorial-glade",
    "fps": 60,
    "drawCalls": 410,
-   "triangles": 824186,
-   "geometries": 599,
+   "triangles": 809752,
+   "geometries": 600,
    "textures": 87
   },
   {
    "quality": "medium",
    "view": "campus-aerial",
    "fps": 60,
-   "drawCalls": 519,
-   "triangles": 812450,
-   "geometries": 599,
+   "drawCalls": 520,
+   "triangles": 913242,
+   "geometries": 600,
    "textures": 87
   },
   {
@@ -126,8 +126,8 @@
    "view": "sather-gate-from-sproul",
    "fps": 60,
    "drawCalls": 302,
-   "triangles": 639277,
-   "geometries": 608,
+   "triangles": 631851,
+   "geometries": 609,
    "textures": 87
   },
   {
@@ -135,17 +135,17 @@
    "view": "upper-sproul",
    "fps": 60,
    "drawCalls": 390,
-   "triangles": 667136,
-   "geometries": 608,
+   "triangles": 659234,
+   "geometries": 609,
    "textures": 87
   },
   {
    "quality": "low",
    "view": "campanile-from-campanile-way",
    "fps": 60,
-   "drawCalls": 276,
-   "triangles": 580072,
-   "geometries": 608,
+   "drawCalls": 277,
+   "triangles": 687872,
+   "geometries": 609,
    "textures": 87
   },
   {
@@ -153,17 +153,17 @@
    "view": "doe-from-memorial-glade",
    "fps": 60,
    "drawCalls": 332,
-   "triangles": 605838,
-   "geometries": 612,
+   "triangles": 598412,
+   "geometries": 613,
    "textures": 87
   },
   {
    "quality": "low",
    "view": "campus-aerial",
    "fps": 60,
-   "drawCalls": 413,
-   "triangles": 626667,
-   "geometries": 612,
+   "drawCalls": 414,
+   "triangles": 734467,
+   "geometries": 613,
    "textures": 87
   }
  ]
