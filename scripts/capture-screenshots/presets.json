@@ -286,6 +286,22 @@
     "x": 20,
     "z": 20
    }
+  },
+  {
+   "id": "greek-theatre",
+   "title": "Hearst Greek Theatre from the upper rows on the axis",
+   "camera": {
+    "x": 541.0,
+    "z": -318.1,
+    "eye": 1.85
+   },
+   "lookAt": {
+    "x": 497.3,
+    "z": -293.8,
+    "h": 3.8
+   },
+   "fov": 40,
+   "reference": "research/buildings/greek-theatre/references/01-cavea-and-stage-2009.jpg"
   }
  ]
 }

@@ -27,6 +27,7 @@ export const BUILDING = {
   socialSciences: 'r11307389',
   zellerbachHall: 'w24025430',
   eshlemanHall: 'w417682513',
+  greekTheatre: 'w24025050',
 } as const;
 
 /** Display names where the map data is out of date or too terse. */
@@ -44,7 +45,7 @@ export const BUILDING_NAME_OVERRIDES: Record<string, string> = {
  * skips them. (Doe keeps its generated walls and roof; its landmark component
  * adds the colonnade and steps on top.)
  */
-export const LANDMARK_BUILDINGS = new Set<string>([BUILDING.campanile, BUILDING.sproulHall]);
+export const LANDMARK_BUILDINGS = new Set<string>([BUILDING.campanile, BUILDING.sproulHall, BUILDING.greekTheatre]);
 
 /**
  * Buildings whose generic LiDAR roof is replaced by an authored one: the generator stops the
@@ -341,6 +342,148 @@ export const WHEELER = {
 export const SOUTH_HALL = { x: 112.5, z: -107.75, rotY: Math.PI / 2 + 0.1193, groundY: 10.05, front: 45.4 } as const;
 
 // ---------------------------------------------------------------------------
+// Hearst Greek Theatre
+// ---------------------------------------------------------------------------
+/**
+ * Hearst Greek Theatre (John Galen Howard, 1903). An open bowl and a stage building, measured
+ * from the 2021 LiDAR and checked against Armes, *The Greek Theater at Berkeley* (1905); see
+ * research/buildings/greek-theatre/. Frame: origin at the centre of the orchestra circle, +z from
+ * the stage into the bowl (the axis of symmetry), y in metres above the datum (not the ground).
+ * Bowl angles are measured from +z; the seating spans +-95.5 degrees.
+ */
+export const GREEK = {
+  x: 509.5,
+  z: -300.6,
+  rotY: Math.atan2(0.874, -0.485),
+  /** Orchestra floor (LiDAR 38.29-38.33). */
+  orchestraY: 38.31,
+  orchestraR: 9.5,
+  /** Half-angle of the seating, radians. */
+  span: (95.5 * Math.PI) / 180,
+  /** Lower cavea: 12 broad steps for chairs (Armes), r 9.5-20, up to the diazoma. */
+  lower: { r0: 9.5, r1: 20.0, steps: 12 },
+  /** The walkway between the two tiers, level with the stage (LiDAR 40.33-40.37). */
+  diazomaY: 40.35,
+  /** Parapet on the inner edge of the diazoma: r 20.5-20.95, top 41.2 (LiDAR peak at r 20.75). */
+  parapet: { r0: 20.5, r1: 20.95, top: 41.2 },
+  /** The 6 ft wall in front of the upper tier (Armes): r 23.5-24.18, top 42.15 (LiDAR 42.1). */
+  frontWall: { r0: 23.5, r1: 24.18, top: 42.15 },
+  /**
+   * Upper cavea: 19 concrete rows 0.778 m deep rising 0.4585 m from r 24.18 (least-squares step fit
+   * to 1,165 LiDAR points between the aisles, median error 0.04 m; Armes: 16 in x 30 in, ~30 deg).
+   */
+  upper: { r0: 24.18, rows: 19, depth: 0.778, rise: 0.4585, firstTop: 41.9 },
+  /** Parapet behind the last row (LiDAR: r 38.6-39.4, top 50.9). */
+  backWall: { r0: 38.6, r1: 39.4, top: 50.9 },
+  /** Walk round the top of the bowl (LiDAR 50.14-50.15) and the curb of the lawn above (51.74). */
+  topWalk: { r0: 39.4, r1: 43.5, y: 50.15 },
+  curb: { r0: 43.5, r1: 44.1, top: 51.8 },
+  /** Aisles: 5 in the lower tier (six sections, Armes), 11 in the upper (ten wedges, 9 open at the top). */
+  lowerAisles: [-76.4, -38.2, 0, 38.2, 76.4],
+  upperAisles: Array.from({ length: 11 }, (_, i) => -95.5 + i * 19.1),
+  aisleWidth: 1.2,
+  /** Stage: floor 40.18 (LiDAR), front edge 9.3 m from the centre, back wall face 17.2 m. */
+  stageY: 40.18,
+  stageFront: -9.3,
+  wallFace: -17.2,
+  wallBack: -20.5,
+  /** Inner faces of the side walls (|x| = 19.2) and the outer faces of the pylons (|x| = 24.6). */
+  wingIn: 19.9,
+  wingOut: 24.6,
+  wingFront: -8.1,
+  /** Cornice top (LiDAR 53.05; Armes "forty-two feet high" above the stage). */
+  wallTop: 53.05,
+  /** Ground under the hand-built seating is dropped to this level, out of the way. */
+  baseY: 37.4,
+} as const;
+export const GREEK_SITE: Site = { cx: GREEK.x, cz: GREEK.z, rotY: GREEK.rotY, width: 2 * GREEK.wingOut, depth: 64 };
+
+/** Point at radius r and bowl angle a (radians from +z) in the theatre frame, as world [x, z]. */
+function greekPolar(r: number, a: number): Pt {
+  return siteToWorld(GREEK_SITE, r * Math.sin(a), r * Math.cos(a));
+}
+/** Sector of the bowl between radii r0 and r1, as a world ring (r0 = 0 gives a pie). */
+function greekSector(r0: number, r1: number, extra = 0): Pt[] {
+  const a = GREEK.span + extra;
+  const n = 48;
+  const outer = Array.from({ length: n + 1 }, (_, i) => greekPolar(r1, -a + (2 * a * i) / n));
+  const inner = r0 > 0 ? Array.from({ length: n + 1 }, (_, i) => greekPolar(r0, a - (2 * a * i) / n)) : [greekPolar(0, 0)];
+  return [...outer, ...inner];
+}
+/**
+ * Half-width of the orchestra floor: it runs out past the ends of the seating as the paved side
+ * passages (parodoi) to the outer faces of the pylons. The radius at which the end ray of the
+ * seating (bowl angle +-span) reaches that width bounds it.
+ */
+const GREEK_FLOOR_X = GREEK.wingOut + 0.4;
+const GREEK_FLOOR_RAY_R = GREEK_FLOOR_X / Math.sin(GREEK.span);
+/**
+ * The orchestra floor in the theatre frame: from the stage front out to the foot of the seating
+ * (radius 9.5), bounded at the sides by the end rays of the seating and |x| = 21.5.
+ */
+export function greekFloorOutline(): Array<[number, number]> {
+  const a = GREEK.span;
+  const r = GREEK.orchestraR;
+  const arc = Array.from({ length: 33 }, (_, i) => -a + (2 * a * i) / 32).map((t) => [r * Math.sin(t), r * Math.cos(t)] as [number, number]);
+  const ray = (sign: number, rr: number): [number, number] => [sign * rr * Math.sin(a), rr * Math.cos(a)];
+  return [[-GREEK_FLOOR_X, GREEK.stageFront], [GREEK_FLOOR_X, GREEK.stageFront], ray(1, GREEK_FLOOR_RAY_R), ...arc.reverse(), ray(-1, GREEK_FLOOR_RAY_R)];
+}
+/** The bowl out to the back parapet, plus the orchestra floor: where the ground is dropped under the seating. */
+export const GREEK_BOWL_RING: Pt[] = [
+  // Carried in under the stage and side walls, whose solids hide it.
+  siteToWorld(GREEK_SITE, -GREEK.wingOut, GREEK.wallFace),
+  siteToWorld(GREEK_SITE, GREEK.wingOut, GREEK.wallFace),
+  greekPolar(GREEK_FLOOR_RAY_R, GREEK.span),
+  ...greekSector(0, GREEK.curb.r1).slice(0, 49).reverse(),
+  greekPolar(GREEK_FLOOR_RAY_R, -GREEK.span),
+];
+/**
+ * Ground under the theatre, just below every surface of the model: a line through the front foot
+ * of each step and row, so even the coarse distant terrain (which skips samples) stays hidden.
+ */
+export function greekGroundAt(x: number, z: number): number {
+  // Distant terrain is drawn from every 2nd or 4th sample (up to 8 m apart). The model's surface
+  // only rises outwards, so following it 8 m further in keeps any such interpolation under it.
+  const G = GREEK;
+  const c0 = Math.cos(G.rotY);
+  const s0 = Math.sin(G.rotY);
+  const lx0 = (x - G.x) * c0 - (z - G.z) * s0;
+  const lz0 = (x - G.x) * s0 + (z - G.z) * c0;
+  const r0 = Math.hypot(lx0, lz0);
+  if (r0 <= 8 || Math.atan2(Math.abs(lx0), lz0) > G.span || (lz0 < G.stageFront + 0.3 && Math.abs(lx0) < G.wingOut + 0.5)) return G.orchestraY - 0.2;
+  const k = (r0 - 8) / r0;
+  return greekSurfaceAt(G.x + (x - G.x) * k, G.z + (z - G.z) * k);
+}
+
+/** The model's own walking surface along the bowl radius through (x, z), less a small margin. */
+function greekSurfaceAt(x: number, z: number): number {
+  const G = GREEK;
+  const c = Math.cos(G.rotY);
+  const s = Math.sin(G.rotY);
+  const lx = (x - G.x) * c - (z - G.z) * s;
+  const lz = (x - G.x) * s + (z - G.z) * c;
+  const r = Math.hypot(lx, lz);
+  const margin = 0.2;
+  if (lz < G.stageFront + 0.3 && Math.abs(lx) < G.wingOut + 0.5) return G.orchestraY - margin; // under the stage
+  if (Math.atan2(Math.abs(lx), lz) > G.span) return G.orchestraY - margin; // the side passages
+  if (r < G.lower.r0) return G.orchestraY - margin;
+  const lowerRise = (G.diazomaY - G.orchestraY) / G.lower.steps;
+  const tread = (G.lower.r1 - G.lower.r0) / G.lower.steps;
+  if (r < G.lower.r1) return G.orchestraY + ((r - G.lower.r0) / tread) * lowerRise - margin;
+  if (r < G.frontWall.r1) return G.diazomaY - margin;
+  const U = G.upper;
+  if (r < G.backWall.r0) return U.firstTop - U.rise + ((r - U.r0) / U.depth) * U.rise - margin;
+  return G.topWalk.y - margin;
+}
+
+/** Everything the theatre covers: bowl, top walk and stage building. */
+export const GREEK_RING: Pt[] = [
+  siteToWorld(GREEK_SITE, -GREEK.wingOut - 1, -23),
+  siteToWorld(GREEK_SITE, GREEK.wingOut + 1, -23),
+  ...greekSector(0, GREEK.curb.r1 + 0.5).slice(0, 49).reverse(),
+];
+
+// ---------------------------------------------------------------------------
 // Keep-clear zones and ground pads
 // ---------------------------------------------------------------------------
 /** Areas where scattered trees, furniture and generic paths are suppressed (landmark forecourts). */
@@ -350,6 +493,7 @@ export const KEEP_CLEAR: Pt[][] = [
   CAMPANILE_ESPLANADE_RING,
   DOE_FORECOURT_RING,
   siteRect(DOE_SITE, -DOE.recess.half - 1, DOE.recess.depth - 1, DOE.recess.half + 1, DOE.terraceDepth + 4.5), // Doe's curved steps
+  GREEK_RING, // the Greek Theatre: no generic paths, trees or furniture in the bowl
 ];
 
 /** Structures the map does not record as buildings; LiDAR "trees" found on them are their own tops. */
@@ -361,6 +505,11 @@ const NO_TREES: Pt[][] = [
 
 export function isTreeless(x: number, z: number): boolean {
   return NO_TREES.some((ring) => pointInRing(x, z, ring));
+}
+
+/** True inside a site whose every surface is modelled by hand (no map paths are drawn there). */
+export function isInsideModelledSite(x: number, z: number): boolean {
+  return pointInRing(x, z, GREEK_RING);
 }
 
 export function isKeptClear(x: number, z: number): boolean {
@@ -389,7 +538,7 @@ export interface GroundPad {
    * Target height: a number, 'auto' for the mean surveyed ground height inside
    * the ring, or `{ like }` to copy the height of an earlier pad.
    */
-  y: number | 'auto' | { like: string };
+  y: number | 'auto' | { like: string } | ((x: number, z: number) => number);
   /** Added to the target height. */
   offset?: number;
   /** Distance outside the ring that is still completely flat. */
@@ -414,5 +563,7 @@ export const GROUND_PADS: GroundPad[] = [
   { id: 'campanile-north-steps', ring: siteRect(CAMPANILE_SITE, -4.1, -80.2, 0.8, -78.4), y: CAMPANILE.podiumY - 2.5, flat: 0, falloff: 0.4 },
   { id: 'doe-forecourt', ring: DOE_FORECOURT_RING, y: DOE.terraceY, flat: 0.3, falloff: 2.5 },
   // The ground under the curved steps is dropped out of their way (well inside the foot of the lower flight).
+  // Greek Theatre: the ground is shaped to lie just under the hand-built bowl and stage (sites.ts GREEK, GreekTheatre.tsx).
+  { id: 'greek-theatre', ring: GREEK_BOWL_RING, y: greekGroundAt, flat: 0, falloff: 0.6 },
   { id: 'doe-steps', ring: siteRect(DOE_SITE, -8, DOE.recess.depth + 0.5, 8, DOE.recess.depth + 8.5), y: DOE.terraceY - DOE.drop - 0.5, flat: 0, falloff: 0.5 },
 ];

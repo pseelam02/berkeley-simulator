@@ -45,7 +45,8 @@ Spawn on Sproul Plaza, walk through Sather Gate, north to the Campanile, on to M
 | Lighting | B | Sun, sky-lit environment, soft cloud, haze, exposure set for a sunny afternoon. One time of day. No ambient occlusion, so recessed detail reads flat in shade. |
 | Surroundings | C | Streets and city blocks from the map with generic buildings; real regional terrain in the distance; no traffic. |
 | Lower Sproul, Student Union, Eshleman, Zellerbach | C+ | Right walls on right massing; none of the 2015 plaza is modelled. |
-| North and east campus (Evans, Soda, Cory, Hearst Mining, Haas, stadium, Greek Theatre) | C | Measured massing; generic or lightly authored facades; not researched in this round. |
+| Hearst Greek Theatre | A− | Bowl, aisles, parapets, stage wall, columns, doors and frieze built from Armes (1905) and the 2021 LiDAR; whole surface within 0.05 m median of 3,816 LiDAR points (p90 0.55 m); walkable to the top. Side passages, backstage building and entrances are simplified. |
+| North and east campus (Evans, Soda, Cory, Hearst Mining, Haas, stadium) | C | Measured massing; generic or lightly authored facades; not researched in this round. |
 
 ## Known wrong
 

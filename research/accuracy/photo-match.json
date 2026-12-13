@@ -70,6 +70,13 @@
    "edges": 0.903,
    "skyline": 0.646,
    "score": 0.688
+  },
+  {
+   "id": "greek-theatre",
+   "colour": 0.618,
+   "edges": 0.821,
+   "skyline": 0.581,
+   "score": 0.673
   }
  ],
  "meanScore": 0.669

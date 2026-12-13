@@ -30,7 +30,9 @@ Starting point (2026-12-12):
 
 ## A. Measured errors (largest first)
 
-### 1. Hearst Greek Theatre
+### 1. Hearst Greek Theatre: done
+**Done (accuracy/greek-theatre):** modelled bowl and stage; whole-surface error median 0.05 m, p90 0.55 m (was 20.9 m); 15 place checks. Remaining: side passages, backstage building, entrances.
+
 **Problem:** drawn as a solid block 18.7 m too tall; only 7% of its footprint is raised in the LiDAR.
 
 **Fix:**

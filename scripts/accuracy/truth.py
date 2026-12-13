@@ -20,6 +20,7 @@ research/accuracy/truth.json:
 All heights are metres above the game datum (terrain.json "datum").
 """
 import json
+import zlib
 import sys
 from pathlib import Path
 
@@ -37,6 +38,9 @@ OUT = ROOT / "research/accuracy/truth.json"
 rng = np.random.default_rng(1868)  # fixed seed: the same samples every run
 ROOF_STEP = 2.0  # metres between roof samples
 ROOF_CAP = 64  # most roof samples per building (keeps the in-game raycast quick)
+# Open-air structures mapped as buildings (a theatre bowl): measured as walkable ground on their
+# surveyed surface (last return), not as a roof or a footprint that should be raised.
+OPEN_STRUCTURES = {"w24025050"}  # Hearst Greek Theatre
 WALK_KINDS = {"footway", "pedestrian", "path", "cycleway", "living_street", "service"}
 
 
@@ -63,9 +67,13 @@ def main() -> None:
     out = {"datum": datum, "buildings": [], "ground": [], "footprints": []}
     occupied = []
 
+    open_polys = []
     for b in campus["buildings"]:
         ring = b["ring"]
         if len(ring) < 3:
+            continue
+        if b["id"] in OPEN_STRUCTURES:
+            open_polys.append(prep(Polygon(ring)))
             continue
         poly = Polygon(ring, b.get("holes") or [])
         if not poly.is_valid:
@@ -90,7 +98,10 @@ def main() -> None:
                     continue
                 pts.append([round(float(x), 2), round(float(z), 2), round(last - datum, 2)])
         if len(pts) > ROOF_CAP:
-            keep = np.sort(rng.choice(len(pts), ROOF_CAP, replace=False))
+            # Each building draws from its own generator, seeded by its id, so adding or removing
+            # one building never changes another's samples.
+            own = np.random.default_rng(zlib.crc32(b["id"].encode()))
+            keep = np.sort(own.choice(len(pts), ROOF_CAP, replace=False))
             pts = [pts[i] for i in keep]
         if pts:
             out["buildings"].append({"id": b["id"], "name": b.get("name"), "pts": pts})
@@ -126,6 +137,18 @@ def main() -> None:
         g, first = at(dtm, x, z), at(dsm, x, z)
         if g is None or first is None or not np.isfinite(g) or not np.isfinite(first):
             continue
+        if any(o.contains(Point(x, z)) for o in open_polys):
+            # Stepped seating: the bare-earth model smooths the steps away; the surface is the truth.
+            last = at(dsm_last, x, z)
+            if last is None or not np.isfinite(last) or first - last > 0.3:
+                continue
+            # Rows of folding chairs stood on the Greek Theatre's orchestra and lower tier in 2021:
+            # there the concrete is the bare-earth height.
+            dx, dz = x - 509.5, z + 300.6
+            if np.hypot(dx, dz) < 20.5 and dx * 0.874 - dz * 0.485 > -9.3 and last - g > 0.12:
+                last = g
+            out["ground"].append([round(x, 2), round(z, 2), round(last - datum, 2)])
+            continue
         if first - g > 0.4:  # something stands here (tree, car, wall): not open ground
             continue
         if built.contains(Point(x, z)):
@@ -145,7 +168,7 @@ def main() -> None:
                 g, first = at(dtm, x, z), at(dsm, x, z)
                 if g is None or first is None or not np.isfinite(g) or not np.isfinite(first):
                     continue
-                if first - g > 0.4 or built.contains(Point(x, z)):
+                if first - g > 0.4 or built.contains(Point(x, z)) or any(o.contains(Point(x, z)) for o in open_polys):
                     continue
                 out["ground"].append([round(x, 2), round(z, 2), round(g - datum, 2), 1])  # 1: on a footpath
                 walk += 1
