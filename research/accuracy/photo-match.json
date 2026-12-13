@@ -52,10 +52,10 @@
   },
   {
    "id": "south-hall",
-   "colour": 0.655,
-   "edges": 0.893,
-   "skyline": 0.691,
-   "score": 0.746
+   "colour": 0.64,
+   "edges": 0.873,
+   "skyline": 0.707,
+   "score": 0.74
   },
   {
    "id": "sproul-plaza-fountain",
@@ -72,5 +72,5 @@
    "score": 0.688
   }
  ],
- "meanScore": 0.67
+ "meanScore": 0.669
 }

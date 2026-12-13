@@ -18,10 +18,38 @@ const BRICK = '#8c4a39';
 const STONE = '#9b978f';
 const TRIM = '#cfc6b3';
 const IRON = '#1c1f21';
-/** The door sits a storey above the lawn; the cornice is about 14.8 m up and the central roof deck about 18.4 m. */
+/**
+ * Levels above the ground at the site origin (10.05 m above the datum), measured from the 2021
+ * LiDAR in research/buildings/south-hall/measurements.json (`mansard_accuracy_sprint`):
+ * cornice 24.7, central curb 28.3, central ridge 30.5, wing decks 27.6 (datum metres).
+ */
 const DOOR = 3.0;
-const CORNICE = 14.8;
-const DECK = 18.4;
+const CORNICE = 24.7 - 10.05;
+const DECK = 28.3 - 10.05;
+const RIDGE = 30.5 - 10.05;
+const WING_DECK = 27.6 - 10.05;
+/** The steep slate faces stand at about 70 degrees (LiDAR sections, estimated from 0.5 m cells). */
+const STEEP = Math.tan((70 * Math.PI) / 180);
+/** Footprint in the model frame (east front on z = 0, west face at negative z), from the map ring. */
+const WING_X = 22.75;
+const CENTRAL_X0 = -12.4;
+const CENTRAL_X1 = 12.5;
+const WING_Z = -16.22;
+const CENTRAL_Z = -17.42;
+/** Slate laid in bands of blue-grey and weathered red-purple (photographs 09-12). */
+const SLATE = ['#5c6572', '#63606a'];
+const UPPER = '#8a8e93';
+
+/** A steep slate face in alternating colour bands, from `y0` to `y1`. */
+function slateFace(b: ModelBuilder, x0: number, z0: number, x1: number, z1: number, y0: number, y1: number, deck: boolean) {
+  const bands = 4;
+  for (let i = 0; i < bands; i++) {
+    const ya = y0 + ((y1 - y0) * i) / bands;
+    const yb = y0 + ((y1 - y0) * (i + 1)) / bands;
+    const inset = (ya - y0) / STEEP;
+    b.mansard('stone', x0 + inset, z0 + inset, x1 - inset, z1 - inset, ya, yb, (yb - ya) / STEEP, SLATE[i % 2], deck && i === bands - 1);
+  }
+}
 
 function build(): ModelBuilder {
   const s = SOUTH_HALL;
@@ -64,18 +92,66 @@ function build(): ModelBuilder {
     }
   }
 
-  // ---- central mansard: eight arched dormers (3 + 2 + 3), stacks and iron cresting ------------
-  for (const x of [-9.0, -6.6, -4.2, -0.95, 0.95, 4.2, 6.6, 9.0]) {
-    b.box('stone', 1.25, 2.3, 1.3, x, CORNICE + 0.3, -1.2, TRIM);
-    b.arch('glass', 0.8, 1.2, 0.06, x, CORNICE + 0.55, -0.53, '#27323b');
-    b.box('stone', 1.45, 0.14, 1.45, x, CORNICE + 2.6, -1.2, shade(TRIM, 0.9));
+  // ---- the roof: 70-degree slate mansards, a low ridged roof on the centre, flat wing decks ----
+  // Wings: steep slate up to their decks.
+  slateFace(b, -WING_X, WING_Z, CENTRAL_X0, 0, CORNICE, WING_DECK, true);
+  slateFace(b, CENTRAL_X1, WING_Z, WING_X, 0, CORNICE, WING_DECK, true);
+  // Centre: steep slate to the curb, then a 16-degree roof to a ridge along the building.
+  slateFace(b, CENTRAL_X0, CENTRAL_Z, CENTRAL_X1, 0, CORNICE, DECK, false);
+  const curbRun = (DECK - CORNICE) / STEEP;
+  const upperW = CENTRAL_X1 - CENTRAL_X0 - 2 * curbRun;
+  const upperD = -CENTRAL_Z - 2 * curbRun;
+  // Pale grey metal, rising 16 degrees from the curb to a ridge along the building (photograph 12, LiDAR).
+  const ux0 = CENTRAL_X0 + curbRun;
+  const uz0 = CENTRAL_Z + curbRun;
+  b.mansard('metal', ux0, uz0, ux0 + upperW, uz0 + upperD, DECK, RIDGE, upperD / 2 - 0.01, UPPER, true);
+  // Copper-coloured flashing along the cornice top.
+  b.mansard('metal', -WING_X - 0.05, CENTRAL_Z - 0.05, WING_X + 0.05, 0.05, CORNICE - 0.12, CORNICE, 0, '#8a6a45');
+
+  // ---- central mansard: eight arched dormers (3 + 2 + 3) on each long face ----------------------
+  // East as photographed; west assumed the same (no modern free photograph of it: estimated).
+  const dormers = [-9.0, -6.6, -4.2, -0.95, 0.95, 4.2, 6.6, 9.0];
+  for (const [face, sign] of [[0, -1], [CENTRAL_Z, 1]] as const) {
+    for (const x of dormers) {
+      // Tall arched dormers (photographs 09, 10): the glass fills most of the slate face.
+      b.box('stone', 1.3, 2.9, 1.3, x, CORNICE + 0.2, face + sign * 1.2, TRIM);
+      b.arch('glass', 0.85, 1.75, 0.06, x, CORNICE + 0.4, face + sign * 0.53, '#27323b', sign > 0 ? { rotY: Math.PI } : undefined);
+      b.box('stone', 1.5, 0.16, 1.45, x, CORNICE + 3.1, face + sign * 1.2, shade(TRIM, 0.9));
+    }
   }
-  for (const x of [-7.4, 7.4]) {
-    b.box('stone', 1.5, 3.0, 1.1, x, DECK - 0.6, -3.6, BRICK);
-    b.box('stone', 1.7, 0.25, 1.3, x, DECK + 2.4, -3.6, shade(BRICK, 1.15));
+  // Chimney stacks on the central roof: four, at the positions and height the LiDAR finds
+  // (tops 32.3 m above the datum; local maxima of the last-return surface, 0.5 m cells).
+  const stackTop = 32.3 - 10.05;
+  for (const [x, z] of [[-6.5, -6.5], [-4.8, -10.5], [4.7, -10.5], [6.8, -6.6]] as const) {
+    b.box('stone', 1.8, stackTop - 0.3 - (DECK - 0.5), 1.5, x, DECK - 0.5, z, BRICK);
+    b.box('stone', 2.0, 0.3, 1.7, x, stackTop - 0.3, z, shade(BRICK, 1.15));
   }
-  b.box('metal', 25, 0.05, 0.05, 0, DECK + 0.75, -3.0, IRON);
-  for (let x = -12.5; x <= 12.5; x += 0.5) b.box('metal', 0.03, 0.75, 0.03, x, DECK, -3.0, IRON);
+  // West wing chimney breasts and round dormers, mirroring the east (estimated).
+  for (const side of [-1, 1]) {
+    b.box('stone', 1.9, CORNICE - 2.6, 0.45, side * wing, 2.6, WING_Z - 0.22, BRICK);
+    b.box('stone', 2.0, 3.6, 1.3, side * wing, CORNICE, WING_Z + 0.5, BRICK);
+    b.box('stone', 2.25, 0.3, 1.55, side * wing, CORNICE + 3.6, WING_Z + 0.5, shade(BRICK, 1.15));
+    for (const dx of [-3.1, 3.1]) {
+      b.box('stone', 1.2, 1.5, 1.0, side * wing + dx, CORNICE + 0.35, WING_Z + 1.0, TRIM);
+      b.cylinder('glass', 0.42, 0.42, 0.06, side * wing + dx, CORNICE + 0.75, WING_Z + 0.48, '#27323b', 14);
+    }
+  }
+
+  // ---- black iron cresting, about 1 m high, round every curb -------------------------------
+  const crest = (x0: number, z0: number, x1: number, z1: number, y: number) => {
+    const edges: Array<[number, number, number, number]> = [[x0, z0, x1, z0], [x1, z0, x1, z1], [x1, z1, x0, z1], [x0, z1, x0, z0]];
+    for (const [ax, az, bx, bz] of edges) {
+      const len = Math.hypot(bx - ax, bz - az);
+      const along = Math.abs(bx - ax) > Math.abs(bz - az);
+      b.box('metal', along ? len : 0.05, 0.05, along ? 0.05 : len, (ax + bx) / 2, y + 0.95, (az + bz) / 2, IRON);
+      const n = Math.round(len / 0.5);
+      for (let i = 0; i <= n; i++) b.box('metal', 0.03, 0.95, 0.03, ax + ((bx - ax) * i) / n, y, az + ((bz - az) * i) / n, IRON);
+    }
+  };
+  crest(CENTRAL_X0 + curbRun, CENTRAL_Z + curbRun, CENTRAL_X1 - curbRun, -curbRun, DECK);
+  const wingRun = (WING_DECK - CORNICE) / STEEP;
+  crest(-WING_X + wingRun, WING_Z + wingRun, CENTRAL_X0 - wingRun, -wingRun, WING_DECK);
+  crest(CENTRAL_X1 + wingRun, WING_Z + wingRun, WING_X - wingRun, -wingRun, WING_DECK);
   return b;
 }
 

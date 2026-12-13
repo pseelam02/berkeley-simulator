@@ -259,6 +259,36 @@ export class ModelBuilder {
    * Tiled hip roof over a `width` x `depth` rectangle centred on (x, z), eaves at
    * height y. The ridge runs along the longer side.
    */
+  /**
+   * A mansard (or any truncated-pyramid roof face): the four sloping faces between the outer
+   * rectangle [x0, x1] x [z0, z1] at height y0 and the same rectangle inset by `run` at y1,
+   * optionally closed with a flat deck. Model space, as for `box`.
+   */
+  mansard(material: PartMaterial | string, x0: number, z0: number, x1: number, z1: number, y0: number, y1: number, run: number, color: string | THREE.Color, deck = false): this {
+    type V = [number, number, number];
+    const a: V[] = [[x0, y0, z0], [x1, y0, z0], [x1, y0, z1], [x0, y0, z1]];
+    const b: V[] = [[x0 + run, y1, z0 + run], [x1 - run, y1, z0 + run], [x1 - run, y1, z1 - run], [x0 + run, y1, z1 - run]];
+    const positions: number[] = [];
+    const uvs: number[] = [];
+    for (let i = 0; i < 4; i++) {
+      const j = (i + 1) % 4;
+      const len = Math.hypot(a[j][0] - a[i][0], a[j][2] - a[i][2]);
+      const h = Math.hypot(run, y1 - y0);
+      // Outward-facing winding: bottom edge i -> j, then up to the inset edge.
+      positions.push(...a[j], ...a[i], ...b[i], ...a[j], ...b[i], ...b[j]);
+      uvs.push(len, 0, 0, 0, run, h, len, 0, run, h, len - run, h);
+    }
+    if (deck) {
+      positions.push(...b[0], ...b[2], ...b[1], ...b[0], ...b[3], ...b[2]);
+      uvs.push(0, 0, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1);
+    }
+    const geometry = new THREE.BufferGeometry();
+    geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+    geometry.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+    geometry.computeVertexNormals();
+    return this.add(material, geometry, color);
+  }
+
   hipRoof(width: number, depth: number, rise: number, x: number, y: number, z: number, color: string | THREE.Color, placement?: Placement): this {
     const alongX = width >= depth;
     const hl = (alongX ? width : depth) / 2;
