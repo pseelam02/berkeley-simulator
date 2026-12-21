@@ -571,7 +571,21 @@ export const GROUND_PADS: GroundPad[] = [
   // The ground under the modelled stairs is dropped out of their way.
   { id: 'campanile-west-stair', ring: siteRect(CAMPANILE_SITE, -19.6, -3.5, -12.6, 3.5), y: CAMPANILE.podiumY - 3.7, flat: 0, falloff: 0.4 },
   { id: 'campanile-south-stairs', ring: siteRect(CAMPANILE_SITE, -4.1, 16.2, 5.2, 18.4), y: CAMPANILE.podiumY - 2.1, flat: 0, falloff: 0.4 },
-  { id: 'campanile-north-steps', ring: siteRect(CAMPANILE_SITE, -4.1, -80.2, 0.8, -78.4), y: CAMPANILE.podiumY - 2.5, flat: 0, falloff: 0.4 },
+  // Grade the 2 m terrain samples immediately beneath the flight. A flat
+  // excavation here left a waist-high lip between the path and the top tread.
+  {
+    id: 'campanile-north-steps',
+    ring: siteRect(CAMPANILE_SITE, -4.1, -83, 0.8, -77.5),
+    y: (x, z) => {
+      const { x: cx, z: cz, rotY, podiumY, podium } = CAMPANILE;
+      const localZ = (x - cx) * Math.sin(rotY) + (z - cz) * Math.cos(rotY);
+      const stair = podium.northSteps;
+      const t = Math.max(0, Math.min(1, (localZ - stair.foot) / (stair.top - stair.foot)));
+      return podiumY + stair.footY + (stair.topY - stair.footY) * t - 0.04;
+    },
+    flat: 0,
+    falloff: 0.6,
+  },
   { id: 'doe-forecourt', ring: DOE_FORECOURT_RING, y: DOE.terraceY, flat: 0.3, falloff: 2.5 },
   // The ground under the curved steps is dropped out of their way (well inside the foot of the lower flight).
   // Greek Theatre: the ground is shaped to lie just under the hand-built bowl and stage (sites.ts GREEK, GreekTheatre.tsx).

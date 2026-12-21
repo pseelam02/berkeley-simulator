@@ -102,22 +102,27 @@ function applyPad(ring: Pt[], y: number | ((x: number, z: number) => number), fl
 }
 
 /** Distance from (x, z) to a polyline, and the value of `values` interpolated at the nearest point. */
-function nearestOnLine(x: number, z: number, pts: Pt[], values: number[]): [number, number] {
-  let best = Infinity;
+function nearestOnLine(x: number, z: number, pts: Pt[], values: number[], reach: number): [number, number] {
+  // Both callers ignore samples outside their grading radius. Reject far
+  // segments before projection and take a square root only for the winner.
+  let best = reach * reach;
   let value = 0;
   for (let k = 0; k < pts.length - 1; k++) {
     const ax = pts[k][0];
     const az = pts[k][1];
-    const dx = pts[k + 1][0] - ax;
-    const dz = pts[k + 1][1] - az;
+    const bx = pts[k + 1][0];
+    const bz = pts[k + 1][1];
+    if (x < Math.min(ax, bx) - reach || x > Math.max(ax, bx) + reach || z < Math.min(az, bz) - reach || z > Math.max(az, bz) + reach) continue;
+    const dx = bx - ax;
+    const dz = bz - az;
     const t = clamp(((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz || 1), 0, 1);
-    const d = Math.hypot(x - (ax + dx * t), z - (az + dz * t));
+    const d = (x - (ax + dx * t)) ** 2 + (z - (az + dz * t)) ** 2;
     if (d < best) {
       best = d;
       value = values[k] + (values[k + 1] - values[k]) * t;
     }
   }
-  return [best, value];
+  return [Math.sqrt(best), value];
 }
 
 /** Cuts the channel of each open stream down to its surveyed bed. */
@@ -134,7 +139,7 @@ function cutCreeks(): void {
       const pieceBed = bed.slice(s, s + 61);
       const b = ringBounds(piece);
       forCells(b.minX - BANK, b.minZ - BANK, b.maxX + BANK, b.maxZ + BANK, (i, x, z) => {
-        const [d, bedY] = nearestOnLine(x, z, piece, pieceBed);
+        const [d, bedY] = nearestOnLine(x, z, piece, pieceBed, BANK);
         if (d >= BANK) return;
         const w = d <= HALF_BED ? 1 : 1 - smoothstep(HALF_BED, BANK, d);
         // Only ever lower the ground: the banks keep their surveyed shape.
@@ -196,7 +201,7 @@ function gradePaths(): void {
       const pieceY = smooth.slice(s, s + 41);
       const b = ringBounds(piece);
       forCells(b.minX - reach, b.minZ - reach, b.maxX + reach, b.maxZ + reach, (i, x, z) => {
-        const [d, y] = nearestOnLine(x, z, piece, pieceY);
+        const [d, y] = nearestOnLine(x, z, piece, pieceY, reach);
         if (d >= reach) return;
         const w = (d <= half ? 1 : 1 - smoothstep(half, reach, d)) * 0.85;
         // Never move the ground by more than a step's height: real grading is subtle.

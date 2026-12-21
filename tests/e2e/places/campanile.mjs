@@ -11,6 +11,11 @@ export default {
     check('shaft is solid at 3.5 m from the centre up to the parapet', shaft.every((h) => h !== null && h > c.podiumY + 70), shaft.map((h) => fmt(h)).join(', '));
     const climb = await s.walk(150.3, -172.7, -Math.PI / 2, ['KeyW'], 4600);
     check('west stair climbs to the podium', climb.end.y > c.podiumY - 0.5 && climb.end.x > 164, `reached x=${fmt(climb.end.x)}, y=${fmt(climb.end.y)}`);
+    // Follow the rotated axis from the brick walk across both stair seams.
+    const down = await s.walk(168.9, -249, 0.105, ['KeyW'], 3000);
+    check('north steps descend to the crossing', down.end.z < -259 && down.rose < -1.3 && down.end.grounded, `z=${fmt(down.end.z)}, dy=${fmt(down.rose)}`);
+    const up = await s.walk(167.6, -261, 0.105 + Math.PI, ['KeyW'], 3000);
+    check('north steps return to the esplanade', up.end.z > -251 && up.rose > 1.3 && up.end.grounded, `z=${fmt(up.end.z)}, dy=${fmt(up.rose)}`);
     const state = await s.page.evaluate(() => window.__berkeleySim.state());
     check('location badge names the place', /campanile/i.test(state.location), state.location);
   },
