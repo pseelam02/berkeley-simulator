@@ -7,7 +7,7 @@ import { spawn, spawnSync } from 'node:child_process';
 import { mkdir } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { chromium } from 'playwright';
+import { launchBrowser } from '../../../scripts/lib/browser.mjs';
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
 export const OUT = path.join(ROOT, 'tests/e2e/output');
@@ -73,18 +73,15 @@ export function stopServers() {
 // ---------------------------------------------------------------------------
 // Browser helpers
 // ---------------------------------------------------------------------------
-const LAUNCH_ARGS = [...(process.platform==='darwin'?['--use-angle=metal']:['--enable-unsafe-swiftshader']), '--enable-gpu', '--ignore-gpu-blocklist', '--enable-webgl'];
-export async function launch() {
-  try {
-    return await chromium.launch({ channel: 'chrome', headless: !HEADED, args: LAUNCH_ARGS });
-  } catch {
-    return await chromium.launch({ headless: !HEADED, args: LAUNCH_ARGS });
-  }
-}
+export const launch = () => launchBrowser(HEADED);
 
 export async function openSession(baseUrl, label) {
   const browser = await launch();
-  const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
+  const viewport = process.env.SIM_MESA ? { width: 960, height: 540 } : { width: 1280, height: 720 };
+  const page = await browser.newPage({ viewport });
+  if (process.env.SIM_MESA) {
+    await page.addInitScript(() => localStorage.setItem('berkeley-sim:settings', JSON.stringify({ state: { quality: 'low' }, version: 1 })));
+  }
   const errors = [];
   page.on('pageerror', (e) => errors.push(String(e)));
   page.on('console', (m) => {

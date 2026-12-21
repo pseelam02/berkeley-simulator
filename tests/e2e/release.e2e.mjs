@@ -5,7 +5,7 @@ const read = (page) => page.evaluate(() => window.__berkeleySim.state());
 const button = (page, name) => page.getByRole('button', { name, exact: true });
 const gate = [0.25, 1],
   glade = [7.7, -314.57];
-async function touchWalk(page) {
+async function touchWalk(page, message) {
   const cdp = await page.context().newCDPSession(page);
   const before = await read(page);
   const r = await page.locator('.stick').boundingBox();
@@ -43,7 +43,7 @@ async function touchWalk(page) {
       .then((t) => /Wheeler/i.test(t)),
   );
   await page.locator('.chat-prompt').tap();
-  await page.getByTestId('chat-input').fill('Walking together');
+  await page.getByTestId('chat-input').fill(message);
   await page.keyboard.press('Enter');
   await page.setViewportSize({ width: 844, height: 390 });
   await page.screenshot({ path: OUT + '/touch-wide.png' });
@@ -78,7 +78,11 @@ async function run(host, base) {
   });
   await phone.goto(invite.href, { waitUntil: 'domcontentloaded' });
   await phone.waitForFunction(() => window.__berkeleySim?.state().worldReady, null, { timeout: 90000 });
-  await phone.fill('#username', 'Friend');
+  // Previous polling connections can outlive a closed browser briefly.
+  // Identify this run's friend and chat message even in a reused room.
+  const guest = 'Pal' + Date.now().toString(36);
+  const message = 'Walking together ' + guest;
+  await phone.fill('#username', guest);
   await phone.screenshot({ path: OUT + '/touch-entry.png' });
   await phone.locator('.entry-button').tap();
   await phone.locator('.stick').waitFor();
@@ -93,14 +97,15 @@ async function run(host, base) {
   };
   check('polling fallback rejoins reserved room', await until(async () => polls > 0 && (await rejoined()), 15000));
   check('same room and link consumed', (await read(phone)).room === (await host.state()).room && !new URL(phone.url()).hash);
-  await touchWalk(phone);
-  check('public room chat works on touch', await until(async () => (await host.chat()).some((l) => l.text === 'Walking together')));
+  await touchWalk(phone, message);
+  check('public room chat works on touch', await until(async () => (await host.chat()).some((l) => l.name === guest && l.text === message)));
   await p.keyboard.press('i');
-  await button(p, 'Mute').click();
+  const guestRow = p.locator('.roster').filter({ hasText: guest });
+  await button(guestRow, 'Mute').click();
   await button(p, 'Close').click();
   await p.keyboard.press('t');
   await p.getByTestId('chat-input').waitFor();
-  check('mute hides room messages while chat is open', (await p.locator('.chat-text').filter({ hasText: 'Walking together' }).count()) === 0);
+  check('mute hides room messages while chat is open', (await p.locator('.chat-text').filter({ hasText: message }).count()) === 0);
   await p.keyboard.press('Escape');
   await p.keyboard.press('g');
   await p.locator('.stop').first().click();
@@ -135,10 +140,15 @@ async function run(host, base) {
   const after = await read(phone);
   check(
     'no duplicate or teleport on resume',
-    (await host.roster()).length === 1 && Math.hypot(after.player.x - before.player.x, after.player.z - before.player.z) < 0.2,
+    after.username === guest &&
+      (await until(async () => {
+        const samePeer = (await host.roster()).filter((peer) => peer.id === before.selfId || peer.id === after.selfId || peer.name === guest);
+        return samePeer.length === 1 && samePeer[0].id === after.selfId;
+      })) &&
+      Math.hypot(after.player.x - before.player.x, after.player.z - before.player.z) < 0.2,
   );
   await p.keyboard.press('i');
-  check('mute survives a peer reconnect', await until(async () => button(p, 'Unmute').isVisible()));
+  check('mute survives a peer reconnect', await until(async () => button(guestRow, 'Unmute').isVisible()));
   await button(p, 'Leave group').click();
   await phone.close();
   await p.goto(base + '/?debug=1', { waitUntil: 'domcontentloaded' });

@@ -14,7 +14,7 @@ import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { evidence } from './evidence.mjs';
-import { chromium } from 'playwright';
+import { launchBrowser } from '../lib/browser.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const DIR = path.join(ROOT, 'research/accuracy');
@@ -23,13 +23,7 @@ await mkdir(out, { recursive: true });
 const url = process.env.SIM_URL ?? 'http://localhost:5173';
 const truth = JSON.parse(await readFile(path.join(DIR, 'truth.json'), 'utf8'));
 
-const ARGS = [
-  ...(process.platform === 'darwin' ? ['--use-angle=metal'] : ['--enable-unsafe-swiftshader']),
-  '--enable-gpu',
-  '--ignore-gpu-blocklist',
-  '--enable-webgl',
-];
-const browser = await chromium.launch({ channel: 'chrome', headless: true, args: ARGS }).catch(() => chromium.launch({ headless: true, args: ARGS }));
+const browser = await launchBrowser();
 const page = await browser.newPage({ viewport: { width: 800, height: 450 } });
 const proof = await evidence(await page.goto(`${url}/?debug=1`, { waitUntil: 'domcontentloaded' }));
 await page.waitForFunction(() => window.__berkeleySim?.state().worldReady, null, { timeout: 120000 });

@@ -26,17 +26,23 @@ jobs:
       - run: pip install numpy scipy pillow
       - name: Exercise the production build and score fresh captures
         env:
+          SIM_MESA: '1'
+          LIBGL_ALWAYS_SOFTWARE: '1'
+          DISPLAY: ':99'
           SIM_URL: http://localhost:3983
           SIM_REPORT_DIR: tests/e2e/output
           BASE_REVISION: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: |
+          Xvfb "$DISPLAY" -screen 0 1920x1920x24 -nolisten tcp &
+          display_pid=$!
           mkdir -p "$SIM_REPORT_DIR"
           if [ -n "$BASE_REVISION" ] && [[ ! "$BASE_REVISION" =~ ^0+$ ]]; then
             export SIM_BASELINE="$SIM_REPORT_DIR/base.json"
             git show "$BASE_REVISION:research/accuracy/baseline.json" > "$SIM_BASELINE"
           fi
           PORT=3983 node dist/server/index.js &
-          trap 'kill $!' EXIT
+          server_pid=$!
+          trap 'kill "$server_pid" "$display_pid"' EXIT
           curl --retry 10 --retry-connrefused --retry-delay 1 --fail "$SIM_URL/api/health"
           npm run test:places -- --url "$SIM_URL"
           npm run test:e2e -- --url "$SIM_URL"

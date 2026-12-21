@@ -17,7 +17,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { evidence, fileHash } from '../accuracy/evidence.mjs';
 import { setView } from './camera.mjs';
-import { chromium } from 'playwright';
+import { launchBrowser } from '../lib/browser.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '../..');
@@ -42,16 +42,7 @@ if (view) {
   presets = [{ id: 'view', title: 'ad hoc view', camera: { x, z, eye }, lookAt: { x: lx, z: lz, h: lh }, fov: fov || 50, out: opt('out') }];
 }
 
-const browser = await chromium.launch({
-  channel: process.env.CI ? undefined : 'chrome',
-  headless: true,
-  args: [
-    ...(process.platform === 'darwin' ? ['--use-angle=metal'] : ['--enable-unsafe-swiftshader']),
-    '--enable-gpu',
-    '--ignore-gpu-blocklist',
-    '--enable-webgl',
-  ],
-});
+const browser = await launchBrowser();
 const page = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 1 });
 const problems = [];
 page.on('pageerror', (e) => problems.push(String(e).slice(0, 300)));
