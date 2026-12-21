@@ -42,6 +42,7 @@ function RemoteAvatar({ entry }: { entry: RosterEntry }) {
       return;
     }
     const view = remote.view;
+    if (!rig.root.visible && !performance.getEntriesByName('campus:peer').length) performance.mark('campus:peer');
     rig.root.visible = true;
     rig.root.position.set(view.x, view.y, view.z);
     rig.root.rotation.y = view.yaw;
@@ -49,6 +50,8 @@ function RemoteAvatar({ entry }: { entry: RosterEntry }) {
     const cam = runtime.camera;
     const distance = Math.hypot(view.x - cam.x, view.y - cam.y, view.z - cam.z);
     updateNameTag(tag, distance);
+    const friend = useSession.getState().party?.members.some(m=>m.id===entry.id);
+    tag.material.color.set(friend ? '#55ffcd' : '#ffffff');
 
     // Far avatars are small on screen: pose them less often.
     pending.current += Math.min(rawDt, 0.1);
@@ -57,6 +60,8 @@ function RemoteAvatar({ entry }: { entry: RosterEntry }) {
       rig.update(pending.current, { speed: view.speed, grounded: view.anim !== ANIM.air, verticalSpeed: view.verticalSpeed, bike: view.anim === ANIM.bike });
       pending.current = 0;
     }
+    if ((net.rubs.get(entry.id)??0)>performance.now()) rig.rub();
+    else if ((net.waves.get(entry.id) ?? 0)>performance.now()) rig.wave();
     rig.setHeightAboveGround(view.y - heightAt(view.x, view.z));
   }, -35);
 

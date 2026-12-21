@@ -18,7 +18,9 @@
  *
  * Frame: origin at the centre of the orchestra, +z from the stage into the bowl, y above the datum.
  */
+import { useFrame } from '@react-three/fiber';
 import { useMemo } from 'react';
+import { useSettings } from '../../../state/settings';
 import * as THREE from 'three';
 import { GREEK, greekFloorOutline } from '../sites';
 import { LandmarkModel } from './LandmarkModel';
@@ -548,6 +550,7 @@ function chairGeometry(): THREE.BufferGeometry {
 }
 
 function Chairs() {
+  const low = useSettings((s) => s.quality === 'low');
   const mesh = useMemo(() => {
     const placements = chairPlacements();
     const material = new THREE.MeshStandardMaterial({ color: CHAIR, roughness: 0.7, metalness: 0.15 });
@@ -559,6 +562,13 @@ function Chairs() {
     m.computeBoundingSphere();
     return m;
   }, []);
+  // Below a couple of pixels per seat the concrete tiers carry the silhouette.
+  // Keep the seating visible while approaching from anywhere inside the bowl.
+  useFrame(({ camera }) => {
+    const bounds = mesh.boundingSphere!;
+    const range = bounds.radius + (mesh.visible ? 205 : 185);
+    mesh.visible = !low || camera.position.distanceToSquared(bounds.center) < range * range;
+  });
   return <primitive object={mesh} />;
 }
 

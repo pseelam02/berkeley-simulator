@@ -1,6 +1,6 @@
 # Berkeley Simulator
 
-An unofficial, browser-based multiplayer recreation of the heart of the UC Berkeley campus. Pick a username, spawn on Sproul Plaza, walk through Sather Gate, climb to the Campanile, cross Memorial Glade, and see everyone else who is online doing the same.
+An unofficial, browser-based multiplayer recreation of the heart of the UC Berkeley campus. Pick a username, spawn on Sproul Plaza, walk through Sather Gate, climb to the Campanile, cross Memorial Glade, and meet others in your room.
 
 **Play it now: https://berkeley-simulator-mu.vercel.app** (free hosting: the first visit after a quiet spell can take up to a minute for multiplayer to wake up; you can explore alone meanwhile).
 
@@ -22,11 +22,12 @@ Higher-quality MP4s: [bike](docs/media/bike-campanile.mp4) · [walk](docs/media/
 
 ## What is in it
 
-- **The real campus, from survey data.** 1.6 × 1.0 km: the whole campus and a block around it. The ground is the 2021 USGS LiDAR survey; 610 building footprints, the paths, lawns and Strawberry Creek come from OpenStreetMap; 590 buildings have their measured height and roof shape; 6,358 trees stand where the LiDAR found them, at their measured height.
+- **The real campus, from survey data.** The model covers 1.6 × 1.0 km. The map marks the smaller playable boundary. The ground is the 2021 USGS LiDAR survey; 610 building footprints, the paths, lawns and Strawberry Creek come from OpenStreetMap; 590 buildings have their measured height and roof shape; 6,358 trees stand where the LiDAR found them, at their measured height.
 - **Landmarks built from measurements:** Sather Gate and its bridge, Upper Sproul Plaza (banded paving, Ludwig's Fountain, the plane-tree rows, the Free Speech Monument), Sproul Hall and the Mario Savio Steps, the Campanile with its podium and esplanade, Doe Library's north front and terrace, Wheeler Hall's south front, South Hall's entrance front. Twelve more buildings have their own facades.
 - **Third-person character controller:** walk, sprint, ride a bicycle, jump, slopes, stairs and collision with buildings, trees and furniture.
-- **Real multiplayer:** a Node + Socket.IO server, live avatars with usernames, interpolated movement, join/leave notices, global text chat and a live player count.
-- **Interface:** title screen over the live campus, minimap and full campus map, location name, chat, controls guide, graphics settings and fullscreen.
+- **Real multiplayer:** a Node + Socket.IO server, live avatars with usernames, interpolated movement, join/leave notices, room chat, local mute and hide controls, and separate room and campus counts.
+- **Explore together.** Share a link with up to three friends, follow a map pin to Sather Gate and take an optional six-stop walk to Memorial Glade. New landmarks include the Lower Sproul stairs and ramps, the pool and the Main Stacks terrace.
+- **Interface.** Touch or mouse and keyboard, searchable campus map, minimap, location, controls guide, graphics settings and fullscreen.
 - **A research record:** sources, measurements, reference photographs and an accuracy audit for everything above, in [`docs/`](docs) and [`research/`](research).
 
 ## Quick start
@@ -53,12 +54,23 @@ Open http://localhost:5173, enter a username and press **Enter Campus**.
 | Space | Jump |
 | B | Get on or off a bicycle (about 2.5× walking speed; Shift for more) |
 | Enter, T or / | Open chat. Enter sends, Esc cancels |
-| M | Campus map |
+| M | Open or close the map. Search for a landmark, pan, zoom or select a pin |
+| G | Choose a walk stop, skip, pause or reset progress |
+| E | Interact at a stop while standing still |
+| I | Invite friends, find someone in your group or mute chat |
+| V | Wave |
 | H | Show or hide the controls card |
 | F | Fullscreen |
 | Esc | Release the mouse |
 
-If the browser refuses to capture the mouse, dragging on the world rotates the camera instead.
+If the browser refuses to capture the mouse, drag on the world to turn. On touch screens move with your left thumb, push farther to sprint and drag on the right to look. Settings include reduced motion and **Return to safety**. Opening the map releases the mouse and stops movement. Click the world to recapture.
+
+### Try a walk with a friend
+
+1. Open **Friends** when online. Choose one to three seats, create a link and send it to the people you want to join. Anyone who has it can use an available seat for ten minutes. Making a new link replaces the old one.
+2. Groups share a **public room**. Room chat is visible to everyone there. Group members also see each other's map positions and latest shared discovery. Choose **Pin Sather Gate** to walk there or **Go to Gate** to move there immediately. Group seats survive brief disconnects for 90 seconds in the same tab. Expired invitations offer public entry or solo exploration.
+3. Open **Walk** and find the Free Speech Monument. Stop at the ring and choose **Read the ring**. Look for the Gate, Wheeler Hall, South Hall, the 4.0 Ball and the lawn at Memorial Glade. Skip a clue or visit in any order. Discovery progress works while disconnected.
+4. At the Glade, frame a postcard alone or invite the group to pose. Nearby friends can opt in or withdraw during a 45-second request. The picture includes consenting avatars and omits usernames and chat. **Save PNG** saves a local file. The game never uploads the picture.
 
 ## Testing multiplayer
 
@@ -81,6 +93,11 @@ If the browser refuses to capture the mouse, dragging on the world rotates the c
 | `npm run typecheck` | Type-checks client, server and tests |
 | `npm test` | Unit and server integration tests (Vitest) |
 | `npm run test:e2e` | Builds the app, then drives two real browser sessions through it (Playwright) |
+| `npm run test:places` | Checks measured contacts, routes and landmarks with the real controller |
+| `node tests/e2e/wake.e2e.mjs --url http://localhost:3983` | Locally simulates 0, 15 and 60 seconds of unavailable multiplayer, then checks whether walking and recovery work |
+| `npm run test:release -- --url URL` | Exercises touch, group joining, the walk, a group postcard and reconnect |
+| `npm run accuracy` | Measures the running world, including separate terrain and contact checks |
+| `npm run accuracy:compare` | Compares against the saved baseline. Use the fresh evidence workflow below for release checks |
 | `npm run shots -- --set NAME` | Captures every camera preset into `research/comparisons/NAME` (needs `npm run dev` running) |
 | `npm run walk -- "x,z,heading,seconds"` | Walks the player along a line and reports how far they got: the test for stairs and openings |
 | `npm run perf -- --url URL` | Measures load and frame figures into `research/performance/latest.json` |
@@ -88,11 +105,43 @@ If the browser refuses to capture the mouse, dragging on the world rotates the c
 
 ### Tests
 
-`npm test` runs 37 tests. The server tests start a real server on a spare port and connect real Socket.IO clients to cover joining, name clean-up, movement relay, idle-player silence and keyframes, malformed input, chat delivery and rate limiting, chat history, leaving, room overflow and interest filtering. The rest cover the sanitizers, the spatial grid and the client's interpolation buffer.
+`npm test` includes group reservations, consent, map projection and interpolation. The server tests start a real server on a spare port and connect real Socket.IO clients to cover joining, name clean-up, movement relay, idle-player silence and keyframes, malformed input, chat delivery and rate limiting, chat history, leaving, room overflow and interest filtering. The rest cover the sanitizers, the spatial grid and the client's interpolation buffer.
 
-`npm run test:e2e` launches two separate Chrome instances and checks 44 things against the production bundle: the title screen, spawning near Sather Gate, walking, sprinting, strafing, jumping, mouse look, being blocked by a gate pier and a Sproul Hall wall, walking through the gate and across the bridge, climbing the Savio Steps to the portico and the Campanile's stair to its podium, the second player appearing, smooth remote movement, chat in both directions, the minimap, and leaving. Screenshots are written to `tests/e2e/output/`. It uses your installed Google Chrome; if that is missing, run `npx playwright install chromium` first. Add `--headed` to watch, or `--url http://localhost:5173` to test a server that is already running.
+`npm run test:e2e` launches two separate Chrome instances and checks the production bundle, including the title screen, spawning near Sather Gate, walking, sprinting, strafing, jumping, mouse look, being blocked by a gate pier and a Sproul Hall wall, walking through the gate and across the bridge, climbing the Savio Steps to the portico and the Campanile's stair to its podium, the second player appearing, smooth remote movement, chat in both directions, the minimap, and leaving. Screenshots are written to `tests/e2e/output/`. It uses your installed Google Chrome; if that is missing, run `npx playwright install chromium` first. Add `--headed` to watch, or `--url http://localhost:5173` to test a server that is already running.
 
 The test inspects the game through `window.__berkeleySim`, a small debug hook that exists in development and whenever the page is opened with `?debug`.
+
+### Reproduce release checks
+
+Run `npm run build` and then `PORT=3983 npm start` in one terminal. In another, use the following after installing Chromium and the Python environment for `accuracy:photo`. Keep this room free of other players and run suites in sequence so other joins do not interfere with roster checks.
+
+```bash
+export SIM_URL=http://localhost:3983 SIM_REPORT_DIR=tests/e2e/output
+mkdir -p "$SIM_REPORT_DIR"
+npm run test:e2e -- --url "$SIM_URL"
+npm run test:places -- --url "$SIM_URL"
+npm run test:release -- --url "$SIM_URL"
+npm run shots -- --set work --url "$SIM_URL/?debug=1"
+npm run accuracy:photo -- work
+npm run accuracy
+npm run accuracy:compare
+node tests/accuracy-evidence.mjs
+npm run perf -- --url "$SIM_URL"
+cp "$SIM_REPORT_DIR/latest.json" "$SIM_REPORT_DIR/native.json"
+npm run perf -- --url "$SIM_URL" --slow --repeat 5
+```
+
+With `SIM_REPORT_DIR` set, measurements go to that folder and comparison requires a matching local production build and fresh evidence. The 19 captures go to `research/comparisons/work/`. The check validates the reference files, 11 scored pairs, ten camera fits, support probes and survey metrics. CI reads the baseline from the base revision. Keep baseline updates separate from implementation changes. Inspect `surface-probes.json` for the complete survey rows, duplicate IDs, out-of-bounds points and fixed-grid residuals. The historic roof series now counts 558 buildings with a hit across the same 24,876 samples. The Main Stacks terrace accounts for 57 newly covered points of 64 there. That is coverage of a built surface above the underground library, with no claim of a new survey.
+
+The slow profile uses Chromium with 4× CPU throttling, 10 Mbps down, 2 Mbps up and 80 ms latency. Check first paint, cold and warm ready times, input latency and transfer size separately. Run the same walk on a laptop with integrated graphics and physical Android and iOS phones for ten minutes, including an orientation change, background and resume, an offline interval and a return to the Glade. Log device, browser, quality, frame intervals and failures. A desktop touch simulation cannot validate phone thermals.
+
+### Local release measurements (21 December 2026)
+
+On an M5 Pro using headless Chromium 159 at DPR 1, the production build became walkable in 1.77 s without throttling. The six Low ground views ranged from 122 to 248 draws and 281,356 to 375,502 triangles. High still needs attention, with 628 draws at the Gate and 667 at Upper Sproul. The camera adapter now honors portrait framing and roll, so earlier performance runs differ in framing as well as geometry.
+
+Five throttled cold visits gave a median 0.34 s first paint and **8.31 s world readiness** (worst 8.69 s). Five warm visits gave **6.11 s** (worst 6.22 s). The 6 s cold and 3 s warm goals remain open. Transfer by readiness was 3.56 MB. A separate browser suite ran concurrently on another local server. The CPU profile and touch emulation leave phone and integrated-GPU validation open.
+
+For the first opt-in playtest, pair a phone player and a desktop player. Check whether they meet within two minutes of both becoming ready, how many finish unassisted, and which place they remember. Compare a walk invitation with an unguided start. Record counts without names, chat or position histories. Ask separately about an optional one-week follow-up.
 
 ## Architecture
 
@@ -105,7 +154,7 @@ src/         Browser client
   state/       Small stores for things that change rarely (session, roster, chat, settings, HUD)
                plus runtime.ts: per-frame state kept outside React
   net/         NetworkClient (socket, remote players) and SnapshotBuffer (interpolation)
-  ui/          Entry screen, HUD, minimap, chat
+  ui/          Entry screen, HUD, map, touch controls, walk, friends, postcard, chat
   game/
     Game.tsx       Canvas and scene assembly
     input/         Keyboard and mouse
@@ -155,9 +204,12 @@ Movement is client-authoritative: each client simulates its own avatar and repor
 
 | Direction | Event | Payload |
 |---|---|---|
-| client → server | `join` | `{ name, s? }`, acknowledged with the player's id, everyone already present, recent chat and server settings |
+| client → server | `join` | `{ name, s?, attempt?, invite?, resume? }`, acknowledged with the player's id, everyone already present, recent chat and server settings |
 | client → server | `state` | `[x, y, z, yaw, anim]`, at most 15 per second, only when something changed, plus a 1 Hz heartbeat |
 | client → server | `chat` | `{ text }`, acknowledged with ok or an error |
+| client → server | `party` | Acknowledged group actions and gestures with per-session event IDs |
+| server → client | `party` | Group membership, map positions, discoveries and current pose request, restricted to members |
+| server → client | `wave`, `rub` | Short avatar gestures in the room |
 | server → client | `presence` | `{ online }`, sent to every socket, including those still on the title screen |
 | server → client | `player:join`, `player:leave` | Player info, or an id |
 | server → client | `snapshot` | `{ t, s: [[id, x, y, z, yaw, anim], …] }`, 15 per second, containing only players that changed, plus a keyframe per player every second |
@@ -225,7 +277,7 @@ On a host such as Railway, Render or Fly.io, or on your own server:
 
 **Client and server on different hosts.** Build the client with `VITE_SERVER_URL=https://your-game-server.example npm run build:client`, upload `dist/client` to any static host, and start the server with `CORS_ORIGIN=https://your-site.example`.
 
-This project has not been deployed anywhere as part of this work. The single-process setup above was verified locally (`npm run build`, `npm start`, then the end-to-end test against it).
+For a staged rollout, set `VITE_FRIENDS=off`, `VITE_DISCOVERIES=off` or `VITE_POSTCARDS=off` at client build time to disable the corresponding interface. These switches do not disable the server protocol. The live site can lag local changes.
 
 ## Attribution and licences
 
@@ -260,14 +312,14 @@ The campus is built from survey data, not drawn by eye. The documents in [`docs/
 ## Known limitations
 
 - **No cheat protection.** The server trusts each client's reported position within the world's bounds. A modified client could teleport or move too fast.
-- **Nothing persists.** There are no accounts; names are not reserved; chat history lives in memory and is lost on restart.
-- **Minimal moderation.** Chat has length limits, rate limits and character filtering only. There is no profanity filter, muting, reporting or banning.
+- **No accounts.** The browser remembers the last entered name, settings and walk progress if local storage is available. Group reservations, room chat and reconnect state live in memory and disappear on server restart.
+- **Limited moderation.** Chat has length and rate limits, character filtering and local hide and mute controls. There is no reporting, banning or profanity filter.
 - **One server process, rooms of 64.** Larger sessions need the scaling work described above.
 - **No proximity voice.** Only the supporting pieces exist.
-- **Desktop only.** Keyboard and mouse; no touch or gamepad controls.
+- **Touch support is experimental.** Automated tests emulate phones. Physical device performance needs validation. No gamepad controls.
 - **No audio.**
 - **No interiors.** Doors do not open.
-- **Uneven detail.** Sather Gate, Sproul Plaza, Sproul Hall, the Campanile and Doe's north front are built from measurements. Wheeler, South Hall and Bancroft have their principal fronts. Every other building has its surveyed plan, height and roof shape with a facade for its type or its own window rhythm, and no real entrance. See the accuracy audit.
+- **Uneven detail.** Sather Gate, Sproul Plaza, Sproul Hall, the Campanile and Doe's north front are built from measurements. Wheeler, South Hall and Bancroft have their principal fronts. Many other buildings use generated facades. Some footprints, roof shapes and levels are missing or estimated. See the accuracy audit.
 - **Ground at 2 m.** Kerbs, steps and retaining walls exist only where they were modelled by hand; elsewhere they are slopes.
 - **Data dates.** LiDAR is from July 2021; OpenStreetMap buildings and paths from December 2026, point features from May 2026. Buildings finished after 2021 have estimated heights.
 - **One time of day**, a clear summer afternoon. No ambient occlusion.

@@ -10,9 +10,11 @@ Everything the game ships or is built from, with its licence. No asset was bough
 | Terrain, building heights, roof shapes, trees | U.S. Geological Survey, 3D Elevation Program, LiDAR `CA_AlamedaCounty_2021_B21` and 1 m DEM | Public domain | Credit requested, given here and in `campus.json` |
 | Ground cover, roof colours | USDA National Agriculture Imagery Program, via the USGS NAIP Plus service | Public domain | Credit given here |
 
+The Lower Sproul and Memorial Glade additions are original procedural geometry based on the existing survey and [plaza](../research/buildings/lower-sproul-plaza/BUILD_SPEC.md) and [Glade](../research/buildings/memorial-glade/notes.md) measurements. The postcard uses the rendered scene and original lettering. No reference photographs, university seals or new third-party models are embedded.
+
 ## Textures
 
-All seven photographic textures are from [ambientCG](https://ambientcg.com/), released under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). They are downloaded and reduced to 1,024 px by `scripts/optimize-assets/fetch_textures.py`; the record is `research/licenses/textures.json`.
+The ten photographic texture files from eight sets are from [ambientCG](https://ambientcg.com/), released under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). They are downloaded and reduced to 1,024 px by `scripts/optimize-assets/fetch_textures.py`; the record is `research/licenses/textures.json`.
 
 | In the game | ambientCG asset | Used for |
 |---|---|---|

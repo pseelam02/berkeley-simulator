@@ -18,6 +18,7 @@
     "preview": "npm run build && npm start",
     "typecheck": "tsc -p tsconfig.app.json --noEmit && tsc -p tsconfig.node.json --noEmit",
     "test": "vitest run",
+    "test:release": "node tests/e2e/release.e2e.mjs",
     "test:e2e": "node tests/e2e/multiplayer.e2e.mjs",
     "walk": "node scripts/capture-screenshots/walk.mjs",
     "shots": "node scripts/capture-screenshots/capture.mjs",

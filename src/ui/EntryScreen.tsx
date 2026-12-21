@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { fallbackName } from '../../shared/sanitize';
 import { NAME } from '../../shared/constants';
 import { requestPointerLock } from '../game/input/mouse';
 import { net } from '../net/NetworkClient';
@@ -19,11 +20,13 @@ function statusText(connection: string, online: number | null): string {
 /** Title screen shown over the live 3D campus. */
 export function EntryScreen() {
   const connection = useSession((s) => s.connection);
+  const { loadFailed, dataReady } = useSession();
+  const invite = useSession((s) => s.invitation);
   const online = useSession((s) => s.online);
   const worldReady = useSession((s) => s.worldReady);
   const [name, setName] = useState(() => {
     try {
-      return localStorage.getItem(NAME_KEY) ?? '';
+      return localStorage.getItem(NAME_KEY) || fallbackName(Math.random() * 9000);
     } catch {
       return '';
     }
@@ -33,22 +36,26 @@ export function EntryScreen() {
   const input = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    input.current?.focus();
-  }, []);
+    if (!touchOnly) input.current?.focus();
+  }, [touchOnly]);
 
   const enter = async (e: FormEvent) => {
     e.preventDefault();
+    if (loadFailed) {
+      location.reload();
+      return;
+    }
     if (entering || !worldReady) return;
     setEntering(true);
     // Pointer lock must be requested while handling the click itself.
-    requestPointerLock();
+    if (!touchOnly) requestPointerLock();
     input.current?.blur();
     try {
       localStorage.setItem(NAME_KEY, name.trim());
     } catch {
       /* private browsing: the name just is not remembered */
     }
-    await net.enter(name, null);
+    void net.enter(name, null);
     useSession.getState().set({ phase: 'playing' });
   };
 
@@ -61,7 +68,9 @@ export function EntryScreen() {
           <span>Simulator</span>
         </h1>
         <p className="entry-tagline">
-          Walk Sproul Plaza, pass through Sather Gate, climb to the Campanile and meet other Bears in real time.
+          {invite
+            ? 'You’re invited to meet at Sather Gate. Join the public campus and share a map marker with your group.'
+            : 'Walk through Sather Gate, find a little Berkeley luck and send a postcard from the Glade.'}
         </p>
 
         <form className="entry-form" onSubmit={enter}>
@@ -80,8 +89,18 @@ export function EntryScreen() {
               autoComplete="off"
               spellCheck={false}
             />
-            <button className="entry-button" type="submit" disabled={!worldReady || entering}>
-              {!worldReady ? 'Building campus…' : entering ? 'Entering…' : 'Enter Campus'}
+            <button className="entry-button" type="submit" disabled={!loadFailed && (!worldReady || entering)}>
+              {loadFailed
+                ? 'Reload campus'
+                : !worldReady
+                  ? dataReady
+                    ? 'Building campus…'
+                    : 'Loading map…'
+                  : entering
+                    ? 'Entering…'
+                    : invite
+                      ? 'Join friends'
+                      : 'Enter Campus'}
             </button>
           </div>
         </form>
@@ -90,12 +109,17 @@ export function EntryScreen() {
           <span className="status-dot" />
           {statusText(connection, online)}
         </p>
-        {touchOnly && <p className="entry-note">Berkeley Simulator needs a keyboard and mouse. Touch controls are not available yet.</p>}
+        {loadFailed && <p role="alert">Campus data could not load. Check your connection and try again.</p>}
+        {!worldReady && !loadFailed && <progress className="entry-progress" aria-label="Preparing the campus" />}
+        <p className="entry-note">{touchOnly ? 'Left thumb to walk · Drag right to look' : 'WASD to walk · Mouse to look · B for a bike'}</p>
       </div>
 
       <p className="entry-disclaimer">
-        Unofficial fan project. Not affiliated with, sponsored by or endorsed by the University of California, Berkeley.
-        Map data © OpenStreetMap contributors.
+        Unofficial fan project. Not affiliated with, sponsored by or endorsed by the University of California, Berkeley. Map data{' '}
+        <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">
+          © OpenStreetMap contributors
+        </a>
+        .
       </p>
     </div>
   );

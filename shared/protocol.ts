@@ -44,10 +44,34 @@ export interface ServerConfig {
   room: string;
 }
 
+export interface JoinRequest {
+  name: string;
+  s?: StateTuple;
+  attempt?: string;
+  invite?: string;
+  resume?: string;
+}
+
+export interface PartyState {
+  host: number;
+  expires: number;
+  remaining: number;
+  members: Array<{ id: number; x: number; z: number; found?: string }>;
+  photo?: { by: number; request: string; accepted: number[] };
+}
+
+export type PartyAction =
+  | { type: 'invite'; seats: number }
+  | { type: 'leave' | 'wave' | 'pose' }
+  | { type: 'discover'; stop: string }
+  | { type: 'accept' | 'cancel'; request: string };
+export type PartyAck = { ok: true; invite?: string; resume?: string } | { ok: false; error: string };
+
 export type JoinAck =
   | {
       ok: true;
       self: PlayerInfo;
+      resume?: string;
       /** Everyone already in the room. */
       players: PlayerInfo[];
       /** Recent chat so late joiners have context. */
@@ -65,6 +89,9 @@ export interface Presence {
 }
 
 export interface ServerToClientEvents {
+  party: (party: PartyState | null) => void;
+  wave: (id: number) => void;
+  rub:(id:number)=>void;
   /** Sent to every connected socket, including those still on the entry screen. */
   presence: (presence: Presence) => void;
   'player:join': (player: PlayerInfo) => void;
@@ -74,7 +101,8 @@ export interface ServerToClientEvents {
 }
 
 export interface ClientToServerEvents {
-  join: (payload: { name: string; s?: StateTuple }, ack: (result: JoinAck) => void) => void;
+  party: (action: PartyAction & {eventId?:number}, ack: (response: PartyAck) => void) => void;
+  join: (payload: JoinRequest, ack: (result: JoinAck) => void) => void;
   state: (state: StateTuple) => void;
   chat: (payload: { text: string }, ack: (result: ChatAck) => void) => void;
 }

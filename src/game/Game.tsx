@@ -25,6 +25,7 @@ function FrameClock() {
   const gl = useThree((s) => s.gl);
   const scene = useThree((s) => s.scene);
   const camera = useThree((s) => s.camera);
+  runtime.renderer = gl;
   runtime.scene = scene;
   runtime.view = camera;
   useFrame((_, dt) => {
@@ -57,10 +58,13 @@ function InputBindings() {
 /** Flags the world as ready once it has actually been drawn. */
 function ReadySignal() {
   useEffect(() => {
+    performance.mark('campus:physics');
     let frames = 0;
     let id = requestAnimationFrame(function tick() {
-      if (++frames >= 3) useSession.getState().set({ worldReady: true });
-      else id = requestAnimationFrame(tick);
+      if (++frames >= 3) {
+        performance.mark('campus:ready');
+        useSession.getState().set({ worldReady: true });
+      } else id = requestAnimationFrame(tick);
     });
     return () => cancelAnimationFrame(id);
   }, []);

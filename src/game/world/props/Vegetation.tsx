@@ -44,7 +44,10 @@ export function Vegetation() {
     const groups = Object.fromEntries(HABITS.map((h) => [h, [] as PropInstance[]])) as Record<TreeHabit, PropInstance[]>;
     const shapes: ColliderShape[] = [];
     for (const [x, z, h, r, kind] of campus.trees) {
-      if (isTreeless(x, z)) continue;
+      // One canopy peak projects onto the middle of Newton Bridge.
+      if (isTreeless(x, z) || Math.hypot(x - 214.2, z + 474.8) < 0.5) continue;
+      // Exclude two inferred trees whose trunks intersect the Union's west flight.
+      if (x > -66 && x < -61.5 && z >= 104.5 && z <= 123.3) continue;
       const habit = habitOf(kind, h, r);
       const model = models[habit];
       const hsh = hash2(x * 1.7, z * 2.3);

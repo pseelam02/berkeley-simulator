@@ -615,7 +615,9 @@ function buildPodium(): ModelBuilder {
   // ("set here by the university cadets May 1905"). Its size is estimated.
   const ball = P.ball;
   b.cylinder('stone', 0.42, 0.5, 0.75, ball[0], ball[2], ball[1], GRANITE_SHADE, 12);
-  b.sphere('stone', 0.36, ball[0], ball[2] + 1.08, ball[1], '#b8b3a8', 14);
+  b.cylinder('stone',.49,.49,.075,ball[0],ball[2]+.69,ball[1],'#d6d1c3',24);
+  b.cylinder('stone',.56,.58,.09,ball[0],ball[2],ball[1],GRANITE_SHADE,24);
+  b.sphere('stone', 0.36, ball[0], ball[2] + 1.08, ball[1], '#b8b3a8', 24);
   b.collide({ type: 'cylinder', x: ball[0], y: ball[2] + 0.7, z: ball[1], halfHeight: 0.7, radius: 0.5 });
   return b;
 }

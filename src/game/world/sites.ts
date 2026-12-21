@@ -171,10 +171,14 @@ export function isAuthoredForecourt(area: { ring: Pt[] }): boolean {
  */
 export const LUDWIGS_FOUNTAIN = { x: -11.8, z: 73.3, radius: 3.6, rimHeight: 0.42, darkRing: 4.9 } as const;
 
+// Memorial Glade measurements and reference images 06, 09–14.
+// Terrace frame starts at the north-west corner of OSM relation 21101300.
+export const MEMORIAL_POOL = {x:-10.95,z:-319.7,y:3.1,radius:3.05};
+export const STACKS = {cx:76.61,cz:-277.91,rotY:.122,width:31.9,depth:37.5,y:12.55};
 /**
  * The Free Speech Monument, a flush granite disc at a grid intersection of the brick square.
  * Position from the aerial photograph and LiDAR intensity (a pale disc about 2 m across at
- * 0.5 m resolution); the diameter is an estimate.
+ * 0.5 m resolution). The diameter is an estimate.
  */
 export const FREE_SPEECH_MONUMENT = { x: 3.0, z: 87.9, radius: 0.9 } as const;
 
@@ -504,6 +508,7 @@ const NO_TREES: Pt[][] = [
 ];
 
 export function isTreeless(x: number, z: number): boolean {
+  if(Math.hypot(x-MEMORIAL_POOL.x,z-MEMORIAL_POOL.z)<6.8) return true;
   return NO_TREES.some((ring) => pointInRing(x, z, ring));
 }
 
@@ -554,6 +559,12 @@ export interface GroundPad {
  * which rises about 0.6 m towards Sproul Hall and falls again to Bancroft Way.
  */
 export const GROUND_PADS: GroundPad[] = [
+  {id:'memorial-pool',ring:circleRing(MEMORIAL_POOL.x,MEMORIAL_POOL.z,6.8),y:3.04,flat:.3,falloff:2.4},
+  // M3 drainage gradient. Stop before the Zellerbach and Eshleman walls.
+  { id: 'lower-sproul-square', ring: rectRing(-98, 83, -62, 134), y: (_, z) => -2.73 - (z - 85) * 0.22 / 45, flat: 0, falloff: 2 },
+  // Clear the soil under the independently modelled stairs and ramp decks.
+  // The two adjacent legs of R2 have different levels over the same grid cell.
+  {id:'lower-sproul-ramp',ring:rectRing(-39,66.6,-23,88),y:x=>Math.max(-2.92,Math.min(.46,(x+24)*.235-.14)),flat:0,falloff:1.5},
   ...SAVIO_PADS.map((ring, i) => ({ id: `savio-steps-${i}`, ring, y: LEVEL.sproulPlaza - 0.35, flat: 0, falloff: 0.5 })),
   { id: 'ludwigs-fountain', ring: circleRing(LUDWIGS_FOUNTAIN.x, LUDWIGS_FOUNTAIN.z, LUDWIGS_FOUNTAIN.radius + 0.6), y: 'auto', flat: 0.5, falloff: 3 },
   { id: 'campanile-terrace', ring: CAMPANILE_TERRACE_RING, y: CAMPANILE.podiumY, flat: 0.5, falloff: 4.5 },

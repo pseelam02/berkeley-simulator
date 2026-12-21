@@ -30,7 +30,10 @@ function Line({ line }: { line: ChatLine }) {
  * Enter opens it; Enter again sends and returns to the game; Esc closes it.
  */
 export function Chat() {
-  const lines = useChat((s) => s.lines);
+  const muted=useChat(s=>s.muted);
+  const hidden=useChat(s=>s.hidden);
+  const all=useChat(s=>s.lines);
+  const lines=all.filter(line=>line.self || !line.name || !muted.includes(line.name));
   const open = useChat((s) => s.open);
   const notice = useChat((s) => s.notice);
   const joined = useSession((s) => s.joined);
@@ -92,7 +95,7 @@ export function Chat() {
     }
   };
 
-  const shown = open ? lines : lines.filter((l) => now - l.at < VISIBLE_MS).slice(-6);
+  const shown = open ? lines : hidden ? [] : lines.filter((l) => now - l.at < VISIBLE_MS).slice(-6);
 
   return (
     <div className={`chat${open ? ' chat--open' : ''}`}>
@@ -110,15 +113,16 @@ export function Chat() {
             onChange={(e) => setDraft(e.target.value)}
             onKeyDown={onKeyDown}
             maxLength={CHAT.maxLength}
-            placeholder="Say something to everyone…"
+            placeholder="Public room chat…"
             autoComplete="off"
             data-testid="chat-input"
           />
+          <button className="chat-close" type="button" onClick={close} aria-label="Close chat">×</button>
           {notice && <p className="chat-notice">{notice}</p>}
         </form>
       ) : (
         <button className="chat-prompt" type="button" onClick={() => useChat.getState().setOpen(true)}>
-          <kbd>Enter</kbd> to chat
+          Chat <kbd>Enter</kbd>
         </button>
       )}
     </div>

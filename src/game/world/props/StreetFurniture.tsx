@@ -6,10 +6,21 @@ import type { Pt } from '../data/types';
 import { hash2, polylineLength } from '../geo';
 import { OCC, occupancyAt } from '../occupancy';
 import { pathWidth } from '../campus/pathStyle';
+import { STACKS } from '../sites';
 import { heightAt } from '../terrain/heightfield';
 import { InstancedProps, type PropInstance } from './InstancedProps';
 import { bannerGeometry, benchGeometry, lampGlobeGeometry, lampPostGeometry } from './propGeometry';
 
+// Lamps and their colliders stand on the terrace deck, above the soil.
+function surfaceHeight(x: number, z: number) {
+  const c = Math.cos(STACKS.rotY),
+    s = Math.sin(STACKS.rotY);
+  const dx = x - STACKS.cx,
+    dz = z - STACKS.cz;
+  const u = dx * c - dz * s,
+    v = dx * s + dz * c;
+  return u > 3.2 && u < STACKS.width && v > 3.2 && v < STACKS.depth ? STACKS.y : heightAt(x, z);
+}
 const BLUE = new THREE.Color('#003262');
 const GOLD = new THREE.Color('#FDB515');
 
@@ -52,6 +63,8 @@ function layout(): { benches: PropInstance[]; lamps: Lamp[]; colliders: Collider
 
   const benches: PropInstance[] = [];
   for (const [x, z, direction] of campus.benches) {
+    // The mapped seat intersects the eastern approach to Newton Bridge.
+    if (Math.hypot(x - 221.39, z + 475.42) < 0.5) continue;
     if (occupancyAt(x, z) & OCC.building) continue;
     let yaw: number;
     if (direction >= 0) {
@@ -63,7 +76,7 @@ function layout(): { benches: PropInstance[]; lamps: Lamp[]; colliders: Collider
     } else {
       yaw = nearestPathDirection(x, z) ?? hash2(x, z) * Math.PI * 2;
     }
-    const y = heightAt(x, z);
+    const y = surfaceHeight(x, z);
     benches.push({ x, y, z, rotY: yaw, sx: 1, sy: 1, sz: 1 });
     colliders.push(boxOnGround(x, y, z, 1.7, 0.9, 0.55, yaw));
   }
@@ -101,7 +114,7 @@ function layout(): { benches: PropInstance[]; lamps: Lamp[]; colliders: Collider
       }
     }
   }
-  for (const l of lamps) colliders.push({ type: 'cylinder', x: l.x, y: heightAt(l.x, l.z) + 1.9, z: l.z, halfHeight: 1.9, radius: 0.14 });
+  for (const l of lamps) colliders.push({ type: 'cylinder', x: l.x, y: surfaceHeight(l.x, l.z) + 1.9, z: l.z, halfHeight: 1.9, radius: 0.14 });
   return { benches, lamps, colliders };
 }
 
@@ -109,11 +122,19 @@ function layout(): { benches: PropInstance[]; lamps: Lamp[]; colliders: Collider
 export function StreetFurniture() {
   const { benches, posts, banners, colliders } = useMemo(() => {
     const l = layout();
-    const postInstances: PropInstance[] = l.lamps.map((lamp) => ({ x: lamp.x, y: heightAt(lamp.x, lamp.z), z: lamp.z, rotY: 0, sx: 1, sy: 1.12, sz: 1 }));
+    const postInstances: PropInstance[] = l.lamps.map((lamp) => ({
+      x: lamp.x,
+      y: surfaceHeight(lamp.x, lamp.z),
+      z: lamp.z,
+      rotY: 0,
+      sx: 1,
+      sy: 1.12,
+      sz: 1,
+    }));
     const bannerInstances: PropInstance[] = [];
     l.lamps.forEach((lamp, i) => {
       if (lamp.bannerYaw === undefined) return;
-      const y = heightAt(lamp.x, lamp.z);
+      const y = surfaceHeight(lamp.x, lamp.z);
       // Two banners, one each side of the post, hanging across the direction of travel.
       bannerInstances.push({ x: lamp.x, y, z: lamp.z, rotY: lamp.bannerYaw, sx: 1, sy: 1.12, sz: 1, color: i % 2 ? GOLD : BLUE });
       bannerInstances.push({ x: lamp.x, y, z: lamp.z, rotY: lamp.bannerYaw + Math.PI, sx: 1, sy: 1.12, sz: 1, color: i % 2 ? BLUE : GOLD });

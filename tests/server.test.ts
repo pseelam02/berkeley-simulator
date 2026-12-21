@@ -1,9 +1,21 @@
 import { io as connect, type Socket } from 'socket.io-client';
+import { Parties } from '../server/Parties';
+import { Room } from '../server/Room';
 import { WORLD } from '../shared/constants';
 import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
 import { createGameServer, type GameServer } from '../server/app';
 import { ANIM, CHAT, NET } from '../shared/constants';
-import type { ChatAck, ChatMessage, ClientToServerEvents, JoinAck, PlayerInfo, Presence, ServerToClientEvents, Snapshot, StateTuple } from '../shared/protocol';
+import type {
+  ChatAck,
+  ChatMessage,
+  ClientToServerEvents,
+  JoinAck,
+  PlayerInfo,
+  Presence,
+  ServerToClientEvents,
+  Snapshot,
+  StateTuple,
+} from '../shared/protocol';
 
 type Client = Socket<ServerToClientEvents, ClientToServerEvents>;
 type Joined = Extract<JoinAck, { ok: true }>;
@@ -64,6 +76,101 @@ const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 afterEach(() => {
   for (const c of clients.splice(0)) c.disconnect();
+});
+
+describe('walk together', () => {
+  it('keeps reservations out of public assignment and consumes a link exactly three times', async () => {
+    const { server, url } = await start({ roomCapacity: 4 });
+    try {
+      const host = await open(url);
+      const first = await join(host, 'Host');
+      const link = await host.emitWithAck('party', { type: 'invite', seats: 3, eventId: 42 });
+      expect(await host.emitWithAck('party', { type: 'invite', seats: 3, eventId: 42 })).toEqual(link);
+      if (!link.ok || !link.invite) throw Error('no invite');
+      const stranger = await open(url);
+      let leaks = 0;
+      stranger.on('party', () => leaks++);
+      expect((await join(stranger, 'Elsewhere')).config.room).not.toBe(first.config.room);
+      for (let i = 0; i < 3; i++) {
+        const guest = await open(url);
+        const payload = { name: 'Pal' + i, invite: link.invite, attempt: 'one' };
+        const ack = await guest.emitWithAck('join', payload);
+        if (!ack.ok) throw Error(ack.error);
+        expect(ack.config.room).toBe(first.config.room);
+        const duplicate = await guest.emitWithAck('join', payload);
+        expect(duplicate.ok && duplicate.self.id).toBe(ack.self.id);
+        expect(ack.players).toHaveLength(i + 1);
+      }
+      const late = await open(url);
+      expect(await late.emitWithAck('join', { name: 'Late', invite: link.invite })).toEqual({ ok: false, error: 'invitation-unavailable' });
+      expect(leaks).toBe(0);
+    } finally {
+      await server.close();
+    }
+  });
+  it('shares photo consent only with the group, permits withdrawal and holds a reconnect seat', async () => {
+    const { server, url } = await start({ roomCapacity: 3 });
+    const glade: StateTuple = [7.7, 3.6, -314.57, 0, ANIM.idle];
+    try {
+      const host = await open(url),
+        guest = await open(url),
+        observer = await open(url);
+      const original = await join(host, 'Alpha', glade);
+      await join(observer, 'Public');
+      let leaks = 0;
+      observer.on('party', () => leaks++);
+      const link = await host.emitWithAck('party', { type: 'invite', seats: 1 });
+      if (!link.ok) throw Error(link.error);
+      const ack = await guest.emitWithAck('join', { name: 'Bravo', invite: link.invite, s: glade });
+      if (!ack.ok || !ack.resume) throw Error('missing seat');
+      const event = once(guest, 'party');
+      await host.emitWithAck('party', { type: 'pose' });
+      const photo = (await event)?.photo;
+      if (!photo) throw Error('missing request');
+      expect(photo.accepted).toEqual([original.self.id]);
+      const request = photo.request;
+      expect((await observer.emitWithAck('party', { type: 'accept', request })).ok).toBe(false);
+      expect((await guest.emitWithAck('party', { type: 'accept', request: 'wrong' })).ok).toBe(false);
+      for (const type of ['accept', 'accept', 'cancel'] as const) {
+        const update = once(host, 'party');
+        await guest.emitWithAck('party', { type, request });
+        expect((await update)?.photo?.accepted.length).toBe(type === 'cancel' ? 1 : 2);
+      }
+      const left = once(host, 'player:leave');
+      guest.disconnect();
+      await left;
+      const back = await open(url);
+      const rejoin = await back.emitWithAck('join', { name: 'Bravo', resume: ack.resume, s: glade });
+      expect(rejoin.ok && rejoin.config.room).toBe(original.config.room);
+      expect((await (await open(url)).emitWithAck('join', { name: 'Copy', resume: ack.resume })).ok).toBe(false);
+      const wave = once(back, 'wave');
+      await host.emitWithAck('party', { type: 'wave' });
+      expect(await wave).toBe(original.self.id);
+      expect(leaks).toBe(0);
+    } finally {
+      await server.close();
+    }
+  });
+  it('expires stale invitations and offline holds without leaking capacity', () => {
+    const room = new Room('clock', 4),
+      parties = new Parties(() => {});
+    const host = room.add('Host', null, 0);
+    expect(parties.invite(room, host, 4, 0)).toBeUndefined();
+    const old = parties.invite(room, host, 3, 0)!;
+    const link = parties.invite(room, host, 2, 200)!;
+    expect(room.reserved).toBe(2);
+    expect(parties.find(old.invite, undefined, 250)).toBeUndefined();
+    expect(parties.act(host, { type: 'pose' }, 250)).toBe(false);
+    parties.tick(600201);
+    expect(parties.find(link.invite, undefined, 600201)).toBeUndefined();
+    expect(room.reserved).toBe(0);
+    parties.leave(host, 600202);
+    room.remove(host);
+    expect(room.reserved).toBe(1);
+    parties.tick(690203);
+    expect(parties.find(undefined, link.resume, 690203)).toBeUndefined();
+    expect(room.reserved).toBe(0);
+  });
 });
 
 describe('game server', () => {

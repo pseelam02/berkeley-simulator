@@ -1,19 +1,25 @@
 /**
  * Loads the generated world data. The files are fetched once, in parallel,
- * when this module is first imported; every module that imports it waits for
+ * alongside the renderer after the first paint. Every module that imports it waits for
  * them (top-level await), so the rest of the world code can stay synchronous.
  *
- * Only the game (which is loaded lazily, after the entry screen has painted)
- * imports this module.
+ * App starts the import early and Game awaits the same promise.
  */
+import { useSession } from '../../../state/session';
 import campusUrl from './campus.json?url';
 import coverUrl from './cover.png?url';
 import terrainUrl from './terrain.bin?url';
 import terrainMetaRaw from './terrain.json?raw';
 import type { CampusBuilding, CampusData, TerrainMeta } from './types';
 
+async function dataResponse(url: string) {
+  const result = await fetch(url);
+  if (!result.ok) throw Error('Cannot load campus data (' + result.status + ')');
+  return result;
+}
+
 async function loadCover(url: string): Promise<{ width: number; height: number; data: Uint8Array }> {
-  const blob = await (await fetch(url)).blob();
+  const blob = await (await dataResponse(url)).blob();
   const bitmap = await createImageBitmap(blob, { colorSpaceConversion: 'none', premultiplyAlpha: 'none' });
   const { width, height } = bitmap;
   const canvas = document.createElement('canvas');
@@ -29,11 +35,13 @@ async function loadCover(url: string): Promise<{ width: number; height: number; 
 }
 
 const [campusData, terrainBuffer, coverImage] = await Promise.all([
-  fetch(campusUrl).then((r) => r.json() as Promise<CampusData>),
-  fetch(terrainUrl).then((r) => r.arrayBuffer()),
+  dataResponse(campusUrl).then((r) => r.json() as Promise<CampusData>),
+  dataResponse(terrainUrl).then((r) => r.arrayBuffer()),
   loadCover(coverUrl),
 ]);
 
+performance.mark('campus:data');
+useSession.setState({ dataReady: true });
 export const campus: CampusData = campusData;
 
 export const terrainMeta: TerrainMeta = JSON.parse(terrainMetaRaw);

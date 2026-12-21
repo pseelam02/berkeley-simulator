@@ -34,7 +34,7 @@ export class RoomManager {
   /** Closes empty rooms, always keeping at least one. */
   prune(): void {
     for (let i = this.rooms.length - 1; i >= 0 && this.rooms.length > 1; i--) {
-      if (this.rooms[i].size === 0) this.rooms.splice(i, 1);
+      if (this.rooms[i].size === 0 && !this.rooms[i].reserved) this.rooms.splice(i, 1);
     }
   }
 

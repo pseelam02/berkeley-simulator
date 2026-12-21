@@ -7,6 +7,9 @@ import { usePlayers } from '../state/players';
 import { runtime } from '../state/runtime';
 import { useSession } from '../state/session';
 import { useSettings, type Quality } from '../state/settings';
+import { Explore } from './Explore';
+import { TouchControls } from './TouchControls';
+import { playerCommands } from '../game/player/PlayerController';
 import { Chat } from './Chat';
 import { Minimap } from './Minimap';
 
@@ -21,6 +24,13 @@ function useHotkeys(): void {
     const onKeyDown = (e: KeyboardEvent) => {
       if (isTyping() || e.metaKey || e.ctrlKey || e.altKey) return;
       const hud = useHud.getState();
+      if (e.repeat || useChat.getState().open) return;
+      if (e.code === 'Escape') {
+        hud.set({ mapExpanded: false, settingsOpen: false, panel: null });
+        return;
+      }
+      if (hud.panel || hud.settingsOpen || (hud.mapExpanded && e.code !== 'KeyM')) return;
+      if (e.code === 'Enter' && document.activeElement?.tagName === 'BUTTON') return;
       switch (e.code) {
         case 'Enter':
         case 'KeyT':
@@ -36,9 +46,6 @@ function useHotkeys(): void {
           break;
         case 'KeyF':
           toggleFullscreen();
-          break;
-        case 'Escape':
-          if (hud.mapExpanded || hud.settingsOpen) hud.set({ mapExpanded: false, settingsOpen: false });
           break;
       }
     };
@@ -82,10 +89,7 @@ function LocationBadge() {
   return (
     <div className="hud-pill location" data-testid="location">
       <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
-        <path
-          fill="currentColor"
-          d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.6A2.6 2.6 0 1 1 12 6.4a2.6 2.6 0 0 1 0 5.2Z"
-        />
+        <path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.6A2.6 2.6 0 1 1 12 6.4a2.6 2.6 0 0 1 0 5.2Z" />
       </svg>
       <span key={location} className="location-name">
         {location}
@@ -99,9 +103,13 @@ function OnlineCount() {
   const connection = useSession((s) => s.connection);
   const others = usePlayers((s) => s.roster.length);
   const state = joined ? 'online' : connection === 'offline' ? 'offline' : 'connecting';
-  const label = joined ? `${others + 1} online` : state === 'offline' ? 'Offline · solo' : 'Connecting…';
+  const label = joined ? `${others + 1} online` : state === 'offline' ? 'Offline · solo' : 'Solo · connecting…';
   return (
-    <div className={`hud-pill online online--${state}`} data-testid="online-count" title={joined ? 'Players in this world' : 'Not connected to the server'}>
+    <div
+      className={`hud-pill online online--${state}`}
+      data-testid="online-count"
+      title={joined ? 'Players in this public room' : 'Not connected to the server'}
+    >
       <span className="status-dot" />
       {label}
     </div>
@@ -130,6 +138,15 @@ function SettingsPopover() {
   const settings = useSettings();
   return (
     <div className="settings" role="dialog" aria-label="Settings">
+      <button
+        className="return-path"
+        onClick={() => {
+          playerCommands.recover = true;
+          useHud.setState({ settingsOpen: false });
+        }}
+      >
+        Return to safety
+      </button>
       <div className="settings-row">
         <span className="settings-label">Graphics</span>
         <div className="segmented">
@@ -141,12 +158,23 @@ function SettingsPopover() {
         </div>
       </div>
       <label className="settings-row">
-        <span className="settings-label">Mouse sensitivity</span>
-        <input type="range" min="0.3" max="2.5" step="0.05" value={settings.sensitivity} onChange={(e) => settings.setSensitivity(Number(e.target.value))} />
+        <span className="settings-label">Look sensitivity</span>
+        <input
+          type="range"
+          min="0.3"
+          max="2.5"
+          step="0.05"
+          value={settings.sensitivity}
+          onChange={(e) => settings.setSensitivity(Number(e.target.value))}
+        />
       </label>
       <label className="settings-row settings-row--check">
         <input type="checkbox" checked={settings.invertY} onChange={(e) => settings.setInvertY(e.target.checked)} />
         <span>Invert vertical look</span>
+      </label>
+      <label className="settings-row settings-row--check">
+        <input type="checkbox" checked={settings.reducedMotion} onChange={(e) => useSettings.setState({ reducedMotion: e.target.checked })} />
+        <span>Reduce camera motion</span>
       </label>
       <label className="settings-row settings-row--check">
         <input type="checkbox" checked={settings.showFps} onChange={(e) => settings.setShowFps(e.target.checked)} />
@@ -164,6 +192,8 @@ const CONTROLS: Array<[string, string]> = [
   ['B', 'Bike on / off'],
   ['Enter', 'Chat'],
   ['M', 'Campus map'],
+  ['G / I', 'Walk / Friends'],
+  ['E / V', 'Discover / Wave'],
   ['Esc', 'Release mouse'],
 ];
 
@@ -204,12 +234,43 @@ export function Hud() {
   const settingsOpen = useHud((s) => s.settingsOpen);
   const mapExpanded = useHud((s) => s.mapExpanded);
   const chatOpen = useChat((s) => s.open);
+  const { panel, touch, moved } = useHud();
+  const busy = panel || settingsOpen || mapExpanded || chatOpen;
   const showFps = useSettings((s) => s.showFps);
   useHotkeys();
   useLocationTracker();
+  useEffect(() => {
+    if (!panel && !mapExpanded && !settingsOpen) return;
+    const dialog = document.querySelector<HTMLElement>('.hud [role="dialog"]');
+    if (!dialog) return;
+    const previous = document.activeElement as HTMLElement | null;
+    const controls = () => Array.from(dialog.querySelectorAll<HTMLElement>('button:enabled,input:enabled,select:enabled,a[href]'));
+    const initial = dialog.querySelector<HTMLElement>('.close,button') ?? dialog;
+    initial.focus({ preventScroll: true });
+    const trap = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        useHud.setState({ panel: null, settingsOpen: false, mapExpanded: false });
+        return;
+      }
+      if (e.key !== 'Tab') return;
+      const all = controls();
+      const destination = e.shiftKey ? all.at(-1) : all[0];
+      if (!dialog.contains(document.activeElement) || document.activeElement === (e.shiftKey ? all[0] : all.at(-1))) {
+        e.preventDefault();
+        destination?.focus();
+      }
+    };
+    document.addEventListener('keydown', trap);
+    return () => {
+      document.removeEventListener('keydown', trap);
+      if (previous?.isConnected) previous.focus({ preventScroll: true });
+    };
+  }, [panel, mapExpanded, settingsOpen]);
 
   return (
-    <div className="hud">
+    <div className={touch ? 'hud touch' : 'hud'}>
+      {touch && !busy && <TouchControls />}
+      <Explore />
       <div className="hud-top">
         <LocationBadge />
         <BikeBadge />
@@ -231,7 +292,14 @@ export function Hud() {
           </button>
           <button className="hud-icon" type="button" aria-label="Fullscreen" title="Fullscreen (F)" onClick={toggleFullscreen}>
             <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
-              <path fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />
+              <path
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"
+              />
             </svg>
           </button>
         </div>
@@ -239,15 +307,21 @@ export function Hud() {
       {settingsOpen && <SettingsPopover />}
       {showFps && <FpsReadout />}
 
-      {!pointerLocked && !chatOpen && !mapExpanded && !settingsOpen && <div className="look-hint">Click the world to look around</div>}
+      {!busy && !moved && (
+        <div className="look-hint">
+          {touch
+            ? 'Move with the left circle · Drag right to look'
+            : pointerLocked
+              ? 'WASD to walk · G for the walk · I for friends · Esc for cursor'
+              : 'Click to look · WASD to walk'}
+        </div>
+      )}
 
       <div className="hud-bottom-left">
         <Chat />
         <Minimap />
       </div>
-      <div className="hud-bottom-right">
-        <ControlsGuide />
-      </div>
+      <div className="hud-bottom-right">{!touch && <ControlsGuide />}</div>
     </div>
   );
 }

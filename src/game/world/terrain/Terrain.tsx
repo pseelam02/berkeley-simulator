@@ -238,7 +238,7 @@ vec3 groundTile( sampler2D tex, vec2 p, float size ) {
 }
 
 export function Terrain() {
-  const lodDistance = useSettings((s) => QUALITY[s.quality].lodDistance);
+  const { lodDistance, viewDistance } = useSettings((s) => QUALITY[s.quality]);
   const { chunks, skirt, collider, root } = useMemo(() => {
     const material = createGroundMaterial();
     const group = new THREE.Group();
@@ -271,7 +271,8 @@ export function Terrain() {
     const half = lodDistance * 3.6;
     for (const c of chunks) {
       const dist = Math.hypot(c.centre.x - cam.x, c.centre.y - cam.y, c.centre.z - cam.z) - c.radius;
-      const level = dist < full ? 0 : dist < half ? 1 : 2;
+      const outside = Math.hypot(c.centre.x - cam.x, c.centre.z - cam.z) - c.radius > viewDistance * 1.28;
+      const level = outside ? -1 : dist < full ? 0 : dist < half ? 1 : 2;
       for (let i = 0; i < 3; i++) c.meshes[i].visible = i === level;
     }
   });

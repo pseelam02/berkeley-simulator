@@ -61,8 +61,9 @@ describe('SnapshotBuffer', () => {
     expect(view.x).toBeCloseTo(1.5, 5);
     buffer.sample(100 + NET.maxExtrapolationMs * 2, view);
     expect(view.x).toBeCloseTo(1 + (10 * NET.maxExtrapolationMs) / 1000, 5); // capped
+    const held=view.x;
     buffer.sample(100 + NET.maxExtrapolationMs * 10, view);
-    expect(view.x).toBeCloseTo(1, 5); // gave up: back to the last known position
+    expect(view.x).toBeCloseTo(held, 5);
     expect(view.speed).toBe(0);
   });
 

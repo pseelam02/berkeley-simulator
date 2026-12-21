@@ -182,8 +182,8 @@ export class ModelBuilder {
    * in the landmark frame; `width` is measured across the flight. Also registers a
    * smooth ramp collider.
    */
-  stairs(x: number, y: number, z: number, dir: 'x+' | 'x-' | 'z+' | 'z-', run: number, rise: number, width: number, color: string | THREE.Color): this {
-    const count = Math.max(1, Math.round(rise / 0.155));
+  stairs(x: number, y: number, z: number, dir: 'x+' | 'x-' | 'z+' | 'z-', run: number, rise: number, width: number, color: string | THREE.Color, risers?: number): this {
+    const count = risers ?? Math.max(1, Math.round(rise / 0.155));
     const tread = run / count;
     const dx = dir === 'x+' ? 1 : dir === 'x-' ? -1 : 0;
     const dz = dir === 'z+' ? 1 : dir === 'z-' ? -1 : 0;

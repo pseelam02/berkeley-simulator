@@ -73,7 +73,7 @@ export function stopServers() {
 // ---------------------------------------------------------------------------
 // Browser helpers
 // ---------------------------------------------------------------------------
-const LAUNCH_ARGS = ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist', '--enable-webgl', '--enable-unsafe-swiftshader'];
+const LAUNCH_ARGS = [...(process.platform==='darwin'?['--use-angle=metal']:['--enable-unsafe-swiftshader']), '--enable-gpu', '--ignore-gpu-blocklist', '--enable-webgl'];
 export async function launch() {
   try {
     return await chromium.launch({ channel: 'chrome', headless: !HEADED, args: LAUNCH_ARGS });

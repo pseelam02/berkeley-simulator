@@ -22,10 +22,10 @@ export const QUALITY: Record<Quality, QualityPreset> = {
     maxDpr: 1,
     shadowMapSize: 0,
     shadowRadius: 0,
-    viewDistance: 720,
+    viewDistance: 420,
     vegetation: 0.5,
-    lodDistance: 70,
-    propDistance: 110,
+    lodDistance: 42,
+    propDistance: 85,
   },
   medium: {
     maxDpr: 1.5,

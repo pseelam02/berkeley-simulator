@@ -285,6 +285,17 @@ export class AvatarRig {
     this.blob.scale.set(s, 1, s);
   }
 
+  rub(){
+    const phase=performance.now()*.016;
+    this.shoulderR.rotation.set(-1.22,0,.24+Math.sin(phase)*.17);
+    this.elbowR.rotation.x=-.24+Math.cos(phase)*.08;
+  }
+
+  wave() {
+    this.shoulderR.rotation.set(-.3,0,-2.45 + Math.sin(performance.now()*.012)*.3);
+    this.elbowR.rotation.x = -.45;
+  }
+
   update(dt: number, pose: AvatarPose): void {
     const speed = pose.speed;
     this.move = damp(this.move, pose.grounded ? clamp(speed / 1.3, 0, 1) : 0, 12, dt);

@@ -6,16 +6,18 @@
  *   npm run accuracy:compare            check (exit 1 on a regression)
  *   npm run accuracy:compare -- --update  make the current scoreboard the new baseline
  *
- * CI runs the check against the committed scoreboard, so a PR cannot quietly commit worse
- * numbers. When a PR improves a metric it updates the baseline, and the bar moves.
+ * CI measures a production build and compares with the base revision. Saving a
+ * new baseline is a separate, explicit operation.
  */
 import { readFile, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
+import { checkEvidence } from './evidence.mjs';
 import { fileURLToPath } from 'node:url';
 
 const DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../research/accuracy');
-const board = JSON.parse(await readFile(path.join(DIR, 'scoreboard.json'), 'utf8'));
+const baselinePath = process.env.SIM_BASELINE || path.join(DIR, 'baseline.json');
+const board = JSON.parse(await readFile(path.join(process.env.SIM_REPORT_DIR || DIR, 'scoreboard.json'), 'utf8'));
 
 /** [label, getter, 'lower' | 'higher' is better, tolerance] */
 const METRICS = [
@@ -42,18 +44,51 @@ if (process.argv.includes('--update')) {
   console.log('baseline updated from scoreboard measured', board.measuredAt);
   process.exit(0);
 }
-if (!existsSync(path.join(DIR, 'baseline.json'))) {
+if (!existsSync(baselinePath)) {
+  if (process.env.SIM_REPORT_DIR) throw Error('Missing baseline');
   console.log('no baseline yet: run with --update');
   process.exit(0);
 }
 
-const base = JSON.parse(await readFile(path.join(DIR, 'baseline.json'), 'utf8')).metrics;
+const base = JSON.parse(await readFile(baselinePath, 'utf8')).metrics;
 const now = snapshot(board);
 let worse = 0;
+if (process.env.SIM_REPORT_DIR) {
+  await checkEvidence(board);
+  const s = board.surfaces;
+  if (
+    !s ||
+    board.roofs.points !== 24876 ||
+    board.roofs.buildings < 558 ||
+    s.inside !== 8207 ||
+    s.outside !== 4672 ||
+    s.raw !== 12879 ||
+    s.unique !== 12458 ||
+    s.diagnostics?.length !== 4 ||
+    s.diagnostics.some(
+      (d) =>
+        !Number.isFinite(d.near.named) ||
+        !Number.isFinite(d.near.drawn) ||
+        !Number.isFinite(d.near.terrain) ||
+        !Number.isFinite(d.fixed) ||
+        Math.abs(d.fixed - d.near.terrain) > 0.02 ||
+        Math.abs(d.fixed - d.near.drawn) > 0.02,
+    ) ||
+    !Number.isFinite(s.terrainP95) ||
+    !Number.isFinite(s.footpathP95) ||
+    s.support?.length !== 6 ||
+    s.terrainP95 > 0.16 ||
+    s.footpathP95 > 0.15 ||
+    s.support.some((p) => !Number.isFinite(p.contact) || !Number.isFinite(p.expected) || Math.abs(p.expected - p.contact) > 0.2) ||
+    !Number.isFinite(board.photo?.meanScore)
+  )
+    throw Error('Surface checks or fresh photo scores failed: ' + JSON.stringify(s));
+}
 for (const [label, , better, tol] of METRICS) {
   const b = base[label];
   const n = now[label];
-  if (b === null || b === undefined || n === null || n === undefined) {
+  if (!Number.isFinite(b) || !Number.isFinite(n)) {
+    if (process.env.SIM_REPORT_DIR) throw Error('Incomplete baseline or current metric ' + label);
     console.log(`  skip  ${label}`);
     continue;
   }
@@ -68,4 +103,4 @@ if (worse) {
   console.log(`\n${worse} metric(s) got worse than research/accuracy/baseline.json.`);
   process.exit(1);
 }
-console.log('\nNo metric got worse than the baseline.');
+console.log('\nAll measured metrics are within baseline tolerances.');

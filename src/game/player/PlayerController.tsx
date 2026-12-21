@@ -6,7 +6,9 @@ import { ANIM, BIKE, insideBoundary, MOVE, WORLD } from '../../../shared/constan
 import { runtime } from '../../state/runtime';
 import { useSession } from '../../state/session';
 import { useSettings } from '../../state/settings';
-import { keyboard } from '../input/keyboard';
+import { useHud } from '../../state/hud';
+import { net } from '../../net/NetworkClient';
+import { blocked, input } from '../input/keyboard';
 import { COLLIDE } from '../physics/groups';
 import { QUALITY } from '../quality';
 import { clamp, damp, dampAngle } from '../world/geo';
@@ -31,7 +33,11 @@ const HALF_HEIGHT = MOVE.capsuleHeight / 2;
 const AIR_GRACE = 0.09;
 
 /** Programmatic moves (debug API, respawn) are queued here and applied inside the frame loop. */
-export const playerCommands: { teleport: { x: number; z: number; yaw?: number } | null; bike: boolean | null } = { teleport: null, bike: null };
+export const playerCommands: { recover: boolean; teleport: { x: number; z: number; yaw?: number } | null; bike: boolean | null } = {
+  recover: false,
+  teleport: null,
+  bike: null,
+};
 
 /**
  * The local player: third-person character controller built on Rapier's
@@ -46,6 +52,7 @@ export function PlayerController() {
 
   const rig = useMemo(() => new AvatarRig(look), [look]);
   const tag = useMemo(() => createNameTag(name || 'You', true), [name]);
+  const safe = useRef<{ x: number; z: number }[]>([]);
   const body = useRef<{ collider: Collider; controller: KinematicCharacterController } | null>(null);
   const motion = useRef({ vx: 0, vy: 0, vz: 0, coyote: 0, airTime: 0, yaw: Math.PI });
 
@@ -90,7 +97,11 @@ export function PlayerController() {
       const t = c.translation();
       const shape = c.shape as unknown as { type: number; halfExtents?: { x: number; y: number; z: number }; radius?: number; halfHeight?: number };
       const names: Record<number, string> = { 0: 'ball', 1: 'box', 2: 'capsule', 6: 'trimesh', 7: 'heightfield', 10: 'cylinder' };
-      const size = shape.halfExtents ? [shape.halfExtents.x, shape.halfExtents.y, shape.halfExtents.z] : shape.radius !== undefined ? [shape.radius, shape.halfHeight ?? 0] : [];
+      const size = shape.halfExtents
+        ? [shape.halfExtents.x, shape.halfExtents.y, shape.halfExtents.z]
+        : shape.radius !== undefined
+          ? [shape.radius, shape.halfHeight ?? 0]
+          : [];
       return { distance: hit.timeOfImpact, shape: names[shape.type] ?? String(shape.type), at: [t.x, t.y, t.z], size };
     };
     const controller = world.createCharacterController(SKIN);
@@ -102,9 +113,11 @@ export function PlayerController() {
     controller.setMinSlopeSlideAngle((58 * Math.PI) / 180);
     controller.setApplyImpulsesToDynamicBodies(false);
     body.current = { collider, controller };
+    performance.mark('campus:control');
     p.active = true;
 
     return () => {
+      runtime.probe = null;
       p.active = false;
       body.current = null;
       try {
@@ -123,6 +136,11 @@ export function PlayerController() {
     const p = runtime.player;
     const mo = motion.current;
 
+    if (playerCommands.recover) {
+      playerCommands.teleport = safe.current.shift() ?? pickSpawn();
+      safe.current.length = 0;
+      playerCommands.recover = false;
+    }
     if (playerCommands.teleport) {
       const t = playerCommands.teleport;
       playerCommands.teleport = null;
@@ -133,7 +151,14 @@ export function PlayerController() {
       // inside something taller (a wall) leaves the player on the ground as before.
       const ground = heightAt(x, z);
       const reach = 4;
-      const hit = world.castRay(new rapier.Ray({ x, y: ground + reach, z }, { x: 0, y: -1, z: 0 }), reach + 0.5, true, undefined, undefined, b.collider);
+      const hit = world.castRay(
+        new rapier.Ray({ x, y: ground + reach, z }, { x: 0, y: -1, z: 0 }),
+        reach + 0.5,
+        true,
+        undefined,
+        undefined,
+        b.collider,
+      );
       const floor = hit && hit.timeOfImpact > 0.01 ? Math.max(ground, ground + reach - hit.timeOfImpact) : ground;
       b.collider.setTranslation({ x, y: floor + HALF_HEIGHT + SKIN + 0.05, z });
       mo.vx = mo.vy = mo.vz = 0;
@@ -141,16 +166,20 @@ export function PlayerController() {
     }
 
     // --- bicycle on/off
-    if (keyboard.consumeBikeToggle()) p.mounted = !p.mounted;
+    if (input.consumeBikeToggle()) p.mounted = !p.mounted;
     if (playerCommands.bike !== null) {
       p.mounted = playerCommands.bike;
       playerCommands.bike = null;
     }
     const bike = p.mounted;
+    if ((net.rubs.get(useSession.getState().selfId ?? -1) ?? 0) > performance.now()) mo.yaw = p.yaw;
 
     // --- desired horizontal velocity, relative to where the camera is looking
-    const strafe = keyboard.strafe();
-    const forward = keyboard.forward();
+    const paused = blocked();
+    if (paused) mo.vx = mo.vz = 0;
+    const strafe = paused ? 0 : input.strafe();
+    const forward = paused ? 0 : input.forward();
+    if ((forward || strafe) && !useHud.getState().moved) useHud.getState().set({ moved: true });
     const camYaw = runtime.camera.yaw;
     let wishX = -Math.sin(camYaw) * forward + Math.cos(camYaw) * strafe;
     let wishZ = -Math.cos(camYaw) * forward - Math.sin(camYaw) * strafe;
@@ -160,14 +189,10 @@ export function PlayerController() {
       wishZ /= wishLength;
     }
     const moving = wishLength > 0.01;
-    const topSpeed = bike
-      ? keyboard.sprint() ? BIKE.boostSpeed : BIKE.speed
-      : keyboard.sprint() ? MOVE.sprintSpeed : MOVE.walkSpeed;
+    const topSpeed = bike ? (input.sprint() ? BIKE.boostSpeed : BIKE.speed) : input.sprint() ? MOVE.sprintSpeed : MOVE.walkSpeed;
     const targetX = wishX * topSpeed;
     const targetZ = wishZ * topSpeed;
-    const accel = p.grounded
-      ? bike ? (moving ? BIKE.accel : BIKE.brake) : moving ? GROUND_ACCEL : GROUND_BRAKE
-      : moving ? AIR_ACCEL : AIR_DRAG;
+    const accel = p.grounded ? (bike ? (moving ? BIKE.accel : BIKE.brake) : moving ? GROUND_ACCEL : GROUND_BRAKE) : moving ? AIR_ACCEL : AIR_DRAG;
     const dvx = targetX - mo.vx;
     const dvz = targetZ - mo.vz;
     const dv = Math.hypot(dvx, dvz);
@@ -188,7 +213,7 @@ export function PlayerController() {
       mo.coyote -= dt;
       mo.vy = Math.max(-55, mo.vy - GRAVITY * dt);
     }
-    if (mo.coyote > 0 && keyboard.consumeJump(JUMP_BUFFER_MS)) {
+    if (mo.coyote > 0 && input.consumeJump(JUMP_BUFFER_MS)) {
       mo.vy = bike ? BIKE.jumpSpeed : JUMP_SPEED;
       mo.coyote = 0;
     }
@@ -226,7 +251,10 @@ export function PlayerController() {
     // Running into something: drop the blocked part of the velocity so the player does not "stick".
     const desiredHorizontal = Math.hypot(desired.x, desired.z);
     const movedHorizontal = Math.hypot(moved.x, moved.z);
-    if (desiredHorizontal > 1e-5 && movedHorizontal < desiredHorizontal * 0.6 && dt > 0) {
+    // Projection onto a steep, climbable ramp trades horizontal travel for
+    // height. Braking there can bring a normal walk up the Union steps to a halt.
+    const climbing = grounded && moved.y > 0.001;
+    if (!climbing && desiredHorizontal > 1e-5 && movedHorizontal < desiredHorizontal * 0.6 && dt > 0) {
       mo.vx = moved.x / dt;
       mo.vz = moved.z / dt;
     }
@@ -245,14 +273,23 @@ export function PlayerController() {
     p.speed = damp(p.speed, dt > 0 ? movedHorizontal / dt : 0, 16, dt);
     p.anim = bike ? ANIM.bike : airborne ? ANIM.air : p.speed > MOVE.runThreshold ? ANIM.run : p.speed > 0.4 ? ANIM.walk : ANIM.idle;
 
+    const last = safe.current.at(-1);
+    if (grounded && Math.abs(p.y - ground) < 0.3 && (!last || Math.hypot(x - last.x, z - last.z) > 2)) {
+      safe.current.push({ x, z });
+      if (safe.current.length > 4) safe.current.shift();
+    }
+
     // --- pose the avatar
     rig.root.visible = !runtime.photo.active;
     rig.root.position.set(p.x, p.y, p.z);
     rig.root.rotation.y = p.yaw;
     rig.update(dt, { speed: p.speed, grounded: !airborne, verticalSpeed: mo.vy, bike });
+    const id = useSession.getState().selfId ?? -1;
+    if ((net.rubs.get(id) ?? 0) > performance.now()) rig.rub();
+    else if ((net.waves.get(id) ?? 0) > performance.now()) rig.wave();
     rig.setHeightAboveGround(p.y - ground);
     updateNameTag(tag, state.camera.position.distanceTo(rig.root.position));
   }, -40);
 
-  return <primitive object={rig.root} />;
+  return <primitive name="local-player" object={rig.root} />;
 }

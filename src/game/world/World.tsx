@@ -1,3 +1,6 @@
+import { LowerSproul } from './landmarks/LowerSproul';
+import { MemorialGlade } from './landmarks/MemorialGlade';
+import { CampusDetails } from './landmarks/CampusDetails';
 import { Buildings } from './campus/Buildings';
 import { Paths } from './campus/Paths';
 import { Plazas } from './campus/Plazas';
@@ -23,7 +26,10 @@ export function World() {
       <Terrain />
       <Buildings />
       <Paths />
+      <CampusDetails />
+      <LowerSproul />
       <Plazas />
+      <MemorialGlade />
       <Vegetation />
       <StreetFurniture />
       <SatherGate />

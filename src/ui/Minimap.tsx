@@ -1,16 +1,25 @@
-import { useEffect, useRef } from 'react';
-import { WORLD } from '../../shared/constants';
-import { EXTENT, TRUE_NORTH } from '../game/world/data/campus';
-import { MAP_LABELS } from '../game/world/zones';
+import { FULL_SPAN, initial, mapView } from './mapView';
+import { useEffect, useRef, useState } from 'react';
+import { WORLD, insideBoundary } from '../../shared/constants';
+import { useSession } from '../state/session';
+import { campus, EXTENT, TRUE_NORTH } from '../game/world/data/campus';
+import { MAP_LABELS, buildingDisplayName } from '../game/world/zones';
 import { net } from '../net/NetworkClient';
+import { stops, useWalk } from '../state/walk';
 import { useHud } from '../state/hud';
 import { runtime } from '../state/runtime';
 import { getCampusMap, MAP_COLORS, MAP_SCALE } from './mapRenderer';
 
 /** Metres shown across the small map. */
 const MINI_SPAN = 150;
-/** Metres shown across the large map: the whole playable area with a margin. */
-const FULL_SPAN = WORLD.playable.maxZ - WORLD.playable.minZ + 50;
+const destinations = stops.map(({ name, x, z }) => ({ name, x, z }));
+for (const [name, x, z] of MAP_LABELS) if (!destinations.some((d) => d.name === name)) destinations.push({ name, x, z });
+for (const building of campus.buildings) {
+  const name = buildingDisplayName(building.id, building.name);
+  if (!name || destinations.some((d) => d.name === name)) continue;
+  const [x, z] = building.ring[0];
+  if (insideBoundary(x, z)) destinations.push({ name, x, z });
+}
 const GOLD = '#fdb515';
 
 /**
@@ -20,9 +29,20 @@ const GOLD = '#fdb515';
  */
 export function Minimap() {
   const expanded = useHud((s) => s.mapExpanded);
+  const view = useRef({ ...initial });
+  const drag = useRef<{ x: number; y: number; startX: number; startY: number } | null>(null);
+  const [query, setQuery] = useState('');
+  const select = (target: { name: string; x: number; z: number }) => {
+    setQuery('');
+    useHud.getState().set({ target, mapExpanded: false });
+  };
+  const zoom = (factor: number) => {
+    view.current.zoom = Math.min(6, Math.max(1, view.current.zoom * factor));
+  };
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
+    view.current = { ...initial };
     const canvas = canvasRef.current;
     if (!canvas) return;
     const g = canvas.getContext('2d')!;
@@ -43,13 +63,11 @@ export function Minimap() {
         canvas.height = size;
       }
       const p = runtime.player;
-      const span = expanded ? FULL_SPAN : MINI_SPAN;
-      const centerX = expanded ? (WORLD.playable.minX + WORLD.playable.maxX) / 2 : p.x;
-      const centerZ = expanded ? (WORLD.playable.minZ + WORLD.playable.maxZ) / 2 : p.z;
-      const k = size / span; // canvas pixels per metre
+      const span = expanded ? FULL_SPAN / view.current.zoom : MINI_SPAN;
+      const centerX = expanded ? view.current.x : p.x;
+      const centerZ = expanded ? view.current.z : p.z;
+      const { scale: k, project } = mapView(centerX, centerZ, size, span);
       const half = size / 2;
-      const project = (x: number, z: number): [number, number] => [(x - centerX) * k + half, (z - centerZ) * k + half];
-
       g.setTransform(1, 0, 0, 1, 0, 0);
       g.fillStyle = MAP_COLORS.land;
       g.fillRect(0, 0, size, size);
@@ -58,6 +76,20 @@ export function Minimap() {
       g.setTransform(1, 0, 0, 1, 0, 0);
 
       if (expanded) {
+        g.beginPath();
+        g.rect(0, 0, size, size);
+        WORLD.boundary.forEach(([x, z], i) => {
+          const [u, v] = project(x, z);
+          if (i === 0) g.moveTo(u, v);
+          else g.lineTo(u, v);
+        });
+        g.closePath();
+        g.fillStyle = 'rgba(5,18,32,.54)';
+        g.fill('evenodd');
+        g.strokeStyle = '#ffe6ac';
+        g.lineWidth = dpr;
+        g.stroke();
+        const occupied: [number, number, number][] = [];
         g.font = `600 ${11 * dpr}px Inter, system-ui, sans-serif`;
         g.textAlign = 'center';
         g.textBaseline = 'middle';
@@ -66,15 +98,20 @@ export function Minimap() {
         g.fillStyle = '#eef2f6';
         for (const [label, x, z] of MAP_LABELS) {
           const [lx, ly] = project(x, z);
+          const w = g.measureText(label).width / 2 + 4 * dpr;
+          if (lx < w || lx > size - w || occupied.some(([x, y, r]) => Math.abs(x - lx) < w + r && Math.abs(y - ly) < 14 * dpr)) continue;
+          occupied.push([lx, ly, w]);
           g.strokeText(label, lx, ly);
           g.fillText(label, lx, ly);
         }
       }
 
+      const session = useSession.getState();
+      const friends = session.party?.members.filter((m) => m.id !== session.selfId) ?? [];
       // Other players.
       const margin = 8 * dpr;
       for (const remote of net.remotes.values()) {
-        if (!remote.visible) continue;
+        if (!remote.visible || friends.some((m) => m.id === remote.id)) continue;
         let [x, y] = project(remote.view.x, remote.view.z);
         const outside = x < margin || x > size - margin || y < margin || y > size - margin;
         x = Math.min(size - margin, Math.max(margin, x));
@@ -98,6 +135,19 @@ export function Minimap() {
           g.fillStyle = GOLD;
           g.fillText(remote.name, x, y - 7 * dpr);
         }
+      }
+
+      const walk = useWalk.getState();
+      const target = useHud.getState().target ?? (walk.active && import.meta.env.VITE_DISCOVERIES !== 'off' ? stops[walk.next] : null);
+      for (const pin of [...friends, ...(target ? [target] : [])]) {
+        const [x, y] = project(pin.x, pin.z);
+        g.beginPath();
+        g.arc(Math.max(margin, Math.min(size - margin, x)), Math.max(margin, Math.min(size - margin, y)), 6 * dpr, 0, Math.PI * 2);
+        g.fillStyle = pin !== target ? '#55ffcd' : '#ff7848';
+        g.fill();
+        g.lineWidth = 2 * dpr;
+        g.strokeStyle = '#fff';
+        g.stroke();
       }
 
       // The local player: view cone, then an arrow showing which way they face.
@@ -145,14 +195,84 @@ export function Minimap() {
     return () => cancelAnimationFrame(raf);
   }, [expanded]);
 
+  const canvas = (
+    <canvas
+      ref={canvasRef}
+      className="minimap-canvas"
+      data-testid="minimap"
+      onWheel={(e) => {
+        if (expanded) zoom(e.deltaY > 0 ? 0.8 : 1.25);
+      }}
+      onPointerDown={(e) => {
+        if (!expanded) return;
+        e.currentTarget.setPointerCapture(e.pointerId);
+        drag.current = { x: e.clientX, y: e.clientY, startX: e.clientX, startY: e.clientY };
+      }}
+      onPointerMove={(e) => {
+        const d = drag.current;
+        if (!d || !expanded) return;
+        const k = FULL_SPAN / view.current.zoom / e.currentTarget.clientWidth;
+        const { minX, maxX, minZ, maxZ } = WORLD.playable;
+        view.current.x = Math.min(maxX, Math.max(minX, view.current.x - (e.clientX - d.x) * k));
+        view.current.z = Math.min(maxZ, Math.max(minZ, view.current.z - (e.clientY - d.y) * k));
+        d.x = e.clientX;
+        d.y = e.clientY;
+      }}
+      onPointerCancel={() => (drag.current = null)}
+      onPointerUp={(e) => {
+        const d = drag.current;
+        drag.current = null;
+        if (!d || !expanded || Math.hypot(e.clientX - d.startX, e.clientY - d.startY) > 6) return;
+        const r = e.currentTarget.getBoundingClientRect();
+        const span = FULL_SPAN / view.current.zoom;
+        const [x, z] = mapView(view.current.x, view.current.z, r.width, span).unproject(e.clientX - r.left, e.clientY - r.top);
+        if (insideBoundary(x, z)) select({ name: 'Map pin', x, z });
+      }}
+    />
+  );
+  if (!expanded)
+    return (
+      <button className="minimap" aria-label="Open campus map" onClick={() => useHud.getState().set({ mapExpanded: true })}>
+        {canvas}
+        <span className="minimap-key">M</span>
+      </button>
+    );
   return (
-    <div
-      className={`minimap${expanded ? ' minimap--expanded' : ''}`}
-      onClick={() => useHud.getState().set({ mapExpanded: !expanded })}
-      title={expanded ? 'Close map (M)' : 'Open campus map (M)'}
-    >
-      <canvas ref={canvasRef} className="minimap-canvas" data-testid="minimap" />
-      <span className="minimap-key">M</span>
+    <div className="map-modal" role="dialog" aria-modal="true" aria-label="Campus map">
+      <div className="minimap minimap--expanded">{canvas}</div>
+      <div className="map-tools">
+        <div className="row">
+          <input
+            autoComplete="off"
+            value={query}
+            placeholder="Find a building"
+            aria-label="Find a building"
+            onChange={(e) => setQuery(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === 'Escape') useHud.getState().set({ mapExpanded: false });
+            }}
+          />
+          <button onClick={() => useHud.getState().set({ mapExpanded: false })}>Close</button>
+        </div>
+        {query && (
+          <div className="map-results">
+            {destinations
+              .filter((d) => d.name.toLowerCase().includes(query.toLowerCase()))
+              .slice(0, 8)
+              .map((d) => (
+                <button key={d.name} onClick={() => select(d)}>
+                  {d.name}
+                </button>
+              ))}
+          </div>
+        )}
+        <div className="row">
+          <button onClick={() => zoom(0.7)}>−</button>
+          <button onClick={() => (view.current = { ...initial })}>Fit</button>
+          <button onClick={() => zoom(1.4)}>+</button>
+          <span>Drag to pan · Tap to pin</span>
+        </div>
+      </div>
     </div>
   );
 }

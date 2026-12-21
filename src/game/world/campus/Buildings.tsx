@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import { useTileVisibility } from './useTileVisibility';
 import * as THREE from 'three';
 import { StaticColliders, type ColliderShape } from '../../physics/StaticColliders';
 import { campus } from '../data/campus';
@@ -463,8 +464,9 @@ export function Buildings() {
     return { meshes: list, colliders: shapes };
   }, []);
 
+  const group=useTileVisibility();
   return (
-    <group name="buildings">
+    <group name="buildings" ref={group}>
       {meshes.map(({ key, geometry, material }) => (
         <mesh key={key} geometry={geometry} material={material} castShadow receiveShadow />
       ))}

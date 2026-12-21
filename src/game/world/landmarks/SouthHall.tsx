@@ -79,6 +79,12 @@ function build(): ModelBuilder {
   b.box('stone', 1.35, 2.5, 0.1, 0, DOOR, 0.22, '#6e3526');
   b.box('glass', 1.35, 0.7, 0.08, 0, DOOR + 2.55, 0.22, '#27323b');
 
+  // Recessed door panels and the central meeting stile, inferred from the porch photos.
+  for(const side of [-1,1]){
+    for(const y of [.26,1.37]) b.box('stone',.47,.89,.04,side*.34,DOOR+y,.28,'#512b22');
+    b.box('metal',.04,.31,.08,side*.11,DOOR+.97,.32,'#ad8b53');
+  }
+  b.box('stone',.052,2.5,.09,0,DOOR,.29,'#422319');
   // ---- wings: a brick chimney breast in the middle of each face, running up into a stack ----
   const wing = s.front / 2 - 5.15;
   for (const side of [-1, 1]) {

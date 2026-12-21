@@ -6,16 +6,50 @@ on:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
       - run: npm ci
+      - run: npx playwright install --with-deps chromium
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
-      - name: Accuracy ratchet (committed scoreboard vs baseline)
-        run: npm run accuracy:compare
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy scipy pillow
+      - name: Exercise the production build and score fresh captures
+        env:
+          SIM_URL: http://localhost:3983
+          SIM_REPORT_DIR: tests/e2e/output
+          BASE_REVISION: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          mkdir -p "$SIM_REPORT_DIR"
+          if [ -n "$BASE_REVISION" ] && [[ ! "$BASE_REVISION" =~ ^0+$ ]]; then
+            export SIM_BASELINE="$SIM_REPORT_DIR/base.json"
+            git show "$BASE_REVISION:research/accuracy/baseline.json" > "$SIM_BASELINE"
+          fi
+          PORT=3983 node dist/server/index.js &
+          trap 'kill $!' EXIT
+          curl --retry 10 --retry-connrefused --retry-delay 1 --fail "$SIM_URL/api/health"
+          npm run test:places -- --url "$SIM_URL"
+          npm run test:e2e -- --url "$SIM_URL"
+          npm run test:release -- --url "$SIM_URL"
+          npm run shots -- --url "$SIM_URL/?debug=1" --set work
+          python scripts/accuracy/photo_match.py work
+          npm run accuracy
+          npm run accuracy:compare
+          node tests/accuracy-evidence.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: campus-checks
+          path: |
+            tests/e2e/output/
+            research/comparisons/work/
