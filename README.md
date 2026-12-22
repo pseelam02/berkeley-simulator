@@ -69,7 +69,7 @@ If the browser refuses to capture the mouse, drag on the world to turn. On touch
 
 1. Open **Friends** when online. Choose one to three seats, create a link and send it to the people you want to join. Anyone who has it can use an available seat for ten minutes. Making a new link replaces the old one.
 2. Groups share a **public room**. Room chat is visible to everyone there. Group members also see each other's map positions and latest shared discovery. Choose **Pin Sather Gate** to walk there or **Go to Gate** to move there immediately. Group seats survive brief disconnects for 90 seconds in the same tab. Expired invitations offer public entry or solo exploration.
-3. Open **Walk** and find the Free Speech Monument. Stop at the ring and choose **Read the ring**. Look for the Gate, Wheeler Hall, South Hall, the 4.0 Ball and the lawn at Memorial Glade. Skip a clue or visit in any order. Discovery progress works while disconnected.
+3. Open **Walk** and find the Free Speech Monument. Stop at the ring and choose **Read the ring**. Look for the Gate, Wheeler Hall, South Hall, the 4.0 Ball and the lawn at Memorial Glade. Near the route, the map and arrow follow the next turn. Farther away the compass points directly toward the stop. Skip a clue or visit in any order. Discovery progress works while disconnected.
 4. At the Glade, frame a postcard alone or invite the group to pose. Nearby friends can opt in or withdraw during a 45-second request. The picture includes consenting avatars and omits usernames and chat. **Save PNG** saves a local file. The game never uploads the picture.
 
 ## Testing multiplayer
@@ -95,6 +95,9 @@ If the browser refuses to capture the mouse, drag on the world to turn. On touch
 | `npm run test:e2e` | Builds the app, then drives two real browser sessions through it (Playwright) |
 | `npm run test:places` | Checks measured contacts, routes and landmarks with the real controller |
 | `node tests/e2e/wake.e2e.mjs --url http://localhost:3983` | Locally simulates 0, 15 and 60 seconds of unavailable multiplayer, then checks whether walking and recovery work |
+| `npm run test:mobile -- --url URL` | Tests touch input and layout in nine emulated phone and tablet sizes |
+| `npm run test:route -- --url URL` | Walks continuously from a normal spawn to all six discoveries and a saved postcard link |
+| `npm run test:soak -- 24 60` | Runs 24 moving clients for 60 seconds against a private loopback server |
 | `npm run test:release -- --url URL` | Exercises touch, group joining, the walk, a group postcard and reconnect |
 | `npm run accuracy` | Measures the running world, including separate terrain and contact checks |
 | `npm run accuracy:compare` | Compares against the saved baseline. Use the fresh evidence workflow below for release checks |
@@ -121,6 +124,10 @@ mkdir -p "$SIM_REPORT_DIR"
 npm run test:e2e -- --url "$SIM_URL"
 npm run test:places -- --url "$SIM_URL"
 npm run test:release -- --url "$SIM_URL"
+npm run test:mobile -- --url "$SIM_URL"
+npm run test:route -- --url "$SIM_URL"
+node tests/e2e/wake.e2e.mjs --url "$SIM_URL"
+npm run test:soak -- 24 60
 npm run shots -- --set work --url "$SIM_URL/?debug=1"
 npm run accuracy:photo -- work
 npm run accuracy
@@ -137,9 +144,9 @@ The slow profile uses Chromium with 4× CPU throttling, 10 Mbps down, 2 Mbps up 
 
 ### Local release measurements (21 December 2026)
 
-On an M5 Pro using headless Chromium 159 at DPR 1, the production build became walkable in 1.77 s without throttling. The six Low ground views ranged from 122 to 248 draws and 281,356 to 375,502 triangles. High still needs attention, with 628 draws at the Gate and 667 at Upper Sproul. The camera adapter now honors portrait framing and roll, so earlier performance runs differ in framing as well as geometry.
+In a dedicated room on an M5 Pro with headless Chromium 159 at 1280 × 720, DPR 1, the graphics pass became walkable in 1.62 s. All 21 cases reached the 60 fps cap. Six Low ground views ranged from 122 to 248 draws and 281,370 to 374,067 triangles. High used 577 draws at the Gate and 614 at Upper Sproul, down from 628 and 667 earlier on the branch. Camera framing differs from older reports. A visible remote can add draw calls. The distant model packs a posed walker or rider into one instanced draw, with a separate tag when legible.
 
-Five throttled cold visits gave a median 0.34 s first paint and **8.31 s world readiness** (worst 8.69 s). Five warm visits gave **6.11 s** (worst 6.22 s). The 6 s cold and 3 s warm goals remain open. Transfer by readiness was 3.56 MB. A separate browser suite ran concurrently on another local server. The CPU profile and touch emulation leave phone and integrated-GPU validation open.
+Across five throttled cold/warm pairs, median readiness was **5.68 s cold** and **3.87 s warm**. Transfer by readiness was 3.21 MB. The warm median missed the 3 s goal. Earlier on this branch, with another browser suite running, the medians were 8.31 and 6.11 s at 3.56 MB. Those timings reflect both code changes and test conditions. See [release QA](docs/RELEASE_QA.md) for software rendering in CI, real-device checks, mixed-version rollout and rollback.
 
 For the first opt-in playtest, pair a phone player and a desktop player. Check whether they meet within two minutes of both becoming ready, how many finish unassisted, and which place they remember. Compare a walk invitation with an unguided start. Record counts without names, chat or position histories. Ask separately about an optional one-week follow-up.
 

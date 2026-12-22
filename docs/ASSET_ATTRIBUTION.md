@@ -43,6 +43,8 @@ Inter and Barlow Condensed, from the `@fontsource` packages, under the SIL Open 
 
 `research/buildings/*/references/` holds photographs used to check the models. They are not part of the game and are not served by it. Each is public domain, CC0, CC BY or CC BY-SA; its author, licence and source page are in the `sources.json` beside it. Anyone redistributing the repository must keep those records with the images, and must credit the authors of the CC BY and CC BY-SA ones.
 
+[Walk comparison credits](../research/comparisons/walk-together/sources.json) cover the screenshots and preview recording. The Upper Sproul pair resizes and labels [Gabriel Classon's photograph](https://commons.wikimedia.org/wiki/File:Upper_Sproul_Plaza_empty_on_a_Sunday_morning.jpg) ([CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)). The Memorial Pool uses [K.Oliver's pool photograph](https://www.flickr.com/photos/63544355@N04/6010593187) ([CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)) as a modelling reference. The paving, ripples, foliage and abbreviated plate are procedural. The plate uses the site name and year in place of a transcription. Game views include [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright).
+
 ## Software
 
 React, Three.js, React Three Fiber, Drei, Rapier, Socket.IO, Express, Zustand and Vite, all under MIT or Apache 2.0 licences. See `package.json`.
