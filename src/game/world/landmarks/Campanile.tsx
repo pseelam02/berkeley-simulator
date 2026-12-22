@@ -570,6 +570,10 @@ function buildPodium(): ModelBuilder {
   // North end of the esplanade: brick steps down to the road.
   const n = P.northSteps;
   b.stairs(n.x, n.footY, n.foot, 'z+', n.top - n.foot, n.topY - n.footY, n.width, BRICK);
+  // Bridge the last terrain cell. Without a level landing, stopping at
+  // the crest lets the capsule fall just behind the ramp's vertical edge.
+  b.solidBox('stone', n.width, 0.45, 2, n.x, n.topY - 0.45, n.top + 1, BRICK);
+  b.floor(brick, n.x - n.width / 2, n.top, n.x + n.width / 2, n.top + 2, n.topY + 0.012, SURFACE_TILE.brick);
   for (const side of [-1, 1]) b.solidBox('stone', 0.45, n.topY - n.footY + 1.2, n.top - n.foot + 0.5, n.x + side * (n.width / 2 + 0.22), n.footY - 0.7, (n.foot + n.top) / 2, GRANITE);
 
   // Lamp standards carrying a cluster of globes stand below the podium's west corners
@@ -615,7 +619,9 @@ function buildPodium(): ModelBuilder {
   // ("set here by the university cadets May 1905"). Its size is estimated.
   const ball = P.ball;
   b.cylinder('stone', 0.42, 0.5, 0.75, ball[0], ball[2], ball[1], GRANITE_SHADE, 12);
-  b.sphere('stone', 0.36, ball[0], ball[2] + 1.08, ball[1], '#b8b3a8', 14);
+  b.cylinder('stone',.49,.49,.075,ball[0],ball[2]+.69,ball[1],'#d6d1c3',24);
+  b.cylinder('stone',.56,.58,.09,ball[0],ball[2],ball[1],GRANITE_SHADE,24);
+  b.sphere('stone', 0.36, ball[0], ball[2] + 1.08, ball[1], '#b8b3a8', 24);
   b.collide({ type: 'cylinder', x: ball[0], y: ball[2] + 0.7, z: ball[1], halfHeight: 0.7, radius: 0.5 });
   return b;
 }

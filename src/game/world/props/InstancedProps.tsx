@@ -32,8 +32,7 @@ interface Props {
 }
 
 interface Chunk {
-  center: THREE.Vector3;
-  radius: number;
+  bounds: THREE.Box3;
   near: THREE.InstancedMesh;
   far: THREE.InstancedMesh | null;
 }
@@ -84,8 +83,8 @@ export function InstancedProps({ instances, geometry, farGeometry, material, far
       near.castShadow = castShadow;
       const far = farGeometry ? build(farGeometry, items, farMaterial ?? material) : null;
       if (far) far.visible = false;
-      const sphere = near.boundingSphere!;
-      list.push({ center: sphere.center.clone(), radius: sphere.radius, near, far });
+      near.computeBoundingBox();
+      list.push({ bounds: near.boundingBox!, near, far });
     }
     return { group: root, chunks: list };
   }, [instances, geometry, farGeometry, material, farMaterial, castShadow, chunkSize]);
@@ -107,12 +106,18 @@ export function InstancedProps({ instances, geometry, farGeometry, material, far
     const cam = runtime.camera;
     const maxDistance = range === 'far' ? preset.viewDistance : preset.propDistance;
     for (const c of chunks) {
-      const d = Math.hypot(c.center.x - cam.x, c.center.y - cam.y, c.center.z - cam.z) - c.radius;
+      const { min, max } = c.bounds;
+      const d = Math.hypot(
+        Math.max(0, min.x - cam.x, cam.x - max.x),
+        Math.max(0, min.y - cam.y, cam.y - max.y),
+        Math.max(0, min.z - cam.z, cam.z - max.z),
+      );
+      const visible = d < maxDistance + (c.near.visible || c.far?.visible ? 8 : 0);
       if (c.far) {
-        c.near.visible = d < preset.lodDistance;
-        c.far.visible = !c.near.visible && d < maxDistance;
+        c.near.visible = d < preset.lodDistance + (c.near.visible ? 5 : 0);
+        c.far.visible = !c.near.visible && visible;
       } else {
-        c.near.visible = d < maxDistance;
+        c.near.visible = visible;
       }
     }
   });

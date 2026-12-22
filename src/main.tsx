@@ -4,6 +4,7 @@ import '@fontsource/inter/latin-600.css';
 import '@fontsource/barlow-condensed/latin-600.css';
 import '@fontsource/barlow-condensed/latin-800.css';
 import './styles/app.css';
+import './styles/explore.css';
 import { createRoot } from 'react-dom/client';
 import { App } from './App';
 

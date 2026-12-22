@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { mulberry32 } from '../geo';
 import { photoTexture, photoTextureCopy } from '../photoTextures';
+import { treeShadeGLSL, treeShadeUniform } from '../terrain/treeShade';
 import { groundDetailTexture } from '../terrain/groundCover';
 import type { Surface } from './pathStyle';
 
@@ -130,17 +131,9 @@ function draw(key: SurfaceKey): HTMLCanvasElement {
     case 'water':
       g.fillStyle = '#4f8f8c';
       g.fillRect(0, 0, size, size);
-      for (let i = 0; i < 70; i++) {
-        const rng = mulberry32(100 + i);
-        g.strokeStyle = `rgba(215,240,240,${0.1 + rng() * 0.22})`;
-        g.lineWidth = 1 + rng() * 2;
-        const x = rng() * size;
-        const y = rng() * size;
-        g.beginPath();
-        g.moveTo(x, y);
-        g.quadraticCurveTo(x + 10, y + 14, x + (rng() - 0.5) * 12, y + 26 + rng() * 22);
-        g.stroke();
-      }
+      // The normal perturbation supplies the highlights. A low-contrast
+      // base retains colour in the shaded channels under the trees.
+      speckle(g, size, 1800, 11, 'rgba(255,255,255,.06)', 'rgba(0,0,0,.04)');
       break;
   }
   return canvas;
@@ -205,15 +198,18 @@ export function surfaceMaterial(key: SurfaceKey, layer: number): THREE.MeshStand
     detail.value ??= groundDetailTexture();
     material.onBeforeCompile = (shader) => {
       shader.uniforms.uSurfaceDetail = detail;
+      shader.uniforms.uTreeShade = treeShadeUniform();
       shader.vertexShader = shader.vertexShader
         .replace('#include <common>', '#include <common>\nvarying vec2 vSurfacePos;')
         .replace('#include <begin_vertex>', '#include <begin_vertex>\n\tvSurfacePos = ( modelMatrix * vec4( position, 1.0 ) ).xz;');
       shader.fragmentShader = shader.fragmentShader
-        .replace('#include <common>', '#include <common>\nvarying vec2 vSurfacePos;\nuniform sampler2D uSurfaceDetail;')
+        .replace('#include <common>', `#include <common>\nvarying vec2 vSurfacePos;\nuniform sampler2D uSurfaceDetail;\n${treeShadeGLSL}`)
         .replace(
           '#include <map_fragment>',
           `#include <map_fragment>
-	diffuseColor.rgb *= 0.78 + texture2D( uSurfaceDetail, vSurfacePos / 37.0 ).r * 0.3 + texture2D( uSurfaceDetail, vSurfacePos / 6.1 ).r * 0.14;`,
+        float grain = texture2D( uSurfaceDetail, vSurfacePos / 6.1 ).r;
+        diffuseColor.rgb *= 0.78 + texture2D( uSurfaceDetail, vSurfacePos / 37.0 ).r * 0.3 + grain * 0.14;
+        diffuseColor.rgb *= shadeUnderTrees(vSurfacePos, grain);`,
         );
     };
   }

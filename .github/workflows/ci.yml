@@ -4,18 +4,84 @@ on:
   push:
     branches: [main]
 jobs:
-  check:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [places, play, evidence]
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm run typecheck
-      - run: npm test
+      - run: npx playwright install --with-deps chromium
+      - if: matrix.suite == 'play'
+        run: npm run typecheck && npm test
       - run: npm run build
-      - name: Accuracy ratchet (committed scoreboard vs baseline)
-        run: npm run accuracy:compare
+      - uses: actions/setup-python@v5
+        if: matrix.suite == 'evidence'
+        with:
+          python-version: '3.12'
+      - if: matrix.suite == 'evidence'
+        run: pip install numpy scipy pillow
+      - name: Exercise the production build (${{ matrix.suite }})
+        env:
+          # Keep physics at browser cadence on the CPU-only runner. The
+          # controller caps elapsed time at 50 ms. A software draw can
+          # exceed a second, so request actual draws at capture points.
+          SIM_MANUAL_FRAMES: '1'
+          SIM_MESA: '1'
+          LIBGL_ALWAYS_SOFTWARE: '1'
+          DISPLAY: ':99'
+          SIM_URL: http://localhost:3983
+          SIM_REPORT_DIR: tests/e2e/output
+          BASE_REVISION: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          Xvfb "$DISPLAY" -screen 0 1920x1920x24 -nolisten tcp &
+          display_pid=$!
+          mkdir -p "$SIM_REPORT_DIR"
+          if [ -n "$BASE_REVISION" ] && [[ ! "$BASE_REVISION" =~ ^0+$ ]]; then
+            export SIM_BASELINE="$SIM_REPORT_DIR/base.json"
+            git show "$BASE_REVISION:research/accuracy/baseline.json" > "$SIM_BASELINE"
+          fi
+          PORT=3983 node dist/server/index.js &
+          server_pid=$!
+          trap 'kill "$server_pid" "$display_pid"' EXIT
+          curl --retry 10 --retry-connrefused --retry-delay 1 --fail "$SIM_URL/api/health"
+          case "${{ matrix.suite }}" in
+            places)
+              npm run test:places -- --url "$SIM_URL"
+              ;;
+            play)
+              npm run test:e2e -- --url "$SIM_URL"
+              npm run test:release -- --url "$SIM_URL"
+              ;;
+            evidence)
+              npm run shots -- --url "$SIM_URL/?debug=1" --set work
+              python scripts/accuracy/photo_match.py work
+              npm run accuracy
+              npm run accuracy:compare
+              node tests/accuracy-evidence.mjs
+              ;;
+          esac
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: campus-${{ matrix.suite }}
+          path: |
+            tests/e2e/output/
+            research/comparisons/work/
+
+  # Preserve the original required check, including failed or cancelled suites.
+  check:
+    if: always()
+    needs: verify
+    runs-on: ubuntu-latest
+    steps:
+      - run: test "${{ needs.verify.result }}" = success

@@ -13,6 +13,8 @@ export interface ChatLine {
 }
 
 interface ChatState {
+  muted: string[];
+  hidden: boolean;
   lines: ChatLine[];
   open: boolean;
   /** Short notice under the input, e.g. when the server rate-limits the player. */
@@ -27,6 +29,8 @@ const MAX_LINES = 120;
 let counter = 0;
 
 export const useChat = create<ChatState>()((set) => ({
+  muted: [],
+  hidden: false,
   lines: [],
   open: false,
   notice: '',

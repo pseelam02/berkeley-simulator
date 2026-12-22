@@ -255,6 +255,11 @@ function monumentTexture(): THREE.CanvasTexture {
   g.beginPath();
   g.arc(c, c, c - 4, 0, Math.PI * 2);
   g.stroke();
+  // The shallow cut around the centre casts a thin shadow on the soil.
+  g.beginPath();
+  g.arc(c,c,size*.046,0,Math.PI*2);
+  g.fillStyle='#332b25';
+  g.fill();
   // The hole of soil in the middle.
   g.beginPath();
   g.arc(c, c, size * 0.042, 0, Math.PI * 2);

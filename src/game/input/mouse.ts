@@ -3,6 +3,7 @@
  * orbits the camera. If pointer lock is unavailable (or was released with Esc),
  * dragging on the canvas does the same thing.
  */
+import { blocked } from './keyboard';
 import { useHud } from '../../state/hud';
 import { runtime } from '../../state/runtime';
 import { useSession } from '../../state/session';
@@ -56,7 +57,7 @@ export function releasePointerLock(): void {
 export function attachMouse(canvas: HTMLElement): () => void {
   canvasEl = canvas;
   let dragging = false;
-  const playing = () => useSession.getState().phase === 'playing';
+  const playing = () => !blocked() && useSession.getState().phase === 'playing';
 
   const onMove = (e: MouseEvent) => {
     if (!playing()) return;
@@ -65,7 +66,7 @@ export function attachMouse(canvas: HTMLElement): () => void {
     rotateCamera(clamp(e.movementX, -180, 180), clamp(e.movementY, -180, 180));
   };
   const onDown = (e: MouseEvent) => {
-    if (!playing()) return;
+    if (!playing() || (e as MouseEvent & {sourceCapabilities?: {firesTouchEvents:boolean}}).sourceCapabilities?.firesTouchEvents) return;
     dragging = true;
     if (e.button === 0) requestPointerLock();
   };

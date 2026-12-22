@@ -1,0 +1,73 @@
+[
+  {
+    "file": "upper-sproul.jpg",
+    "title": "Upper Sproul Plaza empty on a Sunday morning",
+    "author": "Gabriel Classon (gabeclasson on Flickr)",
+    "date": "2022-04-17",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Upper_Sproul_Plaza_empty_on_a_Sunday_morning.jpg",
+    "licence": "CC BY 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+    "changes": "Resized and labelled on the left by reference_pairs.py. The right side is an in-game capture.",
+    "map": "© OpenStreetMap contributors · https://www.openstreetmap.org/copyright"
+  },
+  {
+    "file": "memorial-pool.jpg",
+    "title": "Memorial Pool in Berkeley Simulator",
+    "author": "Berkeley Simulator contributors",
+    "licence": "Original in-game capture. Underlying data and textures retain their licences in docs/ASSET_ATTRIBUTION.md.",
+    "map": "© OpenStreetMap contributors · https://www.openstreetmap.org/copyright",
+    "reference": {
+      "title": "Memorial Glade Reflecting Pool",
+      "author": "K.Oliver",
+      "date": "2011-07-26",
+      "page_url": "https://www.flickr.com/photos/63544355@N04/6010593187",
+      "licence": "CC BY 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+      "use": "Modelling reference only. The capture shows generated materials and an abbreviated plate."
+    }
+  },
+  {
+    "file": "preview.gif",
+    "title": "Walking and riding on the Vercel preview at 56510a7",
+    "author": "Berkeley Simulator contributors",
+    "licence": "Original in-game capture. Underlying data and textures retain their licences in docs/ASSET_ATTRIBUTION.md.",
+    "map": "© OpenStreetMap contributors · https://www.openstreetmap.org/copyright",
+    "changes": "Animated screen capture with two test clients, before the final graphics pass."
+  },
+  {
+    "file": "sproul-low-before.jpg",
+    "title": "Sproul Plaza on Low before adding tree shade",
+    "author": "Berkeley Simulator contributors",
+    "licence": "Original in-game capture. Underlying data and textures retain their licences in docs/ASSET_ATTRIBUTION.md.",
+    "map": "© OpenStreetMap contributors · https://www.openstreetmap.org/copyright",
+    "camera": {
+      "x": 0,
+      "z": 64,
+      "eye": 1.6,
+      "lookAt": {
+        "x": 0,
+        "z": 55,
+        "h": 0.96
+      },
+      "fov": 54
+    }
+  },
+  {
+    "file": "sproul-low-after.jpg",
+    "title": "Sproul Plaza on Low after adding tree shade",
+    "author": "Berkeley Simulator contributors",
+    "licence": "Original in-game capture. Underlying data and textures retain their licences in docs/ASSET_ATTRIBUTION.md.",
+    "map": "© OpenStreetMap contributors · https://www.openstreetmap.org/copyright",
+    "camera": {
+      "x": 0,
+      "z": 64,
+      "eye": 1.6,
+      "lookAt": {
+        "x": 0,
+        "z": 55,
+        "h": 0.96
+      },
+      "fov": 54
+    }
+  }
+]

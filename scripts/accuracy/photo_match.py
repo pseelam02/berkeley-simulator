@@ -16,6 +16,8 @@ The overall score is their mean. Writes research/accuracy/photo-match.json.
 These are coarse on purpose: they tell whether a change moved a view towards
 or away from the photograph, not whether it is right in detail.
 """
+import hashlib
+import os
 import json
 import sys
 from pathlib import Path
@@ -113,12 +115,21 @@ def main():
         a, b = load(ROOT / ref, p.get("aspect")), load(shot, p.get("aspect"))
         c, e, s = colour_score(a, b), edges_score(a, b), skyline_score(a, b)
         rows.append({"id": p["id"], "colour": round(c, 3), "edges": round(e, 3), "skyline": round(s, 3), "score": round((c + e + s) / 3, 3)})
+        if os.getenv("SIM_REPORT_DIR"):
+            rows[-1]["imageHash"] = hashlib.sha256(shot.read_bytes()).hexdigest()
+            rows[-1]["referenceHash"] = hashlib.sha256((ROOT / ref).read_bytes()).hexdigest()
     out = {"set": SET, "presets": rows, "meanScore": round(float(np.mean([r["score"] for r in rows])), 3) if rows else None}
-    dest = ROOT / "research/accuracy/photo-match.json"
+    dest = Path(os.getenv("SIM_REPORT_DIR", ROOT / "research/accuracy")) / "photo-match.json"
+    if os.getenv("SIM_REPORT_DIR") and len(rows) != sum(bool(p.get("reference")) for p in presets):
+        raise ValueError("Missing reference or capture")
+    if os.getenv("SIM_REPORT_DIR"):
+        index = ROOT / "research/comparisons" / SET / "index.json"
+        out["capture"] = json.loads(index.read_text())["capturedAt"]
+    dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(json.dumps(out, indent=1))
     for r in rows:
         print(f"  {r['id']:<34} score {r['score']:.3f}  colour {r['colour']:.3f}  edges {r['edges']:.3f}  skyline {r['skyline']:.3f}")
-    print(f"mean {out['meanScore']} over {len(rows)} presets -> {dest.relative_to(ROOT)}")
+    print(f"mean {out['meanScore']} over {len(rows)} presets -> {dest}")
 
 
 if __name__ == "__main__":

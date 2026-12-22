@@ -7,7 +7,7 @@ import { runtime } from '../state/runtime';
 import { useSession } from '../state/session';
 import { useSettings } from '../state/settings';
 import { CameraRig } from './camera/CameraRig';
-import { installDebugApi } from './debugApi';
+import { DEBUG, installDebugApi } from './debugApi';
 import { Backdrop } from './environment/Backdrop';
 import { Lighting } from './environment/Lighting';
 import { Sky } from './environment/Sky';
@@ -20,11 +20,33 @@ import { World } from './world/World';
 
 installDebugApi();
 
+// Software rasterization on CPU-only runners can take longer than a
+// controller step. In debug sessions explicitly requesting manual frames,
+// keep R3F, Rapier and networking ticking normally while drawing on demand.
+// The full scene still renders during startup, on each capture and in cards.
+const manualFrames = DEBUG && new URLSearchParams(window.location.search).get('frames') === 'manual';
+function ManualFrames() {
+  const { gl, scene, camera } = useThree();
+  useFrame(() => {
+    if (!useSession.getState().worldReady) gl.render(scene, camera);
+  }, 1);
+  useEffect(() => {
+    const draw = (event: Event) => {
+      gl.render(scene, camera);
+      event.preventDefault(); // acknowledge a completed draw to the harness
+    };
+    window.addEventListener('campus:draw', draw);
+    return () => window.removeEventListener('campus:draw', draw);
+  }, [gl, scene, camera]);
+  return null;
+}
+
 /** Advances the shared clock and records frame statistics. Runs before everything else each frame. */
 function FrameClock() {
   const gl = useThree((s) => s.gl);
   const scene = useThree((s) => s.scene);
   const camera = useThree((s) => s.camera);
+  runtime.renderer = gl;
   runtime.scene = scene;
   runtime.view = camera;
   useFrame((_, dt) => {
@@ -57,10 +79,13 @@ function InputBindings() {
 /** Flags the world as ready once it has actually been drawn. */
 function ReadySignal() {
   useEffect(() => {
+    performance.mark('campus:physics');
     let frames = 0;
     let id = requestAnimationFrame(function tick() {
-      if (++frames >= 3) useSession.getState().set({ worldReady: true });
-      else id = requestAnimationFrame(tick);
+      if (++frames >= 3) {
+        performance.mark('campus:ready');
+        useSession.getState().set({ worldReady: true });
+      } else id = requestAnimationFrame(tick);
     });
     return () => cancelAnimationFrame(id);
   }, []);
@@ -93,6 +118,7 @@ export function Game() {
       }}
     >
       <FrameClock />
+      {manualFrames && <ManualFrames />}
       <InputBindings />
       {/* Steps the resolution down while the frame rate stays low, and back up once it recovers. */}
       <PerformanceMonitor factor={1} step={0.2} onChange={({ factor }) => setResolution(factor)} />

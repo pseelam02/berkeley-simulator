@@ -520,6 +520,11 @@ function buildGate(): ModelBuilder {
     b.box('stone', 0.66, 0.45, 0.5, s * (G.clearHalf + 0.3), 0, 0, GRANITE);
     b.box('stone', 0.56, 0.4, 0.46, s * (G.innerPier + G.pierWidth / 2 + 0.3), 0, 0, GRANITE);
     b.box('stone', 0.56, 0.4, 0.46, s * (G.outerPier - G.pierWidth / 2 - 0.3), 0, 0, GRANITE);
+    // Narrow bronze shoes and collars at arm's length on the main uprights.
+    for(const x of [G.clearHalf+.07,half-.07]) {
+      b.box('metal',.16,.14,.22,s*x,.45,0,BRONZE_DARK);
+      for(const y of [.59,1.3]) b.box('metal',.13,.05,.21,s*x,y,0,BRONZE_LIGHT);
+    }
     // Solid bars give the flat bronze screens their thickness when seen edge-on.
     for (const x of [G.clearHalf + 0.02, half - 0.05]) b.box('metal', 0.07, G.archSpring - 0.45, 0.17, s * x, 0.45, 0, BRONZE_DARK);
     for (const x of [G.innerPier + G.pierWidth / 2 + 0.07, G.innerPier + G.pierWidth / 2 + 0.52, G.outerPier - G.pierWidth / 2 - 0.07, G.outerPier - G.pierWidth / 2 - 0.52]) {

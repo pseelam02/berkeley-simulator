@@ -4,7 +4,7 @@
  * end-to-end test drives and inspects the game through it.
  */
 import * as THREE from 'three';
-import { WORLD } from '../../shared/constants';
+import { WORLD, insideBoundary } from '../../shared/constants';
 import { net } from '../net/NetworkClient';
 import { useChat } from '../state/chat';
 import { useHud } from '../state/hud';
@@ -39,6 +39,8 @@ export function installDebugApi(): void {
       const session = useSession.getState();
       return {
         phase: session.phase,
+        room: session.room,
+        partySize: session.party?.members.length ?? 0,
         connection: session.connection,
         joined: session.joined,
         selfId: session.selfId,
@@ -51,6 +53,24 @@ export function installDebugApi(): void {
         camera: { ...runtime.camera },
         perf: { ...runtime.perf },
       };
+    },
+    /** Approximate the main visible pass only. Excludes shadow maps and extra material passes. */
+    sceneCosts() {
+      const camera = runtime.view;
+      if (!camera || !runtime.scene) return {};
+      const frustum = new THREE.Frustum().setFromProjectionMatrix(
+        new THREE.Matrix4().multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse),
+      );
+      const costs: Record<string, number> = {};
+      runtime.scene.traverseVisible((object) => {
+        if (!(object instanceof THREE.Mesh) || (object.frustumCulled && !frustum.intersectsObject(object))) return;
+        let parent: THREE.Object3D = object;
+        while (parent.parent && parent.parent.name !== 'world' && parent.parent !== runtime.scene) parent = parent.parent;
+        const key = parent.name || 'other';
+        const count = object.geometry.index?.count ?? object.geometry.attributes.position.count;
+        costs[key] = (costs[key] ?? 0) + (count / 3) * (object instanceof THREE.InstancedMesh ? object.count : 1);
+      });
+      return costs;
     },
     /** Other players as currently displayed (interpolated positions). */
     remotes() {
@@ -94,7 +114,15 @@ export function installDebugApi(): void {
      * `h` metres above the ground at (lookAt.x, lookAt.z), hides the interface and the local
      * avatar, and moves the player underneath so detail levels and shadows follow the view.
      */
-    photo(view: { x: number; z: number; eye?: number; lookAt: { x: number; z: number; h?: number; y?: number }; fov?: number; roll?: number; standAt?: { x: number; z: number } }) {
+    photo(view: {
+      x: number;
+      z: number;
+      eye?: number;
+      lookAt: { x: number; z: number; h?: number; y?: number };
+      fov?: number;
+      roll?: number;
+      standAt?: { x: number; z: number };
+    }) {
       const p = runtime.photo;
       p.x = view.x;
       p.z = view.z;
@@ -126,6 +154,7 @@ export function installDebugApi(): void {
       useSettings.getState().setQuality(quality);
     },
     heightAt,
+    insideBoundary,
     /**
      * Top of what is drawn at each (x, z): casts a ray straight down through the rendered
      * meshes of the named scene groups (e.g. 'buildings', 'campanile') and returns the
@@ -150,12 +179,21 @@ export function installDebugApi(): void {
       };
       // Skip the insides of enclosing domes (sky, haze): faces that point away from the camera.
       const facing = (h: THREE.Intersection) => !h.face || h.face.normal.clone().transformDirection(h.object.matrixWorld).dot(ray.ray.direction) < 0;
-      const hits = ray.intersectObjects(scene.children, true).filter((h) => (h.object as THREE.Mesh).isMesh && shown(h.object) && opaque(h) && facing(h));
+      const hits = ray
+        .intersectObjects(scene.children, true)
+        .filter((h) => (h.object as THREE.Mesh).isMesh && shown(h.object) && opaque(h) && facing(h));
       const hit = hits[0];
       if (!hit) return null;
       let o: THREE.Object3D | null = hit.object;
       while (o && o.parent && o.parent !== scene) o = o.parent;
-      return { x: +hit.point.x.toFixed(2), y: +hit.point.y.toFixed(2), z: +hit.point.z.toFixed(2), group: o?.name ?? '', object: hit.object.name || hit.object.type, distance: +hit.distance.toFixed(1) };
+      return {
+        x: +hit.point.x.toFixed(2),
+        y: +hit.point.y.toFixed(2),
+        z: +hit.point.z.toFixed(2),
+        group: o?.name ?? '',
+        object: hit.object.name || hit.object.type,
+        distance: +hit.distance.toFixed(1),
+      };
     },
     /** Height a photographer stands at (x, z): the ground, or a built surface inside a modelled site. */
     standingHeight(x: number, z: number) {

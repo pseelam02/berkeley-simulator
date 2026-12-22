@@ -58,6 +58,10 @@ function build(): ModelBuilder {
     // Paired wooden doors under a fanlight, set deep in each arch.
     b.box('stone', 2.1, 2.85, 0.1, ax + d.x, 0, 0.3, '#5b4332');
     b.box('stone', 0.05, 2.85, 0.12, ax + d.x, 0, 0.32, '#3c2c20');
+    for(const side of [-1,1]) {
+      b.box('glass',.74,1.28,.06,ax+d.x+side*.52,1.18,.36,'#34434c');
+      b.box('metal',.05,.39,.075,ax+d.x+side*.15,.88,.4,'#b09a6b');
+    }
     b.arch('glass', 2.1, 0.0, 0.08, ax + d.x, 2.85, 0.3, '#2b3540');
   }
   // Channelled joints of the rustication, as shadow lines across the storey.

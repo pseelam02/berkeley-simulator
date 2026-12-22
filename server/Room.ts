@@ -43,8 +43,10 @@ export class Room {
     return this.players.size;
   }
 
+  reserved = 0;
+
   get isFull(): boolean {
-    return this.players.size >= this.capacity;
+    return this.players.size + this.reserved >= this.capacity;
   }
 
   /** Returns `base`, or `base 2`, `base 3`, ... if that name is already used in this room. */

@@ -31,12 +31,14 @@ const inRing = (ring: Pt[]) => (x: number, z: number) => pointInRing(x, z, ring)
 const within = (cx: number, cz: number, r: number) => (x: number, z: number) => Math.hypot(x - cx, z - cz) <= r;
 
 const EDGE = 2.5;
-const B = WORLD.playable;
+
 
 /** Checked in order; the first match wins. */
 const AUTHORED: Zone[] = [
   // The playable area ends at an invisible boundary; say so rather than leave the player guessing.
-  { name: 'Edge of the simulated campus', contains: (x, z) => x < B.minX + EDGE || x > B.maxX - EDGE || z < B.minZ + EDGE || z > B.maxZ - EDGE },
+  { name: 'Edge of the simulated campus', contains: (x, z) => distToRing(x, z, WORLD.boundary) <= EDGE },
+  {name:'Memorial Pool',contains:within(-10.95,-319.7,7.5)},
+  {name:'Main Stacks terrace',contains:within(84.1,-272.6,6.9)},
   { name: 'Sather Gate', contains: (x, z) => Math.abs(x) < 12 && z > -6 && z < 9 },
   { name: 'Sather Gate Bridge', contains: (x, z) => Math.abs(x) < 8 && z <= -6 && z > -30 },
   { name: "Ludwig's Fountain", contains: within(LUDWIGS_FOUNTAIN.x, LUDWIGS_FOUNTAIN.z, LUDWIGS_FOUNTAIN.radius + 3) },

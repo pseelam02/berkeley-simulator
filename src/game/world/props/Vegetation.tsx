@@ -4,11 +4,12 @@ import * as THREE from 'three';
 import { QUALITY } from '../../quality';
 import { useSettings } from '../../../state/settings';
 import { StaticColliders, type ColliderShape } from '../../physics/StaticColliders';
-import { campus, cover, EXTENT } from '../data/campus';
+import { cover, EXTENT } from '../data/campus';
 import { COVER, TREE } from '../data/types';
 import { hash2 } from '../geo';
 import { OCC, occupancyAt } from '../occupancy';
-import { isKeptClear, isTreeless } from '../sites';
+import { isKeptClear } from '../sites';
+import { plantedTrees } from '../terrain/treeShade';
 import { creekProfiles, heightAt } from '../terrain/heightfield';
 import { InstancedProps, type PropInstance } from './InstancedProps';
 import { shrubModel, treeMaterials, treeModels, treeWind, type TreeHabit } from './treeModels';
@@ -43,8 +44,7 @@ export function Vegetation() {
   const { byHabit, colliders } = useMemo(() => {
     const groups = Object.fromEntries(HABITS.map((h) => [h, [] as PropInstance[]])) as Record<TreeHabit, PropInstance[]>;
     const shapes: ColliderShape[] = [];
-    for (const [x, z, h, r, kind] of campus.trees) {
-      if (isTreeless(x, z)) continue;
+    for (const [x, z, h, r, kind] of plantedTrees) {
       const habit = habitOf(kind, h, r);
       const model = models[habit];
       const hsh = hash2(x * 1.7, z * 2.3);
@@ -87,7 +87,7 @@ export function Vegetation() {
   }, [density]);
 
   // Stones line every open stream: a few big ones at the water's edge, smaller ones in the bed.
-  const { stone, stoneMaterial, stones } = useMemo(() => {
+  const { stone, distantStone, stoneMaterial, stones } = useMemo(() => {
     const geometry = new THREE.IcosahedronGeometry(1, 1);
     const p = geometry.getAttribute('position');
     for (let i = 0; i < p.count; i++) {
@@ -121,11 +121,18 @@ export function Vegetation() {
         if (carry < 0) carry += 1.1;
       }
     }
-    return { stone: geometry, stoneMaterial: new THREE.MeshStandardMaterial({ color: '#8d897f', roughness: 0.95, metalness: 0 }), stones: out };
+    // Use a 20-triangle silhouette for the hundreds of stones beyond
+    // the near-detail range. They share the existing instanced batches.
+    return {
+      stone: geometry,
+      distantStone: new THREE.IcosahedronGeometry(1, 0).scale(1, 0.62, 1),
+      stoneMaterial: new THREE.MeshStandardMaterial({ color: '#8d897f', roughness: 0.95, metalness: 0 }),
+      stones: out,
+    };
   }, []);
 
   useFrame((_, dt) => {
-    treeWind.value += dt;
+    if (!useSettings.getState().reducedMotion) treeWind.value += Math.min(dt, 0.1);
   });
 
   return (
@@ -142,7 +149,7 @@ export function Vegetation() {
         />
       ))}
       <InstancedProps instances={shrubs} geometry={shrub} material={materials.leaf.near} range="near" castShadow={false} chunkSize={128} />
-      <InstancedProps instances={stones} geometry={stone} material={stoneMaterial} range="near" chunkSize={128} />
+      <InstancedProps instances={stones} geometry={stone} farGeometry={distantStone} material={stoneMaterial} range="near" chunkSize={128} />
       <StaticColliders shapes={colliders} group="prop" />
     </group>
   );

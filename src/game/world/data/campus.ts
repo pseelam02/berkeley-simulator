@@ -1,19 +1,27 @@
 /**
  * Loads the generated world data. The files are fetched once, in parallel,
- * when this module is first imported; every module that imports it waits for
+ * alongside the renderer after the first paint. Every module that imports it waits for
  * them (top-level await), so the rest of the world code can stay synchronous.
  *
- * Only the game (which is loaded lazily, after the entry screen has painted)
- * imports this module.
+ * App starts the import early and Game awaits the same promise.
  */
+import { useSession } from '../../../state/session';
 import campusUrl from './campus.json?url';
 import coverUrl from './cover.png?url';
 import terrainUrl from './terrain.bin?url';
+import packedTerrain from './terrain.bin?packed';
+import { restoreTerrain } from '../../../../shared/terrainCodec';
 import terrainMetaRaw from './terrain.json?raw';
 import type { CampusBuilding, CampusData, TerrainMeta } from './types';
 
+async function dataResponse(url: string) {
+  const result = await fetch(url);
+  if (!result.ok) throw Error('Cannot load campus data (' + result.status + ')');
+  return result;
+}
+
 async function loadCover(url: string): Promise<{ width: number; height: number; data: Uint8Array }> {
-  const blob = await (await fetch(url)).blob();
+  const blob = await (await dataResponse(url)).blob();
   const bitmap = await createImageBitmap(blob, { colorSpaceConversion: 'none', premultiplyAlpha: 'none' });
   const { width, height } = bitmap;
   const canvas = document.createElement('canvas');
@@ -28,17 +36,34 @@ async function loadCover(url: string): Promise<{ width: number; height: number; 
   return { width, height, data };
 }
 
-const [campusData, terrainBuffer, coverImage] = await Promise.all([
-  fetch(campusUrl).then((r) => r.json() as Promise<CampusData>),
-  fetch(terrainUrl).then((r) => r.arrayBuffer()),
+export const terrainMeta: TerrainMeta = JSON.parse(terrainMetaRaw);
+
+async function loadTerrain() {
+  const { nx, nz } = terrainMeta;
+  if (packedTerrain && typeof DecompressionStream !== 'undefined') {
+    const response = await dataResponse(packedTerrain);
+    if (response.body) {
+      const bytes = response.body.pipeThrough(new DecompressionStream('gzip'));
+      return restoreTerrain(new Int16Array(await new Response(bytes).arrayBuffer()), nx, nz);
+    }
+  }
+  const raw = new Int16Array(await (await dataResponse(terrainUrl)).arrayBuffer());
+  if (raw.length !== nx * nz) throw Error('Invalid terrain sample count');
+  return raw;
+}
+
+const [campusData, samples, coverImage] = await Promise.all([
+  dataResponse(campusUrl).then((r) => r.json() as Promise<CampusData>),
+  loadTerrain(),
   loadCover(coverUrl),
 ]);
 
+performance.mark('campus:data');
+useSession.setState({ dataReady: true });
 export const campus: CampusData = campusData;
 
-export const terrainMeta: TerrainMeta = JSON.parse(terrainMetaRaw);
 /** Raw terrain samples, row-major (index = iz * nx + ix), in units of `terrainMeta.unit` metres. */
-export const terrainSamples = new Int16Array(terrainBuffer);
+export const terrainSamples = samples;
 
 /** Everything that is modelled, including the non-walkable surroundings. */
 export const EXTENT = campus.meta.extent;

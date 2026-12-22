@@ -123,11 +123,35 @@ function drawAtlas(kind: 'leaf' | 'needle' | 'gum', bark: [string, string]): THR
   const by = CELL;
   g.fillStyle = bark[0];
   g.fillRect(bx, by, CELL, CELL);
-  for (let k = 0; k < 520; k++) {
-    g.fillStyle = rng() < 0.5 ? bark[1] : 'rgba(0,0,0,0.16)';
-    const w = 2 + rng() * 5;
-    g.fillRect(bx + rng() * CELL, by + rng() * CELL, w, w * (4 + rng() * 9));
+  // Exfoliating plates on the pale plane trees. Keep the bark in its
+  // existing atlas quadrant so limbs and leaves share one instanced draw.
+  g.save();
+  g.beginPath();
+  g.rect(bx, by, CELL, CELL);
+  g.clip();
+  if (kind === 'leaf') {
+    const plates = ['#bcb49f', '#d1c9b1', '#8d8973', '#77735f', '#a4a08b', '#8a8172'];
+    for (let i = 0; i < 530; i++) {
+      const x = bx + rng() * CELL;
+      const y = by + rng() * CELL;
+      const r = 2 + 19 * (1 - i / 530) ** 2;
+      g.fillStyle = plates[Math.floor(rng() * plates.length)];
+      g.beginPath();
+      for (let j = 0; j < 18; j++) {
+        const a = j * Math.PI / 9;
+        const radius = r * (0.55 + rng() * 0.65);
+        g.lineTo(x + radius * Math.cos(a), y + radius * Math.sin(a) * 0.68);
+      }
+      g.fill();
+    }
+  } else {
+    for (let k = 0; k < 520; k++) {
+      g.fillStyle = rng() < 0.5 ? bark[1] : 'rgba(0,0,0,0.16)';
+      const w = 2 + rng() * 5;
+      g.fillRect(bx + rng() * CELL, by + rng() * CELL, w, w * (4 + rng() * 9));
+    }
   }
+  g.restore();
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace;
   texture.anisotropy = 4;
@@ -162,8 +186,11 @@ class TreeBuilder {
       const m = p.clone().sub(crown).normalize().add(new THREE.Vector3(0, 0.35, 0)).normalize();
       this.nor.push(m.x, m.y, m.z);
       this.uv.push(u, v);
-      const l = light * (0.86 + 0.14 * (d + 1) * 0.5);
-      this.col.push(l, l, l);
+      // Cool the sheltered underside and warm the crown tips in vertex
+      // colours, including on phones where real-time shadows are disabled.
+      const sun = Math.max(0, Math.min(1, 0.48 + (p.y - crown.y) * 1.6));
+      const l = light * (0.72 + 0.34 * sun);
+      this.col.push(l * (0.86 + 0.25 * sun), l, l * (1.19 - 0.26 * sun));
     }
     this.idx.push(base, base + 1, base + 2, base, base + 2, base + 3);
   }
@@ -268,7 +295,13 @@ function pollardTree(detail: 'near' | 'far'): THREE.BufferGeometry {
   const bark: [number, number, number] = [1.12, 1.1, 0.98];
   const radius = 0.44;
   const head = 0.42;
-  t.limb(new THREE.Vector3(0, -0.01, 0), new THREE.Vector3(0, head, 0), 0.037, 0.032, detail === 'near' ? 8 : 5, bark);
+  if (detail === 'near') {
+    const base = new THREE.Vector3(0, 0.052, 0);
+    t.limb(new THREE.Vector3(0, -0.02, 0), base, 0.059, 0.037, 10, [0.64, 0.61, 0.53]);
+    t.limb(base, new THREE.Vector3(0, head, 0), 0.037, 0.032, 10, bark);
+  } else {
+    t.limb(new THREE.Vector3(0, -0.01, 0), new THREE.Vector3(0, head, 0), 0.037, 0.032, 5, bark);
+  }
   const crown = new THREE.Vector3(0, 0.74, 0);
   const limbs = detail === 'near' ? 6 : 4;
   const knuckles: THREE.Vector3[] = [];

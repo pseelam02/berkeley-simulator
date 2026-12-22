@@ -6,13 +6,15 @@ Everything the game ships or is built from, with its licence. No asset was bough
 
 | Data | Source | Licence | Attribution required |
 |---|---|---|---|
-| Building footprints, paths, land cover, streams, mapped trees and furniture | OpenStreetMap contributors | [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/) | Yes: "© OpenStreetMap contributors". Shown on the entry screen and in the README. `campus.json` is a derived database and is offered under the same licence. |
+| Building footprints, paths, land cover, streams, mapped trees and furniture | OpenStreetMap contributors | [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/) | Yes: "© OpenStreetMap contributors". Shown on the entry screen, in the README and on exported postcards. `campus.json` is a derived database and is offered under the same licence. |
 | Terrain, building heights, roof shapes, trees | U.S. Geological Survey, 3D Elevation Program, LiDAR `CA_AlamedaCounty_2021_B21` and 1 m DEM | Public domain | Credit requested, given here and in `campus.json` |
 | Ground cover, roof colours | USDA National Agriculture Imagery Program, via the USGS NAIP Plus service | Public domain | Credit given here |
 
+The Lower Sproul and Memorial Glade additions are original procedural geometry based on the existing survey and [plaza](../research/buildings/lower-sproul-plaza/BUILD_SPEC.md) and [Glade](../research/buildings/memorial-glade/notes.md) measurements. The postcard uses the rendered scene and original lettering. No reference photographs, university seals or new third-party models are embedded.
+
 ## Textures
 
-All seven photographic textures are from [ambientCG](https://ambientcg.com/), released under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). They are downloaded and reduced to 1,024 px by `scripts/optimize-assets/fetch_textures.py`; the record is `research/licenses/textures.json`.
+The ten photographic texture files from eight sets are from [ambientCG](https://ambientcg.com/), released under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). They are downloaded and reduced to 1,024 px by `scripts/optimize-assets/fetch_textures.py`; the record is `research/licenses/textures.json`.
 
 | In the game | ambientCG asset | Used for |
 |---|---|---|
@@ -40,6 +42,8 @@ Inter and Barlow Condensed, from the `@fontsource` packages, under the SIL Open 
 ## Reference photographs
 
 `research/buildings/*/references/` holds photographs used to check the models. They are not part of the game and are not served by it. Each is public domain, CC0, CC BY or CC BY-SA; its author, licence and source page are in the `sources.json` beside it. Anyone redistributing the repository must keep those records with the images, and must credit the authors of the CC BY and CC BY-SA ones.
+
+[Walk comparison credits](../research/comparisons/walk-together/sources.json) cover the screenshots and preview recording. The Upper Sproul pair resizes and labels [Gabriel Classon's photograph](https://commons.wikimedia.org/wiki/File:Upper_Sproul_Plaza_empty_on_a_Sunday_morning.jpg) ([CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)). The Memorial Pool uses [K.Oliver's pool photograph](https://www.flickr.com/photos/63544355@N04/6010593187) ([CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)) as a modelling reference. The paving, ripples, foliage and abbreviated plate are procedural. The plate uses the site name and year in place of a transcription. Game views include [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright).
 
 ## Software
 

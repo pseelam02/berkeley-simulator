@@ -86,11 +86,11 @@ export class SnapshotBuffer {
       const overshoot = renderTime - last.t;
       const dist = Math.hypot(last.x - prev.x, last.y - prev.y, last.z - prev.z);
       const canExtrapolate = last.anim !== ANIM.idle && span > 0 && span < 400 && dist < NET.teleportDistance;
-      if (!canExtrapolate || overshoot > NET.maxExtrapolationMs * 3) {
+      if (!canExtrapolate) {
         this.copy(last, out);
         return true;
       }
-      // Keep moving along the last known velocity, fading out over the window.
+      // Hold the bounded prediction during a stall. Never rewind without a new sample.
       const lead = Math.min(overshoot, NET.maxExtrapolationMs) / span;
       out.x = last.x + (last.x - prev.x) * lead;
       out.y = last.y + (last.y - prev.y) * lead;

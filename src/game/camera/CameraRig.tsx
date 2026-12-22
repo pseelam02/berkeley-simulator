@@ -3,6 +3,7 @@ import { useRapier } from '@react-three/rapier';
 import { useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { runtime } from '../../state/runtime';
+import { useSettings } from '../../state/settings';
 import { useSession } from '../../state/session';
 import { COLLIDE } from '../physics/groups';
 import { damp, smoothstep } from '../world/geo';
@@ -69,12 +70,13 @@ export function CameraRig() {
       return;
     }
 
-    cinematicPose(runtime.time, _cinePos, _cineLook);
+    const reduced=useSettings.getState().reducedMotion;
+    cinematicPose(reduced ? 0 : runtime.time, _cinePos, _cineLook);
 
     if (playing) {
       const p = runtime.player;
       _target.set(p.x, p.y + SHOULDER_HEIGHT, p.z);
-      if (!s.started) {
+      if (!s.started || s.follow.distanceToSquared(_target)>100) {
         s.follow.copy(_target);
         s.distance = cam.distance;
         s.started = true;
@@ -105,7 +107,7 @@ export function CameraRig() {
       s.distance = allowed < s.distance ? allowed : damp(s.distance, allowed, 6, dt);
       _gamePos.copy(s.follow).addScaledVector(_dir, s.distance);
       _gameLook.copy(s.follow);
-      s.blend = Math.min(1, s.blend + dt / BLEND_TIME);
+      s.blend = reduced ? 1 : Math.min(1, s.blend + dt / BLEND_TIME);
     } else {
       s.started = false;
       s.blend = Math.max(0, s.blend - dt / BLEND_TIME);

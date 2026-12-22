@@ -68,6 +68,7 @@ export const runtime = {
    * Returns the distance to the first solid thing and what it is, or null.
    */
   /** The rendered scene, for debug measurements (raycasts against what is drawn). */
+  renderer: null as null | import('three').WebGLRenderer,
   scene: null as null | import('three').Scene,
   /** The rendering camera, for debug picks (what is under a pixel). */
   view: null as null | import('three').Camera,

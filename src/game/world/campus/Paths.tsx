@@ -1,6 +1,9 @@
-import { useLayoutEffect, useMemo, useRef } from 'react';
+import { useMemo } from 'react';
+import { useSettings } from '../../../state/settings';
 import * as THREE from 'three';
 import { ramp, StaticColliders, type ColliderShape } from '../../physics/StaticColliders';
+import { useTileVisibility } from './useTileVisibility';
+import { InstancedProps } from '../props/InstancedProps';
 import { campus } from '../data/campus';
 import type { CampusPath, Pt } from '../data/types';
 import { polylineLength } from '../geo';
@@ -12,7 +15,22 @@ import { pathLift, pathSurface, pathWidth, type Surface } from './pathStyle';
 import { SURFACE_TILE, surfaceMaterial } from './surfaceTextures';
 
 /** Bridges that a landmark builds itself. */
-const LANDMARK_BRIDGES = new Set(['w188434142']); // Sather Road over Strawberry Creek
+const LANDMARK_BRIDGES = new Set(['w188434142', 'w417682503']); // Sather Road and the elevated MLK connector
+
+// Mapped walk and step segments superseded by Lower Sproul's measured runs.
+const SPROUL_LINKS = new Set([
+  'w26379541',
+  'w669491513',
+  'w669491515',
+  'w669491519',
+  'w669491522',
+  'w669491531',
+  'w669491537',
+  'w669491540',
+  'w669491542',
+]);
+// Main Stacks' two landings sit well above the bare-earth grid.
+const STACKS_STAIRS = new Set(['w910274556', 'w910274557', 'w1011972747', 'w1011972749']);
 
 /** Draw order of overlapping surfaces, lowest first. */
 const LAYER: Record<Surface, number> = { asphalt: 0, dirt: 1, concrete: 2, paving: 3, brick: 4, crossing: 5 };
@@ -136,18 +154,18 @@ function buildBridge(p: CampusPath, buffer: MeshBuffer, colliders: ColliderShape
 
 /**
  * All paths, roads, crossings, stairs and footbridges from the map data.
- * Ribbons are merged per surface type; stair treads are one instanced mesh.
+ * Keep a whole ribbon in one spatial tile so joints and texture coordinates never split.
  */
 export function Paths() {
-  const { surfaces, treads, bridge, colliders } = useMemo(() => {
-    const buffers = new MeshBufferSet<Surface>();
+  const { ribbons, treads, bridge, colliders } = useMemo(() => {
+    const ribbons: Array<{ path: CampusPath; width: number }> = [];
     const treadList: Tread[] = [];
     const bridgeBuffer = new MeshBuffer();
     const shapes: ColliderShape[] = [];
 
     for (const p of campus.paths) {
       const width = pathWidth(p);
-      if (width <= 0) continue;
+      if (width <= 0 || STACKS_STAIRS.has(p.id) || SPROUL_LINKS.has(p.id)) continue;
       if (p.bridge) {
         if (!LANDMARK_BRIDGES.has(p.id) && p.pts.length >= 2) buildBridge(p, bridgeBuffer, shapes);
         continue;
@@ -160,7 +178,30 @@ export function Paths() {
       // Inside a fully modelled site (the Greek Theatre's bowl) every walk and step is part of the model.
       if (p.pts.some(([x, z]) => isInsideModelledSite(x, z))) continue;
       if (p.kind === 'steps' && buildSteps(p, treadList, shapes)) continue;
+      ribbons.push({ path: p, width });
+    }
+
+    return {
+      ribbons,
+      treads: treadList.map((t) => ({ x: t.x, y: t.y - 0.35, z: t.z, rotY: t.rotY, sx: t.width, sy: 0.7, sz: t.depth })),
+      bridge: bridgeBuffer.isEmpty ? null : bridgeBuffer.toGeometry(),
+      colliders: shapes,
+    };
+  }, []);
+
+  // At longer view distances nearly every path tile is in range. Batch
+  // by surface there and keep fine tiles only on Low. Quality changes
+  // rebuild the ribbons without replacing the bridge or stair colliders.
+  const tiled = useSettings((s) => s.quality === 'low');
+  const surfaces = useMemo(() => {
+    const tiles = new Map<string, MeshBufferSet<Surface>>();
+    const materials = new Map<Surface, THREE.Material>();
+    for (const { path: p, width } of ribbons) {
       const surface = p.kind === 'steps' ? 'concrete' : pathSurface(p);
+      const mid = p.pts[Math.floor(p.pts.length / 2)];
+      const tile = tiled ? Math.floor(mid[0] / 280) + ',' + Math.floor(mid[1] / 280) : 'all';
+      let buffers = tiles.get(tile);
+      if (!buffers) tiles.set(tile, (buffers = new MeshBufferSet<Surface>()));
       addRibbon(buffers.get(surface), p.pts, width, {
         lift: pathLift(p),
         tile: SURFACE_TILE[surface],
@@ -169,47 +210,30 @@ export function Paths() {
       });
     }
 
-    return {
-      surfaces: buffers.entries().map(([key, geometry]) => ({ key, geometry, material: surfaceMaterial(key, LAYER[key]) })),
-      treads: treadList,
-      bridge: bridgeBuffer.isEmpty ? null : bridgeBuffer.toGeometry(),
-      colliders: shapes,
-    };
-  }, []);
+    return Array.from(tiles).flatMap(([tile, buffers]) =>
+      buffers.entries().map(([key, geometry]) => {
+        let material = materials.get(key);
+        if (!material) materials.set(key, (material = surfaceMaterial(key, LAYER[key])));
+        return { key: tile + key, geometry, material };
+      }),
+    );
+  }, [ribbons, tiled]);
 
-  const treadMesh = useRef<THREE.InstancedMesh>(null);
+  // Flat ribbons become sub-pixel at ground level well before the skyline.
+  // The terrain cover still shows paths in distant views. Keep bridge decks.
+  const group = useTileVisibility(245);
+  const step = useMemo(() => new THREE.BoxGeometry(), []);
   const treadMaterial = useMemo(() => new THREE.MeshStandardMaterial({ color: STEP_COLOR, roughness: 0.9 }), []);
   const bridgeMaterial = useMemo(() => new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.9 }), []);
 
-  useLayoutEffect(() => {
-    const mesh = treadMesh.current;
-    if (!mesh) return;
-    const m = new THREE.Matrix4();
-    const q = new THREE.Quaternion();
-    const up = new THREE.Vector3(0, 1, 0);
-    const s = new THREE.Vector3();
-    const pos = new THREE.Vector3();
-    const HEIGHT = 0.7;
-    treads.forEach((t, i) => {
-      q.setFromAxisAngle(up, t.rotY);
-      pos.set(t.x, t.y - HEIGHT / 2, t.z);
-      s.set(t.width, HEIGHT, t.depth);
-      mesh.setMatrixAt(i, m.compose(pos, q, s));
-    });
-    mesh.instanceMatrix.needsUpdate = true;
-    mesh.computeBoundingSphere();
-  }, [treads]);
-
   return (
     <group name="paths">
-      {surfaces.map(({ key, geometry, material }) => (
-        <mesh key={key} geometry={geometry} material={material} receiveShadow />
-      ))}
-      {treads.length > 0 && (
-        <instancedMesh ref={treadMesh} args={[undefined, treadMaterial, treads.length]} castShadow receiveShadow>
-          <boxGeometry args={[1, 1, 1]} />
-        </instancedMesh>
-      )}
+      <group ref={group}>
+        {surfaces.map(({ key, geometry, material }) => (
+          <mesh key={key} geometry={geometry} material={material} receiveShadow />
+        ))}
+      </group>
+      <InstancedProps instances={treads} material={treadMaterial} geometry={step} chunkSize={210} />
       {bridge && <mesh geometry={bridge} material={bridgeMaterial} castShadow receiveShadow />}
       <StaticColliders shapes={colliders} group="world" />
     </group>
