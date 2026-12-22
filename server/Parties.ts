@@ -17,6 +17,7 @@ interface Group {
   seats: Seat[];
   photo?: PartyState['photo'];
   photoUntil?: number;
+  lastPublished?: string;
 }
 
 export class Parties {
@@ -65,7 +66,11 @@ export class Parties {
       return { group, seat };
     }
     const group = invite && this.invites.get(invite);
-    if (group && group.expires > now && group.remaining > 0) return { group };
+    if (group && group.expires > now && group.remaining > 0) {
+      // A host's grace period may end just before the next maintenance tick.
+      const hostAway = group.seats[0].awayUntil;
+      if (hostAway === undefined || hostAway > now) return { group };
+    }
   }
 
   claim({ group, seat }: { group: Group; seat?: Seat }, player: ServerPlayer) {
@@ -112,9 +117,30 @@ export class Parties {
     group.remaining = 0;
   }
 
+  private expirePhoto(group: Group, now: number): void {
+    const { photo } = group;
+    if (!photo) return;
+    if (now >= group.photoUntil! || group.seats.some((s) => photo.accepted.includes(s.player.id) && !atGlade(s.player))) {
+      group.photo = undefined;
+    }
+  }
+
+  // The browser's last roster can already be stale. Only the requester may
+  // consume an active pose and only the confirmed IDs can appear on a card.
+  capture(player: ServerPlayer, request: string, now: number): number[] | undefined {
+    const group = this.members.get(player.id);
+    if (!group || group.photo?.by !== player.id || group.photo.request !== request) return;
+    this.expirePhoto(group, now);
+    const accepted = group.photo?.accepted;
+    group.photo = undefined;
+    this.publish(group);
+    return accepted && accepted.length > 1 ? accepted : undefined;
+  }
+
   act(player: ServerPlayer, action: Exclude<PartyAction, { type: 'invite' }>, now: number) {
     const group = this.members.get(player.id);
     if (!group) return false;
+    this.expirePhoto(group, now);
     if (action.type === 'discover' && ['speech', 'gate', 'wheeler', 'south', 'ball', 'glade'].includes(action.stop)) {
       group.seats.find((s) => s.player === player)!.found = action.stop;
     } else if (action.type === 'pose' && !group.photo && atGlade(player)) {
@@ -124,7 +150,7 @@ export class Parties {
       const photo = group.photo;
       if (action.type === 'accept' && atGlade(player)) {
         if (!photo.accepted.includes(player.id)) photo.accepted.push(player.id);
-      } else if (action.type === 'cancel') {
+      } else if (action.type === 'cancel' && photo.accepted.includes(player.id)) {
         if (photo.by === player.id) group.photo = undefined;
         else photo.accepted = photo.accepted.filter((id) => id !== player.id);
       } else return false;
@@ -139,13 +165,12 @@ export class Parties {
       for (const seat of [...group.seats]) {
         if (seat.awayUntil && now >= seat.awayUntil) this.remove(group, seat);
       }
-      if (group.photo && (now >= group.photoUntil! || group.seats.some((s) => group.photo?.accepted.includes(s.player.id) && !atGlade(s.player))))
-        group.photo = undefined;
-      this.publish(group);
+      this.expirePhoto(group, now);
+      this.publish(group, true);
     }
   }
 
-  private publish(group: Group) {
+  private publish(group: Group, onlyChanges = false) {
     if (!group.seats.length) return;
     const members = group.seats
       .filter((s) => !s.awayUntil)
@@ -155,7 +180,20 @@ export class Parties {
         z: Math.round(player.state[2]),
         found,
       }));
-    const state = { host: group.seats[0].player.id, expires: group.expires, remaining: group.remaining, members, photo: group.photo };
+    const state = {
+      host: group.seats[0].player.id,
+      expires: group.expires,
+      remaining: group.remaining,
+      away: group.seats.length - members.length,
+      members,
+      photo: group.photo,
+    };
+    // Socket.IO delivers these reliably. A stationary group shouldn't
+    // wake every member's HUD each second. Joins and actions still always
+    // publish, including when a replacement socket needs its first roster.
+    const signature = JSON.stringify(state);
+    if (onlyChanges && signature === group.lastPublished) return;
+    group.lastPublished = signature;
     for (const member of members) this.send(member.id, state);
   }
 }

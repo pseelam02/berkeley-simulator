@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { AvatarRig } from '../game/player/AvatarRig';
 import { CAMPANILE } from '../game/world/sites';
@@ -74,21 +74,34 @@ export function Postcard() {
   const { party, selfId, look } = useSession();
   const [png, setPng] = useState('');
   const [error, setError] = useState('');
+  const [capturing, setCapturing] = useState(false);
+  const open = useRef(false);
+  useEffect(() => {
+    open.current = true;
+    return () => {
+      open.current = false;
+    };
+  }, []);
   const photo = party?.photo;
   const request = photo?.by === selfId ? photo?.request : undefined;
   useEffect(
     () => () => {
-      if (request) void net.party({ type: 'cancel', request });
+      if (request && useSession.getState().party?.photo?.request === request) void net.party({ type: 'cancel', request });
     },
     [request],
   );
-  function capture(group: boolean) {
+  async function capture(group: boolean) {
+    if (capturing) return;
+    setCapturing(true);
     try {
       const looks = [look];
       if (group) {
-        const current = useSession.getState().party?.photo;
-        if (!current || current.request !== request || current.by !== selfId) throw new Error();
-        for (const id of current.accepted) {
+        if (!request || !selfId) throw new Error();
+        const result = await net.party({ type: 'capture', request });
+        if (!open.current) return;
+        if (!result.ok) return setError(result.error);
+        if (!result.accepted?.includes(selfId) || result.accepted.length < 2 || useSession.getState().selfId !== selfId) throw new Error();
+        for (const id of result.accepted) {
           if (id === selfId) continue;
           const member = usePlayers.getState().roster.find((p) => p.id === id);
           if (!member) throw new Error();
@@ -96,10 +109,12 @@ export function Postcard() {
         }
       }
       setPng(renderCard(looks));
-      if (request) void net.party({ type: 'cancel', request });
+      if (!group && request) void net.party({ type: 'cancel', request });
       setError('');
     } catch {
       setError('Couldn’t make this postcard. Try again at the Glade.');
+    } finally {
+      setCapturing(false);
     }
   }
   return (
@@ -119,14 +134,15 @@ export function Postcard() {
       ) : (
         <>
           <p>Save a picture on this device. Only avatars who agree to pose will appear. Names and chat stay out of the picture.</p>
-          <button className="primary" onClick={() => capture(false)}>
+          <button className="primary" disabled={capturing} onClick={() => void capture(false)}>
             Solo postcard
           </button>
-          {party && !photo && (
+          {capturing && <p role="status">Confirming who’s posing…</p>}
+          {party && !photo && !capturing && (
             <button
               onClick={async () => {
                 const result = await net.party({ type: 'pose' });
-                if (!result.ok) setError('Wait a moment and try again at the Glade.');
+                setError(result.ok ? '' : result.error);
               }}
             >
               Invite group to pose
@@ -135,7 +151,7 @@ export function Postcard() {
           {request && photo && (
             <>
               <p>Posing together for up to 45 seconds. Ready · {photo.accepted.length}</p>
-              <button disabled={photo.accepted.length < 2} onClick={() => capture(true)}>
+              <button disabled={capturing || photo.accepted.length < 2} onClick={() => void capture(true)}>
                 Group postcard
               </button>
             </>

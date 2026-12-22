@@ -97,7 +97,7 @@ export function createGameServer(options: GameServerOptions = {}): GameServer {
     rooms.prune();
   }, 1000);
   maintenance.unref();
-  const broadcastPresence = () => io.emit('presence', { online: rooms.online });
+  const broadcastPresence = () => io.emit('presence', { online: rooms.online, groups: true });
 
   function leave(socket: GameSocket, disconnected = false): void {
     const { player, room } = socket.data;
@@ -117,7 +117,7 @@ export function createGameServer(options: GameServerOptions = {}): GameServer {
   }
 
   io.on('connection', (socket) => {
-    socket.emit('presence', { online: rooms.online });
+    socket.emit('presence', { online: rooms.online, groups: true });
 
     socket.on('join', (payload, ack) => {
       if (typeof ack !== 'function') return;
@@ -209,7 +209,15 @@ export function createGameServer(options: GameServerOptions = {}): GameServer {
       const { player, room } = socket.data;
       if (!player || !room || !action || typeof action !== 'object') return ack({ ok: false, error: 'Join campus first.' });
       const limit = (socket.data.actions ??= new RateLimiter(8, 5000));
-      if (!limit.allow(now())) return ack({ ok: false, error: 'Please wait a few seconds.' });
+      // A burst of waves must never block a withdrawal or leaving. Capture
+      // consumes a single, already rate-limited pose and cannot start another.
+      if (action.type !== 'cancel' && action.type !== 'leave' && action.type !== 'capture' && !limit.allow(now())) {
+        return ack({ ok: false, error: 'Please wait a few seconds.' });
+      }
+      if (action.type === 'capture') {
+        const accepted = parties.capture(player, action.request, Date.now());
+        return ack(accepted ? { ok: true, accepted } : { ok: false, error: 'The group changed. Invite friends to pose again.' });
+      }
       if (action.type === 'invite') {
         const invites = (socket.data.invites ??= new RateLimiter(3, 30000));
         if (!invites.allow(now())) return ack({ ok: false, error: 'Try again in 30 seconds.' });

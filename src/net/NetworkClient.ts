@@ -46,6 +46,7 @@ const STALE_MS = 3500;
 export class NetworkClient {
   readonly rubs = new Map<number, number>();
   private solo = false;
+  private groupsSupported?: boolean;
   readonly remotes = new Map<number, RemotePlayer>();
   private socket: GameSocket | null = null;
   /** Name to (re)join with. Set once the player has entered the campus. */
@@ -88,6 +89,7 @@ export class NetworkClient {
       if (this.pendingName) void this.join();
     });
     socket.on('disconnect', () => {
+      this.groupsSupported = undefined;
       this.generation++;
       this.joining = false;
       clearTimeout(this.retry);
@@ -111,7 +113,12 @@ export class NetworkClient {
       if (this.remotes.has(id)) this.rubs.set(id, performance.now() + 1400);
     });
     socket.on('wave', (id) => this.waves.set(id, performance.now() + 2000));
-    socket.on('presence', ({ online }) => session().set({ online }));
+    socket.on('presence', ({ online, groups }) => {
+      const first = this.groupsSupported === undefined;
+      this.groupsSupported = groups === true;
+      session().set({ online });
+      if (first && this.pendingName && (session().invitation || this.resume)) void this.join();
+    });
 
     socket.on('player:join', (info) => {
       this.addRemote(info, this.serverNow());
@@ -167,6 +174,12 @@ export class NetworkClient {
     const name = this.pendingName;
     if (!socket || !name || this.joining || this.solo) return Promise.resolve(false);
     if (useSession.getState().inviteError || useSession.getState().joined) return Promise.resolve(false);
+    // A previous server version accepts every join as a public one. Wait
+    // for its initial presence before sending any private link or seat.
+    if ((useSession.getState().invitation || this.resume) && !this.groupsSupported) {
+      if (this.groupsSupported === false) useSession.getState().set({ inviteError: true });
+      return Promise.resolve(false);
+    }
     const generation = this.generation;
     this.attempt ||= Array.from(crypto.getRandomValues(new Uint32Array(4))).join('-');
     this.joining = true;
@@ -214,7 +227,7 @@ export class NetworkClient {
     this.solo = true;
     this.resume = undefined;
     history.replaceState(null, '', location.pathname + location.search);
-    useSession.getState().set({ invitation: null, inviteError: false, connection: 'offline' });
+    useSession.getState().set({ invitation: null, inviteLink: '', inviteError: false, connection: 'offline' });
   }
 
   retryConnection() {
@@ -230,13 +243,14 @@ export class NetworkClient {
     this.resume = undefined;
     this.attempt = '';
     history.replaceState(null, '', location.pathname + location.search);
-    useSession.getState().set({ inviteError: false, invitation: null });
+    useSession.getState().set({ inviteError: false, invitation: null, inviteLink: '' });
     void this.join();
   }
 
   async party(action: PartyAction): Promise<PartyAck> {
     const socket = this.socket;
     if (!socket?.connected || !useSession.getState().joined) return { ok: false, error: 'Waiting for multiplayer…' };
+    if (this.groupsSupported === false) return { ok: false, error: 'The campus server is updating. Try again later.' };
     const generation = this.generation;
     const message = { ...action, eventId: ++this.eventId };
     return new Promise((resolve) => {
