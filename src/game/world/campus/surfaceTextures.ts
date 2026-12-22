@@ -130,17 +130,9 @@ function draw(key: SurfaceKey): HTMLCanvasElement {
     case 'water':
       g.fillStyle = '#4f8f8c';
       g.fillRect(0, 0, size, size);
-      for (let i = 0; i < 70; i++) {
-        const rng = mulberry32(100 + i);
-        g.strokeStyle = `rgba(215,240,240,${0.1 + rng() * 0.22})`;
-        g.lineWidth = 1 + rng() * 2;
-        const x = rng() * size;
-        const y = rng() * size;
-        g.beginPath();
-        g.moveTo(x, y);
-        g.quadraticCurveTo(x + 10, y + 14, x + (rng() - 0.5) * 12, y + 26 + rng() * 22);
-        g.stroke();
-      }
+      // The normal perturbation supplies the highlights. A low-contrast
+      // base retains colour in the shaded channels under the trees.
+      speckle(g, size, 1800, 11, 'rgba(255,255,255,.06)', 'rgba(0,0,0,.04)');
       break;
   }
   return canvas;

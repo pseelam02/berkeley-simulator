@@ -25,7 +25,9 @@ interface ChunkLevels {
   levels: THREE.BufferGeometry[];
 }
 
-function buildChunk(cx: number, cz: number): ChunkLevels {
+// Interior chunks share the same index buffers at each LOD. The clipped
+// east and south boundaries each get their own topology.
+function buildChunk(cx: number, cz: number, topology: Map<string, THREE.BufferAttribute>): ChunkLevels {
   const ix0 = cx * CHUNK;
   const iz0 = cz * CHUNK;
   const ix1 = Math.min(ix0 + CHUNK, TERRAIN_NX - 1);
@@ -58,7 +60,7 @@ function buildChunk(cx: number, cz: number): ChunkLevels {
       const dz = terrainHeights[heightIndex(ix, iz + 1)] - terrainHeights[heightIndex(ix, iz - 1)];
       const nx = -dx / (2 * TERRAIN_STEP);
       const nz = -dz / (2 * TERRAIN_STEP);
-      const len = Math.hypot(nx, 1, nz);
+      const len = Math.sqrt(nx * nx + 1 + nz * nz);
       normals[v * 3] = nx / len;
       normals[v * 3 + 1] = 1 / len;
       normals[v * 3 + 2] = nz / len;
@@ -81,7 +83,10 @@ function buildChunk(cx: number, cz: number): ChunkLevels {
   const normal = new THREE.BufferAttribute(normals, 3);
   const uv = new THREE.BufferAttribute(uvs, 2);
 
-  const level = (stride: number): THREE.BufferGeometry => {
+  const indexFor = (stride: number) => {
+    const key = `${w}:${d}:${stride}`;
+    const existing = topology.get(key);
+    if (existing) return existing;
     const indices: number[] = [];
     for (let z = 0; z < d - 1; z += stride) {
       const z2 = Math.min(d - 1, z + stride);
@@ -112,17 +117,30 @@ function buildChunk(cx: number, cz: number): ChunkLevels {
         indices.push(a, a2, b, b, a2, b2, a, b, a2, b, b2, a2);
       }
     }
+    // At most 65×65 vertices plus 256 copies on the skirt.
+    const index = new THREE.Uint16BufferAttribute(indices, 1);
+    topology.set(key, index);
+    return index;
+  };
+  // All levels share the same position buffer, including the skirt.
+  const bounds = new THREE.Box3().setFromBufferAttribute(position);
+  const sphere = new THREE.Sphere();
+  bounds.getCenter(sphere.center);
+  let radiusSq = 0;
+  const p = new THREE.Vector3();
+  for (let i = 0; i < count; i++) radiusSq = Math.max(radiusSq, p.fromBufferAttribute(position, i).distanceToSquared(sphere.center));
+  sphere.radius = Math.sqrt(radiusSq);
+  const level = (stride: number): THREE.BufferGeometry => {
     const geometry = new THREE.BufferGeometry();
     geometry.setAttribute('position', position);
     geometry.setAttribute('normal', normal);
     geometry.setAttribute('uv', uv);
-    geometry.setIndex(indices);
-    geometry.computeBoundingSphere();
-    geometry.computeBoundingBox();
+    geometry.setIndex(indexFor(stride));
+    geometry.boundingBox = bounds;
+    geometry.boundingSphere = sphere;
     return geometry;
   };
   const levels = [level(1), level(2), level(4)];
-  const sphere = levels[0].boundingSphere!;
   return { centre: sphere.center.clone(), radius: sphere.radius, levels };
 }
 
@@ -227,7 +245,7 @@ vec3 groundTile( sampler2D tex, vec2 p, float size ) {
 	float gMeso = texture2D( uDetail, gp / 7.3 ).r;
 	gCol *= 0.8 + gMacro * 0.28 + gMeso * 0.12;
 	// Steep ground: wall where the surroundings are paved, bare earth elsewhere.
-	float gSteep = smoothstep( 0.78, 0.56, vGroundUp );
+	float gSteep = 1.0 - smoothstep( 0.56, 0.78, vGroundUp );
 	vec3 gWall = mix( gEarth * 0.72, gConc * 0.8, clamp( gConcrete + gw.b, 0.0, 1.0 ) );
 	gCol = mix( gCol, gWall, gSteep );
 	diffuseColor.rgb *= gCol;
@@ -242,10 +260,11 @@ export function Terrain() {
   const { chunks, skirt, collider, root } = useMemo(() => {
     const material = createGroundMaterial();
     const group = new THREE.Group();
+    const topology = new Map<string, THREE.BufferAttribute>();
     const list: Array<ChunkLevels & { meshes: THREE.Mesh[] }> = [];
     for (let cz = 0; cz * CHUNK < TERRAIN_NZ - 1; cz++) {
       for (let cx = 0; cx * CHUNK < TERRAIN_NX - 1; cx++) {
-        const chunk = buildChunk(cx, cz);
+        const chunk = buildChunk(cx, cz, topology);
         const meshes = chunk.levels.map((geometry, i) => {
           const mesh = new THREE.Mesh(geometry, material);
           mesh.receiveShadow = true;

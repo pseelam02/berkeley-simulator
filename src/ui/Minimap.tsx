@@ -191,10 +191,11 @@ export function Minimap() {
       g.translate(px, py);
       g.rotate(Math.atan2(Math.cos(p.yaw), Math.sin(p.yaw)));
       g.beginPath();
-      g.moveTo(8 * dpr, 0);
-      g.lineTo(-5.5 * dpr, 5.5 * dpr);
-      g.lineTo(-2.5 * dpr, 0);
-      g.lineTo(-5.5 * dpr, -5.5 * dpr);
+      // Keep the white centre legible after the outline at 1× DPR.
+      g.moveTo(10.5 * dpr, 0);
+      g.lineTo(-7.5 * dpr, 7.5 * dpr);
+      g.lineTo(-3.5 * dpr, 0);
+      g.lineTo(-7.5 * dpr, -7.5 * dpr);
       g.closePath();
       g.fillStyle = '#ffffff';
       g.fill();

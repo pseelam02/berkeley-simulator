@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import { useTileVisibility } from '../campus/useTileVisibility';
 import { StaticColliders } from '../../physics/StaticColliders';
 import type { StaticGroup } from '../../physics/groups';
 import type { ModelBuilder } from './ModelBuilder';
@@ -18,8 +19,9 @@ export function LandmarkModel({ build, name, colliderGroup = 'world' }: Props) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  const group = useTileVisibility();
   return (
-    <group name={name}>
+    <group name={name} ref={group}>
       {meshes.map(({ key, geometry, material }) => (
         <mesh key={key} geometry={geometry} material={material} castShadow={key !== 'paving'} receiveShadow />
       ))}

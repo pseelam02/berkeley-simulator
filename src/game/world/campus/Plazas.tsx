@@ -1,3 +1,5 @@
+import { useSettings } from '../../../state/settings';
+import { rippleSurface, rippleTime } from './water';
 import { useFrame } from '@react-three/fiber';
 import { useMemo } from 'react';
 import * as THREE from 'three';
@@ -61,7 +63,7 @@ export function Plazas() {
   }, []);
 
   const waterMaterial = useMemo(() => {
-    const material = surfaceMaterial('water', 9);
+    const material = rippleSurface(surfaceMaterial('water', 9));
     material.transparent = true;
     material.opacity = 0.86;
     material.map = material.map!.clone();
@@ -71,7 +73,7 @@ export function Plazas() {
 
   // A shaded stream over a dark bed reads brown-green and glints with the sky; it is not pool blue.
   const creekMaterial = useMemo(() => {
-    const material = surfaceMaterial('water', 9);
+    const material = rippleSurface(surfaceMaterial('water', 9));
     material.transparent = true;
     material.opacity = 0.9;
     material.color = new THREE.Color('#3d4a3a');
@@ -81,8 +83,10 @@ export function Plazas() {
     return material;
   }, []);
 
-  // Slow drift of the ripple texture reads as flowing water.
+  const still = useSettings((s) => s.reducedMotion);
   useFrame((_, dt) => {
+    if (still) return;
+    rippleTime.value += Math.min(dt, 0.1);
     const map = waterMaterial.map;
     if (map) map.offset.y -= dt * 0.045;
     if (creekMaterial.map) creekMaterial.map.offset.y -= dt * 0.11;

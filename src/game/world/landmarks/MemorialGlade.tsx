@@ -1,7 +1,6 @@
 import * as THREE from 'three';
 import { mulberry32 } from '../geo';
-import { photoTexture } from '../photoTextures';
-import { surfaceTexture } from '../campus/surfaceTextures';
+import { rippleSurface } from '../campus/water';
 import { MEMORIAL_POOL, STACKS } from '../sites';
 import { LandmarkModel } from './LandmarkModel';
 import { ModelBuilder } from './ModelBuilder';
@@ -10,16 +9,148 @@ const granite = '#cec7b9';
 const brick = '#a15e49';
 const light = '#e4decd';
 
+// Reference 06 shows staggered concentric courses of small granite setts.
+// Bake the joints and contact shade into the existing plaza draw.
+function poolPaving() {
+  const canvas = document.createElement('canvas');
+  const n = (canvas.width = canvas.height = 768);
+  const g = canvas.getContext('2d')!;
+  const rng = mulberry32(823);
+  g.translate(n / 2, n / 2);
+  g.fillStyle = '#737578';
+  g.fillRect(-n / 2, -n / 2, n, n);
+  for (let r = 209; r < 391; r += 8) {
+    const count = Math.round((2 * Math.PI * r) / 13);
+    const step = (Math.PI * 2) / count;
+    const offset = rng() * step;
+    for (let i = 0; i < count; i++) {
+      const start = i * step + offset;
+      const c = Math.floor(171 + rng() * 32);
+      g.beginPath();
+      g.arc(0, 0, r, start, start + step - 0.85 / r);
+      g.strokeStyle = `rgb(${c + 3},${c + 1},${c})`;
+      g.lineWidth = 7.15;
+      g.stroke();
+    }
+  }
+  const shadow = g.createRadialGradient(0, 0, 209, 0, 0, 384);
+  for (const [t, alpha] of [
+    [0, 0.55],
+    [0.11, 0],
+    [0.69, 0],
+    [1, 0.4],
+  ])
+    shadow.addColorStop(t, `rgba(25,31,42,${alpha})`);
+  g.fillStyle = shadow;
+  g.fillRect(-384, -384, 768, 768);
+  // A flush dedication plate in the setts, aligned across the approach.
+  // The full inscription isn't legible in reference 06. Use the title and year.
+  g.translate((5.74 * n) / 13.5, (2.1 * n) / 13.5);
+  g.rotate(0.35 - Math.PI / 2);
+  g.fillStyle = '#594b3a';
+  g.fillRect(-30, -17, 60, 34);
+  g.fillStyle = '#aa906b';
+  g.fillRect(-29, -16, 58, 32);
+  g.fillStyle = '#463928';
+  g.font = 'bold 5px Georgia, serif';
+  g.textAlign = 'center';
+  g.fillText('MEMORIAL POOL', 0, -3);
+  g.fillText('1997', 0, 7);
+  const map = new THREE.CanvasTexture(canvas);
+  map.colorSpace = THREE.SRGBColorSpace;
+  map.anisotropy = 4;
+  return new THREE.MeshStandardMaterial({ map, roughness: 0.94 });
+}
+
+// Rounded, irregular evergreen hedge with a dense interior. The silhouette
+// and small leaf marks share one material across the two sides of the pool.
+function evergreen() {
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = 256;
+  const g = canvas.getContext('2d')!;
+  const rng = mulberry32(78);
+  g.fillStyle = '#273a2c';
+  g.fillRect(0, 0, 256, 256);
+  for (let i = 0; i < 2900; i++) {
+    const l = 15 + rng() * 26;
+    g.fillStyle = `hsl(${96 + rng() * 40}, 29%, ${l}%)`;
+    g.beginPath();
+    g.ellipse(rng() * 256, rng() * 256, 1.5, 3 + rng() * 3, rng() * Math.PI, 0, Math.PI * 2);
+    g.fill();
+  }
+  const map = new THREE.CanvasTexture(canvas);
+  map.colorSpace = THREE.SRGBColorSpace;
+  map.wrapS = map.wrapT = THREE.RepeatWrapping;
+  map.repeat.set(14, 4);
+  return new THREE.MeshStandardMaterial({ map, vertexColors: true, roughness: 0.94 });
+}
+
 // Surveyed centres, levels and diameters. Coping, hedge gaps and benches
 // are photo estimates. The west approach keeps the mapped stair ramp.
 function pool() {
   const p = MEMORIAL_POOL;
   const b = new ModelBuilder(p.x, p.y, p.z);
-  b.cylinder('paving', 6.75, 6.75, 0.18, 0, -0.18, 0, light, 64);
-  const water = b.use(new THREE.MeshStandardMaterial({ map: surfaceTexture('water'), roughness: 0.2, metalness: 0.1, vertexColors: true }));
-  b.add(water, new THREE.CylinderGeometry(p.radius, p.radius, 0.2, 64), '#609592', 0, 0.06, 0);
-  const hedge = b.use(new THREE.MeshStandardMaterial({ map: photoTexture('lawn:color'), roughness: 1, vertexColors: true }));
+  const paving = b.use(poolPaving());
+  b.add(paving, new THREE.CircleGeometry(6.75, 80), '#ffffff', 0, 0.032, 0, { rotX: -Math.PI / 2 });
+  const water = b.use(rippleSurface(new THREE.MeshStandardMaterial({ color: '#1b3027', roughness: 0.21 }), p));
+  b.add(water, new THREE.CircleGeometry(p.radius, 96), '#ffffff', 0, 0.16, 0, { rotX: -Math.PI / 2 });
+  const hedge = b.use(evergreen());
+  // Recessed base and shallow chamfers catch the light around the rim.
+  const profile = [
+    [3.73, -0.08],
+    [3.73, 0.16],
+    [3.85, 0.16],
+    [3.85, 0.282],
+    [3.828, 0.305],
+    [3.071, 0.305],
+    [3.05, 0.285],
+    [3.05, 0.1],
+  ];
+  const section = profile.map(([x, y]) => new THREE.Vector2(x, y));
+  for (let i = 0; i < 16; i++) {
+    const stone = new THREE.LatheGeometry(section, 8, (i * Math.PI) / 8, Math.PI / 8 - 0.0018);
+    b.add('stone', stone, i % 2 ? '#c1bfb9' : '#c7c6bf');
+  }
+  // Two continuous hedge arcs with rounded shoulders. Break up both the
+  // clipped outline and its highlights without putting spheres on a grid.
   const rng = mulberry32(3197);
+  const arc = [
+    [8.35, -0.3],
+    [8.42, 1.7],
+    [8.26, 2.3],
+    [7.75, 2.58],
+    [7.14, 2.43],
+    [6.96, 2.12],
+    [6.88, 1.48],
+    [6.93, 0.74],
+    [7.05, -0.28],
+  ].map(([r, y]) => new THREE.Vector2(r, y));
+  for (const facing of [0, Math.PI]) {
+    const start = facing - 0.35 - Math.PI / 2 + 0.32;
+    const length = Math.PI - 0.64;
+    const leaves = new THREE.LatheGeometry(arc, 128, start, length);
+    const pos = leaves.getAttribute('position');
+    for (let i = 0; i < pos.count; i++) {
+      const scale = 1 + 0.024 * (rng() - 0.5);
+      const y = pos.getY(i);
+      const waviness = Math.sin(Math.floor(i / arc.length) * 0.31) * 0.08;
+      pos.setXYZ(i, pos.getX(i) * scale, y + (y > 2 ? waviness + (rng() - 0.5) * 0.28 : 0), pos.getZ(i) * scale);
+    }
+    leaves.computeVertexNormals();
+    b.add(hedge, leaves, '#d6dfc9');
+    // Cap the ends beside the two entrances.
+    for (const a of [start, start + length]) {
+      b.box(hedge, 0.29, 2.47, 1.42, 7.69 * Math.sin(a), -0.16, 7.69 * Math.cos(a), '#b2bda8', { rotY: a });
+    }
+  }
+  // The single dark lantern behind the west seat in reference 06.
+  const lx = -6.78,
+    lz = 0.43;
+  b.cylinder('metal', 0.055, 0.09, 3.85, lx, 0, lz, '#242624', 10);
+  b.cylinder('metal', 0.16, 0.19, 0.33, lx, 0, lz, '#252925', 10);
+  b.cylinder('stone', 0.2, 0.115, 0.37, lx, 3.8, lz, '#fff0cd', 8);
+  b.cylinder('metal', 0.04, 0.24, 0.14, lx, 4.17, lz, '#252925', 8);
+  b.collide({ type: 'cylinder', x: lx, y: 1.8, z: lz, radius: 0.105, halfHeight: 1.88 });
   // The rim is low enough for the controller's autostep. Block the water
   // just inside it, leaving the granite lip accessible.
   b.collide({ type: 'cylinder', x: 0, y: 0.24, z: 0, radius: p.radius, halfHeight: 0.36 });
@@ -27,32 +158,22 @@ function pool() {
     const a = (i * Math.PI) / 24;
     const x = Math.sin(a),
       z = Math.cos(a);
-    b.box('stone', 0.506, 0.34, 0.8, x * 3.45, -0.035, z * 3.45, i % 2 ? granite : light, { rotY: a });
     // The entrances face Sather Road and the west stair, about 20° off the x axis.
     if (Math.abs(z * 0.94 - x * 0.34) < 0.32) continue;
-    b.box(hedge, 1.09, 2.65, 1.6, x * 7.75, -0.28, z * 7.75, '#58834d', { rotY: a });
-    for (let j = 0; j < 5; j++) {
-      const radius = 7.12 + rng() * 0.32;
-      b.add(
-        hedge,
-        new THREE.IcosahedronGeometry(0.68 + rng() * 0.22, 0),
-        j % 2 ? '#5d954b' : '#669450',
-        x * radius + (rng() - 0.5) * 0.5,
-        j * 0.55 + 0.08,
-        z * radius + (rng() - 0.5) * 0.5,
-        { rotY: rng() * Math.PI },
-      );
+    if (x * 0.94 + z * 0.34 < -0.55) {
+      b.box('stone', 0.84, 0.42, 0.46, x * 6.38, -0.06, z * 6.38, '#858684', { rotY: a });
+      b.box('stone', 0.84, 0.13, 0.6, x * 6.38, 0.36, z * 6.38, granite, { rotY: a });
+      b.collideBox(x * 6.38, -0.06, z * 6.38, 0.84, 0.55, 0.6, a);
     }
-    if (x < -0.6) b.box('stone', 0.84, 0.55, 0.6, x * 6.38, -0.06, z * 6.38, granite, { rotY: a });
     if (i % 2 === 0) b.collideBox(x * 7.75, -0.24, z * 7.75, 2, 2.7, 1.46, a);
   }
   for (const side of [-1, 1]) {
     const x = 5.37 - side * 0.73,
       z = 1.94 + side * 2.04;
-    b.box('stone', 2, 0.54, 0.7, x, -0.08, z, granite, { rotY: -0.35 });
+    b.box('stone', 1.76, 0.41, 0.5, x, -0.08, z, '#898a89', { rotY: -0.35 });
+    b.box('stone', 2, 0.13, 0.7, x, 0.33, z, granite, { rotY: -0.35 });
     b.collideBox(x, -0.08, z, 2, 0.54, 0.7, -0.35);
   }
-  b.box('metal', 0.72, 0.02, 0.45, 5.78, 0.02, 1.85, '#826846', { rotY: -0.35 });
   return b;
 }
 

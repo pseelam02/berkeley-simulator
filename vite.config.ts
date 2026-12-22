@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import { gzipSync } from 'node:zlib';
 import { defineConfig } from 'vite';
-import { terrainDeltas } from './shared/terrainCodec';
+import { terrainDeltas } from './shared/terrainCodec.ts';
 import react from '@vitejs/plugin-react';
 
 const SERVER_PORT = Number(process.env.SERVER_PORT ?? 3001);

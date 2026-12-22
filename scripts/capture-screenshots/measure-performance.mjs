@@ -157,10 +157,15 @@ for (const quality of ['high', 'medium', 'low']) {
         .sort((a, b) => a - b);
       return { p50: delta[45], p95: delta[85], p99: delta[89] };
     });
-    const perf = await page.evaluate(() => window.__berkeleySim.state().perf);
+    const { perf, peers } = await page.evaluate(() => ({
+      perf: window.__berkeleySim.state().perf,
+      peers: window.__berkeleySim.remotes().length,
+    }));
+    if (peers) console.warn(`  ${peers} other player(s) in room at ${id}. Use a dedicated server for solo budgets.`);
     drawing.push({
       sceneCosts: await page.evaluate(() => window.__berkeleySim.sceneCosts()),
       intervals,
+      peers,
       quality,
       view: id,
       fps: Math.round(perf.fps),

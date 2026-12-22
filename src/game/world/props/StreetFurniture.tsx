@@ -41,6 +41,10 @@ function nearestPathDirection(x: number, z: number): number | null {
     for (let i = 0; i < p.pts.length - 1; i++) {
       const [ax, az] = p.pts[i];
       const [bx, bz] = p.pts[i + 1];
+      // Reject distant path segments before projecting a point or taking
+      // a square root. Only a segment within the current radius can win.
+      if ((ax < x - best && bx < x - best) || (ax > x + best && bx > x + best)) continue;
+      if ((az < z - best && bz < z - best) || (az > z + best && bz > z + best)) continue;
       const dx = bx - ax;
       const dz = bz - az;
       const len2 = dx * dx + dz * dz;
