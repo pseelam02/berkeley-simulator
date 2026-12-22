@@ -4,7 +4,11 @@ on:
   push:
     branches: [main]
 jobs:
-  check:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [places, play, evidence]
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
@@ -17,14 +21,16 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps chromium
-      - run: npm run typecheck
-      - run: npm test
+      - if: matrix.suite == 'play'
+        run: npm run typecheck && npm test
       - run: npm run build
       - uses: actions/setup-python@v5
+        if: matrix.suite == 'evidence'
         with:
           python-version: '3.12'
-      - run: pip install numpy scipy pillow
-      - name: Exercise the production build and score fresh captures
+      - if: matrix.suite == 'evidence'
+        run: pip install numpy scipy pillow
+      - name: Exercise the production build (${{ matrix.suite }})
         env:
           # Keep physics at browser cadence on the CPU-only runner. The
           # controller caps elapsed time at 50 ms. A software draw can
@@ -48,18 +54,34 @@ jobs:
           server_pid=$!
           trap 'kill "$server_pid" "$display_pid"' EXIT
           curl --retry 10 --retry-connrefused --retry-delay 1 --fail "$SIM_URL/api/health"
-          npm run test:places -- --url "$SIM_URL"
-          npm run test:e2e -- --url "$SIM_URL"
-          npm run test:release -- --url "$SIM_URL"
-          npm run shots -- --url "$SIM_URL/?debug=1" --set work
-          python scripts/accuracy/photo_match.py work
-          npm run accuracy
-          npm run accuracy:compare
-          node tests/accuracy-evidence.mjs
+          case "${{ matrix.suite }}" in
+            places)
+              npm run test:places -- --url "$SIM_URL"
+              ;;
+            play)
+              npm run test:e2e -- --url "$SIM_URL"
+              npm run test:release -- --url "$SIM_URL"
+              ;;
+            evidence)
+              npm run shots -- --url "$SIM_URL/?debug=1" --set work
+              python scripts/accuracy/photo_match.py work
+              npm run accuracy
+              npm run accuracy:compare
+              node tests/accuracy-evidence.mjs
+              ;;
+          esac
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: campus-checks
+          name: campus-${{ matrix.suite }}
           path: |
             tests/e2e/output/
             research/comparisons/work/
+
+  # Preserve the original required check, including failed or cancelled suites.
+  check:
+    if: always()
+    needs: verify
+    runs-on: ubuntu-latest
+    steps:
+      - run: test "${{ needs.verify.result }}" = success
