@@ -4,11 +4,12 @@ import * as THREE from 'three';
 import { QUALITY } from '../../quality';
 import { useSettings } from '../../../state/settings';
 import { StaticColliders, type ColliderShape } from '../../physics/StaticColliders';
-import { campus, cover, EXTENT } from '../data/campus';
+import { cover, EXTENT } from '../data/campus';
 import { COVER, TREE } from '../data/types';
 import { hash2 } from '../geo';
 import { OCC, occupancyAt } from '../occupancy';
-import { isKeptClear, isTreeless } from '../sites';
+import { isKeptClear } from '../sites';
+import { plantedTrees } from '../terrain/treeShade';
 import { creekProfiles, heightAt } from '../terrain/heightfield';
 import { InstancedProps, type PropInstance } from './InstancedProps';
 import { shrubModel, treeMaterials, treeModels, treeWind, type TreeHabit } from './treeModels';
@@ -43,11 +44,7 @@ export function Vegetation() {
   const { byHabit, colliders } = useMemo(() => {
     const groups = Object.fromEntries(HABITS.map((h) => [h, [] as PropInstance[]])) as Record<TreeHabit, PropInstance[]>;
     const shapes: ColliderShape[] = [];
-    for (const [x, z, h, r, kind] of campus.trees) {
-      // One canopy peak projects onto the middle of Newton Bridge.
-      if (isTreeless(x, z) || Math.hypot(x - 214.2, z + 474.8) < 0.5) continue;
-      // Exclude two inferred trees whose trunks intersect the Union's west flight.
-      if (x > -66 && x < -61.5 && z >= 104.5 && z <= 123.3) continue;
+    for (const [x, z, h, r, kind] of plantedTrees) {
       const habit = habitOf(kind, h, r);
       const model = models[habit];
       const hsh = hash2(x * 1.7, z * 2.3);
@@ -128,7 +125,7 @@ export function Vegetation() {
   }, []);
 
   useFrame((_, dt) => {
-    treeWind.value += dt;
+    if (!useSettings.getState().reducedMotion) treeWind.value += Math.min(dt, 0.1);
   });
 
   return (

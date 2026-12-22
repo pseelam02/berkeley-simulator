@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { mulberry32 } from '../geo';
 import { photoTexture, photoTextureCopy } from '../photoTextures';
+import { treeShadeGLSL, treeShadeUniform } from '../terrain/treeShade';
 import { groundDetailTexture } from '../terrain/groundCover';
 import type { Surface } from './pathStyle';
 
@@ -197,15 +198,18 @@ export function surfaceMaterial(key: SurfaceKey, layer: number): THREE.MeshStand
     detail.value ??= groundDetailTexture();
     material.onBeforeCompile = (shader) => {
       shader.uniforms.uSurfaceDetail = detail;
+      shader.uniforms.uTreeShade = treeShadeUniform();
       shader.vertexShader = shader.vertexShader
         .replace('#include <common>', '#include <common>\nvarying vec2 vSurfacePos;')
         .replace('#include <begin_vertex>', '#include <begin_vertex>\n\tvSurfacePos = ( modelMatrix * vec4( position, 1.0 ) ).xz;');
       shader.fragmentShader = shader.fragmentShader
-        .replace('#include <common>', '#include <common>\nvarying vec2 vSurfacePos;\nuniform sampler2D uSurfaceDetail;')
+        .replace('#include <common>', `#include <common>\nvarying vec2 vSurfacePos;\nuniform sampler2D uSurfaceDetail;\n${treeShadeGLSL}`)
         .replace(
           '#include <map_fragment>',
           `#include <map_fragment>
-	diffuseColor.rgb *= 0.78 + texture2D( uSurfaceDetail, vSurfacePos / 37.0 ).r * 0.3 + texture2D( uSurfaceDetail, vSurfacePos / 6.1 ).r * 0.14;`,
+        float grain = texture2D( uSurfaceDetail, vSurfacePos / 6.1 ).r;
+        diffuseColor.rgb *= 0.78 + texture2D( uSurfaceDetail, vSurfacePos / 37.0 ).r * 0.3 + grain * 0.14;
+        diffuseColor.rgb *= shadeUnderTrees(vSurfacePos, grain);`,
         );
     };
   }

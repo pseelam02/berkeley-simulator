@@ -44,7 +44,7 @@ Spawn on Sproul Plaza, walk through Sather Gate, north to the Campanile, on to M
 | Strawberry Creek | B− | Real course and bed levels; dark water, stones, planted banks. No rocks of real size, no riffles, no footbridges beyond the mapped ones. |
 | Paving | B | Real extents from the map; real materials only where authored. |
 | Street furniture | C | Benches and lamps from the map with generic models. Mapped bollards, bins, bike racks, emergency phones and bus stops are in the data but not yet drawn. |
-| Lighting | B | Sun, sky-lit environment, soft cloud, haze, exposure set for a sunny afternoon. One time of day. No ambient occlusion, so recessed detail reads flat in shade. |
+| Lighting | B | Fixed afternoon sun, soft cloud and haze. Low uses projected canopy and trunk shading ([before](../research/comparisons/walk-together/sproul-low-before.jpg) and [after](../research/comparisons/walk-together/sproul-low-after.jpg)). Medium and High use shadow maps with extra darkening near the trunks. Recesses still read flat. |
 | Surroundings | C | Streets and city blocks from the map with generic buildings; real regional terrain in the distance; no traffic. |
 | Lower Sproul, Student Union, Eshleman, Zellerbach | B− | Two flights, switchback, striped paving, planters, gilded bear, Union deck, exterior stair, trellis, connector and projecting Eshleman bays. Tread counts and glazing depths are estimates. Zellerbach is still generic. |
 | Hearst Greek Theatre | A− | Bowl, aisles, parapets, stage wall, columns, doors and frieze built from Armes (1905) and the 2021 LiDAR; whole surface within 0.05 m median of 3,816 LiDAR points (p90 0.55 m); walkable to the top. Side passages, backstage building and entrances are simplified. |

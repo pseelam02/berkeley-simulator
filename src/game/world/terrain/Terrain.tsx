@@ -7,7 +7,8 @@ import { useSettings } from '../../../state/settings';
 import { EXTENT } from '../data/campus';
 import { photoTexture } from '../photoTextures';
 import { StaticColliders, type ColliderShape } from '../../physics/StaticColliders';
-import { createCoverWeightsTexture, createGroundDetailTexture, createGroundTile } from './groundCover';
+import { createCoverWeightsTexture, groundDetailTexture, createGroundTile } from './groundCover';
+import { treeShadeGLSL, treeShadeUniform } from './treeShade';
 import { TERRAIN_NX, TERRAIN_NZ, TERRAIN_STEP, terrainHeights } from './heightfield';
 
 /** Cells per chunk side. Chunks let the renderer skip ground that is off screen. */
@@ -193,8 +194,9 @@ function buildCollider(): ColliderShape[] {
  */
 function createGroundMaterial(): THREE.MeshStandardMaterial {
   const uniforms = {
+    uTreeShade: treeShadeUniform(),
     uWeights: { value: createCoverWeightsTexture() },
-    uDetail: { value: createGroundDetailTexture() },
+    uDetail: { value: groundDetailTexture() },
     uLawn: { value: photoTexture('lawn:color') },
     uEarth: { value: photoTexture('earth:color') },
     uAsphalt: { value: photoTexture('asphalt:color') },
@@ -216,6 +218,7 @@ function createGroundMaterial(): THREE.MeshStandardMaterial {
         `#include <common>
 varying vec3 vGroundPos;
 varying float vGroundUp;
+${treeShadeGLSL}
 uniform sampler2D uWeights;
 uniform sampler2D uDetail;
 uniform sampler2D uLawn;
@@ -248,7 +251,7 @@ vec3 groundTile( sampler2D tex, vec2 p, float size ) {
 	float gSteep = 1.0 - smoothstep( 0.56, 0.78, vGroundUp );
 	vec3 gWall = mix( gEarth * 0.72, gConc * 0.8, clamp( gConcrete + gw.b, 0.0, 1.0 ) );
 	gCol = mix( gCol, gWall, gSteep );
-	diffuseColor.rgb *= gCol;
+	diffuseColor.rgb *= gCol * shadeUnderTrees(gp, gMeso);
 `,
       );
   };

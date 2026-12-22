@@ -33,5 +33,41 @@
     "licence": "Original in-game capture. Underlying data and textures retain their licences in docs/ASSET_ATTRIBUTION.md.",
     "map": "© OpenStreetMap contributors · https://www.openstreetmap.org/copyright",
     "changes": "Animated screen capture with two test clients, before the final graphics pass."
+  },
+  {
+    "file": "sproul-low-before.jpg",
+    "title": "Sproul Plaza on Low before adding tree shade",
+    "author": "Berkeley Simulator contributors",
+    "licence": "Original in-game capture. Underlying data and textures retain their licences in docs/ASSET_ATTRIBUTION.md.",
+    "map": "© OpenStreetMap contributors · https://www.openstreetmap.org/copyright",
+    "camera": {
+      "x": 0,
+      "z": 64,
+      "eye": 1.6,
+      "lookAt": {
+        "x": 0,
+        "z": 55,
+        "h": 0.96
+      },
+      "fov": 54
+    }
+  },
+  {
+    "file": "sproul-low-after.jpg",
+    "title": "Sproul Plaza on Low after adding tree shade",
+    "author": "Berkeley Simulator contributors",
+    "licence": "Original in-game capture. Underlying data and textures retain their licences in docs/ASSET_ATTRIBUTION.md.",
+    "map": "© OpenStreetMap contributors · https://www.openstreetmap.org/copyright",
+    "camera": {
+      "x": 0,
+      "z": 64,
+      "eye": 1.6,
+      "lookAt": {
+        "x": 0,
+        "z": 55,
+        "h": 0.96
+      },
+      "fov": 54
+    }
   }
 ]
