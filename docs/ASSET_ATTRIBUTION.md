@@ -6,7 +6,7 @@ Everything the game ships or is built from, with its licence. No asset was bough
 
 | Data | Source | Licence | Attribution required |
 |---|---|---|---|
-| Building footprints, paths, land cover, streams, mapped trees and furniture | OpenStreetMap contributors | [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/) | Yes: "© OpenStreetMap contributors". Shown on the entry screen and in the README. `campus.json` is a derived database and is offered under the same licence. |
+| Building footprints, paths, land cover, streams, mapped trees and furniture | OpenStreetMap contributors | [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/) | Yes: "© OpenStreetMap contributors". Shown on the entry screen, in the README and on exported postcards. `campus.json` is a derived database and is offered under the same licence. |
 | Terrain, building heights, roof shapes, trees | U.S. Geological Survey, 3D Elevation Program, LiDAR `CA_AlamedaCounty_2021_B21` and 1 m DEM | Public domain | Credit requested, given here and in `campus.json` |
 | Ground cover, roof colours | USDA National Agriculture Imagery Program, via the USGS NAIP Plus service | Public domain | Credit given here |
 

@@ -22,7 +22,7 @@ Higher-quality MP4s: [bike](docs/media/bike-campanile.mp4) · [walk](docs/media/
 
 ## What is in it
 
-- **The real campus, from survey data.** The model covers 1.6 × 1.0 km. The map marks the smaller playable boundary. The ground is the 2021 USGS LiDAR survey; 610 building footprints, the paths, lawns and Strawberry Creek come from OpenStreetMap; 590 buildings have their measured height and roof shape; 6,358 trees stand where the LiDAR found them, at their measured height.
+- **The real campus, from survey data.** The model covers 1.6 × 1.0 km. The map marks the smaller playable boundary. The ground is the 2021 USGS LiDAR survey; 610 building footprints, the paths, lawns and Strawberry Creek come from OpenStreetMap; 590 buildings have surveyed heights and roof shapes. The survey supplies 6,358 tree candidates, with exclusions around authored sites and crossings.
 - **Landmarks built from measurements:** Sather Gate and its bridge, Upper Sproul Plaza (banded paving, Ludwig's Fountain, the plane-tree rows, the Free Speech Monument), Sproul Hall and the Mario Savio Steps, the Campanile with its podium and esplanade, Doe Library's north front and terrace, Wheeler Hall's south front, South Hall's entrance front. Twelve more buildings have their own facades.
 - **Third-person character controller:** walk, sprint, ride a bicycle, jump, slopes, stairs and collision with buildings, trees and furniture.
 - **Real multiplayer:** a Node + Socket.IO server, live avatars with usernames, interpolated movement, join/leave notices, room chat, local mute and hide controls, and separate room and campus counts.
@@ -192,12 +192,12 @@ tests/       Unit, integration and end-to-end tests
 
 ### How the world is built
 
-1. **Offline, once.** The pipeline in `scripts/` downloads OpenStreetMap, the USGS LiDAR point cloud and NAIP aerial imagery, brings them into one frame in metres (origin at Sather Gate, +x campus east, −z campus north, rotated 9.25° so Sproul Plaza runs straight up the map) and writes three committed files: `campus.json` (buildings with measured roofs, paths, areas, trees, furniture), `terrain.bin` (the ground at 2 m) and `cover.png` (what covers the ground at 0.5 m). The game never needs the network for map data. See [`docs/GEOGRAPHIC_DATA.md`](docs/GEOGRAPHIC_DATA.md) and [`docs/TERRAIN_PIPELINE.md`](docs/TERRAIN_PIPELINE.md).
+1. **Offline, once.** The pipeline in `scripts/` downloads OpenStreetMap, the USGS LiDAR point cloud and NAIP aerial imagery, brings them into one frame in metres (origin at Sather Gate, +x campus east, −z campus north, rotated 9.25° so Sproul Plaza runs straight up the map) and writes three committed files: `campus.json` (buildings with measured roofs, paths, areas, trees, furniture), `terrain.bin` (the ground at 2 m) and `cover.png` (what covers the ground at 0.5 m). The browser loads this data from the game host. Production serves losslessly compressed row deltas for elevation. Development and browsers without streaming decompression use the original grid. See [`docs/GEOGRAPHIC_DATA.md`](docs/GEOGRAPHIC_DATA.md) and [`docs/TERRAIN_PIPELINE.md`](docs/TERRAIN_PIPELINE.md).
 2. **At start-up** `terrain/heightfield.ts` loads the ground, levels the few places where a hand-built surface must meet it exactly (`GROUND_PADS` and `GROUND_EDGES` in `world/sites.ts`) and cuts the creek to its surveyed bed. Everything else asks it for ground heights.
 3. **Buildings** are generated from footprints and LiDAR roof parts (`campus/Buildings.tsx`): walls as tall as the roof behind them, flat roofs with parapets, pitched roofs with real eave, ridge and pitch. Facades come from a family style or from the building's own description (`AUTHORED` in `campus/buildingStyles.ts`), drawn by `campus/bayTextures.ts`.
 4. **Landmarks** are modelled in code with `landmarks/ModelBuilder.ts` from the measurements in `research/buildings`, either whole (Campanile, Sproul Hall) or as the principal front of a generated building (Doe, Wheeler, South Hall).
 5. **Paving** is draped on the ground: each polygon is cut along the terrain's own triangles. Paths become ribbons; mapped stairs become treads with a ramp collider.
-6. **Trees** are instanced at their LiDAR positions and sizes in five forms, with a cheaper far model. Shrubs fill the cells the cover map calls planting; stones line the creek.
+6. **Trees** have six instanced forms. On Low, terrain and paving share one shade map made from tree locations, canopy radii and the sun direction at startup. Medium and High keep real shadows with extra contact shading. Distant tree and creek stone batches switch to simpler geometry. Reduced motion pauses tree sway and water ripples.
 
 Photographic textures (ground, paving, roof tile) are CC0 files in `src/assets/textures`. Everything else is drawn in code. There are no downloaded models or sounds.
 
@@ -312,6 +312,7 @@ The campus is built from survey data, not drawn by eye. The documents in [`docs/
 | [`BUILDING_REFERENCES.md`](docs/BUILDING_REFERENCES.md) | Each researched building: measured, estimated, missing |
 | [`ACCURACY_AUDIT.md`](docs/ACCURACY_AUDIT.md) | Where the game stands against the real campus |
 | [`VISUAL_COMPARISONS.md`](docs/VISUAL_COMPARISONS.md) | Captures against reference photographs |
+| [`RELEASE_QA.md`](docs/RELEASE_QA.md) | Verification, rollout and rollback for the guided walk |
 | [`PERFORMANCE_REPORT.md`](docs/PERFORMANCE_REPORT.md) | Measured load and frame figures |
 | [`ASSET_ATTRIBUTION.md`](docs/ASSET_ATTRIBUTION.md) | Licences |
 | [`DEVELOPMENT_ROADMAP.md`](docs/DEVELOPMENT_ROADMAP.md) | What to do next |

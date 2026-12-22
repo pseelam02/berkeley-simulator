@@ -177,6 +177,21 @@ async function run(host, base) {
   await p.keyboard.press('i');
   await button(p, 'Retry').click();
   check('can rejoin public campus from solo', await until(async () => (await read(p)).joined));
+  // Check the Low shaders even on a workstation that defaults to High.
+  // Keep this angle alongside the six standard ground views for review.
+  await p.setViewportSize({ width: 960, height: 540 });
+  await p.evaluate(() => {
+    window.__berkeleySim.setQuality('low');
+    window.__berkeleySim.photo({ x: 0, z: 64, eye: 1.6, lookAt: { x: 0, z: 55, h: 0.96 }, fov: 54 });
+  });
+  await sleep(950);
+  await host.shot('sproul-tree-shade-low');
+  const low = await p.evaluate(() => {
+    const gl = document.querySelector('.game-canvas canvas').getContext('webgl2');
+    const { drawCalls, triangles } = window.__berkeleySim.state().perf;
+    return { ok: gl && !gl.isContextLost() && gl.getError() === gl.NO_ERROR, drawCalls, triangles };
+  });
+  check('Low renders after switching quality', low.ok && low.drawCalls > 0 && low.triangles > 0, JSON.stringify(low));
   check('no page errors', !host.errors.length, host.errors.join(' | '));
 }
 let host;

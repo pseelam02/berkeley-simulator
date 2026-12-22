@@ -66,7 +66,9 @@ function renderCard(looks: number[]) {
   ctx.fillText('Greetings from Memorial Glade', 38, 763);
   ctx.textAlign = 'right';
   ctx.font = '600 23px Inter, sans-serif';
-  ctx.fillText('Berkeley Simulator  ·  Unofficial', 1240, 758);
+  ctx.fillText('Berkeley Simulator  ·  Unofficial', 1240, 743);
+  ctx.font = '17px Inter, sans-serif';
+  ctx.fillText('© OpenStreetMap contributors · openstreetmap.org/copyright', 1240, 775);
   return card.toDataURL('image/png');
 }
 
