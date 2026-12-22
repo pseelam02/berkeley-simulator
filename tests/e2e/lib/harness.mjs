@@ -7,7 +7,7 @@ import { spawn, spawnSync } from 'node:child_process';
 import { mkdir } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { launchBrowser } from '../../../scripts/lib/browser.mjs';
+import { debugQuery, drawFrame, launchBrowser, manualFrames } from '../../../scripts/lib/browser.mjs';
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
 export const OUT = path.join(ROOT, 'tests/e2e/output');
@@ -75,19 +75,29 @@ export function stopServers() {
 // ---------------------------------------------------------------------------
 export const launch = () => launchBrowser(HEADED);
 
+export { debugQuery, drawFrame };
+
+export async function screenshot(page, name) {
+  await drawFrame(page);
+  await page.screenshot({ path: path.join(OUT, `${name}.png`) });
+}
+
 export async function openSession(baseUrl, label) {
   const browser = await launch();
   const viewport = process.env.SIM_MESA ? { width: 960, height: 540 } : { width: 1280, height: 720 };
   const page = await browser.newPage({ viewport });
-  if (process.env.SIM_MESA) {
+  if (manualFrames || process.env.SIM_MESA) {
     await page.addInitScript(() => localStorage.setItem('berkeley-sim:settings', JSON.stringify({ state: { quality: 'low' }, version: 1 })));
   }
   const errors = [];
   page.on('pageerror', (e) => errors.push(String(e)));
   page.on('console', (m) => {
-    if (m.type() === 'error' && !/WebSocket|favicon/i.test(m.text())) errors.push(m.text());
+    // Chromium reports failed GPU uploads as warnings, not page errors.
+    if (/GL_INVALID_|WebGL: INVALID_|CONTEXT_LOST_WEBGL/.test(m.text()) || (m.type() === 'error' && !/WebSocket|favicon/i.test(m.text()))) {
+      errors.push(m.text());
+    }
   });
-  await page.goto(`${baseUrl}/?debug=1`, { waitUntil: 'domcontentloaded' });
+  await page.goto(`${baseUrl}/${debugQuery}`, { waitUntil: 'domcontentloaded' });
   await page.waitForFunction(() => window.__berkeleySim?.state().worldReady, null, { timeout: 60000 });
   const sim = (fn, arg) => page.evaluate(fn, arg);
   return {
@@ -126,7 +136,7 @@ export async function openSession(baseUrl, label) {
       return { start, end, moved: Math.hypot(end.x - start.x, end.z - start.z), rose: end.y - start.y };
     },
     setBike: (on) => sim((on) => window.__berkeleySim.setBike(on), on),
-    shot: (name) => page.screenshot({ path: path.join(OUT, `${name}.png`) }),
+    shot: (name) => screenshot(page, name),
   };
 }
 

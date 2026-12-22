@@ -26,6 +26,10 @@ jobs:
       - run: pip install numpy scipy pillow
       - name: Exercise the production build and score fresh captures
         env:
+          # Keep physics at browser cadence on the CPU-only runner. The
+          # controller caps elapsed time at 50 ms. A software draw can
+          # exceed a second, so request actual draws at capture points.
+          SIM_MANUAL_FRAMES: '1'
           SIM_MESA: '1'
           LIBGL_ALWAYS_SOFTWARE: '1'
           DISPLAY: ':99'

@@ -1,5 +1,5 @@
 import { mkdir } from 'node:fs/promises';
-import { OUT, check, enter, openSession, option, results, sleep, startServers, stopServers, until } from './lib/harness.mjs';
+import { OUT, check, debugQuery, drawFrame, enter, screenshot, openSession, option, results, sleep, startServers, stopServers, until } from './lib/harness.mjs';
 
 const read = (page) => page.evaluate(() => window.__berkeleySim.state());
 const button = (page, name) => page.getByRole('button', { name, exact: true });
@@ -31,7 +31,7 @@ async function touchWalk(page, message) {
   check('touch bike', await until(async () => (await read(page)).player.mounted));
   await button(page, 'Bike').tap();
   await button(page, 'Open campus map').tap();
-  await page.screenshot({ path: OUT + '/touch-map.png' });
+  await screenshot(page, 'touch-map');
   await button(page, '+').tap();
   await page.getByLabel('Find a building').fill('Wheeler');
   await page.locator('.map-results button').first().tap();
@@ -46,7 +46,7 @@ async function touchWalk(page, message) {
   await page.getByTestId('chat-input').fill(message);
   await page.keyboard.press('Enter');
   await page.setViewportSize({ width: 844, height: 390 });
-  await page.screenshot({ path: OUT + '/touch-wide.png' });
+  await screenshot(page, 'touch-wide');
   check('controls survive rotation', await page.locator('.stick').isVisible());
   await page.setViewportSize({ width: 390, height: 844 });
   await cdp.detach();
@@ -54,11 +54,21 @@ async function touchWalk(page, message) {
 async function run(host, base) {
   const p = host.page;
   await enter(host, 'Walker');
+  // Early plaza maps and delayed ground maps must both upload successfully.
+  await p.waitForFunction(() => ['brick_color', 'earth_color'].every((name) =>
+    performance.getEntriesByType('resource').some((r) => r.name.includes(name) && r.responseEnd > 0)
+  ));
+  await p.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
+  await drawFrame(p);
+  check('no GPU errors after texture replacement', await p.evaluate(() => {
+    const gl = document.querySelector('.game-canvas canvas').getContext('webgl2');
+    return gl && !gl.isContextLost() && gl.getError() === gl.NO_ERROR;
+  }));
   await p.keyboard.press('i');
   await button(p, 'Invite friends').click();
   const invite = new URL(await p.getByLabel('Invitation link').inputValue());
   check('share only invite in fragment', invite.hash.startsWith('#invite=') && !invite.search);
-  invite.search = '?debug=1';
+  invite.search = debugQuery;
   await button(p, 'Close').click();
   const phone = await host.browser.newPage({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } });
   phone.on('pageerror', (e) => host.errors.push(String(e)));
@@ -83,11 +93,11 @@ async function run(host, base) {
   const guest = 'Pal' + Date.now().toString(36);
   const message = 'Walking together ' + guest;
   await phone.fill('#username', guest);
-  await phone.screenshot({ path: OUT + '/touch-entry.png' });
+  await screenshot(phone, 'touch-entry');
   await phone.locator('.entry-button').tap();
   await phone.locator('.stick').waitFor();
   check('can enter while offline', !(await read(phone)).joined);
-  await phone.screenshot({ path: OUT + '/touch-playing.png' });
+  await screenshot(phone, 'touch-playing');
   asleep = false;
   // The server publishes the group roster before acknowledging join. Wait
   // for the acknowledgement before checking the room and consumed fragment.
@@ -151,11 +161,12 @@ async function run(host, base) {
   check('mute survives a peer reconnect', await until(async () => button(guestRow, 'Unmute').isVisible()));
   await button(p, 'Leave group').click();
   await phone.close();
-  await p.goto(base + '/?debug=1', { waitUntil: 'domcontentloaded' });
+  await p.goto(base + '/' + debugQuery, { waitUntil: 'domcontentloaded' });
+  await p.waitForFunction(() => window.__berkeleySim?.state().worldReady, null, { timeout: 90000 });
   await enter(host, 'Walker');
   check('route saved after reload', (await p.locator('.dock').innerText()).includes('6/6'));
   // Force a new document. Changing only the hash leaves the prior game running.
-  await p.goto(base + '/?debug=1&visit=2#invite=expired', { waitUntil: 'domcontentloaded' });
+  await p.goto(base + '/' + debugQuery + '&visit=2#invite=expired', { waitUntil: 'domcontentloaded' });
   await p.waitForFunction(() => window.__berkeleySim?.state().worldReady, null, { timeout: 90000 });
   await enter(host, 'Solo');
   await button(p, 'Stay solo').click();

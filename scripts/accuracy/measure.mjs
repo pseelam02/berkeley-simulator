@@ -14,7 +14,7 @@ import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { evidence } from './evidence.mjs';
-import { launchBrowser } from '../lib/browser.mjs';
+import { debugQuery, drawFrame, launchBrowser } from '../lib/browser.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const DIR = path.join(ROOT, 'research/accuracy');
@@ -25,12 +25,13 @@ const truth = JSON.parse(await readFile(path.join(DIR, 'truth.json'), 'utf8'));
 
 const browser = await launchBrowser();
 const page = await browser.newPage({ viewport: { width: 800, height: 450 } });
-const proof = await evidence(await page.goto(`${url}/?debug=1`, { waitUntil: 'domcontentloaded' }));
+const proof = await evidence(await page.goto(`${url}/${debugQuery}`, { waitUntil: 'domcontentloaded' }));
 await page.waitForFunction(() => window.__berkeleySim?.state().worldReady, null, { timeout: 120000 });
 
 // Measure the full campus even if this browser defaults to short-range Low.
 await page.evaluate(() => window.__berkeleySim.setQuality('medium'));
 await page.waitForTimeout(600);
+await drawFrame(page);
 const groups = await page.evaluate(() => window.__berkeleySim.worldGroups());
 const NOT_BUILT = new Set(['terrain', 'paths', 'plazas', 'vegetation', 'street-furniture', 'greek-theatre-chairs', '']);
 const builtGroups = groups.filter((g) => !NOT_BUILT.has(g));
@@ -123,6 +124,7 @@ const errors = surfaces.filter((p) => p.inside).map((p) => Math.abs(p.y - p.terr
 await page.fill('#username', 'Surface check');
 await page.click('.entry-button');
 await page.waitForFunction(() => window.__berkeleySim.state().player.active);
+await drawFrame(page);
 const support = await page.evaluate(() => {
   const api = window.__berkeleySim;
   // At exactly x=0 Rapier's vertical ray lies on a heightfield seam.
@@ -152,6 +154,7 @@ for (const [x, z, layer, kind] of [
   if (i < 0) throw Error('Historical probe missing: ' + kind);
   await page.evaluate(([x, z]) => window.__berkeleySim.photo({ x, z: z + 5, eye: 2, lookAt: { x, z } }), [x, z]);
   await page.waitForTimeout(550);
+  await drawFrame(page);
   const near = await page.evaluate(
     ([x, z, layer]) => {
       const api = window.__berkeleySim;
