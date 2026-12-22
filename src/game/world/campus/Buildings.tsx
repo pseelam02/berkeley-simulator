@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import { StaticColliders, type ColliderShape } from '../../physics/StaticColliders';
 import { campus } from '../data/campus';
 import type { CampusBuilding, Pt } from '../data/types';
-import { clamp, distToSegment, orientedBox, pointInPolygon, ringArea, ringBounds, ringCentroid, type Bounds } from '../geo';
+import { clamp, orientedBox, pointInPolygon, ringArea, ringBounds, ringCentroid, type Bounds } from '../geo';
 import { MeshBuffer, MeshBufferSet } from '../meshBuffer';
 import { HIDDEN_BUILDINGS, LANDMARK_BUILDINGS, ROOF_OVERRIDES } from '../sites';
 import { triangulate } from '../surfaces';
@@ -159,14 +159,24 @@ function addPitchedRoof(buffer: MeshBuffer, part: Part, eaves: Array<[Pt, Pt]>, 
   const local = ([x, z]: Pt): Pt => [x * cos + z * sin, -x * sin + z * cos];
   const ring = part.ring.map(local);
   const holes = part.holes.map((h) => h.map(local));
-  const segs = eaves.map(([a, b]) => [local(a), local(b)] as [Pt, Pt]);
+  // Project each eave once. The grid samples the same segments many times.
+  const segs = eaves.map(([a, b]) => {
+    const [x, z] = local(a);
+    const [bx, bz] = local(b);
+    const dx = bx - x;
+    const dz = bz - z;
+    return { x, z, dx, dz, len2: dx * dx + dz * dz || 1 };
+  });
   const rise = Math.max(0.2, part.ridge - part.level);
   const slope = Math.tan(clamp(part.pitch, 10, 52) * DEG);
   const hAt = (u: number, v: number): number => {
     if (segs.length === 0) return part.level + rise * 0.5;
-    let d = Infinity;
-    for (const [a, b] of segs) d = Math.min(d, distToSegment(u, v, a[0], a[1], b[0], b[1]));
-    return part.level + Math.min(rise, d * slope);
+    let best = Infinity;
+    for (const { x, z, dx, dz, len2 } of segs) {
+      const t = clamp(((u - x) * dx + (v - z) * dz) / len2, 0, 1);
+      best = Math.min(best, (u - (x + dx * t)) ** 2 + (v - (z + dz * t)) ** 2);
+    }
+    return part.level + Math.min(rise, Math.sqrt(best) * slope);
   };
   const world = (u: number, v: number): number[] => [u * cos - v * sin, hAt(u, v), u * sin + v * cos];
 
@@ -181,19 +191,27 @@ function addPitchedRoof(buffer: MeshBuffer, part: Part, eaves: Array<[Pt, Pt]>, 
   const sv = d / nv;
   const inside = (u: number, v: number) => pointInPolygon(u, v, ring, holes);
 
+  // Adjacent cells share their corners. Keep one row on either side of
+  // the scan line, including the projected vertex for solid roof cells.
+  const row = (v: number) => Array.from({ length: nu + 1 }, (_, i) => {
+    const u = b.minX + i * su;
+    return inside(u, v) ? world(u, v) : null;
+  });
+  let next = row(b.minZ);
   for (let iv = 0; iv < nv; iv++) {
     const v0 = b.minZ + iv * sv;
-    const v1 = v0 + sv;
+    const v1 = b.minZ + (iv + 1) * sv;
+    const current = next;
+    next = row(v1);
     for (let iu = 0; iu < nu; iu++) {
       const u0 = b.minX + iu * su;
-      const u1 = u0 + su;
-      const corners = (inside(u0, v0) ? 1 : 0) + (inside(u1, v0) ? 1 : 0) + (inside(u1, v1) ? 1 : 0) + (inside(u0, v1) ? 1 : 0);
+      const u1 = b.minX + (iu + 1) * su;
+      const p00 = current[iu];
+      const p10 = current[iu + 1];
+      const p11 = next[iu + 1];
+      const p01 = next[iu];
       const vertexInCell = ring.some((p) => p[0] > u0 && p[0] < u1 && p[1] > v0 && p[1] < v1);
-      if (corners === 4 && !vertexInCell) {
-        const p00 = world(u0, v0);
-        const p10 = world(u1, v0);
-        const p11 = world(u1, v1);
-        const p01 = world(u0, v1);
+      if (p00 && p10 && p11 && p01 && !vertexInCell) {
         const centre = hAt((u0 + u1) / 2, (v0 + v1) / 2);
         // Split along the diagonal that follows the real surface best (ridges, hips and valleys).
         if (Math.abs((p00[1] + p11[1]) / 2 - centre) <= Math.abs((p10[1] + p01[1]) / 2 - centre)) {
@@ -205,7 +223,7 @@ function addPitchedRoof(buffer: MeshBuffer, part: Part, eaves: Array<[Pt, Pt]>, 
         }
         continue;
       }
-      if (corners === 0 && !vertexInCell && !inside((u0 + u1) / 2, (v0 + v1) / 2)) continue;
+      if (!p00 && !p10 && !p11 && !p01 && !vertexInCell && !inside((u0 + u1) / 2, (v0 + v1) / 2)) continue;
       const piece = clipToRect(ring, u0, v0, u1, v1);
       if (piece.length < 3 || Math.abs(ringArea(piece)) < 0.01) continue;
       const tris = THREE.ShapeUtils.triangulateShape(piece.map(([x, y]) => new THREE.Vector2(x, y)), []);
@@ -464,7 +482,7 @@ export function Buildings() {
     return { meshes: list, colliders: shapes };
   }, []);
 
-  const group=useTileVisibility();
+  const group = useTileVisibility();
   return (
     <group name="buildings" ref={group}>
       {meshes.map(({ key, geometry, material }) => (

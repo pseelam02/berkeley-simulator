@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import { useSettings } from '../../../state/settings';
 import * as THREE from 'three';
 import { ramp, StaticColliders, type ColliderShape } from '../../physics/StaticColliders';
 import { useTileVisibility } from './useTileVisibility';
@@ -156,9 +157,8 @@ function buildBridge(p: CampusPath, buffer: MeshBuffer, colliders: ColliderShape
  * Keep a whole ribbon in one spatial tile so joints and texture coordinates never split.
  */
 export function Paths() {
-  const { surfaces, treads, bridge, colliders } = useMemo(() => {
-    const tiles = new Map<string, MeshBufferSet<Surface>>();
-    const materials = new Map<Surface, THREE.Material>();
+  const { ribbons, treads, bridge, colliders } = useMemo(() => {
+    const ribbons: Array<{ path: CampusPath; width: number }> = [];
     const treadList: Tread[] = [];
     const bridgeBuffer = new MeshBuffer();
     const shapes: ColliderShape[] = [];
@@ -178,8 +178,28 @@ export function Paths() {
       // Inside a fully modelled site (the Greek Theatre's bowl) every walk and step is part of the model.
       if (p.pts.some(([x, z]) => isInsideModelledSite(x, z))) continue;
       if (p.kind === 'steps' && buildSteps(p, treadList, shapes)) continue;
+      ribbons.push({ path: p, width });
+    }
+
+    return {
+      ribbons,
+      treads: treadList.map((t) => ({ x: t.x, y: t.y - 0.35, z: t.z, rotY: t.rotY, sx: t.width, sy: 0.7, sz: t.depth })),
+      bridge: bridgeBuffer.isEmpty ? null : bridgeBuffer.toGeometry(),
+      colliders: shapes,
+    };
+  }, []);
+
+  // At longer view distances nearly every path tile is in range. Batch
+  // by surface there and keep fine tiles only on Low. Quality changes
+  // rebuild the ribbons without replacing the bridge or stair colliders.
+  const tiled = useSettings((s) => s.quality === 'low');
+  const surfaces = useMemo(() => {
+    const tiles = new Map<string, MeshBufferSet<Surface>>();
+    const materials = new Map<Surface, THREE.Material>();
+    for (const { path: p, width } of ribbons) {
       const surface = p.kind === 'steps' ? 'concrete' : pathSurface(p);
-      const tile = Math.floor(mid[0] / 280) + ',' + Math.floor(mid[1] / 280);
+      const mid = p.pts[Math.floor(p.pts.length / 2)];
+      const tile = tiled ? Math.floor(mid[0] / 280) + ',' + Math.floor(mid[1] / 280) : 'all';
       let buffers = tiles.get(tile);
       if (!buffers) tiles.set(tile, (buffers = new MeshBufferSet<Surface>()));
       addRibbon(buffers.get(surface), p.pts, width, {
@@ -190,19 +210,14 @@ export function Paths() {
       });
     }
 
-    return {
-      surfaces: Array.from(tiles).flatMap(([tile, buffers]) =>
-        buffers.entries().map(([key, geometry]) => {
-          let material = materials.get(key);
-          if (!material) materials.set(key, (material = surfaceMaterial(key, LAYER[key])));
-          return { key: tile + key, geometry, material };
-        }),
-      ),
-      treads: treadList.map((t) => ({ x: t.x, y: t.y - 0.35, z: t.z, rotY: t.rotY, sx: t.width, sy: 0.7, sz: t.depth })),
-      bridge: bridgeBuffer.isEmpty ? null : bridgeBuffer.toGeometry(),
-      colliders: shapes,
-    };
-  }, []);
+    return Array.from(tiles).flatMap(([tile, buffers]) =>
+      buffers.entries().map(([key, geometry]) => {
+        let material = materials.get(key);
+        if (!material) materials.set(key, (material = surfaceMaterial(key, LAYER[key])));
+        return { key: tile + key, geometry, material };
+      }),
+    );
+  }, [ribbons, tiled]);
 
   // Flat ribbons become sub-pixel at ground level well before the skyline.
   // The terrain cover still shows paths in distant views. Keep bridge decks.

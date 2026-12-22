@@ -58,7 +58,10 @@ function load(key: PhotoTextureKey) {
   texture.needsUpdate = true;
   const start = () =>
     loader.load(URLS[key], (image) => {
-      texture.image = image;
+      // WebGL allocates immutable storage for the 1×1 placeholder. Release
+      // it before changing dimensions or ANGLE rejects the larger upload.
+      texture.dispose();
+      texture.source = new THREE.TextureSource(image);
       texture.needsUpdate = true;
     });
   if (secondary.has(key) && useSession.getState().phase !== 'playing') pending.push(start);
