@@ -5,6 +5,7 @@ import { useSession } from '../state/session';
 import { campus, EXTENT, TRUE_NORTH } from '../game/world/data/campus';
 import { MAP_LABELS, buildingDisplayName } from '../game/world/zones';
 import { net } from '../net/NetworkClient';
+import { guidance } from '../state/guidance';
 import { stops, useWalk } from '../state/walk';
 import { useHud } from '../state/hud';
 import { runtime } from '../state/runtime';
@@ -32,6 +33,8 @@ export function Minimap() {
   const view = useRef({ ...initial });
   const drag = useRef<{ x: number; y: number; startX: number; startY: number } | null>(null);
   const [query, setQuery] = useState('');
+  const term = query.trim().toLowerCase();
+  const matches = term ? destinations.filter((d) => d.name.toLowerCase().includes(term)).slice(0, 8) : [];
   const select = (target: { name: string; x: number; z: number }) => {
     setQuery('');
     useHud.getState().set({ target, mapExpanded: false });
@@ -74,6 +77,32 @@ export function Minimap() {
       g.setTransform(k / MAP_SCALE, 0, 0, k / MAP_SCALE, half - (centerX - EXTENT.minX) * k, half - (centerZ - EXTENT.minZ) * k);
       g.drawImage(map, 0, 0);
       g.setTransform(1, 0, 0, 1, 0, 0);
+
+      const walk = useWalk.getState();
+      const pin = useHud.getState().target;
+      const guiding = !pin && walk.active && import.meta.env.VITE_DISCOVERIES !== 'off';
+      const target = pin ?? (guiding ? stops[walk.next] : null);
+      const route = guiding ? guidance(walk.next, p) : null;
+      if (route) {
+        g.save();
+        g.beginPath();
+        const [px, py] = project(p.x, p.z);
+        g.moveTo(px, py);
+        for (let i = route.next; i < route.points.length; i++) {
+          const [x, z] = route.points[i];
+          const [u, v] = project(x, z);
+          g.lineTo(u, v);
+        }
+        g.lineJoin = 'round';
+        g.lineCap = 'round';
+        g.strokeStyle = '#092034';
+        g.lineWidth = 5 * dpr;
+        g.stroke();
+        g.strokeStyle = '#ffce5c';
+        g.lineWidth = 2.5 * dpr;
+        g.stroke();
+        g.restore();
+      }
 
       if (expanded) {
         g.beginPath();
@@ -137,8 +166,6 @@ export function Minimap() {
         }
       }
 
-      const walk = useWalk.getState();
-      const target = useHud.getState().target ?? (walk.active && import.meta.env.VITE_DISCOVERIES !== 'off' ? stops[walk.next] : null);
       for (const pin of [...friends, ...(target ? [target] : [])]) {
         const [x, y] = project(pin.x, pin.z);
         g.beginPath();
@@ -246,24 +273,28 @@ export function Minimap() {
             autoComplete="off"
             value={query}
             placeholder="Find a building"
+            enterKeyHint="search"
             aria-label="Find a building"
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={(e) => {
+              if (e.key === 'Enter' && !e.nativeEvent.isComposing && matches.length) {
+                e.preventDefault();
+                e.stopPropagation();
+                select(matches[0]);
+              }
               if (e.key === 'Escape') useHud.getState().set({ mapExpanded: false });
             }}
           />
           <button onClick={() => useHud.getState().set({ mapExpanded: false })}>Close</button>
         </div>
-        {query && (
+        {term && (
           <div className="map-results">
-            {destinations
-              .filter((d) => d.name.toLowerCase().includes(query.toLowerCase()))
-              .slice(0, 8)
-              .map((d) => (
-                <button key={d.name} onClick={() => select(d)}>
-                  {d.name}
-                </button>
-              ))}
+            {!matches.length && <p role="status">No places found. Try another name.</p>}
+            {matches.map((d) => (
+              <button key={d.name} onClick={() => select(d)}>
+                {d.name}
+              </button>
+            ))}
           </div>
         )}
         <div className="row">

@@ -27,13 +27,14 @@ export function TouchControls() {
   const move = (e: PointerEvent<HTMLDivElement>) => {
     if (stick.current !== e.pointerId) return;
     const r = e.currentTarget.getBoundingClientRect();
-    const x = (e.clientX - r.left - r.width / 2) / 40;
-    const z = (e.clientY - r.top - r.height / 2) / 40;
+    const reach = (r.width - 46) / 2;
+    const x = (e.clientX - r.left - r.width / 2) / reach;
+    const z = (e.clientY - r.top - r.height / 2) / reach;
     const radius = Math.max(1, Math.hypot(x, z));
     input.x = x / radius;
     input.z = -z / radius;
     input.boost = Math.hypot(x, z) > 1.45;
-    e.currentTarget.style.setProperty('--knob', 'translate(' + input.x * 36 + 'px,' + -input.z * 36 + 'px)');
+    e.currentTarget.style.setProperty('--knob', 'translate(' + input.x * reach + 'px,' + -input.z * reach + 'px)');
   };
   return (
     <>

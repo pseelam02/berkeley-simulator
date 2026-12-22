@@ -15,7 +15,7 @@ import { Minimap } from './Minimap';
 
 function toggleFullscreen(): void {
   if (document.fullscreenElement) void document.exitFullscreen();
-  else void document.documentElement.requestFullscreen().catch(() => {});
+  else if (document.fullscreenEnabled) void document.documentElement.requestFullscreen().catch(() => {});
 }
 
 /** Keyboard shortcuts for the interface (movement keys live in game/input/keyboard.ts). */
@@ -239,6 +239,28 @@ export function Hud() {
   const showFps = useSettings((s) => s.showFps);
   useHotkeys();
   useLocationTracker();
+
+  // Mobile keyboards often resize only the visual viewport. Keep the input
+  // and its actions above the keyboard, including after Safari scrolls to it.
+  useEffect(() => {
+    const viewport = window.visualViewport;
+    if (!touch || !(chatOpen || mapExpanded) || !viewport) return;
+    const root = document.documentElement.style;
+    const fit = () => {
+      root.setProperty('--visible-height', viewport.height + 'px');
+      root.setProperty('--visible-top', viewport.offsetTop + 'px');
+    };
+    fit();
+    viewport.addEventListener('resize', fit);
+    viewport.addEventListener('scroll', fit);
+    return () => {
+      viewport.removeEventListener('resize', fit);
+      viewport.removeEventListener('scroll', fit);
+      root.removeProperty('--visible-height');
+      root.removeProperty('--visible-top');
+    };
+  }, [touch, chatOpen, mapExpanded]);
+
   useEffect(() => {
     if (!panel && !mapExpanded && !settingsOpen) return;
     const dialog = document.querySelector<HTMLElement>('.hud [role="dialog"]');
@@ -290,18 +312,20 @@ export function Hud() {
               <circle cx="17" cy="17" r="2.2" fill="none" stroke="currentColor" strokeWidth="2" />
             </svg>
           </button>
-          <button className="hud-icon" type="button" aria-label="Fullscreen" title="Fullscreen (F)" onClick={toggleFullscreen}>
-            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
-              <path
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"
-              />
-            </svg>
-          </button>
+          {document.fullscreenEnabled && (
+            <button className="hud-icon" type="button" aria-label="Fullscreen" title="Fullscreen (F)" onClick={toggleFullscreen}>
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                <path
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"
+                />
+              </svg>
+            </button>
+          )}
         </div>
       </div>
       {settingsOpen && <SettingsPopover />}
@@ -310,7 +334,7 @@ export function Hud() {
       {!busy && !moved && (
         <div className="look-hint">
           {touch
-            ? 'Move with the left circle · Drag right to look'
+            ? 'Drag the stick farther to sprint'
             : pointerLocked
               ? 'WASD to walk · G for the walk · I for friends · Esc for cursor'
               : 'Click to look · WASD to walk'}

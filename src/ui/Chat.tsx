@@ -113,10 +113,13 @@ export function Chat() {
             onChange={(e) => setDraft(e.target.value)}
             onKeyDown={onKeyDown}
             maxLength={CHAT.maxLength}
+            aria-label="Public room chat"
+            enterKeyHint="send"
             placeholder="Public room chat…"
             autoComplete="off"
             data-testid="chat-input"
           />
+          <button className="chat-send" type="submit" disabled={!draft.trim()}>Send</button>
           <button className="chat-close" type="button" onClick={close} aria-label="Close chat">×</button>
           {notice && <p className="chat-notice">{notice}</p>}
         </form>

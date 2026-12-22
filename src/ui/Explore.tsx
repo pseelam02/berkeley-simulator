@@ -5,6 +5,7 @@ import { useSession } from '../state/session';
 import { useHud, type Target } from '../state/hud';
 import { usePlayers } from '../state/players';
 import { runtime } from '../state/runtime';
+import { guidance } from '../state/guidance';
 import { stops, useWalk, withinReach } from '../state/walk';
 import { useChat } from '../state/chat';
 import { Postcard } from './Postcard';
@@ -46,7 +47,7 @@ function Friends() {
     useSession.setState({ inviteLink: url.href });
     setNote('');
   };
-  const available = 4 - (party?.members.length ?? 1);
+  const available = 4 - (party?.members.length ?? 1) - (party?.away ?? 0);
   return (
     <>
       <small>{joined ? room + ' · ' + (roster.length + 1) + ' here · ' + (online ?? '…') + ' campus-wide' : 'Playing solo'}</small>
@@ -198,19 +199,21 @@ function WalkMenu() {
   );
 }
 
-function Navigation({ target }: { target: Target }) {
+function Navigation({ target, leg }: { target: Target; leg?: number }) {
   const [, render] = useState(0);
   useEffect(() => {
     const id = setInterval(() => render((i) => i + 1), 120);
     return () => clearInterval(id);
   }, []);
-  const dx = target.x - runtime.player.x,
-    dz = target.z - runtime.player.z;
+  const route = leg === undefined ? null : guidance(leg, runtime.player);
+  const dx = (route ?? target).x - runtime.player.x;
+  const dz = (route ?? target).z - runtime.player.z;
+  const distance = route?.distance ?? Math.hypot(dx, dz);
   const angle = Math.atan2(dx, -dz) + runtime.camera.yaw;
   return (
     <button className="guide" onClick={() => useHud.setState({ mapExpanded: true })}>
       <b style={{ transform: 'rotate(' + angle + 'rad)' }}>↑</b>
-      {target.name} · {Math.round(Math.hypot(dx, dz))} m
+      <span>{target.name} · {Math.round(distance)}&nbsp;m</span>
     </button>
   );
 }
@@ -342,14 +345,14 @@ export function Explore() {
         )}
         {pin && (
           <div className="row">
-            <Navigation target={pin} />
+            <Navigation target={pin} leg={target ? undefined : walk.next} />
             {target ? (
               <button aria-label="Clear pin" onClick={() => useHud.setState({ target: null })}>
                 ×
               </button>
             ) : (
               <>
-                <button onClick={() => setHint(!hint)}>Hint</button>
+                <button aria-pressed={hint} onClick={() => setHint(!hint)}>Hint</button>
                 <button
                   onClick={() => {
                     walk.skip();
